@@ -154,3 +154,129 @@ assert projection_counts == {s.Integer(2): 72, s.Rational(4, 3): 54}
 assert len(mixed) == 54 and set(mixed.values()) == {1}
 assert 253+2 == 255 and 44+1 == 45
 print("PASS: E7 to E6 restriction and normal coefficients of weights 45 and 255")
+
+
+def verify_d5_adjacency():
+    x, y, z, u, a, b, r = s.symbols("x y z u a b r")
+    t4, t6, t10, t12, t16, t18, t24 = s.symbols("t4 t6 t10 t12 t16 t18 t24")
+    B = t4*x**2+t10*x+t16
+    C = x**4+t6*x**3+t12*x**2+t18*x+t24
+    restriction = {b: a*r, t24: r**3+r*t16}
+    H45 = b**3+a*a*b*t16-a**3*t24
+    assert s.expand(H45.subs(restriction)) == 0
+
+    # Normalization as a finite free S module; verify the exact conductor
+    # coefficient constraints by reduction modulo the monic cubic.
+    c, h, U, V, W = s.symbols("c h U V W")
+    monic = r**3+h*r-c
+    f = U+a*V*r+a*a*W*r*r
+    fr = s.rem(f*r, monic, r)
+    fr2 = s.rem(f*r*r, monic, r)
+    assert s.expand(fr-(a*a*W*c+(U-a*a*W*h)*r+a*V*r*r)) == 0
+    assert s.expand(fr2-(a*V*c+(a*a*W*c-a*V*h)*r+(U-a*a*W*h)*r*r)) == 0
+    # In S + a*S*r + a^2*S*r^2, these constraints say a^2|U, a|V.
+    assert s.discriminant(monic, r) == -4*h**3-27*c**2
+
+    fQ = x*z*z+y**3+B*y+C+(a*y+b)*z
+    F5 = z*z+a*u*z+x**3+(u**3+t4*u+t6)*x*x
+    F5 += (-3*r*u*u+t10*u+t12-r*t4)*x
+    F5 += (3*r*r+t16)*u+t18-r*t10
+    assert s.expand(fQ.subs(restriction).subs(y, -r+x*u)-x*F5) == 0
+    assert s.expand(s.diff(fQ,z).subs(restriction).subs(y,-r+x*u)
+                    -x*s.diff(F5,z)) == 0
+    assert s.det(s.Matrix([[1,0],[u,x]])) == x
+    p = u**3+t4*u+t6
+    q = -3*r*u*u+t10*u+t12-r*t4
+    rr = -a*a*u*u/4+(t16+3*r*r)*u+t18-r*t10
+    rhs = x**3+p*x*x+q*x+rr
+    assert s.expand((s.I*(z+a*u/2))**2-rhs+F5) == 0
+    shortA, shortG = q-p*p/3, rr-p*q/3+2*p**3/27
+    delta_u = s.Poly(s.expand(4*shortA**3+27*shortG**2), u)
+    assert delta_u.degree() == 11 and delta_u.LC() == -a*a
+    assert s.Poly(delta_u.as_expr().subs(a,0),u).degree() == 10
+    assert s.Poly(delta_u.as_expr().subs(a,0),u).LC() == 3*r*r+4*t16
+    print("PASS: D5 normalization module, conductor constraints, birational/Hodge identities")
+
+    A = x*x*B-a*b*x/2-a**4/48
+    G = x**3*C-b*b*x*x/4+a*a*x*x*B/12-a**3*b*x/24-a**6/864
+    A, G = [s.expand(v.subs(restriction)) for v in (A,G)]
+    delta, rem = s.div(s.expand(4*A**3+27*G**2),x**4,x)
+    H32 = (3*r*r+t16)**2+a*a*(t18-r*t10)
+    assert rem == 0 and s.degree(delta,x) == 10
+    assert s.expand(delta.subs(x,0)+a**4*H32/16) == 0
+    assert s.diff(s.diff(delta,x).subs(x,0),t12) == -a**6/16
+
+    t = s.symbols("t")
+    A0 = s.Poly(s.expand(A.subs(x,a*a*t)),a).coeff_monomial(a**4)
+    G0 = s.Poly(s.expand(G.subs(x,a*a*t)),a).coeff_monomial(a**6)
+    assert s.factor(s.resultant(A0,G0,t)) == (3*r*r+t16)**3/(2**12*3**6)
+    P0, rem = s.div(s.expand(4*A0**3+27*G0**2),t**4,t)
+    assert rem == 0
+    assert s.expand(P0-(3*r*r+t16)**2*((48*r*r+64*t16)*t*t-24*r*t-1)/16) == 0
+    assert s.factor(s.discriminant(P0,t)) == (3*r*r+t16)**5
+    Bw, Cw = x*x+1,x**4+x+2
+    Ww = 4*Bw**3+27*Cw**2
+    assert s.gcd(Bw,Cw) == 1 and s.gcd(Ww,s.diff(Ww,x)) == 1
+    assert Ww.subs(x,0) == 112
+
+    # Exact one-parameter witness, preserving C(0)=r^3+r B(0).
+    pencil = {a:1,r:1,t4:1,t6:0,t10:0,t12:0,t16:1}
+    Ap, Gp, dp = [s.expand(v.subs(pencil)) for v in (A,G,delta)]
+    Rp = s.Poly(s.resultant(Ap,Gp,x),t18)
+    Dp = s.Poly(s.discriminant(dp,x),t18)
+    residual, rem = s.div(Dp,Rp**3)
+    assert rem.is_zero and residual.degree() > 0
+    assert s.gcd(residual,residual.diff()).degree() == 0
+    assert s.gcd(residual,Rp).degree() == 0
+
+    special = {a:2,r:1,t4:1,t6:0,t10:0,t12:2,t16:1,t18:1}
+    Av,Gv,dv = [s.expand(v.subs(special)) for v in (A,G,delta)]
+    av = s.Integer(2)
+    res = s.resultant(Av,Gv,x)
+    R5v,RQv = res/av**12,res/av**8
+    D5v = s.discriminant(dv,x)/(av**4*R5v**3)
+    DQv = s.discriminant(x*dv,x)/RQv**3
+    assert res != 0 and D5v != 0 and RQv == av**4*R5v
+    assert DQv == H32.subs(special)**2*D5v/256
+    special[t18] = -4
+    Ah,Gh,dh = [s.expand(v.subs(special)) for v in (A,G,delta)]
+    assert H32.subs(special) == dh.subs(x,0) == 0
+    assert s.diff(dh,x).subs(x,0) != 0
+    assert s.resultant(Ah,Gh,x) != 0 and s.discriminant(dh,x) != 0
+    print("PASS: D5 boundary orders, resultant cube, restriction 2^(-8), ordinary I5 witness")
+
+    roots = []
+    for i,j in combinations(range(8),2):
+        for si,sj in product([-1,1],repeat=2):
+            v=s.zeros(8,1); v[i],v[j]=si,sj; roots.append(v)
+    for signs in product([-1,1],repeat=8):
+        if sum(v<0 for v in signs)%2 == 0:
+            roots.append(s.Matrix([s.Rational(v,2) for v in signs]))
+    e=s.eye(8)
+    alpha,beta,gamma=e[:,0]-e[:,1],e[:,1]-e[:,2],e[:,2]-e[:,3]
+    K=s.Matrix.hstack(alpha,beta,gamma)
+    P5=s.eye(8)-K*(K.T*K).inv()*K.T
+    counts=Counter(); spinor=Counter(); vector=Counter()
+    for v in roots:
+        pr=P5*v; norm=(pr.T*pr)[0]; counts[norm]+=1
+        if norm == s.Rational(5,4): spinor[tuple(pr)]+=1
+        if norm == 1: vector[tuple(pr)]+=1
+    assert counts == {s.Integer(0):12,s.Integer(2):40,s.Rational(5,4):128,s.Integer(1):60}
+    assert len(spinor)==32 and set(spinor.values())=={4}
+    assert len(vector)==10 and set(vector.values())=={6}
+    e6=[v for v in roots if (v.T*alpha)[0]==0 and (v.T*beta)[0]==0]
+    w=alpha+2*beta+3*gamma
+    assert (w.T*w)[0] == 12 and s.gcd_list([(w.T*v)[0] for v in e6]) == 3
+    assert Counter((v.T*P5*v)[0] for v in e6) == {s.Integer(2):40,s.Rational(5,4):32}
+    K6=s.Matrix.hstack(alpha,beta)
+    P6=s.eye(8)-K6*(K6.T*K6).inv()*K6.T
+    assert all(P6*v==w/3 for v in [gamma,beta+gamma,alpha+beta+gamma])
+    assert 4*12 == 3*4**2  # [E6 : D5 + Z w] = 4.
+    assert 196-12*7 == 112 and 540-4*7-3*112 == 176
+    assert 7+sum([4,6,7,8,10,12,16,18]) == 88
+    assert 12+(480+12)//2 == 88+4*32+6*7 == 258
+    assert 120 == 88+32 and 255+3 == 258 and 45+1 == 2*7+32
+    print("PASS: D5 root projections 4/6, index 4, and normal-coefficient weights")
+
+
+verify_d5_adjacency()

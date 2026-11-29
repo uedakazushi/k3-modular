@@ -1,4 +1,4 @@
-% K3曲面族と保型形式：統合研究ノート。2026-11-30 / v1.2
+% K3曲面族と保型形式：統合研究ノート。2026-11-30 / v1.3
 % LuaLaTeXはrepoの.latexmkrcで指定する。
 \RequirePackage{fix-cm}
 \documentclass[a4paper,11pt]{ltjsarticle}
@@ -52,7 +52,7 @@
 \setlength{\emergencystretch}{2em}
 \title{K3曲面族と保型形式\\\large 特異点・楕円構造・周期写像の統合研究ノート}
 \author{}
-\date{2026年11月30日\quad v1.2}
+\date{2026年11月30日\quad v1.3}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -65,7 +65,8 @@
 判別式12では三つの主偏極商と整数実乗法、判別式21では商前後の
 超越格子と分岐level3を求める。二次Hecke曲線の節点をCM判別式 $-15$ で説明し、
 Fermat点の六次の整固有部分を四本の切断で与える。
-例外型では判別式制限と法線係数により二つの準引戻しを接続する。
+例外型では $E_7\to E_6\to D_5$ の準引戻しを接続し、
+非正規なHeegner因子の導手 $(a,b)^2$ と一次法線係数 $a^2H_{32}$ の対応を得る。
 既知の構成・外部定理と本書の直接計算を区別し、
 e14の現行原稿へ必要な仮定と固定版を付して接続する。
 本書は未公表の研究ノートであり、全内容の新規性の確認と人間による最終確認は未了である。
@@ -123,6 +124,8 @@ $\Psi_{253}\propto J_7H_{44}^{\,2}$、$\Psi_{255}\propto J_6H_{45}^{\,3}$
 と説明し、指数2・3を $E_8$ の根の射影の多重度から求める。
 判別式の厳密な制限と $H_{44}$ の一次法線係数が $H_{45}$ になることにより、
 この二つの分解を一つの隣接に結び付ける。
+さらに $D_5$ への隣接では非正規な因子を正規化し、
+導手 $(a,b)^2$ と法線係数 $a^2H_{32}$ に現れる二乗を対応させる。
 \end{enumerate}
 
 これは既知理論を含む現在の到達点の案内であり、四項目全体の新規性を主張するものではない。
@@ -1243,6 +1246,301 @@ $J_7$ の制限から $H_{45}$ が一つ現れるためである。
 係数の二次錐、判別式の二乗因子、根の射影、Hodge重さの一つの増加が
 同じ隣接を記述している。算術群と周期同定には先の文献入力を使い、
 この議論から境界stack全体の同型は結論しない。
+
+\subsection{三重交差を正規化して得られる \texorpdfstring{$D_5$}{D5} 隣接}
+\label{sec:c3e-normalization}
+
+$H_{45}=0$ は次の隣接を与えるが、その係数環は正規ではない。
+以下では $r$ を重さ8の新しい係数とし、$x$ の根位置とは区別する。
+\begin{proposition}[正規化と導手]
+\label{prop:c3e-conductor}
+$Q$ 係数環の $H_{45}=0$ による商を $\mathcal A_5$ とする。
+その正規化は多項式環
+\[
+ \mathcal B_5=\C[t_4,t_6,a,r,t_{10},t_{12},t_{16},t_{18}],
+ \qquad \operatorname{wt}=(4,6,7,8,10,12,16,18)
+\]
+であり、正規化写像 $\nu^*:\mathcal A_5\hookrightarrow\mathcal B_5$ は
+\begin{equation}
+ b=ar,\qquad t_{24}=r^3+rt_{16}
+ \label{eq:c3e-normalization}
+\end{equation}
+で与えられる。導手は
+\begin{equation}
+ \operatorname{Ann}_{\mathcal A_5}(\mathcal B_5/\mathcal A_5)
+ =(a,b)^2=a^2\mathcal B_5.
+ \label{eq:c3e-conductor}
+\end{equation}
+一般の $a=b=0$ の点は横断方向に三つの異なる枝を持ち、
+その三点への分離は $r^3+t_{16}r-t_{24}=0$ の三根で記述される。
+\end{proposition}
+\begin{proof}
+$H_{45}$ は $t_{24}$ に関してprimitiveな一次多項式なので既約である。
+$a\ne0$ 上では $r=b/a$ であり、$r$ は表示したmonic cubicを満たす。
+従って写像は有限かつ双有理であり、標的の環は正規だから正規化である。
+導手の計算では、他の係数を基底環に加えたまま
+$S=\C[a,t_{16},t_{24},t_4,t_6,t_{10},t_{12},t_{18}]$ と置く。
+自由 $S$ 加群として
+\[
+ \mathcal B_5=S\oplus Sr\oplus Sr^2,\qquad
+ \mathcal A_5=S\oplus aSr\oplus a^2Sr^2.
+\]
+$f=u+av r+a^2w r^2$ が導手に属する条件は
+$fr,fr^2\in\mathcal A_5$ である。$r^3=t_{24}-t_{16}r$ で還元すると、
+この条件は $u\in a^2S,\ v\in aS$ に等しい。
+従って導手は $a^2\mathcal B_5$、すなわち
+$a^2,ab,b^2$ の生成するイデアルである。
+$-4t_{16}^3-27t_{24}^2\ne0$ では横断三次式
+$b^3+t_{16}a^2b-t_{24}a^3$ が異なる三直線の積になる。
+\end{proof}
+
+この正規化は方程式上でも見える。式\eqref{eq:c3e-normalization}のもとで
+$y=-r+xu$ と置くと、$x\ne0$ 上で $f_Q/x=F_5$、ただし
+\begin{align}
+ F_5={}&z^2+auz+x^3+(u^3+t_4u+t_6)x^2\notag\\
+ &+(-3ru^2+t_{10}u+t_{12}-rt_4)x\notag\\
+ &+(3r^2+t_{16})u+t_{18}-rt_{10}.
+ \label{eq:c3e-family}
+\end{align}
+逆変換は $u=(y+r)/x$ であり、残差Hodge形式は
+\begin{equation}
+ \frac{dx\wedge dy}{2xz+ay+b}
+ =\frac{dx\wedge du}{2z+au}
+ \label{eq:c3e-hodge}
+\end{equation}
+と保存される。重さ $(u,x,z)=(2,6,9)$、全重さ18の族である。
+さらに $V=i(z+au/2)$ と置けば
+\begin{equation}
+ V^2=x^3+(u^3+f_4u+f_6)x^2
+ +(g_8u^2+g_{10}u+g_{12})x+g_7^2u^2+h_{16}u+h_{18},
+ \label{eq:c3e-alternate}
+\end{equation}
+ここで
+\begin{gather*}
+ f_4=t_4,\quad f_6=t_6,\quad g_7=ia/2,\quad g_8=-3r,\quad g_{10}=t_{10},\\
+ g_{12}=t_{12}-rt_4,\quad h_{16}=t_{16}+3r^2,\quad h_{18}=t_{18}-rt_{10}.
+\end{gather*}
+これは可逆な三角的係数変更であり、\cite[Appendix~A, $D_5$ row]{CMW2026}
+の模型と一致する。$u$ を底とする楕円構造では一般に無限遠が $I_7^*$、
+残りが11本の $I_1$ となる。実際、短いWeierstrass係数の次数は6と9、
+$4A^3+27G^2$ の次数は11で最高次係数は $-a^2$ である。
+従って無限遠の消滅次数は $(2,3,13)$ となる。
+$a=0$ の一般点では次数が10となり $I_8^*$ に変わる。
+同じ曲面の元の $x$ 楕円構造では、一般に $II^*+I_4+10I_1$、
+$a=0$ の一般点では $II^*+I_0^*+8I_1$ となる。
+
+\begin{proposition}[正規化された保型形式環]
+\label{prop:c3e-modular-ring}
+$L_5=2U\oplus D_5(-1)$ とする。
+第\ref{sec:exceptional-modular}節の周期同定を入力とすると
+\begin{equation}
+ M_*(\widetilde O^+(L_5))=\mathcal B_5.
+ \label{eq:c3e-free-ring}
+\end{equation}
+very generalな曲面では $\NS=U\oplus E_8(-1)\oplus A_3(-1)$、
+超越格子は $L_5$ である。全直交群の環は $a$ を $a^2$ に置き換えた
+重さ $(4,6,8,10,12,14,16,18)$ の多項式環となる。
+\end{proposition}
+\begin{proof}
+$E_8$ 内で $\alpha=e_1-e_2,\ \beta=e_2-e_3,\ \gamma=e_3-e_4$ とし、
+\[
+ w=\alpha+2\beta+3\gamma=e_1+e_2+e_3-3e_4
+\]
+と置く。負定値規約では $w\in L_6$ は平方 $-12$、divisibility 3を持ち、
+$w^\perp\cap L_6=L_5$、$D_5\oplus\Z w\subset E_6$ の指数は4である。
+判別核の元は $w$ を固定して延長するので、$Q$ の係数保型形式を制限できる。
+\cite[Corollary~5.3]{CMW2026} により、この周期像は $H_{45}=0$ に稠密で、
+一般の格子は表示したものである。式\eqref{eq:c3e-hodge}と整合するmarkingを取る。
+
+制限された有理型形式 $r=b/a$ はmonicな式
+$r^3+t_{16}r-t_{24}=0$ を満たす。周期錐の正規性により極を持たず、
+Koecher原理により保型形式となる。
+よって $\mathcal B_5\subset M_*(\widetilde O^+(L_5))$ である。
+像の稠密性と正規化により八生成元は代数的に独立である。
+\cite[Theorem~5.9 and Table~3]{WangWilliams2020} の $D_5$ の生成重さは
+この八重さと同じなので、Hilbert級数の比較から包含は等号となる。
+これは重さの一致だけで周期同定を推測する議論ではない。
+$A_{L_5}\simeq\Z/4$ の直交群は $\{\pm1\}$ であり、$-1$ は $-I$ で実現される。
+全群の環は偶数重さ部分で、唯一の奇数重さ生成元 $a$ を $a^2$ に替えればよい。
+二次Veroneseで $\Proj$ は変わらないが、Hodge錐と中心の作用は変わる。
+\end{proof}
+
+\subsection{\texorpdfstring{$D_5$}{D5} 判別式と次のHeegner因子}
+\label{sec:c3e-discriminant}
+
+$A_5=\nu^*A_Q,\ G_5=\nu^*G_Q$ と置き、次の多項式を定める。
+\begin{equation}
+ H_{32}=(3r^2+t_{16})^2+a^2(t_{18}-rt_{10})
+       =h_{16}^2-4g_7^2h_{18}.
+ \label{eq:c3e-H32}
+\end{equation}
+これは $t_{18}$ に関してprimitiveな一次多項式なので既約であり、重さは32である。
+\begin{proposition}[係数環上の正確な分解と制限]
+\label{prop:c3e-discriminant}
+既約多項式 $R_5,D_5^{\mathrm{ref}}$ が一意に定まって
+\begin{align}
+ 4A_5^3+27G_5^2&=x^4\Delta_{5,1},&\deg_x\Delta_{5,1}&=10,\notag\\
+ \Res_x(A_5,G_5)&=a^{12}R_5,&\operatorname{wt}R_5&=112,\label{eq:c3e-resultant}\\
+ \Disc_x(\Delta_{5,1})&=a^4R_5^3D_5^{\mathrm{ref}},&
+ \operatorname{wt}D_5^{\mathrm{ref}}&=176.\label{eq:c3e-discriminant}
+\end{align}
+元の正規化を保持すれば、全係数環上で
+\begin{equation}
+ \nu^*R_Q=a^4R_5,\qquad
+ \nu^*D_Q=2^{-8}H_{32}^{\,2}D_5^{\mathrm{ref}}.
+ \label{eq:c3e-restriction}
+\end{equation}
+$R_5=0$ の一般点では追加の $II$、$D_5^{\mathrm{ref}}=0$ の一般点では
+追加の $I_2$、$H_{32}=0$ の一般点では $x=0$ の $I_4\to I_5$ が起こる。
+\end{proposition}
+\begin{proof}
+直接代入すると
+\begin{equation}
+ \Delta_{5,1}(0)=-\frac{a^4}{16}H_{32},\qquad
+ [t_{12}]\Delta_{5,1}'(0)=-\frac{a^6}{16}.
+ \label{eq:c3e-endpoint}
+\end{equation}
+まず $a=0$ に沿う次数を求める。$s=t_{16}$ と略記し、$x=a^2t$ と置くと
+$a^{-4}A_5,a^{-6}G_5$ の先頭項は
+\begin{align*}
+ A_0(t)&=st^2-rt/2-1/48,\\
+ G_0(t)&=(r^3+rs)t^3+(s/12-r^2/4)t^2-rt/24-1/864.
+\end{align*}
+有理数係数の恒等式として
+\begin{align}
+ \Res_t(A_0,G_0)&=\frac{(3r^2+s)^3}{2^{12}3^6},\notag\\
+ P_0(t):=\frac{4A_0^3+27G_0^2}{t^4}
+ &=\frac{(3r^2+s)^2}{16}
+       \{(48r^2+64s)t^2-24rt-1\},\label{eq:c3e-scaling}\\
+ \Disc_tP_0&=(3r^2+s)^5.\notag
+\end{align}
+一般点では $A_5$ の二つの小さい根上で $G_5$ の消滅次数はそれぞれ6である。
+$\Delta_{5,1}$ の二つの小さい根は $a^2$ の次数で離れるため、
+その判別式の消滅次数は4である。
+残りの根が単純かつ非零であることは一般点で成立する。
+例えば $r=s=t_4=t_{18}=1$, $t_6=t_{10}=t_{12}=0$ なら
+$B=x^2+1,C=x^4+x+2$ であり、$\gcd(B,C)=1$、
+$4B^3+27C^2$ は原点で112、かつ平方因子を持たない。
+従って境界次数12と4は正確である。
+
+残る因子は命題\ref{prop:exceptional-discriminants}と同じincidenceで決まるが、
+係数関係 $C(0)=r^3+rB(0)$ を保持する必要がある。
+固定した $x=\lambda\ne0$ で $A_5(\lambda)=G_5(\lambda)=0$ は
+$B(\lambda),C(\lambda)$ に対する独立な二条件であり、
+共通根のincidenceは既約なaffine bundleである。
+nodeのincidenceは、固定した $(\lambda,v,a,r)$ に対する
+$A_5(\lambda)=-3v^2,G_5(\lambda)=2v^3,G_5'(\lambda)+vA_5'(\lambda)=0$
+であり、$v\ne0$ 上で三つの独立な一次条件となる。
+$C$ の可変部分 $t_6x^3+t_{12}x^2+t_{18}x+r t_{16}$ のうち
+三係数により $C(\lambda),C'(\lambda)$ を独立に変えられるので、こちらも既約である。
+
+一般点で衝突が一つだけであることも補間で確認できる。
+$r\ne0,\lambda_1\lambda_2\ne0,\lambda_1\ne\lambda_2$ の稠密開集合上では、
+$B$ の二つの値を固定した後の変動
+$\delta B=k(x-\lambda_1)(x-\lambda_2)$ が $\delta C(0)=rk\lambda_1\lambda_2$ を自由にする。
+従って $B$ の二値と $C$ の四つのHermite値は独立で、
+二つの衝突を指定する条件は余次元2以上である。
+一つのnodeを固定したまま $\delta C=x(x-\lambda)^2$ とすれば二階jetが変わるので、
+一般の重根は正確に二重である。
+resultant沿いの判別式次数は3、node沿いは1であり、前出の局所式で計算できる。
+$a\ne0,x=0$ における重根条件は式\eqref{eq:c3e-endpoint}により余次元2で、
+最高次係数27も不変である。以上で因子を尽くし、既約性と重複度が従う。
+重さは $196-12\cdot7=112$ および $540-4\cdot7-3\cdot112=176$ である。
+
+最後に $\nu^*\Delta_{Q,1}=x\Delta_{5,1}$ と
+$\Disc(xP)=P(0)^2\Disc(P)$ を使う。
+$\nu^*R_Q=a^4R_5$ と式\eqref{eq:c3e-endpoint}から
+\[
+ a^{12}R_5^3\nu^*D_Q
+ =\frac{a^8H_{32}^2}{256}\,a^4R_5^3D_5^{\mathrm{ref}}.
+\]
+整域内で消去して式\eqref{eq:c3e-restriction}を得る。
+\end{proof}
+
+\subsection{導手の二乗と法線係数の二乗}
+\label{sec:c3e-normal}
+
+$J_5$ を式\eqref{eq:c3e-free-ring}の生成元のmodular Jacobianとする。
+その重さは $7+(4+6+7+8+10+12+16+18)=88$ である。
+自由環のJacobian定理 \cite[Theorem~3.5]{Wang2021Free} により、
+$J_5$ は判別核の反射超平面でちょうど一重に消える。
+この格子の判別核内の反射は $(-2)$ 反射であり、Eichlerの判定から一軌道である。
+従って前節の周期同定と反射分岐の局所次数2により
+\begin{equation}
+ D_5^{\mathrm{ref}}\doteq J_5^2.
+ \label{eq:c3e-Jsquare}
+\end{equation}
+$H_{32}$ は平方 $-20$・divisibility 4のHeegner超平面を与え、
+$a$ は平方 $-4$・divisibility 2のHeegner超平面を与える。
+前者は $A_3\subset A_4$、後者は $A_3\subset D_4$ の格子増大に対応する。
+後者の反射 $\sigma$ は全直交群には入るが判別核には入らず、
+$-\sigma$ が判別核に入る。従って奇数重さ形式 $a$ の消滅を
+$J_5$ の反射因子へ追加してはならない。
+上の二因子の既約性と周期同定から余分な成分はなく、
+一般点での消滅は一重である。$a$ については全群への係数写像が
+$a\mapsto a^2$ となることからも一重性が分かる。
+
+標準埋込み $L_5\subset II_{2,26}$ の補格子は
+$2E_8(-1)\oplus A_3(-1)$ であり、その準引戻しを $\Psi_{258}$ と書く。
+\begin{proposition}[三段目の準引戻しと一次法線係数]
+\label{prop:c3e-normal}
+$\rho_5$ を $\mathcal D_{L_5}^{\bullet}\subset\mathcal D_{L_6}^{\bullet}$ への制限、
+$\ell_5(Z)=(Z,w)$ とする。非零定数倍を除いて
+\begin{align}
+ \Psi_{258}&\doteq J_5H_{32}^{\,4}a^6,\label{eq:c3e-Psi}\\
+ \rho_5(J_6)&\doteq J_5H_{32},\label{eq:c3e-Jrestrict}\\
+ \left.\frac{\Psi_{255}}{\ell_5^3}\right|_{\mathcal D_{L_5}^{\bullet}}
+ &\doteq\Psi_{258},\label{eq:c3e-Psinormal}\\
+ \left.\frac{H_{45}}{\ell_5}\right|_{\mathcal D_{L_5}^{\bullet}}
+ &\doteq a^2H_{32}.\label{eq:c3e-Hnormal}
+\end{align}
+最後の式の $a^2$ は、正規化の導手 $a^2\mathcal B_5$ と同じ次数である。
+\end{proposition}
+\begin{proof}
+$E_8\supset D_5\oplus A_3$ における根の射影を正定値規約で数えると
+\begin{center}
+\begin{tabular}{c|r|r|r}
+$D_5$ 側の平方 & $E_8$ の根の本数 & 異なる射影の数 & 一射影への本数\\\hline
+$2$&40&40&1\\
+$5/4$&128&32&4\\
+$1$&60&10&6\\
+$0$&12&1&12
+\end{tabular}
+\end{center}
+$A_3^\vee$ の平方2未満の非零ベクトルは平方 $3/4$ と1の二種類なので、
+内部の零因子はこれで尽くされる。重さも
+$12+(480+12)/2=258=88+4\cdot32+6\cdot7$ である。
+指標と境界余次元の議論は命題\ref{prop:exceptional-quasipullback}と同じで、
+式\eqref{eq:c3e-Psi}を得る。
+式\eqref{eq:c3e-restriction}, \eqref{eq:c3e-Jsquare}から平方を比較すれば
+式\eqref{eq:c3e-Jrestrict}となる。
+根の側でも、$E_6$ の72根は $D_5$ の40根と、
+平方 $5/4$ の32個の射影への一対一対応に分かれる。
+
+入れ子 $A_2\subset A_3$ で増える六根は
+$\pm\gamma,\pm(\beta+\gamma),\pm(\alpha+\beta+\gamma)$ である。
+それらの $E_6$ への射影は $\pm w/3$ の三組なので、
+逐次準引戻しでは $\ell_5^3$ を除いて制限する。
+これが式\eqref{eq:c3e-Psinormal}である。
+$H_{45}$ はこの超平面で一重に消えるため、既に得た分解を代入すると
+\[
+ J_5H_{32}
+ \left(\left.\frac{H_{45}}{\ell_5}\right|_{\mathcal D_{L_5}^{\bullet}}\right)^3
+ \doteq J_5H_{32}^4a^6.
+\]
+連結な領域で三乗が非零定数である有理型函数は定数であり、最後の式が従う。
+重さは $120=88+32$、$255+3=258$、$45+1=2\cdot7+32$ と整合する。
+\end{proof}
+
+従って $E_7\to E_6$ では次のHeegner形式そのものが現れた法線係数が、
+$E_6\to D_5$ では $a^2H_{32}$ となる。
+$a=0$ で正規化前の三枝が交わり、その導手が二乗になることと、
+準引戻しに平方1の射影が六本ずつ現れることが、この余分な二乗を別々に説明する。
+ここで得たものは係数環、内部の周期因子、Hodge法線係数の比較であり、
+境界stack全体の同定は含まない。
+自由環・周期同定・準引戻し定理は上記の既知入力を使い、
+この明示的な導手と法線係数の比較の新規性は未確認である。
+
 
 \section{隣接正規形の座標変換とHodge形式}
 \label{sec:shiga-transitions}
@@ -5100,7 +5398,9 @@ resultantの特化、四次式の粗商、点配置の重み。
 18次交差行列、Siegel判別式、Clingher--Doran形。
 \item \texttt{verify\_exceptional.py}：$Z/Q$ 隣接とHodge形式、境界のsquare-free例、
 残余判別式の特化、隣接制限の定数と符号、$I_4$ の例、
-$E_8$ の240根・$E_7$ の126根の射影と法線因子の多重度。
+$E_8$ の240根・$E_7$ の126根の射影と法線因子の多重度、
+$D_5$ 正規化の導手条件、判別式の境界次数12・4と制限定数 $2^{-8}$、
+$I_5$ の例、$D_5$ への射影の多重度4・6。
 \item \texttt{verify\_fermat.py}：$F^{(6)}$ とInose商、逆周期写像、二次Hecke曲線、
 交換分岐、CM $-15$ の二核・類体座標・Hodge格子、
 四本の切断の作用と交点、整 $\Phi_6$ 部分の飽和に使う判別形式。
@@ -5160,7 +5460,9 @@ Kumar--Kuwataの切断公式も使って階数16の全MW格子を明示する。
 \item \textbf{隣接と準引戻しの連鎖。}
 $E_7$ から $E_6$ へのJacobian制限と法線係数は
 命題\ref{prop:exceptional-normal-restriction}で確定した。
-次は $D_5$ への隣接も含め、同じ逐次準引戻しが与える因子を調べる。
+第\ref{sec:c3e-normalization}--\ref{sec:c3e-normal}節では $D_5$ 側の正規化、
+導手、判別式制限、法線係数まで確定した。次は $H_{32}=0$ と $a=0$ の
+二つの隣接を比較し、$A_4$ と $D_4$ への進み方、三枝がさらに衝突する層を調べる。
 係数の平方根を取る操作、中心の慣性、Hodge線束を同時に追跡し、
 e14の環・コンパクト化と接続する部分を明示する。
 粗空間の一致からstackや境界の一致を推定しない。
