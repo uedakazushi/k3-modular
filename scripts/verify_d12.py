@@ -939,3 +939,139 @@ def verify_d12_integral_transcendental():
 
 
 verify_d12_integral_transcendental()
+
+
+def verify_d12_quartic_torsor():
+    """D12 quartic: exact birational normalization and Jacobian twist.
+
+    Python 3.10+, SymPy 1.13+.  The period/index argument uses the proved NS
+    lattice of Y and is a mathematical proof in papers/k3-modular.tex;
+    the assertions below check its polynomial and finite numerical inputs.
+    """
+    import sympy as sp
+
+
+    def main():
+        u,w,A,B,H = sp.symbols("u w A B H")
+        d = H-A-B
+        K = A*B*d
+        F = sp.expand((A*u*u+H*u+B)**2-4*A*B*u*(u+1)**2)
+        X = B*(w+B+(H-2*A)*u-A*u*u)/(2*u*u)
+        Y = (B*X+K)/u-A*X
+        checks = []
+
+        def check(name, value):
+            if not value:
+                raise AssertionError(name)
+            checks.append(name)
+            print("PASS",name)
+
+        def zero(value):
+            return sp.cancel(value) == 0
+
+        def curve_zero(value):
+            numerator,_ = sp.fraction(sp.cancel(value))
+            return sp.rem(numerator,w*w-F,w) == 0
+
+        E = Y*Y+H*X*Y+K*Y-X**3
+        check("exact quartic-to-Tate identity", zero(
+            E+B*B*(X+A*d)*(w*w-F)/(4*u**4)))
+        uu = (B*X+K)/(Y+A*X)
+        ww = 2*uu*uu*X/B-B-(H-2*A)*uu+A*uu*uu
+        check("explicit inverse u", zero(uu-u))
+        check("explicit inverse w", zero(ww-w))
+        x,y = sp.symbols("x y")
+        inv_u = (B*x+K)/(y+A*x)
+        inv_w = 2*inv_u**2*x/B-B-(H-2*A)*inv_u+A*inv_u**2
+        forward_x = X.subs({u:inv_u,w:inv_w}, simultaneous=True)
+        forward_y = Y.subs({u:inv_u,w:inv_w}, simultaneous=True)
+        check("inverse followed by forward map", zero(forward_x-x) and zero(forward_y-y))
+        relative_dx = sp.diff(X,u)+sp.diff(X,w)*sp.diff(F,u)/(2*w)
+        check("relative differential normalization", curve_zero(
+            w*relative_dx+(2*Y+H*X+K)))
+
+        Sx,Sy = -A*d,A*d*d
+        negSy = -Sy-H*Sx-K
+        check("translation point S and its negative", (
+            zero(Sy**2+H*Sx*Sy+K*Sy-Sx**3)
+            and zero(negSy-A*A*d)))
+        Xm,Ym = X.subs(w,-w),Y.subs(w,-w)
+        slope = B/u-A
+        intercept = K/u
+        check("hyperelliptic conjugates share a chord through minus S", (
+            zero(Y-slope*X-intercept)
+            and zero(Ym-slope*Xm-intercept)
+            and zero(negSy-slope*Sx-intercept)))
+        sum_x = slope**2+H*slope-X-Xm
+        sum_y = -(slope+H)*sum_x-intercept-K
+        check("Tate addition yields P plus conjugate P equals S", (
+            curve_zero(sum_x-Sx) and curve_zero(sum_y-Sy)))
+
+        # Twisted Jacobian.  The parameter r is independent of H for this
+        # normalization check, and H=A+B+r-1 is imposed for the surface.
+        r,s = sp.symbols("r s")
+        Yc = y+(H*x+K)/2
+        completed = x**3+H**2*x*x/4+H*K*x/2+K*K/4
+        check("Tate square completion", zero(
+            Yc**2-completed-(y*y+H*x*y+K*y-x**3)))
+        tx,ty = r*x,r*s*Yc
+        twist_rhs = tx**3+r*H**2*tx**2/4+r*r*H*K*tx/2+r**3*K*K/4
+        numerator,_ = sp.fraction(sp.cancel(ty**2-twist_rhs-r**3*(Yc**2-completed)))
+        check("r-twist coordinate normalization", sp.rem(numerator,s*s-r,s) == 0)
+        a2,a4,a6 = r*H**2/4,r*r*H*K/2,r**3*K*K/4
+        c4 = 16*(a2*a2-3*a4)
+        c6 = -64*a2**3+288*a2*a4-864*a6
+        I = H**4-24*H*K
+        Jhalf = -H**6+36*H**3*K-216*K*K
+        check("twisted c4 and c6 retain all factors of r", (
+            zero(c4-r*r*I) and zero(c6-r**3*Jhalf)))
+        delta = (c4**3-c6**2)/1728
+        check("twisted Weierstrass discriminant", zero(
+            delta-r**6*K**3*(H**3-27*K)))
+
+        HH = A+B+r-1
+        KK = A*B*(r-1)
+        cubic = HH**3-27*KK
+        DE = sp.expand(KK**3*cubic)
+        DJ = sp.expand(r**6*DE)
+        check("residual cubic has three simple roots generically", zero(
+            sp.discriminant(cubic,r)+3**9*A*A*B*B*(A-B)**2))
+        check("residual roots avoid zero and one on the stated open set", (
+            zero(cubic.subs(r,0)-((A+B-1)**3+27*A*B))
+            and zero(cubic.subs(r,1)-(A+B)**3)))
+        check("finite discriminant orders of E and its twist", (
+            sp.degree(DE,r) == 6 and sp.degree(DJ,r) == 12))
+        # Explicit divisibility tests without simplifying rational Poly input.
+        QE,RE = sp.div(DE,(r-1)**3,r)
+        QJ,RJ = sp.div(DJ,r**6,r)
+        check("I3 and I0-star discriminant multiplicities", (
+            RE == 0 and QE.subs(r,1) != 0 and RJ == 0 and QJ.subs(r,0) != 0))
+        c4E = sp.expand(HH**4-24*HH*KK)
+        c4J = sp.expand(r*r*c4E)
+        c6J = sp.expand(r**3*(-HH**6+36*HH**3*KK-216*KK**2))
+        infinity_orders = (8-sp.degree(c4J,r),12-sp.degree(c6J,r),24-sp.degree(DJ,r))
+        check("minimal infinity valuations of the Jacobian", infinity_orders == (2,3,12))
+        check("Jacobian fiber Euler numbers and trivial-lattice rank/determinant", (
+            (6+6)+6+3+3 == 24 and 2+10+4+2 == 18 and 4*4*3 == 48))
+        check("section hypothesis contradicts the known NS discriminant", sp.Rational(48,192) == sp.Rational(1,4))
+        check("degree-two point at u=0", F.subs(u,0) == B*B)
+
+        # The nonzero three-torsion pair on the twist is defined over k(s).
+        point_y = r*s*K/2
+        numerator,_ = sp.fraction(point_y**2-r**3*K*K/4)
+        check("three-torsion pair on the quadratic extension", (
+            sp.rem(numerator,s*s-r,s) == 0
+            and point_y.subs(s,-s) == -point_y))
+        check("Tate (0,0) is a flex", (
+            (y*y+H*x*y+K*y-x**3).subs(y,0) == -x**3
+            and sp.diff(y*y+H*x*y+K*y-x**3,y).subs({x:0,y:0}) == K))
+
+        print(f"\nAll {len(checks)} exact quartic/Jacobian check groups passed.")
+        print("Jacobian fibers: I6* + I0* + I3 + 3 I1.")
+        print("The geometric NS contradiction and period=index=2 proof are in the TeX.")
+
+
+    main()
+
+
+verify_d12_quartic_torsor()

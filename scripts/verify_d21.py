@@ -978,3 +978,225 @@ def verify_d21_local_periods():
 
 
 verify_d21_local_periods()
+
+
+def verify_d21_diagonal():
+    """Exact certificates for the D21 diagonal and the level-seven comparison.
+
+    Python 3 + SymPy; no network, floating point, or previous scratch files.
+    The exact rational identities support the proofs in papers/k3-modular.tex.
+    Finite q-expansions are checks of normalizations only; modularity, integral
+    geometric marking and generic Picard rank are NOT inferred from them.
+    """
+    from math import comb, gcd
+    from functools import reduce
+    import sympy as S
+    from sympy.matrices.normalforms import hermite_normal_form, smith_normal_form
+
+
+    def zero(a):
+        assert S.cancel(a) == 0, S.factor(a)
+
+
+    def clean(a):
+        return a.applyfunc(lambda c: S.factor(S.cancel(c)))
+
+
+    def integral(a):
+        assert all(c.q == 1 for c in a), a
+        return S.Matrix(a.rows, a.cols, [int(c) for c in a])
+
+
+    # Actual chain lattice, its geometric index-27 glue, and the exchange.
+    A8 = S.diag(*([-2] * 8))
+    for i in range(7):
+        A8[i, i+1] = A8[i+1, i] = 1
+    G = S.diag(A8, A8, S.Matrix([[6, 15], [15, 6]]))
+    for i, j in ((2,16), (10,16), (5,17), (13,17)):
+        G[i,j] = G[j,i] = 1
+    e = S.eye(18)
+    w3, w6 = A8.inv()[:,2], A8.inv()[:,5]
+    w3e = S.Matrix(list(w3) + [0]*10)
+    w3f = S.Matrix([0]*8 + list(w3) + [0]*2)
+    w6e = S.Matrix(list(w6) + [0]*10)
+    w6f = S.Matrix([0]*8 + list(w6) + [0]*2)
+    vY, vX = e[:,16]-w3e-w3f, e[:,17]-w6e-w6f
+    u = (vY+vX)/3
+    v = S.Matrix([1,2,0,1,2,0,0,0]*2+[0,1])/3
+    gamma = w3e-w3f
+    N = hermite_normal_form(integral(S.Matrix.hstack(3*e,3*gamma,3*u,3*v)))/3
+    GN = integral(N.T*G*N)
+    assert G.det() == -(3**7)*7
+    assert abs(N.det()) == S.Rational(1,27)
+    assert GN.det() == -21
+    assert sorted(abs(c) for c in smith_normal_form(GN, domain=S.ZZ).diagonal()) == [1]*17+[21]
+    swap = S.zeros(18)
+    for i in range(8):
+        swap[15-i,i] = swap[i,15-i] = 1
+    swap[16,17] = swap[17,16] = 1
+    assert swap.T*G*swap == G
+    swapN = integral(N.inv()*swap*N)
+    assert swapN**2 == S.eye(18) and S.trace(swapN) == 0
+    alpha3, alpha7 = u/3, 3*(vY-vX)/7
+    for alpha, order, sign, norm in ((alpha3,3,1,S.Rational(2,3)),
+                                     (alpha7,7,-1,-S.Rational(18,7))):
+        integral(N.T*G*alpha)
+        assert S.ilcm(*[c.q for c in N.inv()*alpha]) == order
+        assert swap*alpha == sign*alpha
+        assert (alpha.T*G*alpha)[0] == norm
+    assert 13 % 3 == 1 and 13 % 7 == -1 % 7
+
+    # Reflection candidate and its primitive complement, with integral matrices.
+    T0 = S.diag(S.Matrix([[0,1],[1,0]]), S.Matrix([[2,1],[1,-10]]))
+    delta = S.Matrix([0,0,1,1])
+    assert (delta.T*T0*delta)[0] == -6
+    assert reduce(gcd, [int(c) for c in T0*delta]) == 3
+    Kbasis = S.Matrix.hstack(S.eye(4)[:,0], S.eye(4)[:,1], S.Matrix([0,0,3,1]))
+    assert Kbasis.T*T0*delta == S.zeros(3,1)
+    assert Kbasis.T*T0*Kbasis == S.diag(S.Matrix([[0,1],[1,0]]),14)
+    reflection = -S.eye(4)-delta*(delta.T*T0)/3
+    assert reflection.T*T0*reflection == T0 and reflection**2 == S.eye(4)
+    dualgen = T0.inv()[:,3]
+    integral(reflection*dualgen-13*dualgen)
+    assert abs(S.Matrix.hstack(delta,Kbasis).det()) == 2
+    zero(S.Rational(4**2,14)-(-S.Rational(6,7))-2)
+    zero(S.Rational(7**2,14)-S.Rational(3,2)-2)
+    print('PASS: chain exchange, geometric glue, discriminant action 13, and U + <14>.')
+
+    # Fixed cubic: on X3=1, gradient elimination gives z=1/27 (nonzero chart).
+    X, Y, z = S.symbols('X Y z')
+    E = X**3+Y**3-X*Y+z
+    Gb = S.groebner([E,S.diff(E,X),S.diff(E,Y)],X,Y,z,domain=S.QQ)
+    assert list(Gb) == [X-3*Y**2, Y**3-z, Y*z-Y/S.Integer(27), z**2-z/S.Integer(27)]
+    # At X3=0, gradients 3 X1^2, 3 X2^2 cannot simultaneously vanish.
+    print('PASS: the fixed cubic is smooth away from z = 0, 1/27.')
+
+    # Reconstruct the rank-four connection from the two known second-order PFs.
+    x,y,U,V = S.symbols('x y U V')
+    D1 = S.expand(U*(5*U-2*V)-x*(2*U+V+1)*(10*U+21*V+10)
+                  +4*y*U*(U+2*V+1))
+    D2 = D1.xreplace({x:y,y:x,U:V,V:U})
+    AA = S.Matrix([[D1.coeff(U,2),D1.coeff(V,2)],
+                   [D2.coeff(U,2),D2.coeff(V,2)]])
+    CC = S.Matrix([[-D.coeff(U,0).coeff(V,0),-D.coeff(U,1).coeff(V,0),
+                    -D.coeff(U,0).coeff(V,1),-D.coeff(U,1).coeff(V,1)]
+                   for D in (D1,D2)])
+    red = clean(AA.inv()*CC)
+    ell, emm = red[0,3],red[1,3]
+    ee = [S.eye(4).row(i) for i in range(4)]
+    rx = y*red.row(0).diff(y)+red[0,0]*ee[2]+red[0,1]*ee[3]+red[0,2]*red.row(1)
+    ry = x*red.row(1).diff(x)+red[1,0]*ee[1]+red[1,1]*red.row(0)+red[1,2]*ee[3]
+    Cx = S.Matrix.vstack(ee[1],red.row(0),ee[3],(rx+ell*ry)/(1-ell*emm))
+    Cy = S.Matrix.vstack(ee[2],ee[3],red.row(1),(ry+emm*rx)/(1-ell*emm))
+    change = S.Matrix([[1,0,0,0],[0,1,1,0],[0,0,0,1],[0,1,-1,0]])
+    Cdiag = clean(change*(Cx+Cy).subs({x:z,y:z})*change.inv())
+    assert Cdiag[:3,3] == S.zeros(3,1) and Cdiag[3,:3] == S.zeros(1,3)
+    zero(Cdiag[3,3]+z/(1+z))
+    B = Cdiag[:3,:3]
+    rows = [S.eye(3).row(0)]
+    for i in range(3):
+        rows.append(clean(z*rows[-1].diff(z)+rows[-1]*B))
+    theta3 = clean(rows[3]*S.Matrix.vstack(*rows[:3]).inv())
+    den = (z+1)*(27*z-1)
+    expected = S.Matrix([[-4*z*(6*z+1)/den,-3*z*(26*z+7)/den,-3*z*(27*z+13)/den]])
+    assert clean(theta3-expected) == S.zeros(1,3)
+
+    # The universal scalar operator, symmetric square, and exact local exponents.
+    th = S.symbols('th')
+    L = S.Poly(th**3-z*(2*th+1)*(13*th**2+13*th+4)
+               -3*z*z*(th+1)*(3*th+2)*(3*th+4),th)
+    for i in range(3):
+        zero(theta3[i]+L.nth(i)/L.nth(3))
+    P = (3-theta3[2])/z
+    Q = (1-theta3[2]-theta3[1])/z**2
+    R = -theta3[0]/z**3
+    p = (54*z*z+39*z-1)/(z*(z+1)*(27*z-1))
+    q = 2*(3*z+1)/(z*(z+1)*(27*z-1))
+    zero(P-3*p); zero(Q-S.diff(p,z)-4*q-2*p*p); zero(R-2*S.diff(q,z)-4*p*q)
+    rho = S.symbols('rho')
+    for pt, poly in ((0,rho**2),(-1,rho*(rho-S.Rational(1,2))),
+                     (S.Rational(1,27),rho*(rho-S.Rational(1,2)))):
+        p0 = S.limit((z-pt)*p,z,pt)
+        q0 = S.limit((z-pt)**2*q,z,pt)
+        zero(rho*(rho-1)+p0*rho+q0-poly)
+    zero(rho*(rho+1)-S.limit(z*p,z,S.oo)*rho+S.limit(z*z*q,z,S.oo)
+         -(rho-S.Rational(1,3))*(rho-S.Rational(2,3)))
+    print('PASS: exact 3+1 splitting, order-three operator, symmetric square, and exponents.')
+
+    # All-order differential proof is in the text; these are coefficient audits.
+    NQ = 12
+    coeff = [sum(comb(n,k)**2*comb(n+k,n)*comb(2*n-k,n) for k in range(n+1))
+             for n in range(NQ+1)]
+    known = [sum(comb(n,k)**2*comb(n+k,n)*comb(2*k,n) for k in range(n+1))
+             for n in range(NQ+1)]
+    assert coeff == known
+    assert coeff[:7] == [1,4,48,760,13840,273504,5703096]
+    for n in range(NQ):
+        assert (n+1)**3*coeff[n+1] == (2*n+1)*(13*n*n+13*n+4)*coeff[n] + (
+            3*n*(3*n-1)*(3*n+1)*coeff[n-1] if n else 0)
+
+    # Exact Wronskian / modular substitution, independent of a finite series fit.
+    s = S.symbols('s')
+    Z = s/(1+13*s+49*s*s)
+    SQ = (1-49*s*s)/(1+13*s+49*s*s)
+    zero((1+Z)*(1-27*Z)-SQ**2)
+    zero(s*S.diff(Z,s)-Z*SQ)
+    zero(p-1/z-1/(2*(z+1))-S.Rational(27,2)/(27*z-1))
+    zero(Z-Z.subs(s,1/(49*s)))
+
+    # q-series product, with exact integer/rational convolution.
+    def add(a,b):
+        return [a[i]+b[i] for i in range(NQ+1)]
+
+
+    def mul(a,b):
+        return [sum(a[j]*b[i-j] for j in range(i+1)) for i in range(NQ+1)]
+
+
+    def inv(a):
+        assert a[0] == 1
+        out = [S.Integer(1)]+[S.Integer(0)]*NQ
+        for i in range(1,NQ+1):
+            out[i] = -sum(a[j]*out[i-j] for j in range(1,i+1))
+        return out
+
+
+    one = [S.Integer(1)]+[S.Integer(0)]*NQ
+    prod = one[:]
+    for n in range(1,NQ+1):
+        fac = [S.Integer(0)]*(NQ+1)
+        for k in range(NQ//n+1):
+            fac[k*n] = comb(k+3,3)
+        prod = mul(prod,fac)
+        if 7*n <= NQ:
+            fac = [S.Integer(0)]*(NQ+1)
+            for k in range(min(4,NQ//(7*n))+1):
+                fac[7*n*k] = (-1)**k*comb(4,k)
+            prod = mul(prod,fac)
+    ss = [S.Integer(0)]+prod[:-1]
+    dd = add(one,add([13*c for c in ss],[49*c for c in mul(ss,ss)]))
+    zz = mul(ss,inv(dd))
+    fz = [S.Integer(0)]*(NQ+1)
+    power = one[:]
+    for c in coeff:
+        fz = add(fz,[c*b for b in power]); power = mul(power,zz)
+    sigma = lambda n: sum(d for d in range(1,n+1) if n%d == 0)
+    P7 = [S.Integer(1)]+[4*sigma(n)-(28*sigma(n//7) if n%7 == 0 else 0)
+                           for n in range(1,NQ+1)]
+    assert fz == P7
+    print('PASS: exact Wronskian substitution and level-seven normalizations through q^12.')
+
+    # Rational unordered seven-isogeny invariants, identically in T.
+    t = S.symbols('t')
+    At = t*t+13*t+49
+    j1 = At*(t*t+245*t+2401)**3/t**7
+    j2 = At*(t*t+5*t+1)**3/t
+    SS, PP = 1-21*z+8*z*z, 1+224*z+448*z*z
+    zero((j1+j2-(SS**3-3*z*z*PP*SS)/z**7).subs(z,t/At))
+    zero((j1*j2-PP**3/z**8).subs(z,t/At))
+    zero(j1-j2.subs(t,49/t))
+    print('PASS: exact j(tau), j(7tau) symmetric formulas and Fricke interchange.')
+    print('All D21 diagonal certificates passed; geometric and literature inputs remain explicit in the text.')
+
+
+verify_d21_diagonal()

@@ -64,8 +64,12 @@
 および $Z_{11}/Q_{10}$ の隣接と保型形式の準引戻しである。
 判別式12では三つの主偏極商と整数実乗法に加え、非Kummer被覆を構成し、
 その超越格子を $U(4)\oplus\langle2\rangle\oplus\langle-6\rangle$ と決定する。
+元のKummer曲面上にはperiodとindexがともに2の種数1構造を見つけ、
+そのJacobianと次数4の対応を明示する。
 判別式21では商前後の
-超越格子・分岐level3と階数4の局所周期系を求める。二次Hecke曲線の節点をCM判別式 $-15$ で説明し、
+超越格子・分岐level3と階数4の局所周期系を求める。
+対角では $T=U\oplus\langle14\rangle$ と整数的に決定し、
+逆周期をlevel 7のeta式で記述して射影monodromyを $\Gamma_0(7)^+$ と同定する。二次Hecke曲線の節点をCM判別式 $-15$ で説明し、
 Fermat点では十六本の切断から全MW格子とGalois作用を求め、
 有理数体上の全切断を二本で生成し、三次Galois部分群の固定格子にCoxeter--Todd格子を得る。
 例外型では $E_7\to E_6\to D_5\to A_4$ の準引戻しを接続し、
@@ -120,6 +124,8 @@ $T_X=U\oplus\langle2\rangle\oplus\langle-6\rangle$ を確定する。
 別に明示したNikulin被覆は、十二本の $I_2$ と全MW格子を持つがKummerではない。
 元のKummer曲面と判別群・行列式が一致しても、位数2の判別形式が両者を区別する。
 さらに35候補を分類して超越格子を決定し、元のK3の超越格子と全直交群が一致することを示す。
+元のKummer曲面上の別の種数1構造は、NS判別式によって切断を持たないと分かる。
+periodとindexはともに2で、Jacobianを二次twistとして書き、次数4の対応も明示する。
 \item \textbf{幾何が選ぶglue。}
 第\ref{sec:tm-d21}節では、有限二次形式だけなら四つある指数27の上格子から、
 既約曲線の配置、位数3の商、二つの降下超平面類が一つを選ぶ。
@@ -129,6 +135,9 @@ Kodaira--Spencer写像の階数2により、very generalな曲面の格子まで
 格子の上・下に現れる二種類の四点集合も、異なる群作用とともに記述する。
 さらに階数4の二階周期系・収束対数解・局所逆周期を与え、
 判別曲線上の $A_1$ 反射と特殊点の $A_2$ を明示する。
+対角 $x=y$ では幾何交換が整数固有線を選び、$T=U\oplus\langle14\rangle$ となる。
+三階周期系は二階式の対称平方であり、既知のlevel 7の保型式とWronskianを用いて
+Frobenius比と上半平面座標を比較する。
 $(1,3)$ 偏極の四つの主偏極商は、Hilbert領域の符号を変える次数4の対応を与える。
 \item \textbf{特異点の隣接と保型形式の因子。}
 第\ref{sec:shiga-adjacent}節では $Q_{10}$ から $Z_{11}$ のHeegner因子への
@@ -226,7 +235,6 @@ stacky $\Proj$ は別の対象である。
 未提供のEPS・個人用sty・外部の未添付BibTeXファイルに依存しない。
 
 
-% ADE / simultaneous slice portion. No external macros are required beyond amsmath, amssymb, amsthm, booktabs, hyperref.
 \section{一つの例外的繊維を持つ族と三つの正規形}
 \label{sec:ade-families}
 
@@ -572,7 +580,6 @@ $q^{1/2}\mapsto-q^{1/2}$ の不変部分を取って降下する必要がある�
 ただしこれらの単項式はtranslation不変とは限らず、
 式\eqref{eq:ade-semigroup-relation}をそのままe14の保型形式環の関係式とは呼ばない。
 
-% Independent high-Picard / toric III portion starts here.
 
 \section{e14 の現行成果と本ノートの接続}
 
@@ -695,7 +702,6 @@ Nagano \cite{Nagano2012} は別の反射多面体由来の二パラメータ族�
 文献の書誌と対象は確認したが、本ノートの全計算について網羅的な先行性調査を
 終えたという意味ではない。
 
-% 2026-11-30 / consolidated Shiga material; standard amsmath/amssymb only.
 \section{隣接する特異点族：\texorpdfstring{$Z_{11}$ と $Q_{10}$}{Z11 and Q10}}
 \label{sec:shiga-adjacent}
 
@@ -2819,7 +2825,6 @@ $M_6$ はそのような上格子ではあり得ない。
 上の四本は六次の整固有部分 $M_6$ を与える。次に他の整固有部分との
 三進・二進glueを明示し、階数16の全MW格子へ拡張する。
 
-% 2026-11-30. Integration fragment; no new macros or bibliography keys.
 \subsection{Fermat点の全MW格子：三進tetracodeと四本の二進glue}
 \label{sec:c3f-full-mw}
 
@@ -4955,9 +4960,6 @@ Humbert平面は検算スクリプトで有理数上の厳密計算として再�
 残る課題は $q$ 係数から種数2曲線またはPrym模型を直接取り出すこと、
 およびこのlevelデータを元の周期写像のmonodromyと照合することである。
 
-% D12 explicit models and a second Nikulin cover, 2026-11-30, v1.1.
-% Insert near the end of the D12 section, after sec:c2d12-isogenies.
-% Only previously defined macros and theorem environments are required.
 \subsection{二つの二次曲線の模型と別のNikulin被覆}
 \label{sec:c3d12-cover}
 
@@ -5606,8 +5608,10 @@ $L+\mathbb Z(E/2)+\mathbb Z(F/2)=T$ である。
 実際の係数族のmonodromyが一致するとは結論していない。
 三つの主偏極商の種数2曲線と係数写像は、引き続き別の課題である。
 
-\paragraph{別の楕円構造の候補。}
-三つの主偏極商へ向かう別の入口として、
+\subsection{補助四次曲線のJacobianと非自明な2-torsor}
+\label{sec:c4d12-quartic}
+
+元のKummer曲面 $Y_q$ 上に別の種数1構造を作る。
 式\eqref{eq:c3d12-start}で $u\ne0$ 上
 \[
  r=\frac{\xi}{u},\qquad \zeta=\frac{\eta}{u},\qquad
@@ -5652,13 +5656,150 @@ $F_r=A_4u^4+A_3u^3+A_2u^2+A_1u+A_0$ に対し
 この点はgeneric fiber上の非零3-torsion点である。
 以上は定義した多項式の恒等式であり、厳密計算でも確認した。
 
-実際の曲線\eqref{eq:c3d12-candidate-quartic}の右辺は $F_r$ ではなく
-$rF_r$ なので、そのbinary-quartic invariantsは $r^2I,r^3J$ になる。
-このtwistを落として\eqref{eq:c3d12-candidate-tate}を元の種数1曲線と
-同一視することはできない。本ノートでは、Jacobianの正規化、
-元の曲線のtorsor class、具体的な対応写像をまだ追跡していない。
-この一致は次のfibration探索の手掛かりとして保持し、
-三つの種数2曲線の方程式や係数写像の同定とは区別する。
+元のKummer曲面 $Y_q$ 上の関数 $r=\xi/u$ による
+式\eqref{eq:c3d12-candidate-quartic}の種数1構造は、Jacobianまで明示的に追跡できる。
+$A=4a$, $B=4b$, $d=r-1$, $H=A+B+d$, $\mathcal K=ABd$ と置く。
+基礎体を $k=\mathbb C(r)$ とし、係数 $a,b$ はvery generalに固定する。
+四次式は
+\[
+ F_r(u)=(Au^2+Hu+B)^2-4ABu(u+1)^2
+\]
+である。
+
+\begin{proposition}[twist前の明示的な同型]\label{prop:c4d12-quartic-map}
+$C_0:w^2=F_r(u)$ の滑らかな完備化を、点 $(u,w)=(0,B)$ を原点とする
+楕円曲線と見なす。次の写像は $C_0$ と
+\[
+ \mathcal E_r:\quad Y^2+HXY+\mathcal K Y=X^3
+\]
+の $k$ 上の同型を与える。
+\begin{align}
+ X&=\frac{B}{2u^2}\{w+B+(H-2A)u-Au^2\},\label{eq:c4d12-quartic-map}\\
+ Y&=\frac{BX+\mathcal K}{u}-AX.\notag
+\end{align}
+逆変換と相対微分の変換則は
+\begin{align}
+ u&=\frac{BX+\mathcal K}{Y+AX},&
+ w&=\frac{2u^2X}{B}-B-(H-2A)u+Au^2,\label{eq:c4d12-quartic-inverse}\\
+ \frac{dX}{2Y+HX+\mathcal K}&=-\frac{du}{w}.\notag
+\end{align}
+また、$w\mapsto-w$ は $\mathcal E_r$ 上で
+\begin{equation}\label{eq:c4d12-quartic-involution}
+ P\longmapsto S-P,\qquad S=(-Ad,Ad^2)
+\end{equation}
+に対応する。
+\end{proposition}
+
+\begin{proof}
+式\eqref{eq:c4d12-quartic-map}を代入すると、有理函数の恒等式
+\[
+ Y^2+HXY+\mathcal K Y-X^3
+ =-\frac{B^2(X+Ad)}{4u^4}\{w^2-F_r(u)\}
+\]
+を得る。逆変換は表示式から直接従い、分母の消えない開集合で互いに逆である。
+滑らかな完備曲線へ延長すると同型となり、$(0,B)$ は無限遠点に移る。
+微分の式は $dw=F_r'(u)du/(2w)$ を用いて確認できる。
+
+同じ $u$ に対応する二点は直線
+\[
+ Y=(B/u-A)X+\mathcal K/u
+\]
+上にある。この直線は、$u$ によらず
+$-S=(-Ad,A^2d)$ を通るので、接弦法からその二点の和は $S$ である。
+これが式\eqref{eq:c4d12-quartic-involution}を与える。
+\end{proof}
+
+\begin{theorem}[Jacobianの正規化とperiod/index]\label{thm:c4d12-torsor}
+$C:\zeta^2=rF_r(u)$ のJacobianは、次の $k$ 上の楕円曲線である。
+\begin{equation}\label{eq:c4d12-jacobian}
+ \mathcal J_r:\quad
+ y^2=x^3+\frac{rH^2}{4}x^2
+             +\frac{r^2H\mathcal K}{2}x+\frac{r^3\mathcal K^2}{4}.
+\end{equation}
+これは $\mathcal E_r$ の $r$ による二次twistである。
+very generalな係数に対し $C$ のperiodとindexはともに2であり、
+$C$ は $k$ 上の点を持たない。
+\end{theorem}
+
+\begin{proof}
+$s^2=r$ として $k(s)$ に拡大すると、$w=\zeta/s$ により
+$C$ は命題\ref{prop:c4d12-quartic-map}の $C_0$ と同型になる。
+Galois共役は $w\mapsto-w$、すなわち $P\mapsto S-P$ である。
+Picard群の次数0部分では平行移動が消え、この作用は $[-1]$ となる。
+従ってJacobianの降下は $\mathcal E_r$ の二次twistである。
+平方完成した座標
+$Y_c=Y+(HX+\mathcal K)/2$ に対し
+\[
+ x=rX,\qquad y=rsY_c
+\]
+と置けば、式\eqref{eq:c4d12-jacobian}の正規化を得る。
+前節の不変量で書くと $c_4=r^2I$, $c_6=r^3J/2$ であり、
+twistの因子を含めて一致する。
+
+切断の非存在は既に確定したNS格子から証明できる。
+計算に必要な稠密開集合を
+\[
+ AB(A-B)(A+B)\{(A+B-1)^3+27AB\}\ne0
+\]
+に狭める。$\mathcal E_r$ の判別式は
+$\Delta_{\mathcal E}=\mathcal K^3(H^3-27\mathcal K)$ であり、
+\[
+ \operatorname{Disc}_r(H^3-27\mathcal K)
+       =-3^9A^2B^2(A-B)^2.
+\]
+従って $\mathcal E_r$ の極小曲面は
+$r=\infty$ で $I_6$、$r=1$ で $I_3$、残り三点で $I_1$ を持つ有理楕円曲面である。
+$r=0$ は滑らかなfiberである。
+二次twistの $I_n\leftrightarrow I_n^*$ という変化
+\cite[\S5.4, equation~(16)]{SchuettShioda2010}より、
+式\eqref{eq:c4d12-jacobian}の相対極小曲面はK3曲面で、fiber配置は
+\begin{equation}\label{eq:c4d12-jacobian-fibers}
+ I_6^*+I_0^*+I_3+3I_1
+\end{equation}
+である。
+
+もし $C(k)\ne\varnothing$ なら、$C$ はそのJacobianと $k$ 上同型である。
+従って元のK3曲面 $Y_q$ と式\eqref{eq:c4d12-jacobian}の極小K3曲面は
+双有理、従って同型となる。その場合、既知の $\rho(Y_q)=18$ と
+式\eqref{eq:c4d12-jacobian-fibers}の自明格子
+\[
+ U\perp D_{10}(-1)\perp D_4(-1)\perp A_2(-1)
+\]
+のrank 18からMW階数は0となる。
+Shiodaの判別式公式\cite[Theorem~8.7]{Shioda1990}によればNSの行列式の絶対値は
+$48/|\operatorname{MW}_{\mathrm{tors}}|^2\le48$ である。
+これは既知の $|\det\operatorname{NS}(Y_q)|=192$ と矛盾する。
+この議論は、Jacobian曲面自身の一般Picard数を先に仮定していない。
+
+一方、$u=0$ は $\zeta^2=rB^2$ を与え、$C$ は $k(s)$ 上の点を持つ。
+この二点の和は $k$ 上定義された次数2の因子なので、indexは2を割る。
+種数1曲線では次数1の因子があればRiemann--Rochにより有理点があるため、
+indexは2である。同じ次数2の因子によりtorsorの類 $[C]\in H^1(k,\mathcal J_r)$ は2で消え、
+有理点の非存在からその類は非零である。従ってperiodも2である。
+\end{proof}
+
+このJacobianの3-torsionと元のTate模型の3-torsionは、定義体まで追跡できる。
+$\mathcal E_r$ 上の $(0,0)$ から、$\mathcal J_r$ 上では
+\[
+ (x,y)=\left(0,\ \pm\frac{rs\mathcal K}{2}\right)
+\]
+を得る。この二点は $k(s)$ 上定義され、Galois共役で交換される。
+従ってそれらの生成する巡回部分群は $k$ 上定義される。
+
+\paragraph{Jacobianへの次数4の対応.}
+上の降下は有理写像としても表せる。$k(s)$ 上で
+$P=\psi(u,\zeta/s)\in\mathcal E_r$ を式\eqref{eq:c4d12-quartic-map}で作り、
+$Q=2P-S$ と置く。Galois共役は $P\mapsto S-P$ なので $Q\mapsto-Q$ である。
+$Q=(X_Q,Y_Q)$ と書けば
+\[
+ (u,\zeta)\longmapsto
+ \left(rX_Q,\ rs\left\{Y_Q+\frac{HX_Q+\mathcal K}{2}\right\}\right)
+\]
+は $k$ 上に降下する。式\eqref{eq:c4d12-quartic-map}とTate曲線の加法公式だけで
+復元でき、$k(s)$ 上では $[2]$ と平行移動の合成なので次数は4である。
+こうして非自明なperiod 2のtorsorからJacobianへの具体的な対応を得る。
+これらはD12の三つの種数2曲線やElkies--Kumar係数写像の同定とは別の結果である。
+
 
 
 \subsection{判別曲線、対称性、境界}
@@ -7122,10 +7263,6 @@ $\mathrm O(T(3))=\mathrm O(T)$ であるが、判別群に自明に作用する�
 この指数を、係数空間間の写像の次数や商写像 $Z\dashrightarrow Y$ の次数と
 同一視してはならない。
 
-% D21: local periods, geometric reflections, and the two sign components.
-% Japanese LuaLaTeX fragment. 2026-11-30.
-% Existing bibliography: Dolgachev1996, ElkiesKumar2014, Huybrechts2016.
-% New bibliography: BakkerKlinglerTsimerman2020.
 
 \subsection{係数から得る正則周期と二階Picard--Fuchs系}
 \label{sec:c3d21-period-system}
@@ -7510,6 +7647,257 @@ $(-1,-2)$、$(1,1)$ で独立なので、$(x,y)$ はこの $A_2$ のminiversal b
 局所monodromyには $A_2$ の二つの反射と、それらの積の位数3が現れる。
 この局所位数3を、前節の補助格子の三巡回や全level群と同一視しない。
 
+
+\subsection{係数交換の固定曲線と対角上の整数格子}
+\label{sec:c4d21-involution}
+
+係数を $a_1=a_2=b_1=b_2=1$、$a_3=b_3=-1$、
+$a_4=y,b_4=x$ と取れば、式\eqref{eq:d21-quotient-ci}は
+$(q_1,q_2)=(x,y)$ の商族を与える。
+二つの射影平面の交換は $(x,y)\mapsto(y,x)$ を覆う。
+対角 $x=y=z$ 上では、これは $Z_z$ とその商の解消 $Y_z$ の
+involution $\iota$ となる。以下、$z\ne0,-1,1/27$ とする。
+この開集合では既に求めた判別式と境界の滑らかさから $Z_z,Y_z$ は滑らかである。
+
+\begin{proposition}[交換の整数的な固有線]
+\label{prop:c4d21-integral-involution}
+$T_0=N_\infty^\perp$ を二変数族の共通primitive格子の直交補とする。
+$\iota$ は反symplecticであり、$T_0$ 上の $+1,-1$ 固有次元はそれぞれ1と3である。
+$+1$ 固有格子を $\Z\delta$、$\delta$ をprimitiveと取ると
+\begin{equation}\label{eq:c4d21-delta}
+ \delta^2=-6,\qquad\operatorname{div}_{T_0}(\delta)=3.
+\end{equation}
+対角のvery generalな点で
+\begin{equation}\label{eq:c4d21-diagonal-lattices}
+ T(Y_z)\cong U\oplus\langle14\rangle,\qquad
+ \NS(Y_z)\cong U\oplus2E_8(-1)\oplus\langle-14\rangle.
+\end{equation}
+特に対角はPicard数19の族である。
+\end{proposition}
+
+\begin{proof}
+$X,Y$ の交換は二つの定義方程式を交換し、ambientの四次元体積形式を保つ。
+従ってresidueの順序の符号により正則2形式へ $-1$ として作用する。
+商前の固定曲線は $X=Y$ 上の平面三次曲線
+\begin{equation}\label{eq:c4d21-fixed-cubic}
+ E_z:\ X_1^3+X_2^3-X_1X_2X_3+zX_3^3=0.
+\end{equation}
+これは $z\ne0,1/27$ で滑らかな楕円曲線である。
+$g$ はこの曲線上で固定点を持たない。
+また $\iota$ と $g$ は可換であり、商で $\iota[p]=[p]$ なら
+$\iota p=g^kp$、従って $p=g^{2k}p$ である。
+$g$ の非固定点では $k=0$ となる。
+六固定点 $P_{ij}$ は $P_{ji}$ と交換され、解消の例外曲線にも固定点は生じない。
+従って $\operatorname{Fix}(\iota|Y_z)=E_z/\langle g\rangle$ は一つの楕円曲線である。
+位相的Lefschetz公式から $\operatorname{Tr}(\iota|H^2(Y_z,\Q))=-2$ となる。
+
+式\eqref{eq:d21-chain-table}のラベルでは
+\begin{equation}\label{eq:c4d21-curve-swap}
+ \iota(e_i)=f_{9-i},\quad\iota(f_i)=e_{9-i},\quad
+ \iota(H_X)=H_Y.
+\end{equation}
+従って $N_\infty\otimes\Q$ 上のtraceは0であり、$T_0$ 上のtraceは $-2$。
+固有次元は1と3である。正のHodge平面は $-1$ 固有空間に入るため、
+$+1$ 固有線の平方は負である。
+
+この線の整数平方を判別形式から決定する。
+式\eqref{eq:d21-glue-vectors}の記号を使うと
+\[
+ \alpha_3=u/3,\qquad \alpha_7=3(v_Y-v_X)/7
+\]
+は $N_\infty^\vee$ の元で、それぞれ判別群で位数3と7を持つ。
+実際 $\alpha_3^2=2/3$、$\alpha_7^2=-18/7$ であり、
+生成元 $L,\gamma,u,v$ とのpairingが整数であることは表示から確認できる。
+交換は $u$ を固定し $v_Y,v_X$ を交換するので、判別群 $\Z/21$ 上では
+$3$-partに $+1$、$7$-partに $-1$、すなわち $13\pmod{21}$ として作用する。
+K3格子内のprimitiveな直交分解による反isometryを通じて、$T_0$ の判別群上も同じ作用となる。
+
+$\delta^2=-2n$、$d=\operatorname{div}(\delta)$ と置く。
+$\iota|_{T_0}=-\sigma_\delta$ なので反射 $\sigma_\delta$ は整数的であり、
+$n\mid d$ が必要である。一方、$d\mid2n$ かつ $d\mid21$ なので $n=d$。
+$-\sigma_\delta$ は、判別群の $p$-partに $p\mid d$ なら $+1$、
+$p\nmid d$ なら $-1$ として作用する。
+実際、$\delta/d$ は位数 $d$ の判別元で、奇素数 $p\mid d$ 上の非退化な部分を生成する。
+反射はこれを反転し、$p\nmid d$ では反射の補正項が整数となるため判別群に自明に作用する。
+従って上の $13$ という作用は $d=3$ を強制し、式\eqref{eq:c4d21-delta}を得る。
+
+$K=\delta^\perp\cap T_0$ はprimitiveで、符号数 $(2,1)$、絶対判別式14を持つ。
+$\Z\delta\oplus K\subset T_0$ の指数は $6/3=2$ である。
+その $7$-primary判別形式は $\langle-6/7\rangle$、
+$2$-primary判別形式は $\langle3/2\rangle$ となる。
+後者は、unimodularな2進格子の中で $\langle-6\rangle$ の判別形式の符号を変えることによる。
+判別形式 $\langle1/14\rangle$ の生成元を $\beta$ とすると、
+$4\beta$ と $7\beta$ の平方はそれぞれ
+$8/7\equiv-6/7$、$7/2\equiv3/2\pmod{2\Z}$ であり、同じ有限二次形式を与える。
+不定値格子の一意性 \cite[Theorem~1.14.2]{Nikulin1980}を適用して
+$K\cong U\oplus\langle14\rangle$ を得る。
+ここでは階数3、判別群の生成元数1であり、引用定理の階数条件を満たす。
+
+$\delta$ は $(1,1)$ 類なので、$\NS(Y_z)$ は
+$N_\infty\oplus\Z\delta$ のprimitive closureを含む。
+このclosureはK3格子内の $K^\perp$ に等しい。
+従って絶対判別式14であり、元の直和の絶対判別式 $21\cdot6$ との比較から
+指数は3である。
+命題\ref{prop:d21-period-rank}のKS写像は対角の接方向でも非零なので、
+period像は $K$ の一次元領域の開集合を含む。
+従ってvery generalな点では追加の整数代数類はなく、$T(Y_z)=K$。
+その反対判別形式と不定値格子の一意性から、表示した $\NS(Y_z)$ も従う。
+\end{proof}
+
+この決定はFrobenius基底を整数基底と仮定していない。
+曲線の交換、実際の固定曲線、判別群の作用から整数固有線を求めている。
+
+\subsection{対角の三階作用素と二階作用素の対称平方}
+\label{sec:c4d21-diagonal-pf}
+
+$\vartheta=z\,d/dz$ とする。
+式\eqref{eq:c3d21-flat-connection}を対角へ制限すると、交換の固有空間により
+階数3と階数1に分かれる。
+任意の局所解 $F(x,y)$ に対して
+$f=F|_{x=y=z}$、$g=(\theta_1+\theta_2)F|_{x=y=z}$、
+$h=\theta_1\theta_2F|_{x=y=z}$ と置く。
+この三成分の系から $g,h$ を消去して
+\begin{equation}\label{eq:c4d21-order-three}
+ \left\{\vartheta^3-z(2\vartheta+1)(13\vartheta^2+13\vartheta+4)
+ -3z^2(\vartheta+1)(3\vartheta+2)(3\vartheta+4)\right\}f=0
+\end{equation}
+を得る。特に $f(z)=I(z,z)$ はこの方程式を満たす。
+反対称の一次jet $a=(\theta_1-\theta_2)F|_{x=y=z}$ の方程式は
+\begin{equation}\label{eq:c4d21-odd-connection}
+ \vartheta a=-\frac{z}{1+z}a.
+\end{equation}
+従ってこの階数1部分のmonodromyは自明である。
+
+\begin{proposition}\label{prop:c4d21-symmetric-square}
+三階作用素\eqref{eq:c4d21-order-three}は、次の二階方程式の対称平方である。
+\begin{equation}\label{eq:c4d21-order-two}
+ u''+p(z)u'+q(z)u=0,\qquad
+ \begin{cases}
+ p(z)=\dfrac{54z^2+39z-1}{z(z+1)(27z-1)},\\[2mm]
+ q(z)=\dfrac{2(3z+1)}{z(z+1)(27z-1)}.
+ \end{cases}
+\end{equation}
+四つの特異点 $0,-1,1/27,\infty$ の二階系の指数はそれぞれ
+$(0,0),(0,1/2),(0,1/2),(1/3,2/3)$ である。
+\end{proposition}
+\begin{proof}
+$u''+pu'+qu=0$ の二つの解の積が満たす方程式は
+\[
+ f'''+3pf''+(p'+4q+2p^2)f'+(2q'+4pq)f=0.
+\]
+これに表示した $p,q$ を代入すると、式\eqref{eq:c4d21-order-three}を
+最高階係数で割ったものと有理関数の恒等式として一致する。
+各点の指数はこの二階式のindicial polynomialから得られる。
+\end{proof}
+
+係数 $f(z)=\sum_{n\ge0}u_nz^n$ は
+\begin{equation}\label{eq:c4d21-coefficients}
+ u_n=\sum_{k=0}^n\binom nk^2\binom{n+k}{n}\binom{2n-k}{n},
+ \qquad (u_0,u_1,u_2,u_3,u_4)=(1,4,48,760,13840)
+\end{equation}
+であり、三階式は
+\[
+ (n+1)^3u_{n+1}=(2n+1)(13n^2+13n+4)u_n
+                 +3n(3n-1)(3n+1)u_{n-1}
+\]
+を与える。これは既知のlevel 7のAp\'ery型級数 $f_7$ である
+\cite[\S1, equations~(1)--(3)]{CooperGuilleraStraubZudilin2018}。
+同文献は別のbinomial和を用いるが、上の全係数漸化式と $u_0=1$ の一意性で一致する。
+従って級数自体の新規性は主張しない。
+
+\subsection{level 7の明示的な逆周期写像}
+\label{sec:c4d21-level-seven}
+
+$Q=e^{2\pi i\tau}$ とし、Dedekind eta関数から
+\[
+ s_7(\tau)=\left(\frac{\eta(7\tau)}{\eta(\tau)}\right)^4
+ =Q\prod_{n\ge1}\left(\frac{1-Q^{7n}}{1-Q^n}\right)^4
+\]
+を作る。$s_7$ は $X_0(7)$ のHauptmodulであり、Fricke involutionは
+$s_7\mapsto1/(49s_7)$ として作用する。
+正規化との比較は \cite[\S3, Tables~2, 4, 5]{Maier2009}を参照。
+同文献の変数は $t_7=49s_7$ である。
+
+\begin{theorem}[対角の逆周期と射影monodromy]
+\label{thm:c4d21-modular-diagonal}
+原点近くで前節のFrobenius正規化を用いると
+\begin{align}
+ z&=\frac{s_7(\tau)}{1+13s_7(\tau)+49s_7(\tau)^2},
+       \label{eq:c4d21-hauptmodul}\\
+ I(z,z)&=\frac{7E_2(7\tau)-E_2(\tau)}6,
+       \label{eq:c4d21-modular-period}\\
+ \tau&=\frac{\Phi_1(z,z)}{2\pi iI(z,z)}
+       =\frac{\Phi_2(z,z)}{2\pi iI(z,z)}.
+       \label{eq:c4d21-normalized-period}
+\end{align}
+従ってこのSchwarz座標で、実際の対角の階数3周期系の射影monodromyは
+$\Gamma_0(7)^+=\langle\Gamma_0(7),W_7\rangle$ である。
+ここで $W_7:\tau\mapsto-1/(7\tau)$。
+この主張は二変数Frobenius基底全体の整数標識を先取りしない。
+\end{theorem}
+
+\begin{proof}
+最初の二式は既知の $f_7$ の保型表示
+\cite[\S3]{CooperGuilleraStraubZudilin2018}であり、
+式\eqref{eq:c4d21-order-three}と初期値の比較により本族の周期に適用できる。
+第三式の比較定数を明示的に決める。
+$t=\Phi_1(z,z)/(2\pi iI)$ とし、
+$D(z)=(1+z)(1-27z)$ の平方根を原点で1とする。
+対称平方のWronskianと
+$p=1/z+1/(2(z+1))+27/(2(27z-1))$ から
+\begin{equation}\label{eq:c4d21-wronskian}
+ \frac{dt}{dz}=\frac{1}{2\pi i\,z\sqrt{D(z)}\,I(z,z)}.
+\end{equation}
+定数は $t=(\log z+O(z))/(2\pi i)$ により決まる。
+一方、$s=s_7$ とすると
+\[
+ \sqrt{D(z)}=\frac{1-49s^2}{1+13s+49s^2},\qquad
+ \frac{d\log s}{d\tau}=2\pi i\,\frac{7E_2(7\tau)-E_2(\tau)}6.
+\]
+従って保型側の $d\tau/dz$ も式\eqref{eq:c4d21-wronskian}と一致する。
+$z=Q+O(Q^2)$ とFrobenius解の定数項0から $t=\tau$ が従う。
+有限項の近似値や数値的なconnection constantを使っていない。
+
+$s_7$ が $X_0(7)$ の座標であり、式\eqref{eq:c4d21-hauptmodul}がFrickeで不変な
+次数2の有理函数なので、$z$ は $X_0(7)^+$ の座標である。
+逆函数の解析接続は正確に $\Gamma_0(7)^+$ を与える。
+三階周期系の解は $I,\tau I,\tau^2I$ が張るので、
+忠実な射影対称平方表現を通じて同じ群がその射影monodromyになる。
+\end{proof}
+
+この結果は格子側の式\eqref{eq:c4d21-diagonal-lattices}とも整合する。
+$U\oplus2E_8(-1)\oplus\langle-14\rangle$ の格子偏極K3の算術period商は
+\cite[Theorem~7.1]{Dolgachev1996}により $X_0(7)^+$ である。
+ここでは、その既知の算術商と本族の具体的な係数 $z$ とを局所周期の正規化まで比較した。
+
+二つの順序付き7-isogenyの $j$ 不変量も明示できる。
+$T=s_7^{-1}$ とすれば
+\begin{equation}\label{eq:c4d21-seven-j}
+ \begin{split}
+ j(\tau)&=\frac{(T^2+13T+49)(T^2+245T+2401)^3}{T^7},\\
+ j(7\tau)&=\frac{(T^2+13T+49)(T^2+5T+1)^3}{T}.
+ \end{split}
+\end{equation}
+これは \cite[Tables~4--5]{Maier2009} の正規化を変えた式である。
+$T+49/T=1/z-13$ を使うと、順序を忘れた対は
+\begin{equation}\label{eq:c4d21-seven-j-symmetric}
+ \begin{split}
+ j(\tau)+j(7\tau)&=\frac{S(z)^3-3z^2P(z)S(z)}{z^7},\\
+ j(\tau)j(7\tau)&=\frac{P(z)^3}{z^8},\\
+ S(z)&=1-21z+8z^2,\qquad P(z)=1+224z+448z^2
+ \end{split}
+\end{equation}
+で記述される。この二式は有理関数の恒等式である。
+7-isogenyの楕円対を具体的なK3上のShioda--Inose写像へ移すための
+座標変換は、ここではまだ構成していない。
+
+\paragraph{二変数への接続で残る比較}
+対角上の解析接続を二変数の四成分へ戻すには、
+反対称の階数1部分と正実の $A_1$ meridianの持ち上げを同時に追う必要がある。
+式\eqref{eq:c4d21-odd-connection}はその階数1部分のmonodromyが自明であることを与える。
+ただし、これだけから二変数族の全整数monodromyを結論しない。
+全体の標識と生成元を比較する段階は、対角の定理とは分けて扱う。
+
 \subsection{Elkies--Kumar模型との符号の相違と四枝の対応}
 \label{sec:c3d21-sign-components}
 
@@ -7660,23 +8048,28 @@ resultantの特化、四次式の粗商、点配置の重み。
 残余判別式の特化、隣接制限の定数と符号、$I_4$ の例、
 $E_8$ の240根・$E_7$ の126根の射影と法線因子の多重度、
 $D_5$ 正規化の導手条件、判別式の境界次数12・4と制限定数 $2^{-8}$、
-$I_5$ の例、$D_5$ への射影の多重度4・6、triality被覆と枝の判別式。
+$I_5$ の例、$D_5$ への射影の多重度4・6、triality被覆と枝の判別式、
+$A_4$ への射影の多重度5・10、導手・判別式の制限と法線因子、
+偶数Veronese環と係数安定化群。
 \item \texttt{verify\_fermat.py}：$F^{(6)}$ とInose商、逆周期写像、二次Hecke曲線、
 交換分岐、CM $-15$ の二核・類体座標・Hodge格子、
 四本の切断の作用と交点、整 $\Phi_6$ 部分の飽和に使う判別形式、
-全16切断の数体上の交点、tetracodeと四つの二進glue、全Gram行列・Smith標準形。
+全16切断の数体上の交点、tetracodeと四つの二進glue、全Gram行列・Smith標準形、
+次数48のGalois作用と中間体の固定格子、Coxeter--Todd格子への整数基底変換と最小切断756本。
 \item \texttt{verify\_d12.py}：切断・倍点・2-isogeny、ファイバーの局所データ、
 高さの分母、torsion glue、判別形式、三つの主偏極商の整数 $H_1,H^1$ 基底、
 実乗法、NSのparity条件、$T$ の指数4とHumbert平面、
 二次曲線模型と別のNikulin被覆、明示半切断と2-descentの飽和、
-NSのSmith標準形と位数2の非Kummer証明書、補助quarticの不変量。
+NSのSmith標準形と位数2の非Kummer証明書、全35候補の整数超越格子と全直交群の復元、
+補助quarticの不変量、Tate変換・逆変換・微分・involution、Jacobianのtwistとfiberの入力。
 \item \texttt{verify\_d21.py}：有限二次形式の全2187元、四つの最大等方部分群、
 局所商の六つのchart、三つの可除因子類、基底集合の49strata、
 係数の指標とKoszul cohomologyの入力、Hermitian模型、
 $\SL_2(\mathcal O/(3))$ の全648元の持ち上げとlevel指数、
 二種類の四点作用、商前の不変格子と整数指数の有限データ、
 二階周期系の全係数恒等式と平坦接続、対数解・逆周期の有限係数、
-判別曲線・$A_1/A_2$ のHessian、境界monodromy、符号変更の偏極行列。
+判別曲線・$A_1/A_2$ のHessian、境界monodromy、符号変更の偏極行列、
+対角の整数交換・3+1分解・対称平方・Wronskian、level 7の有限 $q$ 係数と $j$ 対。
 \end{itemize}
 いずれも \texttt{scripts/} に置く。実行環境と統合版の実行・組版確認状況はREADMEに記す。
 
@@ -7686,11 +8079,15 @@ $\SL_2(\mathcal O/(3))$ の全648元の持ち上げとlevel指数、
 判別式12の一般Picard数・切断の原始性は命題\ref{prop:devd12-rho}、\ref{prop:devd12-ns}、
 判別式21の幾何学的飽和・一般Picard数は
 定理\ref{thm:d21-geometric-saturation}、\ref{thm:d21-generic-ns}で論証する。
+D12の補助種数1構造の切断の非存在とperiod/indexは、
+定理\ref{thm:c4d12-torsor}のNS判別式と因子の議論であり、有限計算だけによる結論ではない。
 Picard--Fuchs作用素が一つの級数を消す全係数恒等式だけから、
 Gauss--Manin接続の階数や全monodromyは決まらない。
 D21の定理\ref{thm:c3d21-pf-rank}では、収束Frobenius解と
 代数的period mapの有限性・monodromy表現の既約性を追加して全周期系と比較した。
-整数Frobenius基底の同定と全monodromyの決定はなお残る。
+第\ref{sec:c4d21-involution}--\ref{sec:c4d21-level-seven}節では
+対角の整数格子、周期の正規化、射影monodromy $\Gamma_0(7)^+$ を決定した。
+二変数全体の整数Frobenius基底の同定と全monodromyの決定はなお残る。
 
 外部から入力する結果には、Clingher--Doran系の周期座標、Shiodaの $F^{(n)}$ の格子定理、
 Morrison・Nikulinの格子とKummer判定、局所Torelli、
@@ -7713,7 +8110,8 @@ $Z_{11}/Q_{10}$ の係数と保型形式の対応には、2026年のプレプリ
 三つの種数2曲線の方程式を取り出す。
 第\ref{sec:c3d12-cover}--\ref{sec:c3d12-nonkummer}節の直接的な二次底変換は
 非Kummer曲面になると判明した。従って二次曲線配置の別のinvolution、
-別のfibrationまたはPrym表示を試し、
+第\ref{sec:c4d12-quartic}節で得たperiod 2の種数1構造と明示Jacobian、
+別のfibrationまたはPrym表示を比較し、
 係数 $(q_1,q_2)$ とElkies--KumarのD12係数を結ぶ代数的対応を求める。
 \item \textbf{六次被覆の切断とHecke曲線の交点。}
 Fermat点の整 $\Phi_6$ 部分は定理\ref{thm:c2f-primitive-sixth-lattice}で求まった。
@@ -7729,6 +8127,9 @@ Fermat点の整 $\Phi_6$ 部分は定理\ref{thm:c2f-primitive-sixth-lattice}で
 第\ref{sec:c3d21-period-system}--\ref{sec:c3d21-sign-components}節の
 局所逆周期級数と反射monodromyを整数標識へ結び、
 係数不変量 $(\xi,\eta)$ の大域的な保型関数表示を求める。
+対角の $T=U\oplus\langle14\rangle$、level 7の逆周期式、
+自明monodromyの反対称一次jetを入力に、対角のFricke変換を四成分へ戻す。
+実際の $A_1$ meridianの経路と整数標識を確認し、二変数群の生成元を比較する。
 Elkies--KumarのK3模型へ有理係数を直接合わせることはできないので、
 符号変更の四枝対応と適切な標識忘却を介する比較を優先する。
 どの曲線・超平面・被覆作用の標識がどの合同部分群に対応するかを求め、
