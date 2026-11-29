@@ -81,4 +81,4 @@ python scripts/verify_d21.py
 | [papers/references.bib](papers/references.bib) | 必要な文献と固定版への参照 |
 | [scripts](scripts) / [requirements.txt](requirements.txt) | 厳密計算の再現資産 |
 
-正本は本repoの `main`。非公開の範囲を維持し、通常の保存は公表・投稿を意味しない。研究全体の入口は [research-hub](https://github.com/uedakazushi/research-hub)。
+正本は本repoの `main`。リポジトリはpublic（2026-11-30確認）。GitHubでの公開と、論文の完成・投稿・受理を区別する。研究全体の入口は [research-hub](https://github.com/uedakazushi/research-hub)。
