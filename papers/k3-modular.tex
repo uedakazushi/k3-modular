@@ -1,4 +1,4 @@
-% K3曲面族と保型形式：統合研究ノート。2026-11-30 / v1.1
+% K3曲面族と保型形式：統合研究ノート。2026-11-30 / v1.2
 % LuaLaTeXはrepoの.latexmkrcで指定する。
 \RequirePackage{fix-cm}
 \documentclass[a4paper,11pt]{ltjsarticle}
@@ -52,7 +52,7 @@
 \setlength{\emergencystretch}{2em}
 \title{K3曲面族と保型形式\\\large 特異点・楕円構造・周期写像の統合研究ノート}
 \author{}
-\date{2026年11月30日\quad v1.1}
+\date{2026年11月30日\quad v1.2}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -109,8 +109,10 @@ Kodaira--Spencer写像の階数2により、very generalな曲面の格子まで
 第\ref{sec:shiga-adjacent}節では $Q_{10}$ から $Z_{11}$ のHeegner因子への
 係数写像がHodge形式を保存する。
 さらに準引戻しの重さの差を
-$\Psi_{253}\propto J_7H_{44}^{,2}$、$\Psi_{255}\propto J_6H_{45}^{,3}$
+$\Psi_{253}\propto J_7H_{44}^{\,2}$、$\Psi_{255}\propto J_6H_{45}^{\,3}$
 と説明し、指数2・3を $E_8$ の根の射影の多重度から求める。
+判別式の厳密な制限と $H_{44}$ の一次法線係数が $H_{45}$ になることにより、
+この二つの分解を一つの隣接に結び付ける。
 \end{enumerate}
 
 これは既知理論を含む現在の到達点の案内であり、四項目全体の新規性を主張するものではない。
@@ -996,6 +998,46 @@ $\Proj$ の不変性から $Q$ 係数空間と $H_{44}=0$ は同型になる。
 例えば標的の全重さは偶数なのでgeneric stabilizerは $\mu_2$ だが、
 $Q$ 側の重さ全体の最大公約数は1である。
 
+\begin{proposition}[隣接に沿う判別式の厳密な制限]
+\label{prop:exceptional-discriminant-restriction}
+式\eqref{eq:zq-coefficients}による係数環の制限を $\jmath^*$ と書き、
+$H_{45}=b^3+a^2bt_{16}-a^3t_{24}$ と置く。
+式\eqref{eq:shiga-resultant-factors}と\eqref{eq:shiga-residual-discriminants}の
+正規化をそのまま用いると、全係数環上で
+\begin{equation}
+ \jmath^*R_Z=-64a^2R_Q,\qquad
+ \jmath^*D_Z=-2^{-26}H_{45}^{\,2}D_Q
+ \label{eq:exceptional-discriminant-restriction}
+\end{equation}
+が成り立つ。
+\end{proposition}
+
+\begin{proof}
+短いWeierstrass式の係数に代入すると
+$\jmath^*A_Z=A_Q$、$\jmath^*G_Z=G_Q$ である。
+両辺の全判別式は等しく、原点の固定重複度だけが異なるので
+\[
+ \jmath^*\Delta_{Z,1}=x\Delta_{Q,1},\qquad
+ \Delta_{Q,1}(0)=\frac{a^3}{16}H_{45}.
+\]
+resultantの二つの表示を比較して
+$(-a^2/4)^3\jmath^*R_Z=a^8R_Q$ を得る。
+多項式環は整域であり、$a^6$ を消去して第一式を得る。
+任意の多項式 $P$ に対する積の判別式公式
+$\Disc(xP)=P(0)^2\Disc(P)$ により
+\[
+ (-64a^2R_Q)^3\jmath^*D_Z
+ =\frac{a^6H_{45}^2}{256}R_Q^3D_Q.
+\]
+再び整域内で消去すれば第二式となる。$aR_Q\ne0$ 上で割り算した式に
+とどまらず、$a=0$ を含めた全係数環上の恒等式である。
+\end{proof}
+
+この二乗は、$Q$ 族の $I_3$ が $H_{45}=0$ 上で $I_4$ へ増大するとき、
+$Z$ 側の反射判別因子との交わりに現れる重複度である。
+通常の $Q$ 反射因子 $D_Q=0$ も残り、重さは $330=2\cdot45+240$ となる。
+この恒等式自体は保型形式の理論を必要としない。
+
 \subsection{例外型保型形式との正規化}
 \label{sec:exceptional-modular}
 
@@ -1109,6 +1151,81 @@ $E_7\supset E_6\supset D_5$ の隣接を表している。
 \texttt{verify\_exceptional.py}は $E_8$ の240根を有理数で列挙して射影と多重度を検算する。
 準引戻し・自由環・Borcherds形式は既知の理論を入力としており、
 この係数表示と因子比較の新規性は認定していない。
+
+\subsection{隣接に沿うJacobianの制限と法線係数}
+\label{sec:exceptional-normal-restriction}
+
+判別式の恒等式は、二つの準引戻しを一つの連鎖として説明する。
+標準的な $E_8$ のEuclid模型で
+\[
+ \alpha=e_1-e_2,\qquad \beta=e_2-e_3,\qquad
+ v=\alpha+2\beta=e_1+e_2-2e_3
+\]
+と置く。$E_7=\alpha^\perp\cap E_8$、
+$E_6=\langle\alpha,\beta\rangle^\perp\cap E_8$ であり、
+符号を負にすると $v\in L_7$ は $v^2=-6$、$\operatorname{div}(v)=2$ を満たし、
+$L_6=v^\perp\cap L_7$ となる。
+$E_6\oplus\Z v\subset E_7$ の指数は3である。
+従って $\widetilde O^+(L_6)$ の元は $v$ を固定して $O^+(L_7)$ へ延長できる。
+以下の制限はこの群の埋め込みとHodge錐上で行う。
+
+\begin{proposition}[制限と準引戻しの両立]
+\label{prop:exceptional-normal-restriction}
+$\rho$ を $\mathcal D_{L_6}^\bullet\subset\mathcal D_{L_7}^\bullet$ への制限とし、
+$\ell(Z)=(Z,v)$ と置く。非零定数倍を除いて
+\begin{align}
+ \rho(J_7)&\doteq J_6H_{45},\label{eq:exceptional-J-restriction}\\
+ \left.\frac{H_{44}}{\ell}\right|_{\mathcal D_{L_6}^\bullet}
+ &\doteq H_{45},\label{eq:exceptional-H-normal}\\
+ \left.\frac{\Psi_{253}}{\ell^2}\right|_{\mathcal D_{L_6}^\bullet}
+ &\doteq\Psi_{255}.
+ \label{eq:exceptional-Psi-normal}
+\end{align}
+それぞれの重さは $165=120+45$、$44+1=45$、$253+2=255$ である。
+後二式は零である通常の制限の代わりに、最初の非零法線係数を取ったものである。
+\end{proposition}
+
+\begin{proof}
+命題\ref{prop:exceptional-discriminant-restriction}と
+式\eqref{eq:exceptional-Jacobian-square}を周期錐へ引き戻すと
+$\rho(J_7)^2\doteq J_6^2H_{45}^2$ となる。
+連結な領域上で非零有理型函数の平方が非零定数なら、その函数は定数なので
+式\eqref{eq:exceptional-J-restriction}を得る。
+この因子の重複度は根からも見える。
+$E_7$ の126根のうち72根は $E_6$ にあり、残り54根は長さ $4/3$ の
+$E_6^\vee$ の最短ベクトル54個へ一対一に射影される。
+従って制限された反射因子にHeegner因子が一重で加わる。
+
+次に $II_{2,26}$ 内の直交補格子を入れ子に取る。
+$L_7$ の補格子は $2E_8(-1)\oplus A_1(-1)$、
+$L_6$ の補格子は $2E_8(-1)\oplus A_2(-1)$ である。
+後者で増える根は $\pm\beta,\pm(\alpha+\beta)$ の四本で、
+$L_7$ への射影は $\pm v/2$ の二組である。
+準引戻しを定義する根の一次因子の積から、
+二段階の準引戻しは $\ell^2$ を除いて制限する操作となる。
+すなわち式\eqref{eq:exceptional-Psi-normal}を得る。
+これは\cite[\S8; arXiv版のCorollary~8.12の証明]{GHS2013}における
+逐次的な準引戻しを、この入れ子の根系で具体化したものである。
+
+$H_{44}$ は $\ell=0$ に一重で消えるので、$H_{44}/\ell$ はその近傍で正則である。
+式\eqref{eq:exceptional-quasipullback}と既に証明した二式を合わせれば
+\[
+ J_6H_{45}\left(\left.\frac{H_{44}}{\ell}\right|_{\mathcal D_{L_6}^\bullet}\right)^2
+ \doteq J_6H_{45}^3.
+\]
+同じ平方の議論から式\eqref{eq:exceptional-H-normal}を得る。
+また $F(tZ)=t^{-k}F(Z)$ に対して $\ell(tZ)=t\ell(Z)$ なので、
+一次因子を $m$ 個除くと重さが $k+m$ になる。
+群は $v$ を固定するため、ここに余分な法線指標は生じない。
+\end{proof}
+
+従って $E_7$ 側で余分に現れたHeegner因子の一次法線係数が、
+$E_6$ 側のHeegner形式そのものになる。
+指数が2から3へ変わるのは、二つの法線因子に加えて
+$J_7$ の制限から $H_{45}$ が一つ現れるためである。
+係数の二次錐、判別式の二乗因子、根の射影、Hodge重さの一つの増加が
+同じ隣接を記述している。算術群と周期同定には先の文献入力を使い、
+この議論から境界stack全体の同型は結論しない。
 
 \section{隣接正規形の座標変換とHodge形式}
 \label{sec:shiga-transitions}
@@ -3619,7 +3736,8 @@ resultantの特化、四次式の粗商、点配置の重み。
 \item \texttt{verify\_toric.py}：楕円変換、判別式、period作用素の全係数恒等式、
 18次交差行列、Siegel判別式、Clingher--Doran形。
 \item \texttt{verify\_exceptional.py}：$Z/Q$ 隣接とHodge形式、境界のsquare-free例、
-残余判別式の特化、$E_8$ の240根の射影とHeegner因子の多重度。
+残余判別式の特化、隣接制限の定数と符号、$I_4$ の例、
+$E_8$ の240根・$E_7$ の126根の射影と法線因子の多重度。
 \item \texttt{verify\_fermat.py}：$F^{(6)}$ とInose商、逆周期写像、二次Hecke曲線、
 交換分岐、CM点と二重点、超越格子の有限行列計算。
 \item \texttt{verify\_d12.py}：切断・倍点・2-isogeny、ファイバーの局所データ、
@@ -3670,8 +3788,9 @@ Kumar--Kuwataの切断公式を本係数へ移し、$F^{(2)},F^{(3)}$ から来�
 その際、同じ抽象格子に至る四つのglueの違いが、
 曲線・線束の標識を忘れる写像や別の商模型に現れるかを探る。
 \item \textbf{隣接と準引戻しの連鎖。}
-$H_{44}=0$ への隣接写像と $E_8$ の根の射影を出発点に、
-$E_8,E_7,E_6$ の間の制限、Jacobian、Heegner因子の整合を調べる。
+$E_7$ から $E_6$ へのJacobian制限と法線係数は
+命題\ref{prop:exceptional-normal-restriction}で確定した。
+次は $D_5$ への隣接も含め、同じ逐次準引戻しが与える因子を調べる。
 係数の平方根を取る操作、中心の慣性、Hodge線束を同時に追跡し、
 e14の環・コンパクト化と接続する部分を明示する。
 粗空間の一致からstackや境界の一致を推定しない。

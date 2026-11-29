@@ -30,6 +30,41 @@ assert s.expand(Q15**3+Q7**2*Q15*t16-Q7**3*t24+s.I*H45/8) == 0
 assert s.expand((-a*b/2)**2-4*(-a**2/4)*(-b**2/4)) == 0
 print("PASS: birational adjacency, Hodge denominator, coefficient normalization")
 
+# Exact restriction identities.  These use all coefficient variables;
+# no full multivariate discriminant expansion is needed for the proof.
+AZ = x*(x*B-a*b/2)-(-a**2/4)**2/3
+GZ = x**2*(x*C-b**2/4)-(-a**2/4)*x*(x*B-a*b/2)/3+2*(-a**2/4)**3/27
+AQ = x**2*B-a*b*x/2-a**4/48
+GQ = x**3*C-b**2*x**2/4+a**2*x**2*B/12-a**3*b*x/24-a**6/864
+assert s.expand(AZ-AQ) == s.expand(GZ-GQ) == 0
+deltaQ, remainder = s.div(s.expand(4*AQ**3+27*GQ**2), x**3, x)
+assert remainder == 0
+assert s.expand(deltaQ.subs(x, 0)-a**3*H45/16) == 0
+assert 330 == 240+2*45 and 165 == 120+45
+assert -s.Rational(1, 16**2*64**3) == -s.Rational(1, 2**26)
+
+# A nondegenerate specialization checks the normalization and sign of
+# j^*R_Z=-64*a^2*R_Q and j^*D_Z=-2^(-26)*H45^2*D_Q.
+special = {a: 2, b: 3, t4: 1, t6: -1, t10: 2, t12: 0,
+           t16: 1, t18: -2, t24: 3}
+av, azv = s.Integer(2), s.Integer(-1)
+Av, Gv, Qv = [s.expand(f.subs(special)) for f in (AQ, GQ, deltaQ)]
+res = s.resultant(Av, Gv, x)
+RZv, RQv = res/azv**3, res/av**8
+assert res != 0 and RZv == -64*av**2*RQv
+DQv = s.discriminant(Qv, x)/RQv**3
+DZv = s.discriminant(x*Qv, x)/RZv**3
+assert DQv != 0
+assert DZv == -H45.subs(special)**2*DQv/2**26
+
+# The new factor is seen at an ordinary I4 point, away from R_Q and D_Q.
+special[t24] = s.Rational(39, 8)
+Ah, Gh, Qh = [s.expand(f.subs(special)) for f in (AQ, GQ, deltaQ)]
+assert H45.subs(special) == Qh.subs(x, 0) == 0
+assert s.diff(Qh, x).subs(x, 0) != 0
+assert s.resultant(Ah, Gh, x) != 0 and s.discriminant(Qh, x) != 0
+print("PASS: exact adjacency restriction, discriminant constant -2^(-26), I4 witness")
+
 # Boundary witnesses used to exclude an extra divisor a=0.
 boundary_Z = x*(4+27*x*(x**5+x+1)**2)
 boundary_Q = x*(4*x**2+27*(x*(x**4+x+1)-s.Rational(1,4))**2)
@@ -95,3 +130,27 @@ for name, K, expected, nproj, lifts in [
 assert 12+(480+2)//2 == 165+2*44 == 253
 assert 12+(480+6)//2 == 120+3*45 == 255
 print("PASS: quasi-pullback weight identities")
+
+# A nested A1 < A2 in E8 gives E7 > E6.  The four new A2 roots
+# restrict to two opposite pairs of the same normal linear form.
+alpha, beta = e[:, 0]-e[:, 1], e[:, 1]-e[:, 2]
+normal = alpha+2*beta
+P7 = s.eye(8)-alpha*alpha.T/2
+K6 = s.Matrix.hstack(alpha, beta)
+P6 = s.eye(8)-K6*(K6.T*K6).inv()*K6.T
+assert (normal.T*normal)[0] == 6 and (normal.T*alpha)[0] == 0
+assert P7*beta == P7*(alpha+beta) == normal/2
+e7roots = [r for r in roots if (r.T*alpha)[0] == 0]
+assert len(e7roots) == 126
+assert s.gcd_list([(r.T*normal)[0] for r in e7roots]) == 2
+projection_counts, mixed = Counter(), Counter()
+for r in e7roots:
+    pr = P6*r
+    norm = (pr.T*pr)[0]
+    projection_counts[norm] += 1
+    if norm == s.Rational(4, 3):
+        mixed[tuple(pr)] += 1
+assert projection_counts == {s.Integer(2): 72, s.Rational(4, 3): 54}
+assert len(mixed) == 54 and set(mixed.values()) == {1}
+assert 253+2 == 255 and 44+1 == 45
+print("PASS: E7 to E6 restriction and normal coefficients of weights 45 and 255")
