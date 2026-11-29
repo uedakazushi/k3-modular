@@ -3060,7 +3060,7 @@ Z^2=(v+w-1)\{4q_1v^2w^2+(q_2-vw)^2(v+w-1)\}.
 $g(x_1,x_2,y_1,y_2)=(\omega x_1,\omega^{-1}x_2,\omega y_1,\omega^{-1}y_2)$。
 不変な四単項式
 \[
-\left(\frac{x_1y_1}{x_2},\frac{x_2y_2}{x_1},
+(r,s,v,w)=\left(\frac{x_1y_1}{x_2},\frac{x_2y_2}{x_1},
       \frac{x_1y_1}{y_2},\frac{x_2y_2}{y_1}\right)
 \]
 の指数行列は
@@ -3069,16 +3069,30 @@ M=\begin{pmatrix}1&-1&1&0\\-1&1&0&1\\1&0&1&-1\\0&1&-1&1\end{pmatrix},
 \qquad\det M=-3.
 \]
 従って稠密トーラス上では核は$\langle g\rangle$であり、商から像への写像は双有理となる。
-係数付き族で$q_1,q_2$へ移すには、方程式の二つの定数項とtorus座標を正規化する。
-対応する不変量は
+実際、$X_3=Y_3=1$ のchartで二式をそれぞれ $x_1x_2,y_1y_2$ で割ると
 \[
-\mu=\frac{a_1a_2a_5}{t_1^2t_2},\qquad
-\nu=\frac{a_3a_4a_6}{t_1t_2^2}
+ a_1r+a_2s+\frac{a_4}{vw}=-a_3,\qquad
+ b_1v+b_2w+\frac{b_4}{rs}=-b_3.
 \]
-である。第二の分母は$t_1t_2^2$であって$t_1^2t_2$ではない。
-ここで方程式は
-$a_1x+a_2y+a_6/(zw)=t_1$,
-$a_3z+a_4w+a_5/(xy)=t_2$とする。
+$(\widetilde r,\widetilde s,\widetilde v,\widetilde w)
+=(-a_1r/a_3,-a_2s/a_3,-b_1v/b_3,-b_2w/b_3)$ と正規化すれば
+\[
+ \widetilde r+\widetilde s+\frac{q_2}{\widetilde v\widetilde w}=1,\qquad
+ \widetilde v+\widetilde w+\frac{q_1}{\widetilde r\widetilde s}=1,
+ \qquad
+ (q_1,q_2)=\left(-\frac{a_1a_2b_4}{a_3^2b_3},
+                -\frac{a_4b_1b_2}{a_3b_3^2}\right).
+\]
+従って式\eqref{eq:d21-two-moduli}の不変量とは $(q_1,q_2)=(-\xi,-\eta)$ の関係にあり、
+上の鏡映模型と商族は同じ族の稠密トーラス模型である。
+より一般に、方程式
+$\alpha_1x+\alpha_2y+\alpha_6/(zw)=t_1$,
+$\alpha_3z+\alpha_4w+\alpha_5/(xy)=t_2$ の係数不変量は
+\[
+ \mu=\frac{\alpha_1\alpha_2\alpha_5}{t_1^2t_2},\qquad
+ \nu=\frac{\alpha_3\alpha_4\alpha_6}{t_1t_2^2}
+\]
+である。第二の分母は $t_1t_2^2$ である。
 修正された関係格子の二つの基底は
 $(1,1,0,0,1,0,-2,-1)$と$(0,0,1,1,0,1,-1,-2)$である。
 Gale dualのrayは$(1,0),(0,1),(-2,-1),(-1,-2)$の四方向を持つため、
@@ -3698,6 +3712,9 @@ e14の参照原稿には著者欄を補わず、既刊文献の著者情報は�
 外部文献を入力とする箇所と提供資料からの計算を区別し、
 全内容の新規性や公表への同意を本整理から推定しない。
 
+\begingroup
+\small
 \bibliographystyle{alpha}
 \bibliography{references}
+\endgroup
 \end{document}

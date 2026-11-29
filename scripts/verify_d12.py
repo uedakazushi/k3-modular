@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Exact certificates for the D12 two-isogeny calculation, 2026-11-30.
 
-Run: python work/verify_develop_d12.py
+Run: python scripts/verify_d12.py
 Requires SymPy 1.14.0. The geometric arguments about the period-map dimension,
 component groups, and Kummer criterion are written in papers/k3-modular.tex; this
 script verifies their explicit algebra and finite lattice certificates.

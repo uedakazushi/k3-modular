@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Exact certificates for discriminant-21 gluing (SymPy, no network).
 
-Run: python scripts/verify_develop_d21.py
+Run: python scripts/verify_d21.py
 
 Checks integer/rational linear algebra, all 2,187 elements of the 3-primary
 discriminant group, all order-27 isotropic subgroups, the local character
@@ -244,6 +244,19 @@ def main():
     bb = S.symbols("b1:5", nonzero=True)
     f = aa[0]*x[0]**2*y[0]+aa[1]*x[1]**2*y[1]+aa[2]*x[0]*x[1]*y[2]+aa[3]*x[2]**2*y[2]
     g = bb[0]*x[0]*y[0]**2+bb[1]*x[1]*y[1]**2+bb[2]*x[2]*y[0]*y[1]+bb[3]*x[2]*y[2]**2
+    # Dense torus quotient and the exact parameter comparison to the mirror.
+    r0, s0 = x[0]*y[0]/x[1], x[1]*y[1]/x[0]
+    v0, w0 = x[0]*y[0]/y[1], x[1]*y[1]/y[0]
+    chart0 = {x[2]: 1, y[2]: 1}
+    assert S.cancel(f.subs(chart0)/(x[0]*x[1])
+                    -(aa[0]*r0+aa[1]*s0+aa[2]+aa[3]/(v0*w0))) == 0
+    assert S.cancel(g.subs(chart0)/(y[0]*y[1])
+                    -(bb[0]*v0+bb[1]*w0+bb[2]+bb[3]/(r0*s0))) == 0
+    rr, ss, vv, ww = -aa[0]*r0/aa[2], -aa[1]*s0/aa[2], -bb[0]*v0/bb[2], -bb[1]*w0/bb[2]
+    q1 = -aa[0]*aa[1]*bb[3]/(aa[2]**2*bb[2])
+    q2 = -aa[3]*bb[0]*bb[1]/(aa[2]*bb[2]**2)
+    assert S.cancel(rr+ss+q2/(vv*ww)-1+f.subs(chart0)/(aa[2]*x[0]*x[1])) == 0
+    assert S.cancel(vv+ww+q1/(rr*ss)-1+g.subs(chart0)/(bb[2]*y[0]*y[1])) == 0
     weights = (1, -1, 0)
     curves = {1: {x[0], x[2], y[1]}, 2: {x[1], x[2], y[0]},
               3: {y[0], y[2], x[1]}, 4: {y[1], y[2], x[0]}}
@@ -375,6 +388,7 @@ def main():
     print("PASS: exactly four index-27 even glues, parametrized by P^1(F_3).")
     print("PASS: types (3,3,3) twice and (9,3) twice; exactly three root-free glues.")
     print("PASS: all four have discriminant form <2/21>; candidate T has <-2/21>.")
+    print("PASS: dense torus quotient and mirror parameters (q1,q2)=(-xi,-eta).")
     print("PASS: six local quotient charts, chain orientations, and divisor residue classes.")
     print("PASS: geometric classes gamma_0,d_X,d_Y give H_infinity and determinant -21.")
     print("PASS: 49 base-locus strata and nonzero Jacobian minors on all four base curves.")

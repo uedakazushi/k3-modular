@@ -40,7 +40,7 @@ latexmk
 
 出力は `build/k3-modular.pdf` と `build/k3-modular.synctex.gz`。`.latexmkrc` と `.vscode/` はresearch-hubの設定に基づき、LaTeX Workshopのlatexmkレシピと同じ出力先を使う。PDF・組版中間物はGitに含めない。
 
-**組版確認状況：** 2026-11-30、LuaHBTeX 1.18.0 / latexmk 4.86で59頁のPDFとSyncTeXを生成した。未解決参照・引用、Overfull/Underfull、Missing character、BibTeX警告は零。目次の数式フォントRSFSに4.5pt→5ptのサイズ代替警告とその集計警告が残る。全頁の概観と主要頁の表示を最終確認中。VS Code UI上での操作とSyncTeX往復は未実施。実行環境では欠落していたLuaTeX-ja等とType1 mapを補い、フォントキャッシュを出力先内に配置した。通常のTeX Live環境では上記コマンドを用いる。
+**組版確認状況：** 2026-11-30、LuaHBTeX 1.18.0 / latexmk 4.86で59頁のPDFとSyncTeXを生成した。未解決参照・引用、Overfull/Underfull、Missing character、BibTeX警告は零。目次の数式フォントRSFSに4.5pt→5ptのサイズ代替警告とその集計警告が残る。全頁の概観と主要な長式・表・証明・文献頁の表示を確認した。文字の衝突や欠けはない。VS Code UI上での操作とSyncTeX往復は未実施。実行環境では欠落していたLuaTeX-ja等とType1 mapを補い、フォントキャッシュを出力先内に配置した。通常のTeX Live環境では上記コマンドを用いる。
 
 ## 数式計算の再現
 
@@ -65,7 +65,7 @@ python scripts/verify_d21.py
 | `verify_exceptional.py` | Z/Q隣接とHodge形式、境界の平方因子なしの例、判別式の特化、E8根の射影と準引戻しの多重度 |
 | `verify_fermat.py` | F6とInose商、周期式、二次Hecke曲線、交換分岐、CM点・二重点、有限格子計算 |
 | `verify_d12.py` | 切断・倍点・2-isogeny、局所fiber、torsion glue、NSとTの判別形式、偏極格子 |
-| `verify_d21.py` | 全2187元の有限二次形式と四つのglue、六局所商、可除因子、49基底集合strata、Jacobianと係数の重み |
+| `verify_d21.py` | 全2187元の有限二次形式と四つのglue、鏡映パラメータ、六局所商、可除因子、49基底集合strata、Jacobianと係数の重み |
 
 統合版の7本の厳密計算を2026-11-30に実行し、全項目成功。計算が確認する恒等式・有限データと、Bertini・局所Torelli・一般Picard数・幾何学的飽和・外部定理を用いる数学的証明は別である。形式証明器による検証、全monodromy、e14の全結果の再認証は行っていない。
 
