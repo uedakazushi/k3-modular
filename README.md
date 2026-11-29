@@ -11,7 +11,7 @@
 - `U⊕2E8(-1)` の対称積模型、`U⊕E8(-1)⊕E7(-1)` の二つの転置模型、Siegel保型形式とClingher–Doran形。
 - toric完全交叉の鏡映、判別式12の二パラメータ族、period級数と微分作用素、Q(√3)のHilbert模型、`D10+E6` の模型、判別式21の格子候補。
 
-[e14](https://github.com/uedakazushi/e14) の参照版は [ae38ac4f](https://github.com/uedakazushi/e14/tree/ae38ac4fc09600e0d1a9f5ad67fc519fd377a6f6)（2026-11-30 JST確認）。A v0.41＝E6の環、B v0.51＝コンパクト化とstack、C v0.3＝E7の環・加群という分担に従い、必要な定理と仮定を引用する。232生成・69生成などの大規模認証は本整理では再実行していない。一般の `U⊕E7(-1)` 偏極族と、追加の `E8` を持つ3次元Siegel族を区別する。
+[e14](https://github.com/uedakazushi/e14) の参照版は [46553b4f](https://github.com/uedakazushi/e14/tree/46553b4fed5f788a04b868dbb749184b1bcd7d66)（2026-11-30 JST確認）。A v0.41＝E6の環、B v0.51＝コンパクト化とstack、C v0.4＝E7の環・加群という分担に従い、必要な定理と仮定を引用する。232生成・69生成などの大規模認証は本整理では再実行していない。一般の `U⊕E7(-1)` 偏極族と、追加の `E8` を持つ3次元Siegel族を区別する。
 
 元資料の有効な計算・証明・候補を本文に統合し、長い係数表は全係数を復元できる公式で、18次交差行列は疎データで保持した。旧稿、欠落図版、個人用sty、旧ノートの取得を再開の前提としない。11本の出典と元資料の著者情報は本文末尾に記している。
 
@@ -31,7 +31,7 @@ latexmk
 
 出力は `build/k3-modular.pdf` と `build/k3-modular.synctex.gz`。`.latexmkrc` と `.vscode/` はresearch-hubの設定に基づき、LaTeX Workshopのlatexmkレシピと同じ出力先を使う。PDF・組版中間物はGitに含めない。
 
-**組版確認状況：** 実行環境のLuaLaTeX依存を補修中。最終の組版・参照・表示確認は未完了。
+**組版確認状況：** 2026-11-30、LuaHBTeX 1.18.0 / latexmk 4.86で36頁のPDFとSyncTeXを生成。LaTeX Workshopのレシピ相当コマンドも正常終了し、全頁の概観と主要な長式・表・文献頁の画像を確認した。未解決参照・引用、Overfull/Underfull、Missing character、BibTeX警告は零。小さい目次の数式フォントRSFSに4.5pt→5ptのサイズ代替警告とその集計警告が残るが、文字欠け・衝突はない。VS Code UI上での操作・SyncTeX往復は未実施。実行環境では欠落していたLuaTeX-ja等とType1 mapを補い、フォントキャッシュを出力先内に配置した。通常のTeX Live環境では上記コマンドを用いる。
 
 ## 数式計算の再現
 

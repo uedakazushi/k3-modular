@@ -63,7 +63,10 @@
 証明と検算の範囲を明示し、周期同定や一般Picard数など未完の箇所は課題として保持する。
 本書は未公表の研究ノートであり、全主張の独立監査または新規性の認定を意味しない。
 \end{abstract}
+\begingroup
+\small
 \tableofcontents
+\endgroup
 \clearpage
 
 \section{対象、記法、結果の読み方}
@@ -75,7 +78,7 @@ N\'eron--Severi格子、周期写像、保型形式環へ至る計算を整理�
 二パラメータのtoric鏡映族、さらに種数2のSiegel保型形式に関係する高Picard数の族を扱う。
 それぞれの方程式を共通の規約のもとで記述し、分かっている対応と未解決の比較を分ける。
 
-\subsection{格子と二種類の $E$ 記号}
+\subsection{格子と二種類の \texorpdfstring{$E$}{E} 記号}
 
 基礎体は $\C$ とする。$U$ はGram行列
 $\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)$ を持つ双曲平面であり、
@@ -139,7 +142,7 @@ stacky $\Proj$ は別の対象である。
 
 本文では、明示式からの導出と証明を伴う計算、既刊文献を入力とする結果、
 参照先の現行原稿に証明がある結果、なお証明の不足する主張を区別する。
-式の代入、重み、有限行列、period級数の有限項の検算は、
+式の代入、重み、有限行列、period級数の係数恒等式の検算は、
 幾何学的な周期同定や全monodromyの証明を意味しない。
 また全ての主張について新規性を確認したわけではない。
 主要な式には再開時に独立に追える定義または生成手順を付す。
@@ -339,7 +342,7 @@ $\alpha=0,\beta\ne0$ では
 であり、残りは式\eqref{eq:ade-binomial-normalization}で求まる。
 この表示は $\beta\ne0$ の係数空間と $s_2\ne0$ の係数空間の双有理対応である。
 
-\subsection{$E_{14}$ チャートとの厳密な双有理対応}
+\subsection{\texorpdfstring{$E_{14}$}{E14} チャートとの厳密な双有理対応}
 $\alpha\beta\ne0$ とする。
 まず
 \[
@@ -500,7 +503,7 @@ $q^{1/2}\mapsto-q^{1/2}$ の不変部分を取って降下する必要がある�
 \label{sec:e14-current}
 
 参照する版は \texttt{uedakazushi/e14} の
-\texttt{ae38ac4f}（完全なcommit識別子は文献 \cite{E14A,E14B,E14C}）である。
+\texttt{46553b4f}（完全なcommit識別子は文献 \cite{E14A,E14B,E14C}）である。
 三稿は、Aが $P_6$ の保型形式環、Bがコンパクト化とmodular stacks、
 Cが $P_7$ の環・半不変加群を担当する。
 以下は本ノートに必要な入力の再述であり、三稿全体の独立した再監査を主張しない。
@@ -679,10 +682,14 @@ $\Delta_Z=4A_Z^3+27G_Z^2$ と置く。直接展開により
 \end{equation}
 一般の係数では $x=0$ のファイバーは $I_2$ 型であり、
 $a=0$ の一般点では
-$(\operatorname{ord}_0 A_Z,\operatorname{ord}_0G_Z,
-\operatorname{ord}_0\Delta_Z)=(1,2,3)$、すなわち $III$ 型となる。
+\[
+ (\operatorname{ord}_0 A_Z,\operatorname{ord}_0G_Z,
+  \operatorname{ord}_0\Delta_Z)=(1,2,3)
+\]
+であり、$III$ 型となる。
 $x=\infty$ ではK3のWeierstrass模型に必要な
-$u^8A_Z(1/u),u^{12}G_Z(1/u)$ を使うと消滅次数は $(\ge4,5,10)$、
+$u^8A_Z(1/u)$と$u^{12}G_Z(1/u)$を使う。
+消滅次数は $(\ge4,5,10)$、
 すなわち $II^*$ 型である。
 ここでの型判定は \cite[\S4.5, Table 1]{SchuettShioda2010} による。
 零切断とファイバー成分は
@@ -939,14 +946,14 @@ $a\ne0$ で $h=s_2/(8a)$ と置けば
 
 両変換とも相対座標の関係は
 \[
- u=(x-h)/a,\qquad y_{\rm old}=y/a^2,\qquad
- z_{\rm old}=z/a^3
+ u=(x-h)/a,\qquad y_{\mathrm{old}}=y/a^2,\qquad
+ z_{\mathrm{old}}=z/a^3
 \]
 である。パラメータを固定した相対二形式に対して
 \begin{equation}
- \Omega_{\rm old}
- =\frac{du\wedge dy_{\rm old}}{2z_{\rm old}}
- =\frac{dx\wedge dy}{2z}=\Omega_{\rm new}
+ \Omega_{\mathrm{old}}
+ =\frac{du\wedge dy_{\mathrm{old}}}{2z_{\mathrm{old}}}
+ =\frac{dx\wedge dy}{2z}=\Omega_{\mathrm{new}}
  \label{eq:shiga-Hodge-transition}
 \end{equation}
 が成立する。従って $E_{13}$ 座標の $s_2\Omega^{\otimes2}$ は
@@ -1104,7 +1111,7 @@ $x=b(z-1)/(na)$ と代入して最高次係数で割ることにより
 
 \label{sec:ade-high-picard}
 
-\subsection{$U\perp E_8(-1)\perp E_8(-1)$ と二つの楕円曲線}
+\subsection{\texorpdfstring{$U\perp E_8(-1)\perp E_8(-1)$}{U+E8(-1)+E8(-1)} と二つの楕円曲線}
 この格子の直交補は $2U$ であり、周期領域は二つの上半平面の積で記述できる。
 二つの楕円曲線を順序を忘れて用いる粗モジュライの記述と具体的な不変量は
 Clingher--Doran \cite{ClingherDoran2007}、
@@ -1189,7 +1196,7 @@ Picard--Fuchs方程式またはShioda--Inose対応を照合する課題として
 Newton多面体の極双対とsecondary stackが $\mathbb P(4,6,12)$ を与えるか、
 という問いも未確認である。
 
-\subsection{$U\perp E_8(-1)\perp E_7(-1)$ の二つの転置模型}
+\subsection{\texorpdfstring{$U\perp E_8(-1)\perp E_7(-1)$}{U+E8(-1)+E7(-1)} の二つの転置模型}
 $\mathbb P(5,3,1,1)$ の一般反標準超曲面のPicard格子は
 $U\perp A_1(-1)$ である\cite[Table 3, No.~42]{Belcastro2002}。
 周囲の重み付き射影空間は、重さ3が次数10を割らないためGorensteinではない。
@@ -1308,7 +1315,7 @@ Siegel作用素で定まる境界の被約閉包は $\chi_{10}=\chi_{12}=0$ で�
 \]
 は次元3との整合性を示すに留まり、分岐重複度や周期同定の証明を代替しない。
 
-\section{$U\perp E_8(-1)\perp E_7(-1)$とSiegelモジュラー}
+\section{\texorpdfstring{$U\perp E_8(-1)\perp E_7(-1)$}{U+E8(-1)+E7(-1)}とSiegelモジュラー}
 
 \label{sec:tm-siegel}
 
@@ -1442,20 +1449,6 @@ Clingher--Doranのquartic標準形からこの楕円式への変換は、
 有理な絶対不変量と任意に正規化した不変量を区別する。
 特に$\gamma=0$へこれらの逆式をそのまま延長してはならない。
 
-\subsection{この部分を再開する順序}
-
-まず判別式12の族について、generic Picard数18と切断の接触成分を証明し、
-\eqref{eq:tm-d12-lattices}の原始格子同定を確定する。
-次に\eqref{eq:tm-pf1}--\eqref{eq:tm-pf2}のrank 4接続を構成して
-monodromy群を計算し、$h$と$\tau$のどちらを実際に割っているかを決める。
-その後に$(q_1,q_2)$、$[a_1:a_2:a_3]$、$(X,Y)$の間の有理写像を求める。
-判別式21では交差行列の幾何学的基底とindex27のglueが最優先である。
-Siegel側は既知の粗モジュライ同定を利用できるので、
-新しい仕事は重み付き商・Hodge character・反射因子の対応を明示することにある。
-e14の現行稿で整えられた「粗空間、period orbifold、stacky Projを区別する」方針を、
-これらの高Picard数の族にも適用する。
-
-% 統合用本文。2026-11-30。独自sty・外部図版に依存しない。
 \section{トーリック完全交叉の鏡映族と周期計算}
 \label{sec:tm-toric}
 
@@ -1507,7 +1500,7 @@ $H_1H_2(H_1+H_2)(2H_1+2H_2)=4$であり、
 ここでは一般定理・定式化済みの予想とはしない。
 後の具体例について原始埋め込みを構成することを先に目指す。
 
-\subsection{$(2,3)$完全交叉の再現データ}
+\subsection{\texorpdfstring{$(2,3)$}{(2,3)}完全交叉の再現データ}
 
 $v_1=e_1,\ldots,v_4=e_4$, $v_5=-e_1-e_2-e_3-e_4$ とおく。
 $I_1=\{1,2\}$, $I_2=\{3,4,5\}$に対する多面体は
@@ -1591,12 +1584,11 @@ c&=\frac{u^4}{16}-q_1u^4(1+u)-\frac12q_2u^3(1+u)
 \end{align*}
 代入すると$F=0$は$X^2=Y^4+aY^2+bY+c$となる。
 さらに
-\[
-Y=\frac{T-b/4}{2S+a/3},\qquad X=2S-\frac a6-Y^2,
-\qquad
-S=\frac{s-2uP}{24},\quad T=\frac{t}{24\sqrt6},
-\quad P=4q_2(1+u)+u\{-1+4q_1(1+u)\}
-\]
+\begin{align*}
+Y&=\frac{T-b/4}{2S+a/3},& X&=2S-\frac a6-Y^2,\\
+S&=\frac{s-2uP}{24},& T&=\frac{t}{24\sqrt6},\\
+P&=4q_2(1+u)+u\{-1+4q_1(1+u)\}
+\end{align*}
 により
 \begin{equation}\label{eq:tm-d12-weierstrass}
 t^2=s^3-6uPs^2+576q_1q_2u^3(1+u)^2s
@@ -1933,7 +1925,7 @@ $2I_0^*+3I_2+3I_6$という楕円構造が予想され、成立すればEuler数
 $2\zeta_{\mathbb Q(\sqrt3)}(-1)=1/3$という体積の規格化を使うときも、
 全Hilbert群から$\Gamma$への指数12を忘れてはならない。
 
-\subsection{$D_{10}+E_6$楕円模型}
+\subsection{\texorpdfstring{$D_{10}+E_6$}{D10+E6}楕円模型}
 \label{sec:tm-d10e6}
 
 \eqref{eq:tm-d12-lattices}の格子には
@@ -1988,14 +1980,14 @@ $\operatorname{Res}(H,H')=h_4\operatorname{Disc}(H)$なので、
 
 \begin{center}
 \begin{tabular}{c|c|c}
-一般点を取る因子&fiberの型&付加ベクトルの平方の候補\\ \hline
+一般点を取る因子&fiberの型&付加ベクトルの平方候補\\ \hline
 なし&$I_6^*+IV^*+4I_1$&---\\
 $h_0=0$&$I_7^*+IV^*+3I_1$&$-4$\\
 $a_1^2-4a_2=0$&$I_6^*+III^*+3I_1$&$-6$\\
 $a_1^3-4a_1a_2+16a_3=0$&$I_6^*+III^*+3I_1$&$-6$\\
 $7a_1^3-36a_1a_2+144a_3=0$&$I_6^*+IV^*+I_2+2I_1$&$-2$\\
 $a_1^3-4a_1a_2+8a_3=0$または$\Psi=0$
-&共通根での$II$型化を検証する&---
+&$II$型化は要検証&---
 \end{tabular}
 \end{center}
 最後の行は$g_8,g_{12}$の共通根を意味する。共通根の次数と局所最小性を調べずに
@@ -2017,7 +2009,7 @@ fiber型だけからこの指数は決まらない。
 群・period map・分岐指数の照合が必要である。
 その照合のため、原資料の有限点データを次に保持する。
 表の$T_X$とstabilizerは未検証の候補であり、点の方程式と混同しない。
-\begin{center}\small
+\begin{center}
 \begin{tabular}{c|c|c|c}
 $[a_1:a_2:a_3]$&二重被覆の局所型候補&$T_X$候補&stabilizer候補\\ \hline
 $[1:1/4:0]$&cusp&---&---\\
@@ -2128,7 +2120,7 @@ T\cong U\perp\begin{pmatrix}2&5\\5&2\end{pmatrix}.
 
 \subsection{再現できる計算と証明の範囲}
 
-付属コードはPython 3とSymPyのみを用い、有理数体上の厳密な記号計算を行う。
+付属コードはPython 3とSymPyのみを用い、浮動小数を用いない厳密な記号計算を行う。
 \texttt{scripts/verify\_ade.py}は全係数から三正規形への変換、同時Laurent族の
 順変換と低重さの逆変換、Fermat模型のresultant、第二転置模型のJacobi基底を検証する。
 \texttt{scripts/verify\_shiga.py}は隣接する正規形の両方向の係数変換、
