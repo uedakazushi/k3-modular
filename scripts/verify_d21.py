@@ -743,7 +743,7 @@ def _verify_hilbert_levels():
         print("PASS: ramified dual-number quotient, sl2(F3) kernel, and nilpotent conic.")
         print("PASS: opposite discriminant forms and an auxiliary even unimodular K3 gluing.")
         print("PASS: source invariant lattice certificates force a=k=0, T(Z)=T(Y)(3).")
-        print("SCOPE: full geometric monodromy and coefficient-to-Hilbert coordinates remain open.")
+        print("SCOPE: full geometric monodromy and global arithmetic identification remain open.")
 
 
     main()
@@ -751,3 +751,230 @@ def _verify_hilbert_levels():
 
 if __name__ == "__main__":
     _verify_hilbert_levels()
+
+
+def verify_d21_local_periods():
+    from math import factorial
+    from itertools import product
+    import sympy as S
+    from sympy.matrices.normalforms import smith_normal_form
+
+    x, y, u, v, m, n, t = S.symbols("x y u v m n t")
+
+
+    def zero(expr):
+        assert S.cancel(expr) == 0, S.factor(expr)
+
+
+    def clean(matrix):
+        return matrix.applyfunc(lambda z: S.factor(S.cancel(z)))
+
+
+    # Exact all-coefficient identities for the two second-order operators.
+    A, B = 2*m+n, m+2*n
+    zero(m*(5*m-2*n)*A*B-m**3*(10*m+21*n)+4*m*n**3)
+    zero(n*(5*n-2*m)*A*B-n**3*(10*n+21*m)+4*n*m**3)
+    D1 = S.expand(u*(5*u-2*v)-x*(2*u+v+1)*(10*u+21*v+10)
+                  +4*y*u*(u+2*v+1))
+    D2 = D1.xreplace({x:y, y:x, u:v, v:u})
+    K = 16*x*x+5*x*y+16*x+16*y*y+16*y-5
+    Delta = (1-12*(x+y)+48*(x*x+y*y)-174*x*y-64*(x**3+y**3)
+             +24*x*y*(x+y)-27*x*x*y*y)
+    AA = S.Matrix([[D1.coeff(u,2), D1.coeff(v,2)],
+                   [D2.coeff(u,2), D2.coeff(v,2)]])
+    CC = S.Matrix([
+        [-D.coeff(u,0).coeff(v,0), -D.coeff(u,1).coeff(v,0),
+         -D.coeff(u,0).coeff(v,1), -D.coeff(u,1).coeff(v,1)]
+        for D in (D1,D2)])
+    zero(AA.det()+5*K)
+    red = clean(AA.inv()*CC)
+    ell, emm = red[0,3], red[1,3]
+    zero(1-ell*emm-21*Delta/K**2)
+
+    # The first-order connection on (f,theta_x f,theta_y f,theta_x theta_y f).
+    e = [S.eye(4).row(i) for i in range(4)]
+    rx = (y*red.row(0).diff(y) + red[0,0]*e[2]
+          +red[0,1]*e[3]+red[0,2]*red.row(1))
+    ry = (x*red.row(1).diff(x) + red[1,0]*e[1]
+          +red[1,1]*red.row(0)+red[1,2]*e[3])
+    lastx = clean((rx+ell*ry)/(1-ell*emm))
+    lasty = clean((ry+emm*rx)/(1-ell*emm))
+    Cx = S.Matrix.vstack(e[1],red.row(0),e[3],lastx)
+    Cy = S.Matrix.vstack(e[2],e[3],red.row(1),lasty)
+    curvature = clean(y*Cx.diff(y)-x*Cy.diff(x)+Cx*Cy-Cy*Cx)
+    assert curvature == S.zeros(4)
+    print("PASS: all-coefficient PF identities and exact flat rank-four connection.")
+
+    # Torus critical locus and the ordinary double point Hessian.
+    r, vv, w = S.symbols("r vv w")
+    q1 = t**3/(2-3*t)
+    q2 = (1-2*t)**3/(2-3*t)**2
+    tt = (1-2*t)/(2-3*t)
+    zero(Delta.subs({x:q1,y:q2}))
+    zero(S.resultant(x*(2-3*t)-t**3,
+                     y*(2-3*t)**2-(1-2*t)**3,t)-Delta)
+    F = (1-vv-w)*r*(vv*w*(1-r)-y)-x*vv*w
+    critical = {r:t,vv:tt,w:tt,x:q1,y:q2}
+    zero(F.subs(critical))
+    for z in (r,vv,w):
+        zero(S.diff(F,z).subs(critical))
+    hessian = clean(S.hessian(F,(r,vv,w)).subs(critical))
+    zero(hessian.det()+6*t**4*(t-1)*(2*t-1)**4/(3*t-2)**5)
+    zero(Delta.subs(y,x)+(x+1)**3*(27*x-1))
+    hh = S.hessian(F,(r,vv,w)).subs({r:1,vv:1,w:1,x:-1,y:-1})
+    assert hh == S.Matrix([[2,1,1],[1,0,1],[1,1,0]])
+    assert hh*S.Matrix([-1,1,1]) == S.zeros(3,1)
+    z = S.symbols("z")
+    zero(F.subs({r:1-z,vv:1+z,w:1+z,x:-1,y:-1})
+         -z**3*(2*z**2+3*z-1))
+    parameter_jets = []
+    for parameter in (x, y):
+        derivative_on_kernel = S.diff(F, parameter).subs(
+            {r:1-z,vv:1+z,w:1+z,x:-1,y:-1})
+        parameter_jets.append(S.Matrix([
+            derivative_on_kernel.subs(z,0),
+            S.diff(derivative_on_kernel,z).subs(z,0)]))
+    versal_matrix = S.Matrix.hstack(*parameter_jets)
+    assert versal_matrix == S.Matrix([[-1,1],[-2,1]])
+    assert versal_matrix.det() == 1
+    print("PASS: rational torus discriminant, A1 Hessian, and miniversal A2 cusp.")
+
+    # Truncated bivariate series with exact rational arithmetic.
+    DEG = 6
+    ONE = {(0,0): S.Integer(1)}
+    X = {(1,0): S.Integer(1)}
+    Y = {(0,1): S.Integer(1)}
+
+
+    def plus(*args):
+        ans = {}
+        for f in args:
+            for ij, c in f.items():
+                ans[ij] = ans.get(ij,0)+c
+        return {ij:S.cancel(c) for ij,c in ans.items() if c}
+
+
+    def times(f,g):
+        ans = {}
+        for (a,b),c in f.items():
+            for (d,e0),h in g.items():
+                ij=(a+d,b+e0)
+                if sum(ij)<=DEG:
+                    ans[ij]=ans.get(ij,0)+c*h
+        return {ij:S.cancel(c) for ij,c in ans.items() if c}
+
+
+    def scale(f,c):
+        return {ij:S.cancel(c*v0) for ij,v0 in f.items() if c*v0}
+
+
+    def power(f,n0):
+        ans=ONE
+        for _ in range(n0):
+            ans=times(ans,f)
+        return ans
+
+
+    def inverse(f):
+        assert f.get((0,0),0)==1
+        h=plus(f,scale(ONE,-1))
+        return plus(*(scale(power(h,k),(-1)**k) for k in range(DEG+1)))
+
+
+    def exponential(f):
+        assert f.get((0,0),0)==0
+        return plus(*(scale(power(f,k),S.Rational(1,factorial(k)))
+                      for k in range(DEG+1)))
+
+
+    def compose(f,xx,yy):
+        xp=[power(xx,k) for k in range(DEG+1)]
+        yp=[power(yy,k) for k in range(DEG+1)]
+        return plus(*(scale(times(xp[i],yp[j]),c) for (i,j),c in f.items()))
+
+
+    def polynomial(f,degree=DEG):
+        return S.expand(sum(c*x**i*y**j for (i,j),c in f.items()
+                            if i+j<=degree))
+
+
+    def harmonic(k,p=1):
+        return sum((S.Rational(1,j**p) for j in range(1,k+1)),S.Integer(0))
+
+
+    I,H1,H2,Htop = {},{},{},{}
+    for i in range(DEG+1):
+        for j in range(DEG+1-i):
+            aa,bb=2*i+j,i+2*j
+            c=S.Rational(factorial(aa)*factorial(bb),
+                         factorial(i)**3*factorial(j)**3)
+            a=2*harmonic(aa)+harmonic(bb)-3*harmonic(i)
+            b=harmonic(aa)+2*harmonic(bb)-3*harmonic(j)
+            h=(-15*harmonic(aa,2)-15*harmonic(bb,2)
+               +3*harmonic(i,2)+3*harmonic(j,2))
+            I[i,j]=c
+            if a: H1[i,j]=c*a
+            if b: H2[i,j]=c*b
+            if a*a+5*a*b+b*b+h:
+                Htop[i,j]=c*(a*a+5*a*b+b*b+h)
+    assert plus(times(I,Htop),scale(times(H1,H1),-1),
+                scale(times(H1,H2),-5),scale(times(H2,H2),-1)) == {}
+    R1=times(H1,inverse(I))
+    R2=times(H2,inverse(I))
+    Q1=times(X,exponential(R1))
+    Q2=times(Y,exponential(R2))
+    ix,iy=X,Y
+    for _ in range(DEG):
+        ix,iy=(times(X,exponential(scale(compose(R1,ix,iy),-1))),
+               times(Y,exponential(scale(compose(R2,ix,iy),-1))))
+    assert compose(Q1,ix,iy)==X
+    assert compose(Q2,ix,iy)==Y
+    print("PASS: Frobenius/quadric series and inverse mirror coefficients through total degree 6.")
+    print("I through degree 3:",polynomial(I,3))
+    print("H1/I through degree 3:",polynomial(R1,3))
+    print("q1(Q1,Q2) through degree 4:",polynomial(ix,4))
+
+    # Local logarithmic monodromy, with period order (Pi0,Pi1,Pi2,Pi3).
+    RelationForm=S.Matrix([[0,0,0,1],[0,-2,-5,0],
+                          [0,-5,-2,0],[1,0,0,0]])
+    HodgeForm=-RelationForm
+    Mon1=S.Matrix([[1,0,0,0],[1,1,0,0],[0,0,1,0],[1,2,5,1]])
+    Mon2=S.Matrix([[1,0,0,0],[0,1,0,0],[1,0,1,0],[1,5,2,1]])
+    assert Mon1*Mon2==Mon2*Mon1
+    for M in (Mon1,Mon2):
+        assert M.T*HodgeForm*M==HodgeForm
+        assert (M-S.eye(4))**3==S.zeros(4)
+        assert (M-S.eye(4))**2!=S.zeros(4)
+    assert abs(HodgeForm.det())==21
+    u1,u2=S.symbols("u1 u2",real=True)
+    testperiod=S.Matrix([1,S.I*u1,S.I*u2,-u1*u1-5*u1*u2-u2*u2])
+    zero((testperiod.T*HodgeForm*S.conjugate(testperiod))[0]
+         -4*(u1*u1+5*u1*u2+u2*u2))
+    print("PASS: boundary monodromies and the positive Hodge sign of the Frobenius form.")
+
+    # Positive/negative norm lattices and the degree-three sign-changing similitude.
+    Gplus=S.Matrix([[0,0,0,1],[0,2,1,0],[0,1,-10,0],[1,0,0,0]])
+    Gminus=S.Matrix([[0,0,0,1],[0,-2,-1,0],[0,-1,10,0],[1,0,0,0]])
+    FrobToNorm=S.Matrix([[0,0,0,-1],[0,1,2,0],[0,0,1,0],[1,0,0,0]])
+    assert FrobToNorm.T*Gplus*FrobToNorm == HodgeForm
+    Mulvarpi=S.Matrix([[1,5],[1,2]])
+    J=S.diag(S.Integer(3),Mulvarpi,S.Integer(1))
+    assert Mulvarpi.det()==-3
+    assert J.T*Gminus*J==3*Gplus
+    assert abs(J.det())==9
+    assert not any((a*a+1)%3==0 for a in range(3))
+
+    # Riemann trace pairing for lambda=varpi/sqrt(21), type (1,3).
+    TracePol=S.Matrix([[1,2],[2,7]])
+    assert TracePol.det()==3
+    snf=smith_normal_form(TracePol,domain=S.ZZ)
+    assert sorted(abs(snf[i,i]) for i in range(2))==[1,3]
+    Fp=[S.Matrix([[a,b],[c,d]]) for a,b,c,d in product(range(3),repeat=4)
+        if (a*d-b*c)%3==1]
+    assert len(Fp)==24
+    assert sum(1 for g in Fp if g[1,0]==0)==6
+    print("PASS: sign obstruction, multiplier-3 integral embedding, and four polarization quotients.")
+    print("SCOPE: no integer identification of the Frobenius basis or full geometric monodromy is assumed.")
+
+
+verify_d21_local_periods()

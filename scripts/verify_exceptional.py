@@ -277,6 +277,19 @@ def verify_d5_adjacency():
     assert 12+(480+12)//2 == 88+4*32+6*7 == 258
     assert 120 == 88+32 and 255+3 == 258 and 45+1 == 2*7+32
     print("PASS: D5 root projections 4/6, index 4, and normal-coefficient weights")
+    vv = s.symbols("vv")
+    s0 = -(3*r*r+vv*vv)/4
+    c0 = r*(r*r-vv*vv)/4
+    cubic = (x-r)*(x-(-r+vv)/2)*(x-(-r-vv)/2)
+    assert s.expand(cubic-(x**3+s0*x-c0)) == 0
+    assert s.expand(-4*s0**3-27*c0**2-vv*vv*(9*r*r-vv*vv)**2/16) == 0
+    assert s.expand((3*r*r+s0)**2-(9*r*r-vv*vv)**2/16) == 0
+    A8,B8=(vv-3*r)/2,(vv+3*r)/2
+    assert A8-B8 == -3*r and s.expand(-A8*B8-(s0+3*r*r)) == 0
+    witness = delta_u.as_expr().subs({a:2,r:1,t4:1,t6:0,t10:0,t12:2,t16:1,t18:1})
+    assert s.gcd(witness,s.diff(witness,u)) == 1
+    print("PASS: D4 triality cover, cubic discriminant, and alternate fibration witness")
+
 
 
 verify_d5_adjacency()

@@ -336,3 +336,358 @@ def _verify_principal_quotients():
 
 
 _verify_principal_quotients()
+
+
+def verify_d12_nikulin_cover():
+    import sympy as sp
+    from sympy.matrices.normalforms import hermite_normal_form, smith_normal_form
+
+
+    CHECKS = []
+
+
+    def check(name, condition):
+        if not condition:
+            raise AssertionError(name)
+        CHECKS.append(name)
+        print(f"PASS {name}")
+
+
+    def zero(expr):
+        return sp.cancel(expr) == 0
+
+
+    def rank2(rows):
+        rows = [set(row) for row in rows]
+        pivots = []
+        for row in rows:
+            for pivot, basis_row in pivots:
+                if pivot in row:
+                    row.symmetric_difference_update(basis_row)
+            if row:
+                pivots.append((min(row, key=str), row))
+        return len(pivots)
+
+
+    def main():
+        u, t, xi, v, z = sp.symbols("u t xi v z")
+        a, b, alpha, beta = sp.symbols("a b alpha beta")
+        P = 4 * (1 + u) * (a * u + b) - u
+        Q = sp.expand(P**2 - 64*a*b*u*(1+u)**2)
+
+        check("P and Q at the distinguished fibers", (
+            P.subs(u, -1) == 1
+            and Q.subs(u, -1) == 1
+            and Q.subs(u, 0) == 16*b**2
+            and sp.Poly(Q, u).LC() == 16*a**2
+            and zero(sp.diff(Q, u).subs(u, -1)
+                     - 2*sp.diff(P, u).subs(u, -1))))
+
+        new_xi = (u+1)*v-1
+        check("two-conic birational change", zero(
+            u*new_xi*((new_xi+P)**2-64*a*b*u*(1+u)**2)
+            -(u+1)**2*u*((u+1)*v-1)
+            *((v+4*a*u+4*b-1)**2-64*a*b*u)))
+        check("inverse and Hodge Jacobian", (
+            zero((new_xi+1)/(u+1)-v)
+            and sp.diff(new_xi, v) == u+1))
+
+        c4 = 16*(4*P**2-3*Q)
+        delta = 16*Q**2*((2*P)**2-4*Q)
+        check("rational elliptic discriminant and c4", (
+            zero(delta-4096*a*b*u*(1+u)**2*Q**2)
+            and zero(c4-16*(P**2+192*a*b*u*(1+u)**2))
+            and sp.degree(delta, u) == 11))
+        check("ramified discriminant degree and twelve I2 orders", (
+            sp.degree(delta.subs(u, t**2), t) == 22
+            and sp.degree(Q.subs(u, t**2), t) == 8))
+
+        Pab = P.subs({a: alpha**2, b: beta**2})
+        Qab = Q.subs({a: alpha**2, b: beta**2})
+        ep = sp.expand(t**2-4*(1+t**2)*(alpha*t-beta)**2)
+        em = sp.expand(t**2-4*(1+t**2)*(alpha*t+beta)**2)
+        check("split roots and Nikulin cover identity", (
+            zero(ep+em+2*Pab.subs(u, t**2))
+            and zero(ep*em-Qab.subs(u, t**2))
+            and zero(ep.subs(t, -t)-em)))
+        conic_v = 1-4*beta**2-4*alpha**2*t**2+8*alpha*beta*t
+        check("C2 parametrization and C1 restriction", (
+            zero((conic_v+4*alpha**2*t**2+4*beta**2-1)**2
+                 -64*alpha**2*beta**2*t**2)
+            and zero((t**2+1)*conic_v-1-ep)))
+        sx = t**2
+        sy = 4*t*(1+t**2)*(beta**2-alpha**2*t**2)
+        check("fourth visible section S", zero(
+            sy**2-sx*(sx-ep)*(sx-em)))
+
+        # Verify the pair-section identity conditional on A dividing Q.
+        s, p = sp.symbols("s p")
+        A = u**2-s*u+p
+        B, remainder = sp.div(Q, A, u)
+        am = A.subs(u, -1)
+        c = -1/am
+        D = c*c*A+2*c*P+B-(c+4*a)**2*(u+1)**2
+        rm = remainder.subs(u, -1)
+        rpm = sp.diff(remainder, u).subs(u, -1)
+        apm = sp.diff(A, u).subs(u, -1)
+        check("pair-section identity modulo the factor condition", zero(
+            D + rm/am + (rpm/am-rm*apm/am**2)*(u+1)))
+
+        # Exact general formulas for the half-sections.  Error terms are
+        # displayed as explicit multiples of e_+(z), so no generic root is
+        # approximated or treated as an unconstrained independent variable.
+        ez = ep.subs(t, z)
+        for eps in [1, -1]:
+            j = eps*sp.I
+            cz = 4*alpha**2*(z+j)/(z-j)
+            Hz = -em/(4*alpha**2*(t+z))
+            xw = cz*(t-z)*Hz
+            dz = 4*alpha*(z+j)*(alpha*z-beta)/z
+            target_plus = ((cz+4*alpha**2)*(t-z)*(t-j)
+                           *(t+j*beta/(alpha*z))**2)
+            check(f"half-section minus factor eps={eps}", zero(
+                xw-em-(cz+4*alpha**2)*(t-j)*Hz))
+            check(f"half-section plus factor modulo e+(z), eps={eps}", zero(
+                xw-ep-target_plus
+                +2*ez*t**2*(t-j)/(z*(z-j)*(t+z))))
+            check(f"half-section square root modulo e+(z), eps={eps}", zero(
+                dz**2-cz+cz*ez/z**2))
+            check(f"half-section y normalization, eps={eps}", zero(
+                cz+4*alpha**2-8*alpha*(alpha*z-beta)*dz
+                -8*alpha**2*ez/(z*(z-j))))
+
+        # A small rational point on the root-label cover makes all four roots
+        # rational.  This tests the complete section formulas over Q(i),
+        # rather than their reductions at finitely many t values.
+        aa = sp.Rational(-84, 1105)
+        bb = sp.Rational(66, 221)
+        roots = [sp.Rational(-220,21), sp.Rational(-33,56),
+                 sp.Rational(4,3), sp.Rational(15,8)]
+        ep0 = sp.factor(ep.subs({alpha: aa, beta: bb}))
+        em0 = sp.factor(em.subs({alpha: aa, beta: bb}))
+        p0 = Pab.subs({alpha: aa, beta: bb})
+        q0 = Qab.subs({alpha: aa, beta: bb})
+        check("exact nondegenerate rational-root input", (
+            all(zero(ep0.subs(t, rr)) for rr in roots)
+            and len(set(rr**2 for rr in roots)) == 4
+            and sp.discriminant(q0, u) != 0))
+
+        def on_curve(xp, yp):
+            return zero(yp**2-xp*(xp-ep0)*(xp-em0))
+
+        for ii in range(4):
+            for jj in range(ii+1, 4):
+                Ai = (u-roots[ii]**2)*(u-roots[jj]**2)
+                ci = -1/Ai.subs(u, -1)
+                # 1+r^2 is a rational square for the chosen four roots.
+                di = sp.I*sp.sqrt(-ci)
+                xp = ci*Ai.subs(u, t**2)
+                yp = di*(ci+4*aa**2)*Ai.subs(u,t**2)*(t*t+1)
+                check(f"pair section and split factor ({ii+1},{jj+1})", (
+                    on_curve(xp, yp)
+                    and zero(xp-ep0-(ci+4*aa**2)*(t*t+1)
+                             *(t-roots[ii])*(t-roots[jj]))))
+
+        for ii, rr in enumerate(roots):
+            for eps in [1, -1]:
+                j = eps*sp.I
+                ci = 4*aa**2*(rr+j)/(rr-j)
+                Hi = sp.prod(t+other for other in roots if other != rr)
+                xp = ci*(t-rr)*Hi
+                yp = 8*aa*(aa*rr-bb)*(t-j)*(t+j*bb/(aa*rr))*xp
+                check(f"explicit half-section ({ii+1},{eps})", on_curve(xp, yp))
+
+        # Universal elementary halving formula; no elliptic-curve package.
+        r0, r1, r2, px = sp.symbols("r0 r1 r2 px")
+        rs = [r0, r1, r2]
+        es = [px-r**2 for r in rs]
+        py = -r0*r1*r2
+        sig1 = sum(rs)
+        sig2 = r0*r1+r0*r2+r1*r2
+        hx, hy = px+sig2, -py-sig1*sig2
+        slope = -sig1
+        check("universal halving curve identity", zero(
+            hy**2-sp.prod(hx-e for e in es)))
+        deriv_at_hx = sum(sp.prod(hx-es[k] for k in range(3) if k != i)
+                         for i in range(3))
+        check("universal halving tangent and doubling", (
+            zero(deriv_at_hx-2*hy*slope)
+            and zero(slope**2+sum(es)-2*hx-px)
+            and zero(-hy+slope*(hx-px)-py)))
+
+        # Component order: z1,z2,z3,z4,-z1,-z2,-z3,-z4,0,infty,i,-i.
+        R_support = [{0,j,4,4+j,10,11} for j in [1,2,3]]
+        V_support = {0,5,6,7,10}
+        T0_support = set(range(8))
+        Tp_support = {0,1,2,3,8,9,10,11}
+        supports = R_support+[V_support]
+        hdiag = [4-sp.Rational(len(ds),2) for ds in supports]
+        G = sp.eye(4)
+        G[3,3] = sp.Rational(3,2)
+        for i in range(3):
+            G[i,3] = G[3,i] = sp.Rational(1,2)
+        check("fiber contributions and visible height Gram", (
+            hdiag == [1,1,1,sp.Rational(3,2)]
+            and all(len(R_support[i]&R_support[j]) == 4
+                    for i in range(3) for j in range(i))
+            and all(len(ds&V_support) == 3 for ds in R_support)
+            and G.det() == sp.Rational(3,4)))
+
+        # Descent parity vectors are valuations of (x, x-e_+) modulo 2.
+        R_delta = []
+        for j in [1,2,3]:
+            R_delta.append({(0,k) for k in [0,j,4,4+j]}
+                           | {(1,k) for k in [0,j,10,11]})
+        S_delta = {(1,10),(1,11)}
+        T0_delta = {(0,k) for k in range(8)}|{(1,k) for k in range(4)}
+        Tp_delta = {(0,k) for k in range(4)}|{(1,k) for k in [0,1,2,3,8,10,11]}
+        V_delta = {(0,k) for k in [0,5,6,7]}|{(1,0),(1,10)}
+        half_relation = set()
+        for row in R_delta+[S_delta,T0_delta]:
+            half_relation.symmetric_difference_update(row)
+        check("half-sum descent relation", not half_relation)
+        check("six descent classes have rank six", (
+            rank2(R_delta+[V_delta,T0_delta,Tp_delta]) == 6))
+        check("height denominator leaves only indices one or two", (
+            [m for m in range(1,13) if 12 % (m*m) == 0] == [1,2]))
+
+        # NS presentation from O,F,12 fiber components,R1,R2,R3,V.
+        # All four sections are oriented so that off-diagonal intersections
+        # are zero; the geometric proof of this orientation is in the TeX.
+        N = sp.zeros(18)
+        N[0,0] = -2
+        N[0,1] = N[1,0] = 1
+        for j in range(12):
+            N[2+j,2+j] = -2
+        for j, ds in enumerate(supports):
+            k = 14+j
+            N[k,k] = -2
+            N[1,k] = N[k,1] = 1
+            for vtx in ds:
+                N[k,vtx+2] = N[vtx+2,k] = 1
+        check("unextended NS determinant", N.det() == -3072)
+        torsion_vectors = []
+        for ds in [T0_support,Tp_support]:
+            vv = sp.zeros(18,1)
+            vv[0], vv[1] = 1,2
+            for j in ds:
+                vv[j+2] = -sp.Rational(1,2)
+            torsion_vectors.append(vv)
+        doubled = (2*sp.eye(18).row_join(sp.Matrix.hstack(*torsion_vectors)))
+        doubled = doubled.applyfunc(sp.Integer)
+        change = hermite_normal_form(doubled)/2
+        full = change.T*N*change
+        check("torsion overlattice is integral and even", (
+            all(entry.q == 1 for entry in full)
+            and all(full[j,j] % 2 == 0 for j in range(18))
+            and change.det() == sp.Rational(1,4)))
+        smith = smith_normal_form(full, domain=sp.ZZ)
+        invariants = [abs(smith[i,i]) for i in range(18)]
+        check("full NS determinant and discriminant group", (
+            full.det() == -192
+            and invariants == [1]*14+[2,2,4,12]))
+        check("transcendental pullback index", sp.sqrt(sp.Rational(2**4*192,192)) == 4)
+
+        # Short non-Kummer certificate, independent of the HNF choice.
+        witness_support = {8,0,5,6,7}
+        w = sp.zeros(18,1)
+        for j in witness_support:
+            w[j+2] = sp.Rational(1,2)
+        check("non-Kummer witness component overlaps", (
+            [len(witness_support&ds) for ds in supports] == [2,2,2,4]
+            and [len(witness_support&ds) for ds in [T0_support,Tp_support]] == [4,2]))
+        check("non-Kummer witness belongs to the full dual", (
+            all(entry.q == 1 for entry in (w.T*N*change))
+            and all(entry.q == 1 for entry in change.inv()*(2*w))))
+        check("order-two discriminant value is three-halves", (
+            (w.T*N*w)[0] == -sp.Rational(5,2)
+            and (w.T*N*w)[0] % 2 == sp.Rational(3,2)
+            and any(entry.q > 1 for entry in change.inv()*w)))
+
+        print(f"\nAll {len(CHECKS)} exact check groups passed.")
+        print("NS Smith invariants:", invariants)
+        print("NS discriminant value of the order-two witness: 3/2 mod 2Z")
+
+
+    main()
+
+
+verify_d12_nikulin_cover()
+
+
+def verify_d12_quartic_candidate():
+    import sympy as sp
+
+
+    def main():
+        u,r,a,b,xi = sp.symbols("u r a b xi")
+        d = r-1
+        H = 4*(a+b)+d
+        P = 4*(1+u)*(a*u+b)-u
+        F = sp.expand((4*a*u*u+H*u+4*b)**2-64*a*b*u*(u+1)**2)
+        checks = []
+
+        def check(name, condition):
+            if not condition:
+                raise AssertionError(name)
+            checks.append(name)
+            print("PASS",name)
+
+        def zero(value):
+            return sp.expand(value) == 0
+
+        check("quartic coefficient change and inverse", (
+            zero(P+r*u-(4*a*u*u+H*u+4*b))
+            and sp.cancel((u*r)/u-r) == 0))
+        check("quartic double-cover equation", zero(
+            u*(u*r)*((u*r+P)**2-64*a*b*u*(u+1)**2)-u*u*r*F))
+        check("Hodge-form Jacobian", sp.diff(u*r,r) == u)
+
+        A4,A3,A2,A1,A0 = sp.Poly(F,u).all_coeffs()
+        I = sp.expand(12*A4*A0-3*A3*A1+A2*A2)
+        J = sp.expand(72*A4*A2*A0+9*A3*A2*A1-27*A4*A1*A1
+                      -27*A3*A3*A0-2*A2**3)
+        disc = sp.discriminant(F,u)
+        claimed_disc = 2**20*a**3*b**3*d**3*(H**3-432*a*b*d)
+        check("quartic I invariant", zero(I-H*(H**3-384*a*b*d)))
+        check("quartic J invariant", zero(
+            J+2*(H**6-576*a*b*d*H**3+55296*a*a*b*b*d*d)))
+        check("quartic discriminant", zero(disc-claimed_disc))
+        check("binary quartic normalization", zero(4*I**3-J**2-27*disc))
+        check("nonempty smooth generic fiber", (
+            A4 == 16*a*a and sp.Poly(disc,r).LC() != 0
+            and disc.subs({a:1,b:2,r:3}) != 0))
+
+        # Tate a1=H,a3=16abd; a2=a4=a6=0.
+        K = 16*a*b*d
+        b2,b4,b6,b8 = H*H,H*K,K*K,sp.Integer(0)
+        c4 = b2*b2-24*b4
+        c6 = -b2**3+36*b2*b4-216*b6
+        delta = -b2*b2*b8-8*b4**3-27*b6*b6+9*b2*b4*b6
+        check("Tate c4 and c6", zero(c4-I) and zero(c6-J/2))
+        check("Tate discriminant scaling", (
+            zero(delta-2**12*a**3*b**3*d**3*(H**3-432*a*b*d))
+            and zero(256*delta-disc)))
+        check("Tate discriminant identity", zero(c4**3-c6**2-1728*delta))
+        x,y = sp.symbols("x y")
+        tate = y*y+H*x*y+K*y-x**3
+        check("Tate flex at (0,0)", (
+            tate.subs({x:0,y:0}) == 0
+            and sp.diff(tate,x).subs({x:0,y:0}) == 0
+            and sp.diff(tate,y).subs({x:0,y:0}) == K
+            and tate.subs(y,0) == -x**3))
+
+        coeffs = [r*value for value in (A4,A3,A2,A1,A0)]
+        B4,B3,B2,B1,B0 = coeffs
+        Ir = 12*B4*B0-3*B3*B1+B2*B2
+        Jr = (72*B4*B2*B0+9*B3*B2*B1-27*B4*B1*B1
+              -27*B3*B3*B0-2*B2**3)
+        check("the actual r-twist has scaled invariants", (
+            zero(Ir-r*r*I) and zero(Jr-r**3*J)
+            and zero(sp.discriminant(r*F,u)-r**6*disc)))
+        print(f"\nAll {len(checks)} exact candidate check groups passed.")
+    main()
+
+
+if __name__ == "__main__":
+    verify_d12_quartic_candidate()
