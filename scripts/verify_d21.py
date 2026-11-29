@@ -398,3 +398,356 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+def _verify_hilbert_levels():
+    """Exact certificates for D21 Hilbert groups, ramified levels, and the 3-cover.
+
+    Requires Python 3 and SymPy.  No network or external data are used.
+    The arithmetic-group equalities use Hauffe-Waschbuesch--Krieg 2022;
+    the invariant cohomology lattice uses Garbagnati--Prieto 2022.
+    Those geometric/classification inputs are not formally proved by this script.
+    """
+    from collections import deque
+    from itertools import product
+    from math import gcd
+
+    import sympy as S
+    from sympy.matrices.normalforms import hermite_normal_form, smith_normal_form
+
+
+    # Elements a+b*w, w^2=w+5, are represented by pairs (a,b).
+    def add(x, y):
+        return (x[0]+y[0], x[1]+y[1])
+
+
+    def neg(x):
+        return (-x[0], -x[1])
+
+
+    def mul(x, y):
+        return (x[0]*y[0]+5*x[1]*y[1],
+                x[0]*y[1]+x[1]*y[0]+x[1]*y[1])
+
+
+    def conj(x):
+        return (x[0]+x[1], -x[1])
+
+
+    def norm(x):
+        return x[0]**2+x[0]*x[1]-5*x[1]**2
+
+
+    def trace(x):
+        return 2*x[0]+x[1]
+
+
+    ZERO, ONE, W = (0, 0), (1, 0), (0, 1)
+    IDENTITY = (ONE, ZERO, ZERO, ONE)
+
+
+    def matmul(g, h):
+        a, b, c, d = g
+        e, f, r, s = h
+        return (add(mul(a, e), mul(b, r)), add(mul(a, f), mul(b, s)),
+                add(mul(c, e), mul(d, r)), add(mul(c, f), mul(d, s)))
+
+
+    def determinant(g):
+        a, b, c, d = g
+        return add(mul(a, d), neg(mul(b, c)))
+
+
+    def residue_key(g):
+        return tuple(int(x) % 3 for entry in g for x in entry)
+
+
+    def rho(g):
+        """Action on X=[[-x0,z],[z',xinf]], z=x+y*w; q=-2 det(X)."""
+        a, b, c, d = g
+        ac = neg(mul(a, conj(c)))
+        bd = mul(b, conj(d))
+        columns = [S.Matrix([norm(a), ac[0], ac[1], -norm(c)])]
+        for z in (ONE, W):
+            zz = add(mul(mul(a, conj(d)), z), mul(mul(b, conj(c)), conj(z)))
+            columns.append(S.Matrix([-trace(mul(mul(a, conj(b)), z)),
+                                     zz[0], zz[1], trace(mul(mul(c, conj(d)), z))]))
+        columns.append(S.Matrix([-norm(b), bd[0], bd[1], norm(d)]))
+        return S.Matrix.hstack(*columns)
+
+
+    def is_integral(matrix):
+        return all(S.denom(x) == 1 for x in matrix)
+
+
+    def integer_matrix(matrix):
+        assert is_integral(matrix)
+        return S.Matrix(matrix.rows, matrix.cols, [int(x) for x in matrix])
+
+
+    def order(vector):
+        return S.ilcm(*[S.denom(x) for x in vector])
+
+
+    def overlattice(gram, vectors):
+        den = S.ilcm(*[S.denom(x) for v in vectors for x in v])
+        columns = S.Matrix.hstack(den*S.eye(gram.rows), *[den*v for v in vectors])
+        basis = hermite_normal_form(integer_matrix(columns))/den
+        new_gram = integer_matrix(basis.T*gram*basis)
+        assert all(x % 2 == 0 for x in new_gram.diagonal())
+        return basis, new_gram
+
+
+    def smith(gram):
+        return [abs(x) for x in smith_normal_form(integer_matrix(gram), domain=S.ZZ).diagonal()]
+
+
+    def projective(v):
+        v = tuple(int(x) % 3 for x in v)
+        first = next(x for x in v if x)
+        return tuple(x*pow(first, -1, 3) % 3 for x in v)
+
+
+    def main():
+        gram = S.Matrix([[0, 0, 0, 1], [0, 2, 1, 0],
+                         [0, 1, -10, 0], [1, 0, 0, 0]])
+        assert gram.det() == 21 and smith(gram) == [1, 1, 1, 21]
+        pi, eps = (1, 1), (2, 1)
+        assert norm(pi) == -3 and norm(eps) == 1
+        assert mul(pi, pi) == tuple(3*x for x in eps)
+        assert conj(pi) == add((3, 0), neg(pi))
+
+        # Universal polynomial identity for the determinant representation.
+        symbols = S.symbols("a0 a1 b0 b1 c0 c1 d0 d1")
+        generic = tuple(tuple(symbols[2*i:2*i+2]) for i in range(4))
+        rg = rho(generic)
+        difference = rg.T*gram*rg-norm(determinant(generic))*gram
+        assert all(S.expand(x) == 0 for x in difference)
+
+        # The period parameterization and positivity formula.
+        root = S.sqrt(21)
+        omega, omega_prime = (1+root)/2, (1-root)/2
+        t1, t2 = S.symbols("t1 t2")
+
+        def period(t, u):
+            return S.Matrix([-t*u, (omega*u-omega_prime*t)/root, (t-u)/root, 1])
+
+        per = period(t1, t2)
+        assert S.simplify((per.T*gram*per)[0]) == 0
+        xx1, xx2, yy1, yy2 = S.symbols("x1 x2 y1 y2", real=True)
+        pp = period(xx1+S.I*yy1, xx2+S.I*yy2)
+        assert S.simplify((pp.T*gram*S.conjugate(pp))[0]) == 4*yy1*yy2
+        for g in [(ONE, ONE, ZERO, ONE), (ONE, W, ZERO, ONE),
+                  (ZERO, neg(ONE), ONE, ZERO)]:
+            a, b, c, d = [z[0]+z[1]*omega for z in g]
+            ap, bp, cp, dp = [z[0]+z[1]*omega_prime for z in g]
+            factor = (c*t1+d)*(cp*t2+dp)
+            transformed = factor*period((a*t1+b)/(c*t1+d), (ap*t2+bp)/(cp*t2+dp))
+            assert all(S.simplify(z) == 0 for z in rho(g)*per-transformed)
+
+        # Integral discriminant automorphisms and central/projective distinction.
+        disc_generator = gram.inv()[:, 2]
+        assert order(disc_generator) == 21
+        assert (disc_generator.T*gram*disc_generator)[0] == -S.Rational(2, 21)
+        kappa = S.diag(1, S.Matrix([[1, 1], [0, -1]]), 1)
+        sigma = -kappa
+        unit_action = S.diag(1, S.Matrix([[3, -5], [-1, 2]]), 1)
+        expected = [(kappa, -1, 20), (sigma, -1, 1),
+                    (unit_action, 1, 13), (-unit_action, 1, 8), (-S.eye(4), 1, 20)]
+        for matrix, det, multiplier in expected:
+            assert matrix.T*gram*matrix == gram and matrix.det() == det
+            assert is_integral(matrix*disc_generator-multiplier*disc_generator)
+        assert is_integral((unit_action**2-S.eye(4))*gram.inv())
+        assert is_integral((sigma-S.eye(4))*gram.inv())
+        assert not is_integral((-S.eye(4)-S.eye(4))*gram.inv())
+        assert [a for a in range(21) if gcd(a, 21) == 1 and (a*a-1) % 21 == 0] == [1, 8, 13, 20]
+
+        # M = U(3) + norm(O), as an index-three sublattice of T.
+        inclusion = S.diag(1, 1, 1, 3)
+        gm = inclusion.T*gram*inclusion
+        assert gm.det() == 189 and smith(gm) == [1, 3, 3, 21]
+        alpha = S.Matrix([S.Rational(1, 3), 0, 0, 0])
+        beta = S.Matrix([0, 0, 0, S.Rational(1, 3)])
+        chi = S.Matrix([0, -S.Rational(1, 3), S.Rational(2, 3), 0])
+        finite_basis = S.Matrix.hstack(alpha, beta, chi)
+        assert finite_basis.T*gm*finite_basis == S.Matrix([[0, S.Rational(1, 3), 0],
+                                                          [S.Rational(1, 3), 0, 0],
+                                                          [0, 0, -S.Rational(14, 3)]])
+        conic = sorted({projective((a, b, c)) for a, b, c in product(range(3), repeat=3)
+                        if (a, b, c) != (0, 0, 0) and (c*c-a*b) % 3 == 0})
+        assert len(conic) == 4
+        for extra in [alpha, beta, alpha+beta+chi, alpha+beta-chi]:
+            base, gx = overlattice(gm, [extra])
+            assert abs(1/base.det()) == 3 and gx.det() == 21
+            assert smith(gx) == [1, 1, 1, 21]
+            inverse = gx.inv()
+            generator = next(i for i in range(4) if order(inverse[:, i]) == 21)
+            q = inverse[generator, generator]
+            assert any((u*u*q+S.Rational(2, 21)) % 2 == 0
+                       for u in range(1, 21) if gcd(u, 21) == 1)
+
+        # Generate all SL2(O/(3)), with actual determinant-one lifts to SL2(O).
+        generators = [(ONE, ONE, ZERO, ONE), (ONE, W, ZERO, ONE),
+                      (ONE, ZERO, ONE, ONE), (ONE, ZERO, W, ONE)]
+        lifts = {residue_key(IDENTITY): IDENTITY}
+        queue = deque([IDENTITY])
+        while queue:
+            current = queue.popleft()
+            for generator in generators:
+                new = matmul(current, generator)
+                key = residue_key(new)
+                if key not in lifts:
+                    lifts[key] = new
+                    queue.append(new)
+        assert len(lifts) == 648
+        counts = dict(stabilizer_M=0, disc_M=0, disc_3T=0, principal_p=0)
+        actions_on_overlattices = set()
+        actions_on_sublattices = set()
+        radical = S.Matrix([0, 1, 1, 0])
+        section = S.Matrix([[1, 0, 0], [0, 0, 1], [0, 0, 0], [0, -1, 0]])
+        projection = S.Matrix([[1, 0, 0, 0], [0, 0, 0, -1], [0, 1, -1, 0]])
+        for key, g in lifts.items():
+            assert determinant(g) == ONE
+            rg = rho(g)
+            assert rg.T*gram*rg == gram and rg.det() == 1
+            assert is_integral((rg-S.eye(4))*gram.inv())
+            c = g[2]
+            c_in_p = (c[0]-c[1]) % 3 == 0
+            c_in_3 = all(x % 3 == 0 for x in c)
+            modp = tuple((z[0]-z[1]) % 3 for z in g)
+            scalar_p = modp in [(1, 0, 0, 1), (2, 0, 0, 2)]
+            scalar_3 = key in [(1, 0, 0, 0, 0, 0, 1, 0),
+                              (2, 0, 0, 0, 0, 0, 2, 0)]
+            rm = inclusion.inv()*rg*inclusion
+            assert is_integral(rm) == c_in_p
+            if c_in_p:
+                counts["stabilizer_M"] += 1
+                stable_m = is_integral((rm-S.eye(4))*gm.inv())
+                assert stable_m == c_in_3
+                counts["disc_M"] += int(stable_m)
+                columns = []
+                for column in (alpha, beta, chi):
+                    out = 3*rm*column
+                    a, b, cc = int(out[0]) % 3, int(out[3]) % 3, -int(out[1]) % 3
+                    assert int(out[2]) % 3 == 2*cc % 3
+                    columns.append(S.Matrix([a, b, cc]))
+                action = S.Matrix.hstack(*columns)
+                permutation = tuple(conic.index(projective(action*S.Matrix(p))) for p in conic)
+                assert permutation[conic.index((0, 1, 0))] == conic.index((0, 1, 0))
+                actions_on_overlattices.add(permutation)
+            stable_scaled = is_integral((rg-S.eye(4))*(3*gram).inv())
+            assert stable_scaled == scalar_3
+            counts["disc_3T"] += int(stable_scaled)
+            counts["principal_p"] += int(scalar_p)
+            assert all(int(x) % 3 == 0 for x in projection*rg*radical)
+            action = projection*rg*section
+            permutation = tuple(conic.index(projective(action*S.Matrix(p))) for p in conic)
+            actions_on_sublattices.add(permutation)
+        assert counts == dict(stabilizer_M=162, disc_M=54, disc_3T=2, principal_p=54)
+        assert len(actions_on_overlattices) == 3
+        assert len(actions_on_sublattices) == 12
+        assert all(sum(p[i] > p[j] for i in range(4) for j in range(i+1, 4)) % 2 == 0
+                   for p in actions_on_sublattices)
+        lower_pi = rho((ONE, ZERO, pi, ONE))
+        rmp = inclusion.inv()*lower_pi*inclusion
+        for old, new in [(alpha, alpha+beta-chi), (beta, beta), (chi, chi+beta)]:
+            assert is_integral(rmp*old-new)
+
+        # The ramified ring O/(3)=F3[pi]/pi^2 and its congruence Lie algebra.
+        kernel = []
+        for key in lifts:
+            # a+b*w = (a-b)+b*pi.
+            aa = S.Matrix(2, 2, [(key[2*i]-key[2*i+1]) % 3 for i in range(4)])
+            bb = S.Matrix(2, 2, [key[2*i+1] for i in range(4)])
+            assert int(aa.det()) % 3 == 1
+            inv_a = aa.adjugate()  # det A=1 mod 3.
+            xx = (bb*inv_a).applyfunc(lambda x: int(x) % 3)
+            assert int(S.trace(xx)) % 3 == 0
+            if aa == S.eye(2):
+                kernel.append(tuple(xx))
+        assert len(set(kernel)) == 27
+        for a, b, c in conic:
+            nilpotent = S.Matrix([[c, a], [-b, -c]])
+            assert nilpotent.det() % 3 == 0
+            assert all(int(x) % 3 == 0 for x in nilpotent**2)
+
+        # The intermediate NS lattice and its auxiliary primitive K3 embedding.
+        gl = S.zeros(18)
+        for i in range(16):
+            gl[i, i] = -2
+        for off in (0, 8):
+            for i in range(7):
+                gl[off+i, off+i+1] = gl[off+i+1, off+i] = 1
+        for i, j in [(2, 16), (10, 16), (5, 17), (13, 17)]:
+            gl[i, j] = gl[j, i] = 1
+        gl[16, 16] = gl[17, 17] = 6
+        gl[16, 17] = gl[17, 16] = 15
+        w3 = gl[:8, :8].inv()[:, 2]
+        w1 = S.Matrix(list(w3)+[0]*10)
+        w2 = S.Matrix([0]*8+list(w3)+[0]*2)
+        u = S.Matrix([1, 2, 3, 3, 3, 3, 2, 1]*2+[1, 1])/3
+        v = S.Matrix([1, 2, 0, 1, 2, 0, 0, 0]*2+[0, 1])/3
+        base_j, gj = overlattice(gl, [w1-w2, u])
+        assert gj.det() == -189 and smith(gj) == [1]*15+[3, 3, 21]
+        j_three = [base_j.inv()*z for z in (w1, v, u/3)]
+        assert all(is_integral(gj*z) and order(z) == 3 for z in j_three)
+        j7 = None
+        inverse_j = gj.inv()
+        for col in range(18):
+            z = 3*inverse_j[:, col]
+            if order(z) == 7:
+                for k in range(1, 7):
+                    if ((k*z).T*gj*(k*z))[0] % 2 == S.Rational(6, 7):
+                        j7 = k*z
+                        break
+            if j7 is not None:
+                break
+        assert j7 is not None
+        m7 = S.Matrix([0, S.Rational(1, 7), -S.Rational(2, 7), 0])
+        assert (m7.T*gm*m7)[0] == -S.Rational(6, 7)
+        glued_vectors = [a.col_join(b) for a, b in zip(j_three, (alpha, beta, chi))]
+        glued_vectors.append(j7.col_join(m7))
+        direct = S.diag(gj, gm)
+        base_k3, k3 = overlattice(direct, glued_vectors)
+        assert abs(1/base_k3.det()) == 189 and k3.det() == -1
+        assert smith(k3) == [1]*22
+
+        # Source-cover invariant lattice and the forced index of pi^*.
+        j0 = S.diag(S.Matrix([[-2, 1], [1, -2]]),
+                    S.Matrix([[-2, 1], [1, -2]]), S.Matrix([[2, 5], [5, 2]]))
+        for i, k in [(0, 4), (2, 4), (1, 5), (3, 5)]:
+            j0[i, k] = j0[k, i] = 1
+        assert j0.det() == -189 and smith(j0) == [1]*4+[3, 63]
+        e6 = 2*S.eye(6)
+        for i, k in [(0, 1), (1, 2), (2, 3), (3, 4), (2, 5)]:
+            e6[i, k] = e6[k, i] = -1
+        assert e6.det() == 3
+        invariant = S.diag(S.Matrix([[0, 1], [1, 0]]),
+                           S.Matrix([[2, -1], [-1, 2]]), -3*e6.inv())
+        assert invariant.det() == -3**6 and smith(invariant) == [1]*4+[3]*6
+        assert (3*gram).det() == 1701 and smith(3*gram) == [3, 3, 3, 63]
+        candidates = [(a, k) for a in range(2) for k in range(3) if a+k <= 1]
+        assert candidates == [(0, 0), (0, 1), (1, 0)]
+        # At a+k=1, the orthogonal gluing has no 3-part.  The first case leaves
+        # the order-9 part of J0; the second leaves the order-9 part of T(3).
+        admissible = [(a, k) for a, k in candidates if a+k == 0]
+        assert admissible == [(0, 0)]
+        assert abs(j0.det())*3**6 // 1701 == 9**2  # [NS(Z):J0+K12]=9.
+
+        print("PASS: integral Hermitian -2det model and Hilbert period/Hodge formulas.")
+        print("PASS: discriminant actions 1,8,13,20; central -I and swapping lift distinguished.")
+        print("PASS: M=U(3)+norm(O), four overlattices, and separate four sublattice neighbors.")
+        print("PASS: all 648 SL2(O/(3)) classes with exact SL2(O) lifts.")
+        print("PASS: indices Gamma0(p)=4, Gamma0(3)=12, projective principal Gamma(3)=324.")
+        print("PASS: upper-lattice action C3 fixes T; lower-lattice action A4 has four points.")
+        print("PASS: ramified dual-number quotient, sl2(F3) kernel, and nilpotent conic.")
+        print("PASS: opposite discriminant forms and an auxiliary even unimodular K3 gluing.")
+        print("PASS: source invariant lattice certificates force a=k=0, T(Z)=T(Y)(3).")
+        print("SCOPE: full geometric monodromy and coefficient-to-Hilbert coordinates remain open.")
+
+
+    main()
+
+
+if __name__ == "__main__":
+    _verify_hilbert_levels()

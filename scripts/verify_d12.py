@@ -184,3 +184,155 @@ for determinant, candidates in ((12,[1,2]), (192,[1,2,4,8])):
     assert [n for n in range(1,15) if determinant % (n*n) == 0] == candidates
 print("PASS: the index-square constraint excludes all odd prime divisors")
 print("All D12 algebra and lattice certificates passed.")
+
+
+# Principal abelian quotients, integral real multiplication, and period bases.
+def _verify_principal_quotients():
+    from itertools import product
+
+    import sympy as s
+
+
+    def check(label, condition):
+        assert condition, label
+        print("PASS:", label)
+
+
+    def integral(matrix):
+        return all(x.q == 1 for x in matrix)
+
+
+    def alternating(coefficients):
+        ans = s.zeros(4)
+        for c, (i, j) in zip(coefficients, pairs):
+            ans[i, j], ans[j, i] = c, -c
+        return ans
+
+
+    def wedge_pairing():
+        ans = s.zeros(6)
+        for i, ij in enumerate(pairs):
+            for j, kl in enumerate(pairs):
+                word = ij + kl
+                if len(set(word)) == 4:
+                    inversions = sum(word[a] > word[b]
+                                     for a in range(4) for b in range(a + 1, 4))
+                    ans[i, j] = (-1) ** inversions
+        return ans
+
+
+    def exterior_square(matrix):
+        return s.Matrix(6, 6, lambda i, j:
+                        matrix.extract(pairs[i], pairs[j]).det())
+
+
+    pairs = [(0, 1), (0, 2), (0, 3), (1, 2), (1, 3), (2, 3)]
+    G2 = wedge_pairing()
+    a = s.Matrix([0, 1, 0, 0, 1, 0])
+    b = s.Matrix([0, 0, 1, 3, 0, 0])
+    N = s.Matrix.hstack(a, b)
+    Ea, Eb = alternating(a), alternating(b)
+    Eh, Ek = Ea + Eb, 3 * Ea + Eb
+    J = Ea.inv() * Eb
+    t = s.symbols("t")
+
+    check("NS(A) = <-2> + <6>", N.T * G2 * N == s.diag(-2, 6))
+    check("a gives a symmetric isomorphism", Ea.det() == 1)
+    check("integral real multiplication", integral(J) and J * J == 3 * s.eye(4))
+    check("characteristic polynomial", s.expand(J.charpoly(t).as_expr() - (t*t - 3)**2) == 0)
+    check("h is rho-self-adjoint", J.T * Eh == Eh * J)
+    check("h polarization determinant", Eh.det() == 4)
+    check("principal quotient companion class", Eh.inv() * Ek == J)
+
+    kernel = {tuple(w) for w in product(range(2), repeat=4)
+              if all(x % 2 == 0 for x in Eh * s.Matrix(w))}
+    w1, w2, w3 = (1, 1, 0, 0), (0, 0, 1, 1), (1, 1, 1, 1)
+    check("four elements of K(h)", kernel == {(0, 0, 0, 0), w1, w2, w3})
+    check("rho is scalar modulo 2 on K(h)", all(
+        all(x % 2 == 0 for x in (J - s.eye(4)) * s.Matrix(w)) for w in kernel))
+    check("ramified prime square", (s.eye(4) + J)**2 == 2 * (2*s.eye(4) + J))
+    sqrt3 = s.sqrt(3)
+    o_coordinates = [(1, 0), (sqrt3, 0), (0, sqrt3), (0, 1)]
+    trace_pairing = s.Matrix(4, 4, lambda i, j:
+        s.simplify(((o_coordinates[i][0]*o_coordinates[j][1]
+                     - o_coordinates[i][1]*o_coordinates[j][0])/(2*sqrt3))
+                   + ((o_coordinates[i][0]*o_coordinates[j][1]
+                       - o_coordinates[i][1]*o_coordinates[j][0])/(2*sqrt3))
+                   .xreplace({sqrt3: -sqrt3})))
+    check("O-module trace pairing on H1", trace_pairing == Ea)
+
+    P1, P2, P3 = s.eye(4), s.eye(4), s.eye(4)
+    P1[:, 0], P2[:, 2], P3[:, 0] = (s.Matrix(w1)/2,
+                                    s.Matrix(w2)/2, s.Matrix(w3)/2)
+    Ps = [P1, P2, P3]
+    S = s.Matrix([[1, 3], [1, 1]])  # columns h, k in the a,b basis
+    check("parity sublattice and scaled Gram",
+          abs(S.det()) == 2 and S.T * s.diag(-2, 6) * S / 2 == s.diag(2, -6))
+
+    TA = s.Matrix.hstack(s.Matrix([1, 0, 0, 0, 0, 0]),
+                        s.Matrix([0, 0, 0, 0, 0, 1]),
+                        s.Matrix([0, 1, 0, 0, -1, 0]),
+                        s.Matrix([0, 0, 1, -3, 0, 0]))
+    GT = s.diag(1, 1, 2, -6)
+    GT[:2, :2] = s.Matrix([[0, 1], [1, 0]])
+    GB = s.diag(1, 1, -2, 6)
+    GB[:2, :2] = s.Matrix([[0, 1], [1, 0]])
+    check("T(A) and orthogonality", TA.T * G2 * TA == GT
+          and N.T * G2 * TA == s.zeros(2, 4))
+
+    V1 = s.Matrix([[2, 0, 0, 0], [0, 1, 0, 0],
+                   [0, 0, 1, 3], [0, 0, 1, 1]])
+    V2 = s.Matrix([[1, 0, 0, 0], [0, 2, 0, 0],
+                   [0, 0, 1, 3], [0, 0, 1, 1]])
+    V3 = s.Matrix([[2, -1, -2, 6], [0, 1, 0, 0],
+                   [0, 1, 1, -3], [0, 0, 1, -1]])
+    Vs = [V1, V2, V3]
+    conditions = [lambda z: z[0] % 2 == 0 and (z[2] - z[3]) % 2 == 0,
+                  lambda z: z[1] % 2 == 0 and (z[2] - z[3]) % 2 == 0,
+                  lambda z: (z[0]-z[1]) % 2 == 0
+                  and (z[0]-z[2]-z[3]) % 2 == 0]
+
+    for i, (P, V, congruence) in enumerate(zip(Ps, Vs, conditions), 1):
+        Q = P.inv()
+        check(f"branch {i}: degree-2 integral lattice inclusion",
+              P.det() == s.Rational(1, 2) and integral(Q))
+        check(f"branch {i}: principal Riemann form",
+              integral(P.T * Eh * P) and (P.T * Eh * P).det() == 1)
+        check(f"branch {i}: maximal-order RM descends",
+              integral(Q * J * P) and (Q * J * P)**2 == 3*s.eye(4))
+        check(f"branch {i}: exact NS image modulo 2", all(
+            integral(P.T * (r*Ea + n*Eb) * P) == ((r-n) % 2 == 0)
+            for r, n in product(range(2), repeat=2)))
+        check(f"branch {i}: exterior-square pullback has index 8",
+              abs(exterior_square(Q.T).det()) == 8)
+        check(f"branch {i}: T-image congruences", all(
+            integral(P.T * alternating(TA * s.Matrix(z)) * P) == congruence(z)
+            for z in product(range(2), repeat=4)))
+        check(f"branch {i}: T-image basis index 4", abs(V.det()) == 4
+              and all(congruence(list(V[:, j])) for j in range(4)))
+        check(f"branch {i}: exact scaled T(B) Gram", V.T * GT * V / 2 == GB)
+        check(f"branch {i}: full integral pullback for T basis", all(
+            integral(P.T * alternating(TA * V[:, j]) * P) for j in range(4)))
+
+    # A chart of the principal D=12 Humbert domain from branch 1.
+    N1 = (P1.T * Eh * P1)[:2, 2:]
+    R = s.diag(s.eye(2), N1.inv())
+    Jstd = s.Matrix([[0, 0, 1, 0], [0, 0, 0, 1],
+                     [-1, 0, 0, 0], [0, -1, 0, 0]])
+    check("branch 1 symplectic normalization",
+          integral(R) and R.T * P1.T * Eh * P1 * R == Jstd)
+    C = (R.inv() * P1.inv() * J * P1 * R)[:2, :2]
+    check("branch 1 RM in symplectic coordinates",
+          R.inv() * P1.inv() * J * P1 * R == s.diag(C, C.T))
+    x, y, z = s.symbols("x y z")
+    Z = s.Matrix([[x, y], [y, z]])
+    comm = C*Z-Z*C.T
+    check("D12 Humbert plane in this chart",
+          comm[0, 1] == x+6*y+6*z and comm[1, 0] == -x-6*y-6*z
+          and comm[0, 0] == comm[1, 1] == 0)
+    check("Humbert discriminant", 6**2 - 4*1*6 == 12)
+
+    print("All exact D12 quotient lattice certificates passed.")
+
+
+_verify_principal_quotients()
