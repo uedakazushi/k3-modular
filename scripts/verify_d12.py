@@ -1075,3 +1075,157 @@ def verify_d12_quartic_torsor():
 
 
 verify_d12_quartic_torsor()
+
+def verify_d12_jacobian():
+    """Exact lattice certificates for the D12 genus-one Jacobian.
+
+    Requires Python 3 and SymPy.  Run this file directly; it has no repository imports.
+    These are finite exact checks, not formal proofs of the geometric input:
+    Meinsma--Shinder Lemma 4.4, the K3 period argument, or the rational-map degree bound.
+    Date: 2026-11-30.  See papers/k3-modular.tex for the geometric proof.
+    """
+
+    from itertools import product
+
+    from sympy import Matrix, Rational, ZZ, diag, eye
+    from sympy.matrices.normalforms import hermite_normal_form, smith_normal_form
+
+
+    def cartan_d(n):
+        assert n >= 4
+        result = 2 * eye(n)
+        for i in range(n - 3):
+            result[i, i + 1] = result[i + 1, i] = -1
+        result[n - 3, n - 2] = result[n - 2, n - 3] = -1
+        result[n - 3, n - 1] = result[n - 1, n - 3] = -1
+        return result
+
+
+    def smith_diagonal(matrix):
+        snf = smith_normal_form(matrix, domain=ZZ)
+        return tuple(abs(int(snf[i, i])) for i in range(snf.rows))
+
+
+    def norm(matrix, vector):
+        return (vector.T * matrix * vector)[0]
+
+
+    def is_integral(matrix):
+        return all(entry.q == 1 for entry in matrix)
+
+
+    def is_even_lattice(matrix):
+        return is_integral(matrix) and all(matrix[i, i] % 2 == 0
+                                           for i in range(matrix.rows))
+
+
+    def all_pairings_even(matrix):
+        return is_integral(matrix) and all(entry % 2 == 0 for entry in matrix)
+
+
+    def main():
+        u = Matrix([[0, 1], [1, 0]])
+        a2 = Matrix([[2, -1], [-1, 2]])
+        ns_j = diag(u, -cartan_d(10), -cartan_d(4), -a2)
+        assert ns_j.rows == 18
+        assert ns_j.det() == -48
+        assert smith_diagonal(ns_j) == (1,) * 14 + (2, 2, 2, 6)
+        print("J trivial/NS lattice: rank 18, determinant -48, Smith 1^14,2,2,2,6")
+
+        # TY basis: e,f,p,k.  TJ basis: e,f,v,w.
+        gy = diag(2 * u, 4, -12)
+        gj = diag(2 * u, 6, -2)
+        assert gy.det() == 192
+        assert gj.det() == 48
+        assert smith_diagonal(gy) == (2, 2, 4, 12)
+        assert smith_diagonal(gj) == (2, 2, 2, 6)
+
+        # Columns are the TJ basis expressed in TY tensor Q:
+        # v=(3p+k)/2, w=(p+k)/2.
+        change = diag(eye(2), Matrix([[3, 1], [1, 1]]) / 2)
+        embedding = change.inv()
+        assert change.det() == Rational(1, 2)
+        assert change.T * gy * change == gj
+        assert is_integral(embedding)
+        assert embedding.det() == 2
+        assert embedding == diag(eye(2), Matrix([[1, -1], [-1, 3]]))
+        print("TY < TJ: index 2; TJ = U(2) + <6> + <-2>")
+
+        # Enumerate all possible index-2 even overlattices of TY.  Since TY has
+        # even pairings, all order-2 candidates have the form TY+Z*(bits/2).
+        bit_vectors = [Matrix(b) for b in product(range(2), repeat=4)]
+        even_overlattices = []
+        pairings_even_overlattices = []
+        for bits in bit_vectors[1:]:
+            if norm(gy, bits) % 8:
+                continue
+            columns = (2 * eye(4)).row_join(bits)
+            basis = hermite_normal_form(columns) / 2
+            gram = basis.T * gy * basis
+            assert basis.det() == Rational(1, 2)
+            assert gram.det() == 48
+            assert is_even_lattice(gram)
+            even_overlattices.append(tuple(bits))
+            if all_pairings_even(gram):
+                pairings_even_overlattices.append(tuple(bits))
+        assert len(even_overlattices) == 7
+        assert pairings_even_overlattices == [(0, 0, 1, 1)]
+        print("7 even index-2 overlattices; unique all-even-pairing extension: (p+k)/2")
+
+        # The intrinsic order-two Brauer character alpha(x)=x^2/4 modulo Z.
+        # As GJ is even entrywise, its value is determined modulo 2 in coordinates.
+        for x in bit_vectors:
+            alpha = norm(gj, x) / 4 % 1
+            assert alpha == Rational(int(x[2] + x[3]), 2) % 1
+            for y in bit_vectors:
+                assert (norm(gj, x + y) / 4 - alpha - norm(gj, y) / 4) % 1 == 0
+        for basis_vector in embedding.columnspace():
+            assert norm(gj, basis_vector) % 4 == 0
+        zero_norm_classes = {tuple(x) for x in bit_vectors if norm(gj, x) % 4 == 0}
+        assert len(zero_norm_classes) == 8
+        print("alpha(x)=x^2/4 mod Z=(v-coordinate+w-coordinate)/2; ker alpha=TY")
+
+        # Enumerate Br(J)[2]\{0}.  This establishes the finite linear-algebra
+        # uniqueness, not by itself the Ogg--Shafarevich geometric interpretation.
+        admissible_characters = []
+        witnesses = {}
+        for character in bit_vectors[1:]:
+            kernel = [x for x in bit_vectors if (character.T * x)[0] % 2 == 0]
+            assert len(kernel) == 8
+            bad = [tuple(x) for x in kernel if norm(gj, x) % 4 != 0]
+            if bad:
+                witnesses[tuple(character)] = bad[0]
+            else:
+                admissible_characters.append(tuple(character))
+        assert admissible_characters == [(0, 0, 1, 1)]
+        assert len(witnesses) == 14
+        print("15 nonzero 2-characters: exactly 1 kernel has every norm divisible by 4")
+
+        # Pull/push under a compatible sign of the integral Hodge embedding.
+        # Their geometric identification additionally uses End_Hdg(T_Q)=Q.
+        pull = diag(2 * eye(2), Matrix([[3, 1], [1, 1]]))
+        push = diag(2 * eye(2), Matrix([[2, -2], [-2, 6]]))
+        assert pull == 2 * change
+        assert pull.det() == 8
+        assert push.det() == 32
+        assert pull.T * gy * pull == 4 * gj
+        assert push * pull == 4 * eye(4)
+        assert pull * push == 4 * eye(4)
+        assert pull.T * gy == gj * push
+        assert is_integral(push)
+        print("degree-4 pull/push: indices 8/32, similitude factor 4, adjoint and composition checked")
+
+        # If g*=c*iota^{-1}, c is integral (c^2=degree).  Integrality of g*
+        # is exactly c even; the following denominator certificate makes that
+        # divisibility assertion transparent without sampling possible degrees.
+        assert all(entry.q in (1, 2) for entry in change)
+        assert any(entry.q == 2 for entry in change)
+        assert is_integral(2 * change)
+        print("degree divisibility certificate: integral c*iota^{-1} iff 2 divides c")
+        print("All exact finite certificates passed.")
+
+
+    main()
+
+
+verify_d12_jacobian()

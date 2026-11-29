@@ -428,3 +428,176 @@ def verify_a4_adjacency():
 
 
 verify_a4_adjacency()
+
+def verify_exceptional_boundary():
+    """Exact inputs for the H26 normalization and A3 boundary comparison.
+
+    Polynomial identities, finite root projections, and local witnesses are
+    checked here. Normality, conductor equality, incidence irreducibility,
+    period comparison and modular divisor arguments are proved in the note.
+    """
+    from collections import Counter, defaultdict
+    from itertools import combinations, product
+    import sympy as s
+
+
+    def main():
+        checks = []
+
+        def check(name, condition):
+            assert condition, name
+            checks.append(name)
+            print('PASS:', name)
+
+        a, k, A, B, C, lam = s.symbols('a k A B C lam')
+        h = A*a*a + 2*B*a*k + C*k*k
+        mat = s.Matrix([[A, lam+B, k], [B-lam, C, -a]])
+        minors = [s.expand(mat[:, [i,j]].det()) for i,j in combinations(range(3),2)]
+        ideal = [lam*lam-B*B+A*C, k*lam-A*a-B*k, a*lam+B*a+C*k]
+        check('normalization ideal is the three rank-one minors',
+              minors == [ideal[0], ideal[1], -ideal[2]])
+        gb = s.groebner(ideal, lam,A,B,C,a,k)
+        eliminated = [p.as_expr() for p in gb.polys if not p.as_expr().has(lam)]
+        check('elimination recovers the H26 hypersurface',
+              len(eliminated)==1 and eliminated[0] == h)
+        check('rational inverse and monic integral equation',
+              s.factor((lam*lam-B*B+A*C).subs(lam,A*a/k+B)) == A*h/k**2)
+        check('conductor generators multiply the added element into the original ring',
+              s.expand(k*lam-(A*a+B*k)) == ideal[1]
+              and s.expand(a*lam-(-B*a-C*k)) == ideal[2])
+        p,q,v1,v2,v3 = s.symbols('p q v1 v2 v3')
+        rank_one = {A:p*v1,lam:(p*v2-q*v1)/2,B:(p*v2+q*v1)/2,
+                    C:q*v2,k:p*v3,a:-q*v3}
+        check('rank-one parametrization and the two factors of a',
+              all(s.expand(f.subs(rank_one, simultaneous=True))==0 for f in ideal))
+        t = s.symbols('t')
+        numerator = 1-t**17-t**19-t**20+t**27+t**29
+        check('Hilbert numerator from the conductor exact sequence',
+              s.expand((1-t**26)*(1-t**10)
+                       +t**10*(1-t**7)*(1-t**9)*(1-t**10)) == numerator)
+        check('pinch-point local identity and conductor branch discriminant',
+              s.expand(A*h-((A*a+B*k)**2-(B*B-A*C)*k*k)) == 0)
+
+        x,r,f4,f6,g10,g12 = s.symbols('x r f4 f6 g10 g12')
+        b = f4*x*x+g10*x-3*r*r
+        c = x**4+f6*x**3+(g12+r*f4)*x*x+(r*g10-k*k)*x-2*r**3
+        aw,gw = x*x*b,x**3*c
+        delta = s.expand(4*aw**3+27*gw**2)
+        residual = s.cancel(delta/x**7)
+        check('A3 residual discriminant and its endpoint',
+              residual.is_polynomial() and s.degree(residual,x)==7
+              and residual.subs(x,0) == 108*r**3*k*k)
+        d20 = g10*g10+12*r*g12
+        check('conductor branch is the I2-star to I3-star enhancement',
+              s.factor(s.diff(residual,x).subs({x:0,k:0})) == -9*r*r*d20)
+
+        def valuation(poly):
+            return min(mon[0] for mon,coef in s.Poly(s.expand(poly),x).terms())
+
+        for tag,sub,expected in [
+            ('generic',{},(2,3,7)),
+            ('kappa zero',{k:0},(2,3,8)),
+            ('r zero',{r:0},(3,4,8)),
+            ('intersection',{r:0,k:0},(3,5,9)),
+            ('conductor branch',{r:1,k:0,g10:0,g12:0,f4:1,f6:1},(2,3,9))]:
+            check('fiber valuations: '+tag,
+                  tuple(valuation(f.subs(sub)) for f in [aw,gw,delta]) == expected)
+        result = s.resultant(b,c,x)
+        rr = s.cancel(result/r**2)
+        check('resultant factor r squared with exact residual weight 48',
+              rr.is_polynomial() and rr.subs(r,0)!=0
+              and all(sum(m*w for m,w in zip(mon,[8,9,4,6,10,12]))==48
+                      for mon,coef in s.Poly(rr,r,k,f4,f6,g10,g12).terms()))
+        node={r:1,k:1,g10:0,f4:0,f6:-11,g12:15}
+        cusp={r:1,k:1,g10:0,f4:3,f6:0,g12:-1}
+        for tag,sub in [('node',node),('cusp',cusp)]:
+            pp=s.Poly(residual.subs(sub),x)
+            check('unique ordinary '+tag+' witness',
+                  s.gcd(pp,pp.diff()).monic().as_expr()==x-1
+                  and s.diff(pp.as_expr(),x,2).subs(x,1)!=0)
+        check('node avoids the resultant and cusp is transverse',
+              rr.subs(node)==81
+              and s.gcd(s.Poly(b.subs(cusp),x),s.Poly(c.subs(cusp),x)).monic().as_expr()==x-1
+              and s.diff(b,x).subs(cusp).subs(x,1)==6
+              and s.diff(c,x).subs(cusp).subs(x,1)==7)
+        for sub in [{r:0,k:1,g10:1,f4:1,f6:0,g12:1},
+                    {r:1,k:0,g10:1,f4:1,f6:0,g12:1}]:
+            pp=s.Poly(residual.subs(sub),x)
+            assert s.gcd(pp,pp.diff()).degree()==0
+        check('r and kappa are not residual discriminant factors',True)
+        z=s.symbols('z')
+        incidence=s.Matrix([[s.diff(expr,v) for v in [f4,f6,g12]]
+                            for expr in [b,c,s.diff(c,x)+z*s.diff(b,x)]])
+        check('node incidence has constant nonzero rank away from the origin',
+              s.factor(incidence.det()) == -x**6)
+        check('discriminant and Jacobian weights',252-3*48==108 and 108==2*54)
+
+        roots=[]
+        for i,j in combinations(range(8),2):
+            for u,v in product([-1,1],repeat=2):
+                vec=s.zeros(8,1);vec[i],vec[j]=u,v;roots.append(vec)
+        for signs in product([-1,1],repeat=8):
+            if sum(e<0 for e in signs)%2==0:
+                roots.append(s.Matrix([s.Rational(e,2) for e in signs]))
+        e=s.eye(8)
+        k3=s.Matrix.hstack(*(e[:,j]-e[:,j+1] for j in range(3)))
+        k4=s.Matrix.hstack(*(e[:,j]-e[:,j+1] for j in range(4)))
+        pr3=k3*(k3.T*k3).inv()*k3.T
+        pr4=k4*(k4.T*k4).inv()*k4.T
+        projected=defaultdict(Counter)
+        for v in roots:
+            w=pr3*v;projected[(w.T*w)[0]][tuple(w)]+=1
+        observed={q:(sum(c.values()),len(c),tuple(sorted(set(c.values()))))
+                  for q,c in projected.items()}
+        check('all E8 to A3 projections and multiplicities',observed=={
+            s.Integer(2):(12,12,(1,)),s.Rational(3,4):(128,8,(16,)),
+            s.Integer(1):(60,6,(10,)),s.Integer(0):(40,1,(40,))})
+        w=e[:,0]+e[:,1]+e[:,2]+e[:,3]-4*e[:,4]
+        a4roots=[v for v in roots if pr4*v==v]
+        new=[v for v in roots if pr3*v==s.zeros(8,1) and pr4*v!=s.zeros(8,1)]
+        check('A4 to A3 primitive normal and ten new normal factors',
+              (w.T*w)[0]==20 and s.gcd_list([(w.T*v)[0] for v in a4roots])==5
+              and len(new)==20 and all(pr4*v in [w/5,-w/5] for v in new))
+        projection_a4=Counter((v.T*pr3*v)[0] for v in a4roots)
+        check('Jacobian restriction has one additional A3 Heegner orbit',
+              projection_a4==Counter({s.Integer(2):12,s.Rational(3,4):8}))
+        v_r=s.Matrix([1,1,1,-3,0,0,0,0])
+        v_k=s.Matrix([1,1,-1,-1,0,0,0,0])
+        a3roots=[v for v in roots if pr3*v==v]
+        check('primitive Heegner vectors and their complementary root systems',
+              (v_r.T*v_r)[0]==12 and s.gcd_list([(v_r.T*v)[0] for v in a3roots])==4
+              and (v_k.T*v_k)[0]==4 and s.gcd_list([(v_k.T*v)[0] for v in a3roots])==2
+              and sum((v_r.T*v)[0]==0 for v in a3roots)==6
+              and sum((v_k.T*v)[0]==0 for v in a3roots)==4)
+        omega=s.Matrix([s.Rational(3,4),-s.Rational(1,4),-s.Rational(1,4),-s.Rational(1,4),0,0,0,0])
+        reflected=omega-2*(omega.T*v_k)[0]/(v_k.T*v_k)[0]*v_k
+        check('kappa reflection has the nontrivial discriminant action',
+              reflected+omega==e[:,0]-e[:,1])
+        check('quasi-pullback and all normal coefficient weights',
+              12+(480+40)//2==272==54+16*8+10*9
+              and 262+10==272 and 62==54+8 and 7+1==8 and 54+9==63)
+        T=s.symbols('T')
+        st,ct=-3*r*r,-2*r**3
+        check('A3 boundary normalizes the triality cusp',
+              s.expand(T**3+st*T-ct)==s.expand((T-r)**2*(T+2*r))
+              and s.expand(-4*st**3-27*ct**2)==0)
+        h26=a*a*g12+2*a*g10*k-12*r*k*k
+        check('scheme intersection has multiplicities one and two',h26.subs(a,0)==-12*r*k*k)
+        # Independent transverse tests certify the divisor multiplicities,
+        # not just the existence of the displayed double roots.
+        transverse = s.symbols('transverse')
+        for tag, f4v, f6v, g12v, order in [
+                ('node', 0, -11, 15, 1), ('cusp', 3, 0, -1, 3)]:
+            b0 = f4v*x*x - 3
+            c0 = x**4 + f6v*x**3 + (g12v+transverse+f4v)*x*x - x - 2
+            delta0 = s.cancel((4*b0**3+27*c0**2)/x)
+            disc0 = s.Poly(s.discriminant(delta0, x), transverse)
+            check('transverse discriminant multiplicity: '+tag,
+                  min(mon[0] for mon, coefficient in disc0.terms()) == order)
+        print(f'All {len(checks)} H26/A3 exact check groups passed.')
+
+
+    main()
+
+
+verify_exceptional_boundary()

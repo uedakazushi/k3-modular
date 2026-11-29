@@ -763,3 +763,219 @@ def verify_fermat_galois():
 
 
 verify_fermat_galois()
+
+def verify_fermat_symmetries():
+    """Exact geometric, arithmetic and Coxeter--Todd symmetry certificates.
+
+    2026-11-30. Python 3.10+, SymPy 1.14.0. Run from any directory.
+    The prior complete MW basis and its Gram are mathematical inputs proved in
+    papers/k3-modular.tex. The classification of base automorphisms and extensions
+    across the K3 model is a proof in the TeX, not asserted by finite tests.
+
+    Primary data checked 2026-11-30:
+    https://www.math.rwth-aachen.de/~Gabriele.Nebe/LATTICES/K12.html
+    GRAM, SIMILARITY, and third AUTO matrix (row-image convention).
+    Conway--Sloane, Math. Proc. Cambridge Philos. Soc. 93 (1983), 421--440,
+    Section 5 equation (16) and following paragraph; real group order 78382080.
+    https://neilsloane.com/doc/Me107.pdf
+    """
+    import sympy as sp
+    from sympy.polys.rings import ring
+    from sympy.combinatorics import Permutation, PermutationGroup
+    from fractions import Fraction
+    from itertools import product
+    from math import isqrt, prod
+    from collections import Counter
+
+
+    def main():
+        checks=[]
+        def check(name, condition):
+            assert condition,name
+            checks.append(name)
+            print('PASS',name,flush=True)
+
+        v=sp.Symbol('v'); theta=sp.CRootOf(v**8-6*v**4-3,1)
+        K=sp.QQ.algebraic_field(theta,sp.I); R,s=ring('s',K)
+        th=K.from_sympy(theta); ii=K.from_sympy(sp.I); one=K.one
+        rr=(th**4-3)/2; zz=(-one+ii*rr)/2; omega=(rr+ii)/2
+        check('exact coefficient field and twelfth root',
+              K.mod.degree()==16 and omega**12==one and omega**6==-one
+              and omega**4==zz)
+
+        def scale(f,q):return R.from_dict({m:a*q**m[0] for m,a in f.items()})
+        def sig(pt):return scale(pt[0],-zz)*zz,-scale(pt[1],-zz)
+        def rho(pt):return pt[0]*zz,pt[1]
+        def inv(pt):return (R.from_dict({(4-m[0],):a for m,a in pt[0].items()}),
+                            R.from_dict({(6-m[0],):a for m,a in pt[1].items()}))
+        def rot(pt):return scale(pt[0],omega**-1),scale(pt[1],omega**-1)
+        def cm(pt):return zz*pt[0],-pt[1]
+        def height(pt,qt):
+            if pt==qt:return 4
+            dx=pt[0]-qt[0];dy=pt[1]-qt[1]
+            return 2-dx.gcd(dy).degree()-min(4-dx.degree() if dx else 100,
+                                            6-dy.degree() if dy else 100)
+
+        Tp=(-s**4+th**2*s**2-1,rr*th*s**5-th**3*s**3+rr*th*s)
+        Tm=(-s**4-th**2*s**2-1,ii*rr*th*s**5+ii*th**3*s**3+ii*rr*th*s)
+        F=[Tp,Tm,rho(Tp),rho(Tm)];T=F+[sig(a) for a in F]
+        S=((one+ii)*th*s**3-one-rr,s**6+(ii-one)*th**3*s**3-ii*rr*th**2)
+        N=T+[inv(S),rho(inv(S)),S,rho(S)]
+        A2=sp.Matrix([[2,-1],[-1,2]])
+        D4=sp.Matrix([[2,0,-1,-1],[0,2,1,-1],[-1,1,2,0],[-1,-1,0,2]])
+        G3=sp.kronecker_product(A2,D4)
+        Q=sp.Matrix([[0,-1,1,-1],[0,1,-1,1],[1,-1,1,0],[-1,1,-1,0],
+                     [-1,0,1,0],[1,0,-1,0],[0,-1,0,1],[0,1,0,-1]])
+        G=sp.BlockMatrix([[G3,G3*Q/2],[Q.T*G3/2,sp.diag(2*A2,2*A2)]]).as_explicit()
+        Gi=G.inv();M={}
+        for name,fn in [('C',cm),('R',rot),('I',inv)]:
+            im=[fn(p) for p in N]
+            mat=Gi*sp.Matrix(12,12,lambda j,k:height(N[j],im[k]))
+            check(name+' graph-action reconstruction by exact intersections',
+                  all(y*y-x*x*x-s**12-1==0 for x,y in im)
+                  and all(x.q==1 for x in mat) and mat.T*G*mat==G)
+            M[name]=mat
+
+        # The two semilinear arithmetic actions, reconstructed independently.
+        h=(rr-one)*(one+ii)/2
+        def aut(c,image):
+            val=K.zero
+            for a in c.to_list():val=val*image+a
+            return val
+        def image(pt,prim):
+            return tuple(R.from_dict({m:aut(a,prim) for m,a in p.items()}) for p in pt)
+        for name,prim in [('b',h*th+ii),('c',th-ii)]:
+            im=[image(p,prim) for p in N]
+            mat=Gi*sp.Matrix(12,12,lambda j,k:height(N[j],im[k]))
+            check(name+' arithmetic-action reconstruction by exact intersections',
+                  all(y*y-x*x*x-s**12-1==0 for x,y in im)
+                  and all(x.q==1 for x in mat) and mat.T*G*mat==G)
+            M[name]=mat
+        C,Rot,I,b,c=[M[n] for n in ['C','R','I','b','c']]
+        Id=sp.eye(12)
+        check('all geometric group relations',C**6==Rot**12==I**2==Id
+              and I*Rot*I==C**-1*Rot**-1 and C*Rot==Rot*C and C*I==I*C)
+        check('semidihedral arithmetic group and common involution',
+              b**8==c**2==Id and c*b*c==b**3 and b**4==Rot**6 and b**4!=Id)
+        check('arithmetic normalization of all geometric generators',
+              b*Rot*b**-1==Rot**5 and c*Rot*c==Rot**-1
+              and b*C*b**-1==C**-1 and c*C*c==C**-1
+              and b*I==I*b and c*I==I*c)
+        geo={tuple(C**a*Rot**j*I**k) for a,j,k in product(range(6),range(12),range(2))}
+        gal={tuple(b**j*c**k) for j,k in product(range(8),range(2))}
+        check('faithful geometric 144, arithmetic 16, intersection 2 and joint 1152',
+              len(geo)==144 and len(gal)==16 and len(geo&gal)==2
+              and len(geo)*len(gal)//len(geo&gal)==1152)
+        symp={(a,j,k) for a,j,k in product(range(6),range(12),range(2))
+              if (-2*a+j+6*k)%12==0}
+        gamma=C*Rot**2;j=Rot**6*I
+        check('symplectic dihedral subgroup of order twelve',
+              len(symp)==12 and gamma**6==j**2==Id and j*gamma*j==gamma**-1
+              and len({tuple(gamma**a*j**k) for a,k in product(range(6),range(2))})==12)
+
+        # Explicit table of the rotation, independent of the intersection reconstruction.
+        e=list(Id.columnspace());rc=[-e[3]-e[7],e[2]+e[6],e[1]+e[3]+e[5]+e[7],
+            -e[0]-e[2]-e[4]-e[6],e[3],-e[2],-e[1]-e[3],e[0]+e[2],
+            e[1]+e[5]+e[7]-e[8]-e[9],e[3]-e[5]+e[8],e[0]+e[2]+e[4]-e[10],
+            -e[0]+e[6]-e[11]]
+        check('twelve integral rotation columns in the TeX',Rot==sp.Matrix.hstack(*rc))
+        U=sp.Matrix.hstack(e[0],-e[1],-e[3]-e[8]-e[10],e[4],-e[5],
+            -e[7]+e[8]+e[9]-e[11],-e[2],-e[5]-e[10],e[1]+e[5]-e[8],
+            -e[6],e[1]+e[5]-e[11],-e[1]+e[8]+e[9])
+        Gct=U.T*G*U
+        nu=gamma**2;Theta=Id+2*nu
+        block=sp.BlockMatrix([[-sp.eye(3),2*sp.eye(3)],[-2*sp.eye(3),sp.eye(3)]]).as_explicit()
+        catalog=sp.diag(block,block)
+        check('symplectic cubic deck equals canonical Eisenstein scalar',
+              nu**2+nu+Id==sp.zeros(12) and U.inv()*Theta*U==catalog)
+        check('geometric norm-three similarity and exact dual lattice image',
+              Theta**2==-3*Id and Theta.T*G*Theta==3*G
+              and all(x.q==1 for x in Theta*Gi) and (Theta*Gi).det()==1)
+        check('linear and semilinear actions on the Eisenstein structure',
+              C*nu==nu*C and Rot*nu==nu*Rot and I*nu*I==nu**2
+              and b*nu*b**-1==nu**2 and c*nu*c==nu**2 and nu not in [-C,C**2])
+
+        Acat=sp.eye(12);Acat[:,2]=-e[2]+e[6]+e[7]+e[8]
+        Acat[:,5]=-e[5]+e[9]+e[10]+e[11]
+        alpha=U*Acat*U.inv();delta=Rot**6
+        P0=sp.Matrix.vstack(Q[:,0],sp.Matrix([-2,0,0,0]))
+        alphaP=e[1]+e[3]-e[4]+e[5]-e[8]+e[10]
+        check('additional catalogue involution is an integral isometry',
+              alpha**2==Id and alpha.T*G*alpha==G and all(x.q==1 for x in alpha))
+        check('extra involution commutes with nu and fails to commute with delta',
+              alpha*nu==nu*alpha and alpha*delta!=delta*alpha
+              and alpha*P0==alphaP and (alphaP.T*G*(Id+delta)*alphaP)[0]/2==2)
+
+        # Complete norm-four enumeration uses exact rational LDL bounds.
+        ll,dd=G.LDLdecomposition(hermitian=False)
+        up=[[Fraction(ll.T[j,k]) for k in range(12)] for j in range(12)]
+        diagonal=[Fraction(dd[j,j]) for j in range(12)]
+        coords=[0]*12;short=set()
+        def enumerate_norm(k,budget):
+            if k<0:
+                if budget==0:short.add(tuple(coords))
+                return
+            center=sum(up[k][j]*coords[j] for j in range(k+1,12))
+            radius2=budget/diagonal[k]
+            bound=isqrt(radius2.numerator//radius2.denominator)+1
+            fc=(-center).numerator//(-center).denominator
+            for a in range(fc-bound,fc+bound+2):
+                cost=diagonal[k]*(a+center)**2
+                if cost<=budget:
+                    coords[k]=a;enumerate_norm(k-1,budget-cost)
+            coords[k]=0
+        enumerate_norm(11,Fraction(4))
+        check('all 756 norm-four vectors and faithful permutation action',
+              len(short)==756 and all(tuple(v) in short for v in e))
+        mint={n:tuple(tuple(int(m[i,j]) for j in range(12)) for i in range(12))
+              for n,m in M.items()}
+        mint['alpha']=tuple(tuple(int(alpha[i,j]) for j in range(12)) for i in range(12))
+        def action(mat,vec):return tuple(sum(a*b for a,b in zip(row,vec)) for row in mat)
+        def orbit(rep,gens):
+            ans={rep};todo=[rep]
+            while todo:
+                q=todo.pop()
+                for d in gens:
+                    w=action(d,q)
+                    assert w in short
+                    if w not in ans:ans.add(w);todo.append(w)
+            return ans
+        def partition(pool,gens):
+            pool=set(pool);ans=[]
+            while pool:
+                o=orbit(min(pool),gens);pool-=o;ans.append(o)
+            return ans
+        geogens=[mint[n] for n in ['C','R','I']]
+        allgens=[mint[n] for n in ['C','R','I','b','c']]
+        check('eleven geometric orbits of minimal sections',
+              sorted(len(o) for o in partition(short,geogens))==[12,36,36,48,48,72,72,72,72,144,144])
+        representatives=[P0,e[0],e[8],e[0]+e[9]+e[11],e[0]+e[9]]
+        expected=[(12,4,[12]),(72,0,[36,36]),(96,1,[48,48]),
+                  (288,2,[72,72,72,72]),(288,1,[144,144])]
+        covered=set()
+        for q,(size,hplus,parts) in zip(representatives,expected):
+            o=orbit(tuple(q),allgens)
+            assert not covered&o
+            covered|=o
+            check('joint orbit '+str(size)+' with hplus '+str(hplus),
+                  len(o)==size and (q.T*G*(Id+delta)*q)[0]/2==hplus
+                  and sorted(len(p) for p in partition(o,geogens))==parts)
+        check('five joint orbits exhaust all minimal sections',covered==short)
+
+        # Deterministic exact permutation-group order; no random group procedure.
+        roots=sorted(short);index={x:j for j,x in enumerate(roots)}
+        perms=[Permutation([index[action(d,r)] for r in roots])
+               for d in geogens+[mint['alpha']]]
+        p=PermutationGroup(perms)
+        order=p.order();sizes=[len(x) for x in p.basic_orbits]
+        check('geometric generators plus one involution generate order 78382080',
+              order==78382080 and prod(sizes)==78382080)
+        print('Schreier--Sims stabilizer orbit lengths:',sizes)
+        print('All',len(checks),'geometric/Coxeter--Todd certificate groups passed.')
+        print('The full O(K12) upper bound is the cited Conway--Sloane theorem.')
+
+
+    main()
+
+
+verify_fermat_symmetries()

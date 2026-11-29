@@ -1200,3 +1200,192 @@ def verify_d21_diagonal():
 
 
 verify_d21_diagonal()
+
+def verify_d21_full_monodromy():
+    """Exact certificates for the D=21 Fricke lift and arithmetic generation.
+
+    Run independently: python scripts/verify_d21.py
+    Dependency: SymPy.  All calculations use integers, rational numbers, or Q(sqrt(21)).
+    This script certifies algebraic identities and a finite norm-Euclidean cover.
+    The geometric labeling, analytic continuation, and covolume argument are proofs
+    in papers/k3-modular.tex, not claims proved by the program.
+    """
+
+    from fractions import Fraction as F
+    from itertools import product
+    import sympy as s
+    from sympy.matrices.normalforms import smith_normal_form
+
+
+    def equal(a, b):
+        if isinstance(a, s.MatrixBase):
+            assert a.shape == b.shape
+            assert all(s.simplify(v) == 0 for v in a - b), a - b
+        else:
+            assert s.simplify(a - b) == 0, a - b
+
+
+    GF = s.Matrix([[0, 0, 0, -1], [0, 2, 5, 0],
+                   [0, 5, 2, 0], [-1, 0, 0, 0]])
+    GT = s.Matrix([[0, 0, 0, 1], [0, 2, 1, 0],
+                   [0, 1, -10, 0], [1, 0, 0, 0]])
+    C = s.Matrix([[0, 0, 0, -1], [0, 1, 2, 0],
+                  [0, 0, 1, 0], [1, 0, 0, 0]])
+    M1 = s.Matrix([[1, 0, 0, 0], [1, 1, 0, 0],
+                   [0, 0, 1, 0], [1, 2, 5, 1]])
+    M2 = s.Matrix([[1, 0, 0, 0], [0, 1, 0, 0],
+                   [1, 0, 1, 0], [1, 5, 2, 1]])
+    R = s.Matrix([[0, 0, 0, -1], [0, 1, 0, 0],
+                  [0, 0, 1, 0], [-1, 0, 0, 0]])
+    I4 = s.eye(4)
+    equal(C.T * GT * C, GF)
+    assert abs(C.det()) == 1 and GF.det() == 21
+    assert sorted(abs(int(v)) for v in smith_normal_form(GF, domain=s.ZZ).diagonal()) == [1, 1, 1, 21]
+    for A in (M1, M2, R):
+        equal(A.T * GF * A, GF)
+        assert all(v.q == 1 for v in (A - I4) * GF.inv())
+    equal(M1 * M2, M2 * M1)
+    equal(R * R, I4)
+    assert R.det() == -1
+    v = s.Matrix([1, 0, 0, 1])
+    equal((v.T * GF * v)[0], -2)
+    equal(R, I4 + v * v.T * GF)
+    assert not all(t.q == 1 for t in (-2 * I4) * GF.inv())
+    print("PASS: lattice isometry, discriminant 21, boundary matrices, stable reflection, center distinction")
+
+    # Exact diagonal restriction and Fricke automorphy factor.
+    t = s.symbols("t", nonzero=True)
+    diag = s.Matrix([1, t, t, 7 * t**2])
+    equal(R * diag, -7 * t**2 * diag.subs(t, -1 / (7 * t)))
+    odd = s.Matrix([0, 1, -1, 0])
+    equal(R * odd, odd)
+    x, y, u = s.symbols("x y u")
+    delta = 1 - 12 * (x + y) + 48 * (x*x + y*y) - 174*x*y - 64*(x**3 + y**3) + 24*x*y*(x+y) - 27*x*x*y*y
+    equal(delta.subs(y, x), -(x+1)**3 * (27*x-1))
+    assert s.diff(delta.subs(y, x), x).subs(x, s.Rational(1, 27)) != 0
+    z_of_u = u / (1 + 13*u + 49*u*u)
+    equal(z_of_u.subs(u, 1/(49*u)), z_of_u)
+    equal(z_of_u.subs(u, s.Rational(1, 7)), s.Rational(1, 27))
+    equal(s.diff(z_of_u, u).subs(u, s.Rational(1, 7)), 0)
+    assert s.diff(z_of_u, u, 2).subs(u, s.Rational(1, 7)) != 0
+    # d/dt log s(Wt)=-d/dt log s(t) gives I(Wt)=-7 t^2 I(t).
+    equal(s.diff(-1/(7*t), t) * (-7*t*t), -1)
+    equal(x*s.diff(1/(1+x), x), -x/(1+x)**2)
+    print("PASS: diagonal Fricke matrix, trivial odd jet, simple discriminant meridian, exact branch point")
+
+    # Hermitian representation, with field conjugation distinguished from C-conjugation.
+    d = s.sqrt(21)
+    omega = (1+d)/2
+    epsilon = (5+d)/2
+    def prime(v):
+        return s.expand(v).xreplace({d: -d})
+
+    def rho(g):
+        a0, a1, a2, ai = s.symbols("a0 a1 a2 ai")
+        zz = a1 + a2*omega
+        mat = s.Matrix([[-a0, zz], [prime(zz), ai]])
+        gp = g.applyfunc(prime)
+        out = (g * mat * gp.T).applyfunc(s.expand)
+        zp = prime(out[0, 1])
+        coeff2 = s.simplify((out[0, 1] - zp)/d)
+        coeff1 = s.simplify(out[0, 1] - omega*coeff2)
+        vec = s.Matrix([-out[0, 0], coeff1, coeff2, out[1, 1]])
+        return vec.jacobian([a0, a1, a2, ai]).applyfunc(s.simplify)
+
+    def U(a):
+        return s.Matrix([[1, a], [0, 1]])
+
+    def L(a):
+        return s.Matrix([[1, 0], [a, 1]])
+
+    S = s.Matrix([[0, -1], [1, 0]])
+    kappa = s.Matrix([[1, 0, 0, 0], [0, 1, 1, 0],
+                      [0, 0, -1, 0], [0, 0, 0, 1]])
+    sigma = -kappa
+    equal(C * M1 * C.inv(), rho(U(1)))
+    equal(C * M2 * C.inv(), rho(U(epsilon)))
+    equal(C * R * C.inv(), rho(S) * sigma)
+    a, b = s.symbols("a b", real=True)
+    zz = a + b*omega
+    equal(C * R * C.inv() * rho(U(zz)) * C * R * C.inv(), rho(L(-prime(zz))))
+    equal(U(1) * L(-1) * U(1), -S)
+    unit = s.symbols("unit", nonzero=True)
+    equal(U(unit) * L(-1/unit) * U(unit) * (U(1) * L(-1) * U(1)).inv(), s.diag(unit, 1/unit))
+    tau1, tau2 = t + epsilon*u, t + prime(epsilon)*u
+    qflat = t*t + 5*t*u + u*u
+    equal(tau1*tau2, qflat)
+    equal(-(t+epsilon*u)/qflat, -1/tau2)
+    equal(-(t+prime(epsilon)*u)/qflat, -1/tau1)
+    print("PASS: Hilbert representation, translations 1 and epsilon, conjugate lower translations, stable exchange")
+
+    # Supplementary linear algebra certificates for the Schur argument in the text.
+    entries = s.symbols("c0:16")
+    X = s.Matrix(4, 4, entries)
+    commutator_equations = [v for A in (M1, M2, R) for v in X*A - A*X]
+    coefficient_matrix, _ = s.linear_eq_to_matrix(commutator_equations, entries)
+    assert coefficient_matrix.rank() == 15
+    sym_entries = s.symbols("b0:10")
+    B = s.zeros(4)
+    k = 0
+    for i in range(4):
+        for j in range(i, 4):
+            B[i, j] = B[j, i] = sym_entries[k]
+            k += 1
+    invariance = [v for A in (M1, M2, R) for v in A.T*B*A - B]
+    coefficient_matrix, _ = s.linear_eq_to_matrix(invariance, sym_entries)
+    assert coefficient_matrix.rank() == 9
+    assert s.det(s.Matrix([[1, epsilon], [1, prime(epsilon)]])) != 0
+    print("PASS: scalar commutant and unique invariant symmetric form; independent embedding directions")
+
+    # Fixed finite certificate, not a sampled test or a search at verification time.
+    # Square rows are x in [-1/2+i/16, -1/2+(i+1)/16]; columns are y.
+    SHIFTS = [(0, 0), (1, 0), (-1, 0), (1, 1), (1, -1),
+              (-1, 1), (-1, -1), (-2, 1), (2, -1)]
+    CODES = ["4000022000002227", "4000000000002221",
+             "4002000000002221", "6222000000003221",
+             "6222000000000322", "6222000000000312",
+             "6222000000000112", "6622000000000133"]
+    ROW_NUMERATORS = [147, 167, 185, 201, 185, 167, 147, 129]
+
+    def norm(x, y):
+        return x*x + x*y - 5*y*y
+
+    def rectangle_bound(x0, x1, y0, y1):
+        points = list(product((x0, x1), (y0, y1)))
+        for yy in (y0, y1):
+            if x0 <= -yy/2 <= x1:
+                points.append((-yy/2, yy))
+        for xx in (x0, x1):
+            if y0 <= xx/10 <= y1:
+                points.append((xx, xx/10))
+        # The only interior critical point is (0,0), whose absolute norm is zero.
+        return max(abs(norm(xx, yy)) for xx, yy in points)
+
+    cover = {}
+    for i, code in enumerate(CODES):
+        assert len(code) == 16
+        for j, number in enumerate(code):
+            shift = SHIFTS[int(number)]
+            cover[i, j] = shift
+            cover[15-i, 15-j] = (-shift[0], -shift[1])
+    assert len(cover) == 256
+    row_bounds = []
+    for i in range(16):
+        values = []
+        for j in range(16):
+            m, n = cover[i, j]
+            assert (m, n) in SHIFTS
+            val = rectangle_bound(F(i, 16)-F(1, 2)-m,
+                                  F(i+1, 16)-F(1, 2)-m,
+                                  F(j, 16)-F(1, 2)-n,
+                                  F(j+1, 16)-F(1, 2)-n)
+            assert val < 1
+            values.append(val)
+        row_bounds.append(max(values))
+    assert row_bounds == [F(n, 256) for n in ROW_NUMERATORS + ROW_NUMERATORS[::-1]]
+    assert max(row_bounds) == F(201, 256)
+    print("PASS: all 256 closed rectangles satisfy |Norm(alpha - q)| <= 201/256 < 1")
+    print("All D=21 full-monodromy algebraic certificates passed.")
+
+
+verify_d21_full_monodromy()
