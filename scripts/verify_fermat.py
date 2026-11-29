@@ -547,3 +547,219 @@ def verify_fermat_full_mw():
 
 
 verify_fermat_full_mw()
+
+
+def verify_fermat_galois():
+    """Exact Galois action on the complete Fermat F6 Mordell--Weil basis.
+
+    2026-11-30. Uses only Python/SymPy and exact algebraic fields.
+    The complete MW basis and its height pairing are inputs proved in the note.
+    """
+    import sympy as sp
+    from itertools import product
+    from sympy.polys.rings import ring
+    from sympy.matrices.normalforms import smith_normal_form
+
+    checks=0
+
+    def check(ok,title):
+        nonlocal checks
+        assert ok,title
+        checks+=1
+        print('PASS',title,flush=True)
+
+    A2=sp.Matrix([[2,-1],[-1,2]])
+    C=sp.Matrix([[2,0,-1,-1],[0,2,1,-1],[-1,1,2,0],[-1,-1,0,2]])
+    G3=sp.kronecker_product(A2,C)
+    Gframe=sp.kronecker_product(sp.eye(4),2*A2)
+    ca=sp.Matrix([-1,-2,0,0,1,2,-1,-2])/3
+    cb=sp.Matrix([0,0,-1,-2,1,2,1,2])/3
+    I8=sp.eye(8)
+    cw=cb-ca-I8[:,6]-I8[:,7]
+    E=sp.Matrix.hstack(I8[:,:4],ca,I8[:,5],cw,I8[:,7])
+    GE=E.T*Gframe*E
+    Q=sp.Matrix([[0,-1,1,-1],[0,1,-1,1],[1,-1,1,0],[-1,1,-1,0],
+                 [-1,0,1,0],[1,0,-1,0],[0,-1,0,1],[0,1,0,-1]])
+    # Columns of the established integral basis in rational coordinates (T,E).
+    P=sp.zeros(16)
+    P[:8,:8]=I8
+    P[12:16,8:12]=sp.eye(4)
+    P[:8,12:16]=Q/2
+    P[8:12,12:16]=-sp.eye(4)/2
+    G0=sp.diag(G3,GE)
+    G=P.T*G0*P
+    check(G.det()==1296 and abs(P.det())==sp.Rational(1,16),'previous full MW lattice input')
+
+    # Primitive generator theta+i in the degree-16 splitting field.
+    v=sp.Symbol('v')
+    theta=sp.CRootOf(v**8-6*v**4-3,1)
+    K=sp.QQ.algebraic_field(theta,sp.I)
+    R,s=ring('s',K)
+    th=K.from_sympy(theta); ii=K.from_sympy(sp.I); one=K.one
+    rr=(th**4-3)/2; zz=(-one+ii*rr)/2
+    check(K.ext.as_expr()==theta+sp.I and K.mod.degree()==16,'degree-16 primitive element')
+    h=(rr-one)*(one+ii)/2
+    broot=h*th
+
+    def aut(c,image):
+        value=K.zero
+        for coefficient in c.to_list():
+            value=value*image+coefficient
+        return value
+
+    bprim=broot+ii
+    cprim=th-ii
+    b=lambda c:aut(c,bprim)
+    c=lambda a:aut(a,cprim)
+    check(b(th)==broot and b(ii)==ii and b(rr)==-rr,'b on field generators')
+    check(c(th)==th and c(ii)==-ii and c(rr)==rr,'complex conjugation')
+    check(b(b(th))==-ii*th and c(b(c(th)))==b(b(b(th))) and
+          c(b(c(ii)))==b(b(b(ii))),'semidihedral field relations')
+    check(b(b(b(b(th))))==-th,'b^4 sends theta to minus theta')
+
+    def scale(f,q):
+        return R.from_dict({m:a*q**m[0] for m,a in f.items()})
+
+    def sigma(pt):
+        return scale(pt[0],-zz)*zz,-scale(pt[1],-zz)
+
+    def rho(pt):
+        return pt[0]*zz,pt[1]
+
+    def image(pt,f):
+        return tuple(R.from_dict({m:f(a) for m,a in p.items()}) for p in pt)
+
+    def height(pt,qt):
+        if pt==qt:return 4
+        dx=pt[0]-qt[0];dy=pt[1]-qt[1]
+        return 2-dx.gcd(dy).degree()-min(4-dx.degree() if dx else 100,
+                                        6-dy.degree() if dy else 100)
+
+    Tp=(-s**4+th**2*s**2-1,rr*th*s**5-th**3*s**3+rr*th*s)
+    Tm=(-s**4-th**2*s**2-1,ii*rr*th*s**5+ii*th**3*s**3+ii*rr*th*s)
+    F=[Tp,Tm,rho(Tp),rho(Tm)]
+    T=F+[sigma(a) for a in F]
+    images=[image(Tp,b),image(Tm,b)]
+    check(all(y*y-x*x*x-s**12-1==0 for x,y in images),'b-conjugate sections on the surface')
+    V=G3.inv()*sp.Matrix(8,2,lambda j,k:height(T[j],images[k]))
+    check(all(a.q==1 for a in V),'first two b columns are integral')
+    check(V==sp.Matrix([[0,-1],[1,0],[-1,-1],[1,-1],[0,0],[0,0],[0,0],[0,0]]),
+          'explicit b-column certificate')
+    Rho0=sp.Matrix([[0,0,-1,0],[0,0,0,-1],[1,0,-1,0],[0,1,0,-1]])
+    Rho=sp.diag(Rho0,Rho0)
+    Sig=sp.BlockMatrix([[sp.zeros(4),-sp.eye(4)],[sp.eye(4),-sp.eye(4)]]).as_explicit()
+    Bfirst=V.row_join(Rho**2*V)
+    B3=Bfirst.row_join(Sig**2*Bfirst)
+    Cfirst=sp.Matrix([[1,0,-1,0],[0,-1,0,1],[0,0,-1,0],[0,0,0,1]])
+    C3=sp.BlockMatrix([[Cfirst,-Cfirst],[sp.zeros(4),-Cfirst]]).as_explicit()
+    check(B3.T*G3*B3==G3 and B3**4==-I8 and B3**8==I8,'b on Phi3 is an order-eight isometry')
+    check(C3.T*G3*C3==G3 and C3**2==I8 and C3*B3*C3==B3**3,'c and b semidihedral on Phi3')
+
+    # On the E8 frame, b and c both conjugate zeta while fixing lambda.
+    J=sp.Matrix([[1,-1],[0,-1]])
+    Rot=sp.Matrix([[0,-1],[1,-1]])
+    TE=E.inv()*sp.diag(sp.eye(4),Rot,Rot)*E
+    CE=E.inv()*sp.diag(J,J,J,J)*E
+    check(all(a.q==1 for a in TE) and all(a.q==1 for a in CE),
+          'ternary glue preserved by tau,b,c')
+    Tau=P.inv()*sp.diag(I8,TE)*P
+    B=P.inv()*sp.diag(B3,CE)*P
+    Cc=P.inv()*sp.diag(C3,CE)*P
+    for name,D in [('tau',Tau),('b',B),('c',Cc)]:
+        check(all(a.q==1 for a in D) and D.T*G*D==G,
+              name+' is an integral isometry of the full MW basis')
+    check(Tau**3==sp.eye(16) and B**8==sp.eye(16) and Cc**2==sp.eye(16)
+          and Cc*B*Cc==B**3 and B*Tau*B.inv()==Tau**2
+          and Cc*Tau*Cc==Tau**2,'full Galois presentation')
+    Delta=P.inv()*sp.diag(-I8,I8)*P
+    check(B**4==Delta,'b^4 equals the geometric deck delta on every basis section')
+    S=((one+ii)*th*s**3-one-rr,s**6+(ii-one)*th**3*s**3-ii*rr*th**2)
+    def iota(pt):
+        return (R.from_dict({(4-m[0],):a for m,a in pt[0].items()}),
+                R.from_dict({(6-m[0],):a for m,a in pt[1].items()}))
+    mixed=[iota(S),rho(iota(S)),S,rho(S)]
+    check(all(image(pt,lambda a:aut(a,-th+ii))==(scale(pt[0],-one),scale(pt[1],-one))
+              for pt in T+mixed),'b^4=delta directly on twelve theta-dependent sections')
+    group={tuple(Tau**a*B**j*Cc**k) for a,j,k in product(range(3),range(8),range(2))}
+    check(len(group)==48,'faithful Galois action has order 48')
+    qx,qy=B**2,B*Cc
+    check(qx**2==qy**2==B**4 and qy*qx*qy.inv()==qx.inv()
+          and qx*Tau==Tau*qx and qy*Tau==Tau*qy,'C3 times Q8 over Q(sqrt(-3))')
+
+    # A rank-twelve invariant lattice over L=Q(theta,i).
+    Ncols=list(range(8))+list(range(12,16))
+    N=sp.eye(16)[:,Ncols]
+    GN=N.T*G*N
+    check(Tau*N==N and len((Tau-sp.eye(16)).nullspace())==12,
+          'rank-twelve tau invariants')
+    check(GN.det()==729,'rank-twelve invariant determinant 3^6')
+
+    def fixed_lattice(title,generators,columns,expected_gram):
+        rank=columns.cols
+        constraints=sp.Matrix.vstack(*[g-sp.eye(16) for g in generators])
+        snf=smith_normal_form(columns,domain=sp.ZZ)
+        check(all(x.q==1 for x in columns) and all(g*columns==columns for g in generators)
+              and 16-constraints.rank()==rank
+              and all(abs(snf[j,j])==1 for j in range(rank))
+              and columns.T*G*columns==expected_gram,title)
+
+    Pi=P.inv()
+    F6=Pi[:,8:12]
+    FQ=sp.Matrix.hstack(F6[:,0],F6[:,2])
+    FR=Pi*sp.Matrix.vstack(sp.zeros(8,2),E.inv()[:,[4,6]])
+    Fcube=FQ.row_join(FR)
+    FE8=Pi[:,8:16]
+    fixed_lattice('MW over Q is <P0,Q0> with Gram 4I2',[Tau,B,Cc],FQ,4*sp.eye(2))
+    fixed_lattice('MW over Q(i) remains 4I2',[Tau,B],FQ,4*sp.eye(2))
+    fixed_lattice('MW over Q(sqrt(3)) remains 4I2',[Tau,B**2,Cc],FQ,4*sp.eye(2))
+    fixed_lattice('MW over Q(sqrt(-3)) is A2(2)^2',[Tau,B**2,B*Cc],F6,sp.diag(2*A2,2*A2))
+    fixed_lattice('MW over Q(cuberoot(2)) is 4I4',[B,Cc],Fcube,4*sp.eye(4))
+    fixed_lattice('MW over the cubic splitting field is E8(2)',[B**2,B*Cc],FE8,GE)
+    fixed_lattice('MW over Q(theta,i) has the stated integral rank-twelve basis',[Tau],N,GN)
+
+    # Exact primary data, checked 2026-11-30:
+    # G. Nebe and N. J. A. Sloane, Catalogue of Lattices, K12, GRAM entry.
+    # https://www.math.rwth-aachen.de/~Gabriele.Nebe/LATTICES/K12.html
+    # Last modified 2014-07-18. The scale is minimum norm 4.
+    ct_lower=[[4],[0,4],[0,0,4],[-2,0,0,4],[0,-2,0,0,4],[0,0,-2,0,0,4],
+              [2,2,2,-1,-1,-1,4],[-1,-1,2,-1,2,-1,0,4],
+              [-1,-1,2,2,-1,-1,0,0,4],[-1,-1,-1,2,2,2,-2,0,0,4],
+              [2,-1,-1,-1,-1,2,0,-2,0,0,4],[-1,2,-1,-1,-1,2,0,0,-2,0,0,4]]
+    Gct=sp.zeros(12)
+    for j,row in enumerate(ct_lower):
+        for k,a in enumerate(row):Gct[j,k]=Gct[k,j]=a
+    e=list(sp.eye(12).columnspace())
+    Uct=sp.Matrix.hstack(e[0],-e[1],-e[3]-e[8]-e[10],e[4],-e[5],
+                        -e[7]+e[8]+e[9]-e[11],-e[2],-e[5]-e[10],
+                        e[1]+e[5]-e[8],-e[6],e[1]+e[5]-e[11],-e[1]+e[8]+e[9])
+    check(Uct.det()==-1 and Uct.T*GN*Uct==Gct,'unimodular isometry to Coxeter-Todd K12')
+    snf=smith_normal_form(GN,domain=sp.ZZ)
+    check([abs(snf[j,j]) for j in range(12)]==[1]*6+[3]*6,
+          'Coxeter-Todd discriminant group (Z/3)^6')
+
+    # Exact short-vector count. Retain no large list and use no floating bounds.
+    from fractions import Fraction
+    from math import isqrt
+    ll,dd=GN.LDLdecomposition(hermitian=False)
+    upper=[[Fraction(ll.T[j,k]) for k in range(12)] for j in range(12)]
+    diagonal=[Fraction(dd[j,j]) for j in range(12)]
+    coordinates=[0]*12
+    def count_norm(k,budget):
+        if k<0:return int(budget==0)
+        center=sum(upper[k][j]*coordinates[j] for j in range(k+1,12))
+        radius2=budget/diagonal[k]
+        bound=isqrt(radius2.numerator//radius2.denominator)+1
+        floor_center=(-center).numerator//(-center).denominator
+        count=0
+        for a in range(floor_center-bound,floor_center+bound+2):
+            cost=diagonal[k]*(a+center)**2
+            if cost<=budget:
+                coordinates[k]=a
+                count+=count_norm(k-1,budget-cost)
+        coordinates[k]=0
+        return count
+    check(count_norm(11,Fraction(4))==756,'756 norm-four sections over Q(theta,i)')
+    print('All',checks,'Galois certificates passed.',flush=True)
+
+
+verify_fermat_galois()

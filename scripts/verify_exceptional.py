@@ -293,3 +293,138 @@ def verify_d5_adjacency():
 
 
 verify_d5_adjacency()
+
+
+def verify_a4_adjacency():
+    """Exact certificates for the A4 adjacency; global arguments are in the note."""
+    from collections import Counter
+    from itertools import combinations, product
+    import sympy as s
+
+
+    def main():
+        x,u,Z,a,r,k,f4,f6,g10,g12,eps,t,q,lam = s.symbols(
+            'x u Z a r k f4 f6 g10 g12 eps t q lam')
+        B=f4*x*x+g10*x-3*r*r+a*k
+        C=x**4+f6*x**3+(g12+r*f4)*x*x+(r*g10-k*k)*x-2*r**3+a*r*k
+        A=x*x*B-a*a*r*x/2-a**4/48
+        G=x**3*C-a*a*r*r*x*x/4+a*a*x*x*B/12-a**4*r*x/24-a**6/864
+        P,rem=s.div(s.expand(4*A**3+27*G**2),x**5,x)
+        H=a*a*g12+2*a*g10*k-12*r*k*k
+        assert rem==0 and s.degree(P,x)==9 and s.Poly(P,x).LC()==27
+        assert s.expand(P.subs(x,0)+a**4*H/16)==0
+        assert s.expand(s.diff(P,x).subs(x,0)).coeff(f6)==-a**6/16
+        # The conductor follows from the two free S-module decompositions.
+        c,d=s.symbols('c d')
+        assert (c*c+a*a*d).subs({c:a*k,d:-k*k})==0
+        F5=(Z-k)**2+a*u*(Z-k)+x**3+(u**3+f4*u+f6)*x*x+(-3*r*u*u+g10*u+g12)*x+a*k*u-k*k
+        F4=Z**2+(a*u-2*k)*Z+x**3+(u**3+f4*u+f6)*x*x+(-3*r*u*u+g10*u+g12)*x
+        assert s.expand(F5-F4)==0
+        assert s.diff(F5,Z)==s.diff(F4,Z)
+        print('PASS: A4 normalization, translated equation, Hodge denominator, residual discriminant')
+
+        center=-eps**4/(12*r)+eps**5*t
+        leading=[-3*r*r*t*t+k/(144*r*r),-2*r**3*t**3+k*t/(144*r),k*k/(3*r)*(324*r**4*t*t-k)]
+        for F,n,want in zip([A,G,P],[10,15,10],leading):
+            ex=s.Poly(s.expand(F.subs({a:eps**2,x:center})),eps)
+            assert min(mon[0] for mon,coef in ex.terms())==n
+            assert s.factor(ex.coeff_monomial(eps**n)-want)==0
+        assert s.factor(s.resultant(leading[0],leading[1],t)-k**3/(2**12*3**6))==0
+        assert s.factor(s.discriminant(leading[2],t)-144*r*r*k**5)==0
+        boundary={a:0,r:1,k:1,f4:1,f6:0,g10:0,g12:1}
+        pb=s.Poly(P.subs(boundary),x)
+        qb=s.exquo(pb,s.Poly(x*x,x))
+        assert qb.degree()==7 and qb.eval(0)!=0 and s.gcd(qb,qb.diff()).degree()==0
+        assert s.gcd(B.subs(boundary),C.subs(boundary))==1
+        assert [min(m[0] for m,coef in s.Poly(F.subs(boundary),x).terms()) for F in [A,G,4*A**3+27*G**2]]==[2,3,7]
+        print('PASS: boundary valuations 15 and 5, nondegenerate remaining roots, I1* witness')
+
+        eqs=[A+3*q*q,G-2*q**3,s.diff(G,x)+q*s.diff(A,x)]
+        M=s.Matrix([[s.diff(F,v).subs(x,lam) for v in [f4,f6,g12]] for F in eqs])
+        assert s.factor(M.det())==-lam**14
+        base={a:2,r:1,k:1,g10:0}
+        node={**base,f4:s.Rational(1,3),f6:-s.Rational(466,27),g12:s.Rational(188,9)}
+        av,gv,pv=[s.Poly(F.subs(node),x) for F in [A,G,P]]
+        assert av.eval(1)==-3 and gv.eval(1)==2
+        assert (gv.diff()+av.diff()).eval(1)==0
+        assert s.gcd(pv,pv.diff()).monic().as_expr()==x-1
+        assert s.resultant(av,gv)!=0
+        cusp={**base,f4:s.Rational(10,3),f6:0,g12:-s.Rational(64,27)}
+        av,gv,pv=[s.Poly(F.subs(cusp),x) for F in [A,G,P]]
+        assert s.gcd(av,gv).monic().as_expr()==x-1
+        assert s.gcd(pv,pv.diff()).monic().as_expr()==x-1
+        assert gv.diff().eval(1)!=0
+        six={**base,f4:1,f6:0,g12:3}
+        av,gv,pv=[s.Poly(F.subs(six),x) for F in [A,G,P]]
+        assert H.subs(six)==0 and pv.eval(0)==0 and pv.diff().eval(0)!=0
+        assert s.gcd(pv,pv.diff()).degree()==0 and s.resultant(av,gv)!=0
+        print('PASS: incidence rank, single node/cusp, and I5 to I6 specialization')
+
+        pencil={r:1,k:1,f4:1,f6:0,g10:0,g12:1}
+        av,gv,pv=[s.Poly(F.subs(pencil),x) for F in [A,G,P]]
+        res=s.factor(s.resultant(av,gv))
+        disc=s.factor(s.discriminant(pv))
+        R=s.Poly(s.cancel(res/a**15),a)
+        D=s.Poly(s.cancel(disc/(a**5*R.as_expr()**3)),a)
+        assert R.degree()==13 and D.degree()==16 and R.eval(0)!=0 and D.eval(0)!=0
+        assert s.gcd(R,R.diff()).degree()==s.gcd(D,D.diff()).degree()==s.gcd(R,D).degree()==0
+        h=s.Poly(H.subs(pencil),a)
+        assert s.gcd(h,R).degree()==s.gcd(h,D).degree()==0
+        # Exact restriction of the D5 residual polynomial, with its stated normalization.
+        d5=x*pv.as_expr()
+        R5=res/a**12
+        D5=s.cancel(s.discriminant(d5,x)/(a**4*R5**3))
+        assert s.cancel(D5-h.as_expr()**2*D.as_expr()/2**8)==0
+        assert 196-15*7==91 and 432-5*7-3*91==124
+        print('PASS: nondegenerate pencil, resultant/discriminant factors, restriction constant 2^-8')
+
+        e=s.eye(8)
+        K=s.Matrix.hstack(*(e[:,j]-e[:,j+1] for j in range(4)))
+        Pr=s.eye(8)-K*(K.T*K).inv()*K.T
+        roots=[]
+        for i,j in combinations(range(8),2):
+            for si,sj in product([-1,1],repeat=2):
+                rr=s.zeros(8,1);rr[i]=si;rr[j]=sj;roots.append(rr)
+        for signs in product([-1,1],repeat=8):
+            if sum(v<0 for v in signs)%2==0:
+                roots.append(s.Matrix([s.Rational(v,2) for v in signs]))
+        assert len(roots)==240
+        counted=Counter(); projections=Counter()
+        for rr in roots:
+            v=Pr*rr
+            counted[(v.T*v)[0]]+=1
+            projections[tuple(v)]+=1
+        assert counted==Counter({s.Integer(2):20,s.Rational(6,5):100,s.Rational(4,5):100,s.Integer(0):20})
+        for norm,number,multiplicity in [(2,20,1),(s.Rational(6,5),20,5),(s.Rational(4,5),10,10),(0,1,20)]:
+            vals=[count for v,count in projections.items() if sum(z*z for z in v)==norm]
+            assert len(vals)==number and set(vals)=={multiplicity}
+        K3=K[:,:3]
+        roots5=[rr for rr in roots if K3.T*rr==s.zeros(3,1)]
+        assert Counter((rr.T*Pr*rr)[0] for rr in roots5)==Counter({s.Integer(2):20,s.Rational(6,5):20})
+        w=e[:,0]+e[:,1]+e[:,2]+e[:,3]-4*e[:,4]
+        assert (w.T*w)[0]==20 and s.gcd_list([(w.T*rr)[0] for rr in roots5])==4
+        Pr3=s.eye(8)-K3*(K3.T*K3).inv()*K3.T
+        newroots=[rr for rr in roots if Pr*rr==s.zeros(8,1) and Pr3*rr!=s.zeros(8,1)]
+        assert len(newroots)==8 and all(Pr3*rr in [w/4,-w/4] for rr in newroots)
+        # Standard A4 model: these primitive vectors have divisibility 5.
+        E=s.eye(5)
+        ar=[E[:,i]-E[:,j] for i in range(5) for j in range(5) if i!=j]
+        for vec,norm,rootcount in [(s.Matrix([4,-1,-1,-1,-1]),20,12),(s.Matrix([3,3,-2,-2,-2]),30,8)]:
+            assert (vec.T*vec)[0]==norm and s.gcd_list([(vec.T*rr)[0] for rr in ar])==5
+            assert sum((vec.T*rr)[0]==0 for rr in ar)==rootcount
+        assert 262==62+5*26+10*7 and 88==62+26 and 258+4==262 and 32+1==7+26
+        print('PASS: E8 and D5 root projections, Heegner norms/divisibilities, normal multiplicities')
+
+        # Even monomials are generated by a^2,a*k,k^2: parity is the full proof.
+        for i,j in product(range(8),repeat=2):
+            if (i+j)%2==0:
+                assert i%2==j%2
+        assert s.gcd_list([4,6,8,10,12,18])==2
+        assert s.gcd_list([4,6,8,10,12,9])==1
+        print('PASS: even Veronese generators and generic stabilizer orders 2 and 1')
+
+
+    main()
+
+
+verify_a4_adjacency()

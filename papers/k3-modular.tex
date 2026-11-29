@@ -1,4 +1,4 @@
-% K3曲面族と保型形式：統合研究ノート。2026-11-30 / v1.3
+% K3曲面族と保型形式：統合研究ノート。2026-11-30 / v1.4
 % LuaLaTeXはrepoの.latexmkrcで指定する。
 \RequirePackage{fix-cm}
 \documentclass[a4paper,11pt]{ltjsarticle}
@@ -52,7 +52,7 @@
 \setlength{\emergencystretch}{2em}
 \title{K3曲面族と保型形式\\\large 特異点・楕円構造・周期写像の統合研究ノート}
 \author{}
-\date{2026年11月30日\quad v1.3}
+\date{2026年11月30日\quad v1.4}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -62,13 +62,15 @@
 判別式12の族のShioda--Inose構造と $(1,2)$ 偏極アーベル面、
 判別式21の商曲面が選ぶ指数27のglue、
 および $Z_{11}/Q_{10}$ の隣接と保型形式の準引戻しである。
-判別式12では三つの主偏極商と整数実乗法に加え、同じ判別式の非Kummer被覆を構成する。
+判別式12では三つの主偏極商と整数実乗法に加え、非Kummer被覆を構成し、
+その超越格子を $U(4)\oplus\langle2\rangle\oplus\langle-6\rangle$ と決定する。
 判別式21では商前後の
 超越格子・分岐level3と階数4の局所周期系を求める。二次Hecke曲線の節点をCM判別式 $-15$ で説明し、
-Fermat点では十六本の切断から全MW格子を求め、
-三元tetracodeと四つの二進glue、次数48の最小定義体を明示する。
-例外型では $E_7\to E_6\to D_5$ の準引戻しを接続し、
-非正規なHeegner因子の導手 $(a,b)^2$ と一次法線係数 $a^2H_{32}$ の対応を得る。
+Fermat点では十六本の切断から全MW格子とGalois作用を求め、
+有理数体上の全切断を二本で生成し、三次Galois部分群の固定格子にCoxeter--Todd格子を得る。
+例外型では $E_7\to E_6\to D_5\to A_4$ の準引戻しを接続し、
+導手と法線係数の二乗・一次因子を比較する。$A_4$ 隣接では非正規なHodge錐と
+正規な粗空間を区別し、係数商stackに残る安定化群の差を記述する。
 既知の構成・外部定理と本書の直接計算を区別し、
 e14の現行原稿へ必要な仮定と固定版を付して接続する。
 本書は研究段階のノートであり、全内容の新規性の確認と人間による最終確認は未了である。
@@ -103,6 +105,8 @@ Picard数は18である。四本の簡単な切断が六次の整固有部分
 $A_2(2)^{\oplus2}$ の全体を与える。
 さらに三元tetracodeと四本の混合切断を用いて、十六本の全整数基底を与える。
 三つの整固有部分の直和の指数は144、全切断の最小定義体の次数は48となる。
+そのGalois群は $C_3\rtimes\operatorname{SD}_{16}$ で、有理切断の全群は階数2、
+三次部分群の固定格子はCoxeter--Todd格子 $K_{12}$ である。
 二次Hecke曲線の節点はCM判別式 $-15$ の非主イデアル類による二本のisogenyであり、
 そこでの六次被覆はPicard数20・MW階数18となる。
 \item \textbf{二次対応と非主偏極。}
@@ -115,6 +119,7 @@ $T_X=U\oplus\langle2\rangle\oplus\langle-6\rangle$ を確定する。
 整数基底で追えるこの三つの対応が、既知の判別式12のHilbert模型へ橋を架ける。
 別に明示したNikulin被覆は、十二本の $I_2$ と全MW格子を持つがKummerではない。
 元のKummer曲面と判別群・行列式が一致しても、位数2の判別形式が両者を区別する。
+さらに35候補を分類して超越格子を決定し、元のK3の超越格子と全直交群が一致することを示す。
 \item \textbf{幾何が選ぶglue。}
 第\ref{sec:tm-d21}節では、有限二次形式だけなら四つある指数27の上格子から、
 既約曲線の配置、位数3の商、二つの降下超平面類が一つを選ぶ。
@@ -135,6 +140,8 @@ $\Psi_{253}\propto J_7H_{44}^{\,2}$、$\Psi_{255}\propto J_6H_{45}^{\,3}$
 この二つの分解を一つの隣接に結び付ける。
 さらに $D_5$ への隣接では非正規な因子を正規化し、
 導手 $(a,b)^2$ と法線係数 $a^2H_{32}$ に現れる二乗を対応させる。
+$A_4$ への次の隣接では導手も法線係数の余分な因子も一次の $a$ となる。
+偶数重さの環を取ると正規化との差が消え、粗空間は同型でも係数商stackは異なる。
 非正規な層の三枝を分離する三次式は、$D_4$ の三つの腕のtrialityを与え、
 $D_4/C_4/F_4$ の不変式環を次数2・3の有限被覆で結ぶ。
 \end{enumerate}
@@ -1553,6 +1560,328 @@ $a=0$ で正規化前の三枝が交わり、その導手が二乗になるこ�
 この明示的な導手と法線係数の比較の新規性は未確認である。
 
 
+\subsection{二枝の正規化から得る \texorpdfstring{$A_4$}{A4} 隣接}
+\label{sec:c4e-a4-normalization}
+
+式\eqref{eq:c3e-alternate}の係数を用い、
+$c=h_{16}$、$d=h_{18}$ と略記する。$H_{32}=c^2+a^2d$ である。
+また $g_{12}=t_{12}-rt_4$ と置き、
+\[
+ R_*=\C[f_4,f_6,r,g_{10},g_{12}],
+ \qquad \operatorname{wt}=(4,6,8,10,12)
+\]
+とする。ここで $f_4=t_4,f_6=t_6,g_{10}=t_{10}$ である。
+\begin{proposition}[二枝の正規化と一次の導手]
+\label{prop:c4e-a4-normalization}
+$H_{32}=0$ の係数環とその正規化は
+\begin{equation}
+ \mathcal A_{A_4}
+   =R_*[a,c,d]/(c^2+a^2d)
+ \ \subset\
+ \mathcal B_{A_4}=R_*[a,\kappa],
+ \qquad c=a\kappa,\quad d=-\kappa^2,
+ \label{eq:c4e-a4-normalization}
+\end{equation}
+である。$\operatorname{wt}\kappa=9$ であり、導手は
+\begin{equation}
+ \operatorname{Ann}_{\mathcal A_{A_4}}
+   (\mathcal B_{A_4}/\mathcal A_{A_4})
+ =(a,c)=a\mathcal B_{A_4}.
+ \label{eq:c4e-a4-conductor}
+\end{equation}
+$a=c=0,d\ne0$ では横断方向に二枝が交わり、
+$d=0$ でその二枝が合流する。
+\end{proposition}
+\begin{proof}
+$a\ne0$ 上で $\kappa=c/a$、また $\kappa^2+d=0$ なので、
+表示は有限双有理であり、多項式環への正規化である。
+$S=R_*[a,d]$ と置くと
+\[
+ \mathcal B_{A_4}=S\oplus S\kappa,\qquad
+ \mathcal A_{A_4}=S\oplus aS\kappa.
+\]
+$f=u+av\kappa$ が導手に入る条件は
+$f\kappa=-avd+u\kappa\in\mathcal A_{A_4}$、すなわち $u\in aS$ である。
+従って導手は $a\mathcal B_{A_4}=(a,c)$ となる。
+$d\ne0$ では局所的に $c^2+a^2d$ は異なる二直線の積に分かれる。
+\end{proof}
+
+この正規化のもとで、式\eqref{eq:c3e-family}に $Z=z+\kappa$ を入れると
+\begin{equation}
+ Z^2+(au-2\kappa)Z+x^3+(u^3+f_4u+f_6)x^2
+       +(-3ru^2+g_{10}u+g_{12})x=0.
+ \label{eq:c4e-a4-family}
+\end{equation}
+逆変換は $z=Z-\kappa$、残差形式は
+\[
+ \frac{dx\wedge du}{2z+au}
+   =\frac{dx\wedge du}{2Z+au-2\kappa}
+\]
+と保存される。$V=iZ$ とすれば
+$V^2+i(au-2\kappa)V=x^3+(u^3+f_4u+f_6)x^2+
+(-3ru^2+g_{10}u+g_{12})x$ であり、
+\cite[Appendix~A, $A_4$ row]{CMW2026}の模型に一致する。
+元の $x$ 楕円構造は一般に $II^*+I_5+9I_1$ を持つ。
+
+\begin{proposition}[七生成元の保型形式環]
+\label{prop:c4e-a4-modular}
+$L_{A_4}=2U\oplus A_4(-1)$ と置く。前節までの周期同定と
+\cite[Appendix~A]{CMW2026}を入力に、
+\begin{equation}
+ M_*(\widetilde O^+(L_{A_4}))
+  =\mathcal B_{A_4}
+  =\C[f_4,f_6,a,r,\kappa,g_{10},g_{12}]
+ \label{eq:c4e-a4-modular}
+\end{equation}
+となる。生成重さは $(4,6,7,8,9,10,12)$ である。
+very generalな曲面では
+$\NS=U\oplus E_8(-1)\oplus A_4(-1)$、$T=L_{A_4}$ となる。
+\end{proposition}
+\begin{proof}
+前節の $E_8$ 内の $A_3$ に $\delta=e_4-e_5$ を加え、
+\[
+ w_4=e_1+e_2+e_3+e_4-4e_5
+\]
+と置く。負定値規約で $w_4\in L_5$ の平方は $-20$、
+divisibilityは4、直交補格子は $L_{A_4}$ である。
+$A_4\oplus\Z w_4\subset D_5$ の指数は5であり、
+判別核の元は $w_4$ を固定して延長する。
+従って既存の係数形式をこの領域へ制限できる。
+有理型形式 $\kappa=c/a$ はmonicな式 $\kappa^2+d=0$ を満たすので、
+周期錐の正規性とKoecher原理により重さ9の正則保型形式である。
+表示した係数模型と一般格子の文献入力により周期像は稠密であり、
+七生成元は代数的に独立である。
+\cite[Theorem~5.9, Table~2]{WangWilliams2020}の生成重さと比較すると
+Hilbert級数が一致し、包含は等号となる。
+\end{proof}
+
+\subsection{\texorpdfstring{$A_4$}{A4} の判別式と重さ26の因子}
+\label{sec:c4e-a4-discriminant}
+
+次の七係数で元の短いWeierstrass式を記す。
+\begin{align*}
+ B&=f_4x^2+g_{10}x-3r^2+a\kappa,\\
+ C&=x^4+f_6x^3+(g_{12}+rf_4)x^2
+                +(rg_{10}-\kappa^2)x-2r^3+ar\kappa,\\
+ A&=x^2B-a^2rx/2-a^4/48,\\
+ G&=x^3C-a^2r^2x^2/4+a^2x^2B/12-a^4rx/24-a^6/864.
+\end{align*}
+正規化写像\eqref{eq:c4e-a4-normalization}を $\mu$ と書き、
+\begin{equation}
+ H_{26}=a^2g_{12}+2ag_{10}\kappa-12r\kappa^2
+ \label{eq:c4e-H26}
+\end{equation}
+と置く。
+\begin{proposition}
+\label{prop:c4e-a4-discriminant}
+既約多項式 $R_{A_4},D_{A_4}^{\mathrm{ref}}$ を用いて
+\begin{align}
+ 4A^3+27G^2&=x^5\Delta_{A_4,1},&
+ \deg_x\Delta_{A_4,1}&=9,\notag\\
+ \Res_x(A,G)&=a^{15}R_{A_4},&
+ \operatorname{wt}R_{A_4}&=91,\label{eq:c4e-a4-resultant}\\
+ \Disc_x(\Delta_{A_4,1})
+   &=a^5R_{A_4}^3D_{A_4}^{\mathrm{ref}},&
+ \operatorname{wt}D_{A_4}^{\mathrm{ref}}&=124
+ \label{eq:c4e-a4-discriminant}
+\end{align}
+と分解する。元のresultant・判別式の規約で
+\begin{equation}
+ \mu^*R_5=a^3R_{A_4},\qquad
+ \mu^*D_5^{\mathrm{ref}}=2^{-8}H_{26}^2D_{A_4}^{\mathrm{ref}}.
+ \label{eq:c4e-a4-restriction}
+\end{equation}
+$H_{26}=0$ の一般点では $I_5\to I_6$、
+$a=0$ の一般点では $I_5\to I_1^*$ となる。
+\end{proposition}
+\begin{proof}
+代入により
+\begin{equation}
+ \Delta_{A_4,1}(0)=-a^4H_{26}/16,\qquad
+ [f_6]\Delta_{A_4,1}'(0)=-a^6/16
+ \label{eq:c4e-a4-endpoint}
+\end{equation}
+であり、最高次係数は27である。$H_{26}$ は $g_{12}$ に関してprimitiveな
+一次多項式なので既約である。
+
+$a=0$ の一般点での次数は、$a=\varepsilon^2$、
+$x=-\varepsilon^4/(12r)+\varepsilon^5t$ と置くことで求まる。
+$r\kappa\ne0$ のもとで先頭項は
+\begin{align*}
+ \varepsilon^{-10}A&\longrightarrow
+       -3r^2t^2+\kappa/(144r^2)=:A_0(t),\\
+ \varepsilon^{-15}G&\longrightarrow
+       -2r^3t^3+\kappa t/(144r)=:G_0(t),\\
+ \varepsilon^{-10}\Delta_{A_4,1}&\longrightarrow
+       \frac{\kappa^2}{3r}(324r^4t^2-\kappa)=:P_0(t).
+\end{align*}
+ここで
+\[
+ \Res_t(A_0,G_0)=\frac{\kappa^3}{2^{12}3^6},
+ \qquad \Disc_tP_0=144r^2\kappa^5.
+\]
+従って二つの小さい $A$ の根での $G$ の次数は各15、
+二つの小さい $\Delta_{A_4,1}$ の根の差の次数は5
+（いずれも $\varepsilon$ で測る）であり、
+$a$ に関するresultant・判別式の次数は15・5となる。
+残る根が単純かつ非零である例は
+$r=\kappa=f_4=g_{12}=1,f_6=g_{10}=0,a=0$ で確認できる。
+
+$a\ne0$ 上の残る因子はincidenceで尽くせる。
+固定した $\lambda\ne0,a,r,\kappa$ に対し、
+$A(\lambda)=G(\lambda)=0$ は可変係数 $f_4,f_6,g_{10},g_{12}$ に
+独立な二つの一次条件を与える。
+nodeのincidenceはさらに $q\ne0$ を固定して
+$A(\lambda)=-3q^2,G(\lambda)=2q^3,
+G'(\lambda)+qA'(\lambda)=0$ と書ける。
+$f_4,f_6,g_{12}$ に関する三条件の行列式は $-\lambda^{14}$ なので、
+こちらも既約なaffine bundleである。
+
+一般に一つの衝突だけが起きることは、次の非退化点で確認できる。
+$a=2,r=\kappa=1,g_{10}=0$ とし、
+\[
+ (f_4,f_6,g_{12})=(1/3,-466/27,188/9)
+\]
+と置くと、$x=1,q=1$ にordinary nodeがあり、
+$\gcd(\Delta_{A_4,1},\Delta_{A_4,1}')=x-1$、$\Res(A,G)\ne0$ である。
+同じ $a,r,\kappa,g_{10}$ に
+$(f_4,f_6,g_{12})=(10/3,0,-64/27)$ を取ると、
+$\gcd(A,G)=x-1$、$\gcd(\Delta_{A_4,1},\Delta_{A_4,1}')=x-1$ で、
+唯一の通常の $II$ ファイバーを持つ。
+後者では $A'(1)=28/3$, $G'(1)=241/27$、前者では
+$\Delta_{A_4,1}''(1)=-6896$ である。
+いずれも残りの根は単純であり、独立な係数変形で局所的に横断できる。
+従ってresultant因子に沿う判別式次数は3、node因子に沿う次数は1である。
+式\eqref{eq:c4e-a4-endpoint}により $x=0$ の重根条件は余次元2で、
+最高次係数も定数なので、他の因子はない。
+重さは $196-15\cdot7=91$、
+$432-5\cdot7-3\cdot91=124$ である。
+
+最後に $\mu^*\Delta_{5,1}=x\Delta_{A_4,1}$ と
+$\Disc(xP)=P(0)^2\Disc(P)$ を用いると
+\[
+ a^{13}R_{A_4}^3\,\mu^*D_5^{\mathrm{ref}}
+   =2^{-8}a^{13}H_{26}^2R_{A_4}^3D_{A_4}^{\mathrm{ref}}
+\]
+となり、整域で消去すれば制限式を得る。
+$H_{26}=0$ では端点の次数が一つ上がる。
+$a=0$ では $A,G,4A^3+27G^2$ の原点での次数が $(2,3,7)$ となる。
+\end{proof}
+
+\subsection{導手の一次因子と保型形式の法線係数}
+\label{sec:c4e-a4-normal}
+
+$J_{A_4}$ は七生成元のmodular Jacobianであり、重さは
+$6+(4+6+7+8+9+10+12)=62$ である。
+前節と同じJacobian定理、周期比較、反射分岐の局所次数2から
+$D_{A_4}^{\mathrm{ref}}\doteq J_{A_4}^2$ となる。
+$a$ は平方 $-20$・divisibility 5、
+$H_{26}$ は平方 $-30$・divisibility 5のHeegner因子である。
+前者の直交補格子は $2U\oplus A_3(-1)$、
+後者は $2U\oplus A_2(-1)\oplus A_1(-1)$ となる。
+どちらもその超平面に関する反射自体は整数格子を保たない。
+従って $J_{A_4}$ の反射因子とは区別する。
+
+\begin{proposition}
+\label{prop:c4e-a4-normal}
+$\ell_4(Z)=(Z,w_4)$、$\rho_4$ を $L_{A_4}$ の周期錐への制限とする。
+$2E_8(-1)\oplus A_4(-1)$ を補格子とする準引戻しについて
+\begin{align}
+ \Psi_{262}&\doteq J_{A_4}H_{26}^{\,5}a^{10},
+          \label{eq:c4e-a4-quasi}\\
+ \rho_4(J_5)&\doteq J_{A_4}H_{26},
+          \label{eq:c4e-a4-Jrestrict}\\
+ \left.\frac{\Psi_{258}}{\ell_4^4}\right|_{\mathcal D_{L_{A_4}}^\bullet}
+      &\doteq\Psi_{262},\qquad
+ \left.\frac{H_{32}}{\ell_4}\right|_{\mathcal D_{L_{A_4}}^\bullet}
+      \doteq aH_{26}.
+          \label{eq:c4e-a4-Hnormal}
+\end{align}
+特に法線係数に余分に現れる $a$ は、
+導手 $a\mathcal B_{A_4}$ と同じ一次因子である。
+\end{proposition}
+\begin{proof}
+$E_8\supset A_4\oplus A_4$ の根の射影は次の表で尽くされる。
+\begin{center}
+\begin{tabular}{c|r|r|r}
+$A_4$ 側の平方 & $E_8$ の根の本数 & 異なる射影の数 & 一射影への本数\\\hline
+$2$&20&20&1\\
+$6/5$&100&20&5\\
+$4/5$&100&10&10\\
+$0$&20&1&20
+\end{tabular}
+\end{center}
+補格子の双対格子の平方2未満の非零ベクトルもこの二種類であり、
+内部の零因子を尽くす。係数因子は既約で、一般のHeegner超平面に
+反射による分岐がないため、それぞれ一重で消える。
+従って準引戻しの因子は表の多重度5・10となる。
+重さも
+$12+(480+20)/2=262=62+5\cdot26+10\cdot7$ と一致する。
+指標と境界余次元の扱いは命題\ref{prop:exceptional-quasipullback}と同じである。
+
+$D_5$ の40根は、$A_4$ の20根と平方 $6/5$ の20個の射影に分かれる。
+また式\eqref{eq:c4e-a4-restriction}の平方比較からも
+$\rho_4(J_5)\doteq J_{A_4}H_{26}$ を得る。
+$A_3\subset A_4$ で増える八根は、$D_5$ へ射影すると
+$\pm w_4/4$ の四組になるので、逐次準引戻しでは $\ell_4^4$ を除く。
+式\eqref{eq:c3e-Psi}を用いれば
+\[
+ J_{A_4}H_{26}
+ \left(\left.\frac{H_{32}}{\ell_4}\right|_{\mathcal D_{L_{A_4}}^\bullet}\right)^4a^6
+   \doteq J_{A_4}H_{26}^5a^{10}.
+\]
+連結な領域で四乗が定数になる有理型函数は定数であり、最後の式が従う。
+重さは $88=62+26$、$258+4=262$、$32+1=7+26$ と整合する。
+\end{proof}
+
+\subsection{非正規なHodge錐と正規な粗空間}
+\label{sec:c4e-a4-coarse}
+
+この隣接では正規化と粗空間の間に、三枝の場合にはなかった現象が起こる。
+重さの偶数部分を上付き $\mathrm{ev}$ で表すと
+\begin{equation}
+ \mathcal A_{A_4}^{\mathrm{ev}}
+  =\mathcal B_{A_4}^{\mathrm{ev}}
+  =R_*[A,C,D]/(C^2+AD),\quad
+ A=a^2,\ C=a\kappa,\ D=-\kappa^2.
+ \label{eq:c4e-even-ring}
+\end{equation}
+実際、$\mathcal A_{A_4}$ では $a$ 以外は偶数重さであり、
+$\mathcal B_{A_4}$ の偶数部分は $a^2,a\kappa,\kappa^2$ で生成される。
+この二次錐の環は正規である。
+従って正規化写像は
+\begin{equation}
+ \Proj\mathcal B_{A_4}\xrightarrow{\sim}\Proj\mathcal A_{A_4}
+ \label{eq:c4e-coarse-iso}
+\end{equation}
+という粗空間の同型を誘導する。
+判別群 $A_{L_{A_4}}\cong\Z/5$ の直交群は $\{\pm1\}$ であり、
+$-I$ が非自明元を実現するので、
+式\eqref{eq:c4e-even-ring}は全直交群 $O^+(L_{A_4})$ の保型形式環でもある。
+判別核の自由環に二つある奇数重さ生成元が、全群では一つの二次関係を生む。
+
+一方、重さを保持した係数商stack
+\[
+ \mathfrak X_A=[(\Spec\mathcal A_{A_4}\setminus\{0\})/\Gm],
+ \qquad
+ \mathfrak X_B=[(\Spec\mathcal B_{A_4}\setminus\{0\})/\Gm]
+\]
+は同型ではない。一般の $a=c=0,d\ne0$ で、
+$\mathfrak X_A$ のstabilizerは $\mu_2$ であるが、
+正規化上は $\kappa\ne0$ が奇数重さ9を持つため
+$\mathfrak X_B$ のstabilizerは自明である。
+局所的には二枝の節点を $\mu_2$ が交換し、
+その正規化の商は一つの滑らかな枝になる。
+この交換は粗空間に現れない。
+$a=\kappa=0$ の一般点では正規化側にも $\mu_2$ が残り、
+粗空間は横断方向に $C^2+AD=0$ の $A_1$ 特異点を持つ。
+
+以上は明示した係数商stackとその正規化の計算である。
+境界まで含む周期orbifoldやK3のmoduli stackとの同一視は主張しない。
+それでも、粗空間が既に正規であることからHodge錐の正規性や
+安定化群の一致は結論できないことを、隣接族の中で具体的に示している。
+
+
 \subsection{三枝を分離する三次式と \texorpdfstring{$D_4$}{D4} のtriality}
 \label{sec:c3e-triality}
 
@@ -2841,6 +3170,300 @@ $\theta^8-6\theta^4-3$ は3でEisensteinなので $[\mathbb Q(\theta):\mathbb Q]
 有限計算による確認や形式証明とは区別する。
 
 
+\subsection{次数48のGalois作用、有理切断、Coxeter--Todd格子}
+\label{sec:c4f-galois}
+
+前節で求めた全MW基底を使うと、Fermat模型
+$Y^2=X^3+s^{12}+1$ の係数体と切断格子の関係をさらに決定できる。
+以下のGalois作用は底の変数 $s$ を固定し、切断の係数だけに作用する。
+幾何学的な作用 $\sigma,\delta,\rho,\iota$ は前節の規約を保つ。
+\[
+ \lambda=\sqrt[3]{2}>0,\quad r=\sqrt3>0,\quad
+ \theta=(3+2r)^{1/4}>0,\quad
+ \epsilon=ir,\quad\zeta=(-1+ir)/2,
+\]
+\[
+ L=\mathbb Q(\theta,i),\qquad K=L(\lambda)
+\]
+と置く。既に $[L:\mathbb Q]=16$, $[K:\mathbb Q]=48$ であり、
+$K$ は全切断が個々に定義される最小係数体である。
+
+\begin{proposition}[係数体のGalois群]\label{prop:c4f-galois-group}
+$K/\mathbb Q$ はGalois拡大である。
+$h=(r-1)(1+i)/2$ と置き、次の三つの自己同型を取れる。
+\[
+\begin{array}{c|ccccc}
+ &\lambda&\theta&i&r&\zeta\\\hline
+ \tau&\zeta\lambda&\theta&i&r&\zeta\\
+ b&\lambda&h\theta&i&-r&\zeta^2\\
+ c&\lambda&\theta&-i&r&\zeta^2
+\end{array}
+\]
+$c$ は複素共役である。群の表示は
+\begin{equation}\label{eq:c4f-galois-presentation}
+ \begin{gathered}
+ \tau^3=b^8=c^2=1,\qquad cbc=b^3,\\
+ b\tau b^{-1}=\tau^{-1},\qquad c\tau c=\tau^{-1}.
+ \end{gathered}
+\end{equation}
+従って
+\[
+ \operatorname{Gal}(L/\mathbb Q)
+ \cong\operatorname{SD}_{16}
+ =\langle b,c\mid b^8=c^2=1,\ cbc=b^3\rangle,
+ \qquad
+ \operatorname{Gal}(K/\mathbb Q)\cong C_3\rtimes\operatorname{SD}_{16},
+\]
+ここで $\operatorname{SD}_{16}$ は位数16の半二面体群であり、
+$b,c$ はともに $C_3$ を反転する。
+\end{proposition}
+\begin{proof}
+$h^4=-7+4r$ だから $(h\theta)^4=3-2r$ である。
+従って $x^8-6x^4-3$ の八根は
+\[
+ i^j\theta,\quad i^jh\theta\qquad(0\le j<4)
+\]
+であり、全て $L$ に属する。
+$L$ は $(x^8-6x^4-3)(x^2+1)$ の分解体である。
+$K$ はさらに $x^3-2$ の三根 $\zeta^j\lambda$ も含むのでGalois拡大となる。
+上の $b,c$ は $L$ の自己同型であり、$\lambda$ を固定して $K$ に延長する。
+これは $x^3-2$ が $L$ 上既約であることからも直接定義できる。
+
+具体的に
+\[
+ b^2(\theta)=-i\theta,\qquad b^4(\theta)=-\theta,
+ \qquad cbc(\theta)=-ih\theta=b^3(\theta)
+\]
+であり、$i$ に対しても同じ群関係が成り立つ。
+$b$ は位数8で $i$ を固定し、$c$ は $i$ を反転するので、
+$\langle b,c\rangle$ は $\operatorname{Gal}(L/\mathbb Q)$ の全16元を与える。
+$\tau$ は $L$ を固定し $\lambda$ の三根を巡回する。
+$b,c$ が $\zeta$ を反転することから残りの関係を得る。
+$\tau^a b^j c^k$ ($0\le a<3$, $0\le j<8$, $0\le k<2$) は
+全48個の異なる元である。
+\end{proof}
+
+この群には四元数群も自然に現れる。
+$x=b^2$, $y=bc$ とすれば
+\[
+ x^2=y^2=b^4,\qquad yxy^{-1}=x^{-1}
+\]
+なので $\langle x,y\rangle\cong Q_8$ である。
+これらは $\epsilon$ を固定し、$\tau$ と可換である。従って
+\begin{equation}\label{eq:c4f-quaternion-subgroup}
+ \operatorname{Gal}(K/\mathbb Q(\sqrt{-3}))\cong C_3\times Q_8.
+\end{equation}
+
+\subsubsection{全十六本上の整数行列}
+
+行列は列に基底像を並べる規約とする。
+前節の基底 $\mathcal A,\mathcal E,\mathcal T,\mathcal B$ および
+二進glue行列 $Q$ をそのまま用いる。
+$\mathcal E$ の列を $\mathcal A$ 座標で並べた行列を $E$ とする。
+具体的には式\eqref{eq:c3f-ternary-glue}の二列を $u,v$ として
+\[
+ E=(e_1,e_2,e_3,e_4,u,e_6,v-u-e_7-e_8,e_8).
+\]
+$\mathcal B$ の列を有理基底 $(\mathcal T,\mathcal E)$ で表す行列は
+\begin{equation}\label{eq:c4f-basis-change}
+ P=\begin{pmatrix}
+ I_8&0&Q/2\\
+ 0&0&-I_4/2\\
+ 0&I_4&0
+ \end{pmatrix},\qquad |\det P|=1/16.
+\end{equation}
+下二行のblockは $\mathcal E$ の最初の四本・最後の四本に対応する。
+
+$R=\left(\begin{smallmatrix}0&-1\\1&-1\end{smallmatrix}\right)$,
+$J=\left(\begin{smallmatrix}1&-1\\0&-1\end{smallmatrix}\right)$ と置くと、
+$E_8(2)$ 上の作用は
+\begin{equation}\label{eq:c4f-e8-action}
+ T_E=E^{-1}\operatorname{diag}(I_4,R,R)E,
+ \qquad C_E=E^{-1}\operatorname{diag}(J,J,J,J)E.
+\end{equation}
+ここで $\tau$ が $T_E$、$b,c$ がともに $C_E$ で表される。
+これは $\tau R_i^\pm=R_{i+1}^\pm$ と、
+$b,c$ が $\lambda$ を固定して $\zeta$ を共役に移すことによる。
+
+$\mathcal T$ の最初の四本に関する行列を
+\begin{equation}\label{eq:c4f-four-dimensional-actions}
+ B_4=\begin{pmatrix}
+ 0&-1&-1&0\\1&0&0&-1\\-1&-1&0&1\\1&-1&-1&0
+ \end{pmatrix},\qquad
+ C_4=\begin{pmatrix}
+ 1&0&-1&0\\0&-1&0&1\\0&0&-1&0\\0&0&0&1
+ \end{pmatrix}
+\end{equation}
+と置くと、$M_3$ 上では
+\begin{equation}\label{eq:c4f-eight-dimensional-actions}
+ B_3=\begin{pmatrix}B_4&-B_4\\0&-B_4\end{pmatrix},\qquad
+ C_3=\begin{pmatrix}C_4&-C_4\\0&-C_4\end{pmatrix}
+\end{equation}
+がそれぞれ $b,c$ の作用であり、$\tau$ は恒等作用となる。
+例えば $b$ の最初の二列は
+\[
+ bT_+=T_--\rho T_++\rho T_-,\qquad
+ bT_-=-T_+-\rho T_+-\rho T_-
+\]
+である。これは係数への $b$ の代入と
+式\eqref{eq:c3f-exact-intersections}から高さ対を求め、
+既知の基底で解くことで正確に確認できる。
+$b\rho b^{-1}=c\rho c=\rho^{-1}$ および
+$b\sigma b^{-1}=c\sigma c=\sigma^{-1}$ なので、残りの列も上の二列から従う。
+
+以上により全十六本上の行列は、展開せずとも次の有限データで一意に定まる。
+\begin{equation}\label{eq:c4f-sixteen-dimensional-actions}
+ \tau_M=P^{-1}\operatorname{diag}(I_8,T_E)P,\qquad
+ b_M=P^{-1}\operatorname{diag}(B_3,C_E)P,\qquad
+ c_M=P^{-1}\operatorname{diag}(C_3,C_E)P.
+\end{equation}
+三行列は整数であり、全MWのGram行列を保つ。
+式\eqref{eq:c4f-galois-presentation}を満たし、生成する行列群は48元である。
+この表示は全切断の最小定義体が $K$ であることとも整合する忠実な作用である。
+ここでの計算は正確な数体演算と整数行列演算であり、
+切断へのGalois作用と、底を変える幾何学的作用とを同一視していない。
+
+\subsubsection{算術作用が底のinvolutionになる元と有理切断}
+
+\begin{theorem}\label{thm:c4f-rational-sections}
+全切断群 $M$ 上で $b^4=\delta$ が成立する。
+特に $\mathbb Q(s)$ 上の切断群はtorsion-freeで、
+\begin{equation}\label{eq:c4f-rational-MW}
+ \mathcal F(\mathbb Q(s))=\mathbb ZP_0\oplus\mathbb ZQ_0,
+ \qquad P_0=(-s^4,1),\quad Q_0=(-1,s^6),
+\end{equation}
+その高さ行列は $\operatorname{diag}(4,4)$ である。
+\end{theorem}
+\begin{proof}
+$b^4$ は $\lambda,i,r,\zeta$ を固定し、$\theta$ を $-\theta$ に移す。
+従って $\mathcal E$ の八本を固定し、$\mathcal T$ の八本を $-T_j$ に移す。
+これらはそれぞれ $\delta=1,-1$ の部分である。
+混合切断\eqref{eq:c3f-mixed-section}では、$s^3$ の係数だけが符号を変え、
+$s^6$ の係数と定数項は変わらないので、$b^4S=\delta S$ である。
+$b^4$ は $\rho,\iota$ と可換だから他の三本の混合切断でも一致する。
+したがって既知の全整数基底の十六本で $b^4=\delta$ が成り立つ。
+
+Galois不変な元は、まず $b^4$ に不変なので $M^\delta=E_8(2)$ に入る。
+その有理空間で $\tau$ は $M_6$ を固定し、$M_2$ の二つの $A_2$ 部分では
+位数3の固定点を持たない作用をする。
+$M_6$ は $M$ の原始部分格子であるから、整数でも
+\[
+ (M^\delta)^\tau=M_6=\langle P_0,P_1,Q_0,Q_1\rangle.
+\]
+最後に $b,c$ はともに $P_0,Q_0$ を固定し、
+$P_1\mapsto-P_0-P_1$, $Q_1\mapsto-Q_0-Q_1$ とする。
+その不変部分は正確に $\mathbb ZP_0\oplus\mathbb ZQ_0$ である。
+高さとtorsionの不在は前節から従う。
+\end{proof}
+
+同じ議論は中間体上の切断も決める。次の表の格子はいずれも
+単に有限指数部分ではなく、表示した体上の切断群全体である。
+\begin{center}
+\begin{tabular}{c|r|r|c}
+係数体 $F$&$[F:\mathbb Q]$&MW階数&高さ格子\\\hline
+$\mathbb Q$&1&2&$\langle4\rangle^{\oplus2}$\\
+$\mathbb Q(i),\ \mathbb Q(r)$&2&2&$\langle4\rangle^{\oplus2}$\\
+$\mathbb Q(\epsilon)$&2&4&$A_2(2)^{\oplus2}$\\
+$\mathbb Q(\lambda)$&3&4&$\langle4\rangle^{\oplus4}$\\
+$\mathbb Q(\lambda,\epsilon)$&6&8&$E_8(2)$\\
+$L=\mathbb Q(\theta,i)$&16&12&$K_{12}$\\
+$K$&48&16&$M$
+\end{tabular}
+\end{center}
+ここで $K_{12}$ は次に同定するCoxeter--Todd格子である。
+$\mathbb Q(i)$ と $\mathbb Q(r)$ の固定群も $b^4,\tau$ と
+$M_6$ 上の共役作用を含むので階数2のままである。
+$\mathbb Q(\epsilon)$ の固定群は\eqref{eq:c4f-quaternion-subgroup}であり、
+$M_6$ 全体が残る。
+$\mathbb Q(\lambda)$ 上では、$E_8(2)$ の共役不変部分として
+$P_0,Q_0,R_0^+,R_0^-$ が残る。
+式\eqref{eq:c3f-ternary-glue}の $P_1,Q_1$ 係数を見ると、
+この固定部分へ三進の非自明な剰余類が入ることはない。
+$\mathbb Q(\lambda,\epsilon)$ では $E_8(2)$ 全体が定義され、
+固定群に $b^4$ が残るためこれ以上は増えない。
+
+\subsubsection{位数3のGalois部分群の固定格子として現れる $K_{12}$}
+
+\begin{theorem}\label{thm:c4f-coxeter-todd}
+$\tau$ の固定部分は原始な階数12の格子であり、
+\begin{equation}\label{eq:c4f-twelve-basis}
+ N=M^\tau=\mathcal F(L(s))
+ =\langle T_1,\ldots,T_8,S_1,S_2,S_3,S_4\rangle
+ \cong K_{12}.
+\end{equation}
+ここでCoxeter--Todd格子は最小ノルム4の実格子という規約である。
+$\det N=3^6$、判別群は $(\mathbb Z/3)^6$ であり、
+$L(s)$ 上の高さ4の切断はちょうど756本ある。
+\end{theorem}
+\begin{proof}
+$T_j,S_j$ は $\lambda$ を含まないので $\tau$ に固定される。
+一方、$\mathcal B$ の残り四本 $E_5,\ldots,E_8$ の
+$M_2\otimes\mathbb Q$ への射影は一次独立である。
+実際、$\mathcal E$ は $E_8(2)$ の基底であり、
+最初の四本は補空間 $M_6\otimes\mathbb Q$ の基底である。
+従って全整数基底で表した $\tau$ 不変な元では、
+$E_5,\ldots,E_8$ の四係数は零となる。
+これで式\eqref{eq:c4f-twelve-basis}が整数でも成立する。
+固定部分群であるから原始である。
+
+$H_0=\left(\begin{smallmatrix}4&-2\\-2&4\end{smallmatrix}\right)^{\oplus2}$
+とすると、その明示Gram行列は
+\begin{equation}\label{eq:c4f-twelve-Gram}
+ G_N=\begin{pmatrix}G_3&G_3Q/2\\Q^{\mathsf t}G_3/2&H_0\end{pmatrix},
+ \qquad \det G_N=729.
+\end{equation}
+この不変量だけで格子を同定するのではなく、整数基底変換を与える。
+式\eqref{eq:c4f-twelve-basis}の順序付き基底を $n_1,\ldots,n_{12}$ とし、
+\begin{align*}
+ f_1&=n_1,& f_2&=-n_2,\\
+ f_3&=-n_4-n_9-n_{11},& f_4&=n_5,\\
+ f_5&=-n_6,& f_6&=-n_8+n_9+n_{10}-n_{12},\\
+ f_7&=-n_3,& f_8&=-n_6-n_{11},\\
+ f_9&=n_2+n_6-n_9,& f_{10}&=-n_7,\\
+ f_{11}&=n_2+n_6-n_{12},& f_{12}&=-n_2+n_9+n_{10}
+\end{align*}
+と置く。この基底変換の行列式は $-1$ である。
+$f_1,\ldots,f_{12}$ のGram行列は
+\begin{equation}\label{eq:c4f-catalog-Gram}
+ \begin{gathered}
+ G_{\mathrm{CT}}=\begin{pmatrix}D&C_{\mathrm{CT}}\\C_{\mathrm{CT}}^{\mathsf t}&D\end{pmatrix},
+ \qquad D=\begin{pmatrix}4I_3&-2I_3\\-2I_3&4I_3\end{pmatrix},\\
+ C_{\mathrm{CT}}=\begin{pmatrix}
+ 2&-1&-1&-1&2&-1\\
+ 2&-1&-1&-1&-1&2\\
+ 2&2&2&-1&-1&-1\\
+ -1&-1&2&2&-1&-1\\
+ -1&2&-1&2&-1&-1\\
+ -1&-1&-1&2&2&2
+ \end{pmatrix}.
+ \end{gathered}
+\end{equation}
+これはNebe--Sloaneの一次データ\cite[\texttt{GRAM} entry]{NebeSloaneK12}
+に掲載された $K_{12}$ のGram行列そのものである。
+従って整数格子としての同型が従う。
+Coxeter--Todd格子の各構成とその関係は
+\cite[Section 2]{ConwaySloane1983CT}に詳しい。
+本稿では分類定理による一意性を入力せず、上の基底変換で同型を確認した。
+
+Smith標準形は $\operatorname{diag}(1^{\times6},3^{\times6})$ である。
+判別形式も式\eqref{eq:c4f-twelve-Gram}の逆行列、同値に
+式\eqref{eq:c4f-catalog-Gram}の逆行列から完全に指定される。
+高さ4の元の数はこのGram行列による正確な有限列挙で756となり、
+既知の $K_{12}$ の最小ベクトル数とも一致する。
+切断の非零最小高さは既に4以上と証明されているので、
+これは $L(s)$ 上の高さ4の切断の全数である。
+\end{proof}
+
+以上により、有理数体上の二本から出発して、
+$x^3-2$ の分解体で $E_8(2)$、次数16の体で $K_{12}$、
+両者の合成体で全階数16の格子という関係が得られる。
+$\operatorname{Gal}(L/\mathbb Q)$ はこの $K_{12}$ 上にも忠実に作用する。
+各中間体の固定格子・全十六本の整数行列・$K_{12}$ への整数変換は
+\path{scripts/verify_fermat.py} で再現できる。
+一次データのURL・確認日・Gram行列も同コードに保持し、
+最小ベクトル全件の出力は保存しない。
+本節の具体的なGalois表示と固定格子について、既刊文献との新規性は未確認である。
+
 \subsection{二次isogenyの曲線と交換分岐の接触}
 
 \(n\)-isogenousな楕円曲線対に対応する部分曲線は、古典的なモジュラー多項式
@@ -3308,8 +3931,9 @@ Fermat点の四本の切断の交点と飽和を直接計算した。
 既知理論に対する本係数での明示化であり、新規性の網羅的な確認は未実施である。
 
 第\ref{sec:c3f-full-mw}節で全MW格子の整数基底・glueと最小定義体を求めた。
-次は次数48の定義体のGalois作用をこの基底上に明示し、
-格子の対称性と係数体の関係を調べる。高次Hecke曲線については、
+第\ref{sec:c4f-galois}節で次数48のGalois作用、有理切断、
+中間体上のCoxeter--Todd固定格子まで求めた。次はこの算術作用と
+より大きい格子対称性の関係を調べる。高次Hecke曲線については、
 補題\ref{lem:c2f-collision-cm}のトレースから候補CM orderを絞り、
 その指数とイデアル類を調べる。粗周期写像の中心・Hodge線束・境界のstack構造、
 および整超越格子の標識の比較は引き続き未完成である。
@@ -4773,23 +5397,214 @@ $T(\operatorname{Km}(B))\simeq T(B)(2)$
 明確な格子論的障害がある。
 三つの種数2曲線の方程式とElkies--Kumar係数への写像は依然として未同定であり、
 次は二つの二次曲線の配置から別のinvolutionまたは別の楕円fibrationを探す必要がある。
-新しい被覆の完全な超越格子の整数同型類も、上の判別式だけからは結論していない。
 ここで与えた模型と証明の既刊文献との一致・新規性については未確認である。
 
+\subsection{非Kummer被覆の整数超越格子}
+\label{sec:c4d12-lattice}
 
-完全な整数同型類を求める入口は有限化できる。
-既知のShioda--Inose写像を $f:X\dashrightarrow Y$、新被覆を $\pi:\widetilde Y\dashrightarrow Y$ とすると、
-$f_*:T(X)\xrightarrow{\sim}T(Y)$ は交点形式を2倍にするので
+前節の非Kummer曲面の超越格子は、行列式と判別群だけでは決まらない。
+ここでは位数2の判別元上の二次形式を用い、35個の候補から実際の格子を一意に選ぶ。
+以下は引き続きvery generalな係数に対する主張である。
 \[
- g=\tfrac12\pi^*f_*:T(X)_{\Q}\xrightarrow{\sim}T(\widetilde Y)_{\Q}
+ T=T(X)=U\perp\mathbb Zp\perp\mathbb Zk,\qquad
+ (e,f)=1,\quad e^2=f^2=0,\quad p^2=2,\quad k^2=-6
 \]
-は有理Hodge等長写像である。$\pi^*\pi_*=2$ と整数push/pullから
+と標識する。既知のShioda--Inose写像を $\varphi:X\dashrightarrow Y$ と書き、
+$\pi:\widetilde Y\dashrightarrow Y$ に対し
+\begin{equation}\label{eq:c4d12-intermediate}
+ g=\tfrac12\pi^*\varphi_*:T_{\mathbb Q}\xrightarrow{\sim}
+              T(\widetilde Y)_{\mathbb Q},\qquad
+ 2T\subset L:=g^{-1}T(\widetilde Y)\subset T,\quad[T:L]=4
+\end{equation}
+である。
+実際、$\varphi_*$ は整数Hodge同型で交点形式を2倍にし、
+$\pi^*\pi_*=2$ と整数push/pullから
+$g^{-1}(v)=\varphi_*^{-1}\pi_*(v)\in T$ が従う。
+一方、$g(2T)=\pi^*T(Y)\subset T(\widetilde Y)$ である。
+指数4は既知の行列式 $192/12=16$ から得られる。
+$L/2T$ は $T/2T\cong\mathbb F_2^4$ の二次元部分空間であり、
+その個数は $(15\cdot14)/(3\cdot2)=35$ である。
+
+\begin{lemma}[位数2の判別元の分布]\label{lem:c4d12-order2}
+前節で決定した $N=\operatorname{NS}(\widetilde Y)$ に対し、
+$A_N[2]$ の基底 $u_1,u_2,w_0,w_\infty$ を、次の半和の類で取れる。
+\begin{align*}
+ u_1&=\tfrac12(D_{z_1}+D_{z_2}+D_{-z_1}+D_{-z_2}),\\
+ u_2&=\tfrac12(D_{z_1}+D_{z_3}+D_{-z_1}+D_{-z_3}),\\
+ w_0&=\tfrac12(D_{z_2}+D_{z_3}+D_{z_4}+D_{-z_1}+D_0),\\
+ w_\infty&=\tfrac12(D_{z_2}+D_{z_3}+D_{z_4}+D_{-z_1}+D_\infty).
+\end{align*}
+この基底で
+\begin{equation}\label{eq:c4d12-order2-form}
+ q_N(a u_1+b u_2+c w_0+d w_\infty)
+     =-\frac{c+d}{2}\pmod{2\mathbb Z},\qquad a,b,c,d\in\{0,1\}.
+\end{equation}
+従って $A_{T(\widetilde Y)}[2]$ 上の二次形式の値
+$0,1/2,1,3/2$ の個数は、それぞれ
+\begin{equation}\label{eq:c4d12-order2-count}
+ (4,8,4,0)
+\end{equation}
+である。ここでは零元も数える。
+\end{lemma}
+
+\begin{proof}
+前節の成分表を用いると、四つの半和はいずれも
+$O,F,D_\lambda,R_1,R_2,R_3,V,T_0,T_+$ と整数交差数を持つ。
+従って $N^\vee$ に属し、その2倍は $N$ に属する。
+四つの代表の平方は $-2,-2,-5/2,-5/2$、
+異なる代表間の交差数はすべて整数であるため、式\eqref{eq:c4d12-order2-form}を得る。
+
+独立性は実在する二つのtorsion glueから直接示せる。
+fiber成分だけの半和が $N$ に入るためのmodulo 2の関係は
 \[
- 2T(X)\subset g^{-1}T(\widetilde Y)\subset T(X),\qquad
- [T(X):g^{-1}T(\widetilde Y)]=4
+ C_0=\{z_j,-z_j:1\le j\le4\},\qquad
+ C_+=\{z_1,z_2,z_3,z_4,0,\infty,\mathrm i,-\mathrm i\}
 \]
-となる。従って $T(X)/2T(X)\cong\mathbb F_2^4$ の二次元部分空間35個に対応する
-部分格子を比較すればよい。この35候補の判別形式・整数同型の分類はまだ実施していない。
+の二つの支持で生成される。
+これは $R_1,R_2,R_3,V$ がMW自由部分の完全な基底であり、
+残るglueが $T_0,T_+$ だけであることによる。
+四つの半和の線形結合がこの二つの支持の和に等しいとする。
+$\mathrm i$ の係数から $C_+$ の係数が0、
+$0,\infty$ の係数から $w_0,w_\infty$ の係数が0となる。
+次に $z_4$ から $C_0$ の係数が0、
+$-z_2,-z_3$ から $u_1,u_2$ の係数が0となる。
+従って四つの類は独立である。
+既知のSmith形 $1^{14},2,2,4,12$ から $|A_N[2]|=16$ なので、これで全てである。
+K3格子のunimodularityによる $q_{T(\widetilde Y)}=-q_N$ から
+式\eqref{eq:c4d12-order2-count}を得る。
+\end{proof}
+
+\begin{theorem}[整数超越格子の決定]\label{thm:c4d12-transcendental}
+式\eqref{eq:c4d12-intermediate}の実際の部分格子は
+\begin{equation}\label{eq:c4d12-canonical-sublattice}
+ L=T\cap2T^\vee
+   =\{v\in T:(v,T)\subset2\mathbb Z\}
+   =2\mathbb Ze\oplus2\mathbb Zf\oplus\mathbb Zp\oplus\mathbb Zk
+\end{equation}
+である。特に、整数格子として
+\begin{equation}\label{eq:c4d12-transcendental}
+ T(\widetilde Y)\cong U(4)\perp\langle2\rangle\perp\langle-6\rangle
+       \cong\langle2\rangle^{\oplus2}\perp A_2(-4).
+\end{equation}
+ここで $A_2$ はGram行列 $\left(\begin{smallmatrix}2&-1\\-1&2\end{smallmatrix}\right)$
+を持つ正定値根格子である。
+\end{theorem}
+
+\begin{proof}
+$\overline T=T/2T=\overline U\oplus R$ と置くと、
+modulo 2の双線形形式のradicalは
+$R=\langle\bar p,\bar k\rangle$ である。
+二次元部分空間 $W=L/2T$ を $\overline U$ への射影の階数で分類する。
+
+射影の階数が2なら、$W$ は $\overline U\to R$ の線形写像のgraphであり、
+16個ある。$W$ の二つのベクトルのpairingが奇数となるため、
+$L$ のGram行列の全成分の最大公約数は1である。
+これは実際の判別群のSmith型 $(2,2,4,12)$ と矛盾する。
+射影の階数が0なら $W=R$ だけであり、
+式\eqref{eq:c4d12-canonical-sublattice}の候補を得る。
+
+射影の階数が1の場合は18個ある。
+その $R$ との交わりを $\langle\bar r\rangle$ とし、
+\[
+ (r,s)=(p,k),\ (k,p),\ (p+k,p),\qquad
+ u=e,f,e+f,\qquad\varepsilon\in\{0,1\}
+\]
+と取ると、全18個が
+$W=\langle\bar r,\overline{u+\varepsilon s}\rangle$ と表される。
+$u$ とpairing 1を持つ等方ベクトル $u'$ を取れば
+$(u+\varepsilon s,2u',r,2s)$ は $L$ の整数基底である。
+$\sigma=u^2/2$ とすると、Gram行列を2で割った整数行列は
+整数基底変換によって
+\begin{equation}\label{eq:c4d12-projection-one}
+ \begin{pmatrix}\sigma+\varepsilon s^2/2&1\\1&0\end{pmatrix}
+ \perp
+ \begin{pmatrix}r^2/2&(r,s)\\(r,s)&2s^2\end{pmatrix}
+\end{equation}
+に移る。実際、第二基底は等方的なので、その整数倍を第三・第四基底から
+引けば第一基底との交差項だけを消せる。
+
+$r=p$ または $k$ の12個では、後半行列がそれぞれ
+$\operatorname{diag}(1,-12)$、$\operatorname{diag}(-3,4)$ となり、
+$L$ のSmith型は $(2,2,2,24)$ である。従ってこれらも除外される。
+残る $r=p+k$ の6個では、後半行列は
+\[
+ C=\begin{pmatrix}-2&2\\2&4\end{pmatrix}
+\]
+となり、Smith型は $(2,2,4,12)$ に一致する。
+しかし、$\sigma+\varepsilon$ が偶数の3個は
+$U(2)\perp2C$ と同型であり、位数2の判別元の値はすべて整数である。
+奇数の3個は $\langle2\rangle\perp\langle-2\rangle\perp2C$ と同型であり、
+その値の分布は $(4,4,4,4)$ である。
+これに対し $W=R$ の候補の分布は $(4,8,4,0)$ である。
+まとめると、Smith型の一致する七候補について
+\[
+\begin{array}{c|c|c}
+ W&\text{個数}&\#q^{-1}(0),\#q^{-1}(1/2),\#q^{-1}(1),\#q^{-1}(3/2)\\\hline
+ R&1&(4,8,4,0)\\
+ \langle\bar p+\bar k,\overline{u+\varepsilon p}\rangle,
+   \ \sigma+\varepsilon\equiv0\pmod2&3&(8,0,8,0)\\
+ \langle\bar p+\bar k,\overline{u+\varepsilon p}\rangle,
+   \ \sigma+\varepsilon\equiv1\pmod2&3&(4,4,4,4)
+\end{array}
+\]
+となる。これらの分布は4変数を $\{0,1\}$ に取って二次形式を評価すれば得られ、
+35個の列挙とともに厳密計算でも再現できる。
+補題\ref{lem:c4d12-order2}により $W=R$ だけが残り、最初の同型を得る。
+
+最後の同型にも明示的な整数証明書がある。
+$U(4)$ の基底を $E,F$ と書くと
+\[
+ p,\qquad E+F+k,\qquad E-F,\qquad E+2F+2k
+\]
+は基底 $(E,F,p,k)$ から行列式 $-1$ の変換で得られ、そのGram行列は
+$\langle2\rangle^{\oplus2}\perp
+\left(\begin{smallmatrix}-8&4\\4&-8\end{smallmatrix}\right)$ である。
+従って同型類の結論は、判別群や行列式の一致だけに依存していない。
+\end{proof}
+
+\paragraph{完全な判別形式と整数push/pull.}
+式\eqref{eq:c4d12-transcendental}の第一の基底を使うと
+\begin{equation}\label{eq:c4d12-discriminant-form}
+ A_{T(\widetilde Y)}\cong
+   (\mathbb Z/4)^2\oplus\mathbb Z/2\oplus\mathbb Z/6,\qquad
+ q(\bar r,\bar s,\bar c,\bar d)
+    =\frac{rs}{2}+\frac{c^2}{2}-\frac{d^2}{6}\pmod{2\mathbb Z}.
+\end{equation}
+また、$T(Y)$ の基底 $(\varphi_*e,\varphi_*f,\varphi_*p,\varphi_*k)$ と
+$T(\widetilde Y)$ の基底 $(g(2e),g(2f),g(p),g(k))$ に関して
+\begin{equation}\label{eq:c4d12-pullpush-matrices}
+ [\pi^*]=\operatorname{diag}(1,1,2,2),\qquad
+ [\pi_*]=\operatorname{diag}(2,2,1,1).
+\end{equation}
+両者の積は $2I_4$ で、pullbackの像の指数は4である。
+これは既知の二つの写像から誘導した相対的な格子標識に関する記述であり、
+周期級数の整数標識や係数族の全monodromyの同定ではない。
+
+\begin{corollary}[全直交群の比較]\label{cor:c4d12-orthogonal}
+式\eqref{eq:c4d12-intermediate}で有理二次空間を同一視すると
+\[
+ \operatorname O(T)=\operatorname O(L).
+\]
+従って全直交群は同じ有理二次空間の中で一致する。
+\end{corollary}
+
+\begin{proof}
+式\eqref{eq:c4d12-canonical-sublattice}は内在的な条件なので、
+$T$ の全等長変換は $L$ を保つ。
+逆に、式\eqref{eq:c4d12-discriminant-form}から
+$A_L[2]$ 上の判別双線形形式のradicalは
+\[
+ K=\langle E/2,F/2\rangle\cong(\mathbb Z/2)^2
+\]
+であり、この部分群上では二次形式も0である。
+$K$ の $L^\vee$ への逆像は、まさに
+$L+\mathbb Z(E/2)+\mathbb Z(F/2)=T$ である。
+任意の $L$ の等長変換は内在的な $K$ を保つため、$T$ に延びる。
+\end{proof}
+
+全直交群の一致から、それぞれの判別群上の作用のkernelや、
+実際の係数族のmonodromyが一致するとは結論していない。
+三つの主偏極商の種数2曲線と係数写像は、引き続き別の課題である。
 
 \paragraph{別の楕円構造の候補。}
 三つの主偏極商へ向かう別の入口として、
@@ -6904,7 +7719,8 @@ $Z_{11}/Q_{10}$ の係数と保型形式の対応には、2026年のプレプリ
 Fermat点の整 $\Phi_6$ 部分は定理\ref{thm:c2f-primitive-sixth-lattice}で求まった。
 第\ref{sec:c3f-full-mw}節で全MW格子の十六本の基底、
 指数144のglue、次数48の最小定義体も求まった。
-次はこの体のGalois作用を整数基底上で求め、切断格子の対称性と比較する。
+第\ref{sec:c4f-galois}節でGalois作用と有理切断、Coxeter--Todd固定格子も決定した。
+次は算術作用と格子の全対称性を比較し、他の特殊化での固定格子を調べる。
 二次Hecke節点のCM $-15$ の説明を出発点に、
 補題\ref{lem:c2f-collision-cm}で高次isogeny衝突のCM候補を絞り、導手とイデアル類を調べる。
 \item \textbf{判別式21の周期と標識を具体化する。}
@@ -6923,7 +7739,9 @@ $E_7$ から $E_6$ へのJacobian制限と法線係数は
 第\ref{sec:c3e-normalization}--\ref{sec:c3e-normal}節では $D_5$ 側の正規化、
 導手、判別式制限、法線係数まで確定し、
 第\ref{sec:c3e-triality}節で $a=0$ 側の $D_4/C_4/F_4$ のtriality被覆も求めた。
-次は $H_{32}=0$ 側の $A_4$ 隣接と比較し、三枝がさらに衝突する層を調べる。
+第\ref{sec:c4e-a4-normalization}--\ref{sec:c4e-a4-coarse}節で
+$A_4$ 隣接の正規化・導手・判別式・法線係数と、偶数部分の正規性まで求めた。
+次は $H_{26}=0$ 側と $a=0$ 側の交差、および三枝がさらに衝突する層を比較する。
 係数の平方根を取る操作、中心の慣性、Hodge線束を同時に追跡し、
 e14の環・コンパクト化と接続する部分を明示する。
 粗空間の一致からstackや境界の一致を推定しない。

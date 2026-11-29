@@ -691,3 +691,251 @@ def verify_d12_quartic_candidate():
 
 if __name__ == "__main__":
     verify_d12_quartic_candidate()
+
+
+def verify_d12_integral_transcendental():
+    """D12: exact selection among all 35 integral transcendental candidates.
+
+    Python 3.10+, SymPy 1.13+.  Run: python scripts/verify_d12.py
+
+    The NS input is the fully saturated component/section presentation already
+    proved in the research note.  This script computes its order-two quadratic
+    form, enumerates every 2-plane of F_2^4, and checks explicit integral
+    isometries and push/pull matrices.  No lattice genus uniqueness theorem,
+    floating-point comparison, or finite-field specialization is used.
+    """
+    from collections import Counter
+    from itertools import product
+
+    import sympy as sp
+    from sympy.matrices.normalforms import hermite_normal_form, smith_normal_form
+
+
+    CHECKS = []
+
+
+    def check(name, condition):
+        if not condition:
+            raise AssertionError(name)
+        CHECKS.append(name)
+        print("PASS", name)
+
+
+    def integral(matrix):
+        return all(value.q == 1 for value in matrix)
+
+
+    def smith(matrix):
+        diagonal = smith_normal_form(matrix, domain=sp.ZZ)
+        return tuple(abs(diagonal[j,j]) for j in range(matrix.rows))
+
+
+    def bit_vector(mask, length=4):
+        return sp.Matrix([(mask >> j) & 1 for j in range(length)])
+
+
+    def quadratic_count(gram):
+        """For a rank-four even matrix divisible by 2, all A[2] are v/2."""
+        assert gram.shape == (4,4)
+        assert all(value % 2 == 0 for value in gram)
+        count = Counter()
+        for mask in range(16):
+            v = bit_vector(mask)
+            count[(v.T*gram*v)[0]/4 % 2] += 1
+        return tuple(count.get(q,0) for q in [0,sp.Rational(1,2),1,sp.Rational(3,2)])
+
+
+    def ns_input():
+        """Return N0 Gram, basis change for full NS, and fiber support sets.
+
+        N0 basis: O,F,D_z1,...,D_z4,D_-z1,...,D_-z4,D_0,D_inf,D_i,D_-i,
+                  R12,R13,R14,V.
+        Full NS adds the two torsion vectors O+2F-(1/2)*support.
+        """
+        N = sp.zeros(18)
+        N[0,0] = -2
+        N[0,1] = N[1,0] = 1
+        for j in range(12):
+            N[j+2,j+2] = -2
+        R = [{0,j,4,4+j,10,11} for j in [1,2,3]]
+        supports = R+[{0,5,6,7,10}]
+        for j, support in enumerate(supports):
+            idx = 14+j
+            N[idx,idx] = -2
+            N[1,idx] = N[idx,1] = 1
+            for v in support:
+                N[idx,v+2] = N[v+2,idx] = 1
+        C0 = set(range(8))
+        Cp = {0,1,2,3,8,9,10,11}
+        torsion = []
+        for support in [C0,Cp]:
+            v = sp.zeros(18,1)
+            v[0],v[1] = 1,2
+            for j in support:
+                v[j+2] = -sp.Rational(1,2)
+            torsion.append(v)
+        twice = 2*sp.eye(18).row_join(sp.Matrix.hstack(*torsion))
+        change = hermite_normal_form(twice.applyfunc(sp.Integer))/2
+        return N,change,C0,Cp
+
+
+    def main():
+        N0,change,C0,Cp = ns_input()
+        N = change.T*N0*change
+        check("NS input is integral, even and saturated as presented", (
+            integral(N) and all(N[j,j] % 2 == 0 for j in range(18))
+            and change.det() == sp.Rational(1,4)
+            and N.det() == -192))
+        check("known NS Smith form", smith(N) == (1,)*14+(2,2,4,12))
+
+        # Four short representatives of the whole order-two discriminant group.
+        supports = [{0,1,4,5},{0,2,4,6},{1,2,3,4,8},{1,2,3,4,9}]
+        columns = []
+        for support in supports:
+            v = sp.zeros(18,1)
+            for j in support:
+                v[j+2] = sp.Rational(1,2)
+            columns.append(v)
+        W = sp.Matrix.hstack(*columns)
+        C = change.inv()*W
+        check("four half-component classes lie in NS dual", integral(W.T*N0*change))
+        check("their doubles belong to NS", integral(2*C))
+        pairing = W.T*N0*W
+        expected = sp.Matrix([
+            [-2,-1,-1,-1],[-1,-2,-1,-1],
+            [-1,-1,-sp.Rational(5,2),-2],[-1,-1,-2,-sp.Rational(5,2)]])
+        check("short order-two quadratic-form certificate", pairing == expected)
+        classes = set()
+        ns_counts = Counter()
+        t_counts = Counter()
+        for mask in range(16):
+            v = bit_vector(mask)
+            classes.add(tuple(x % 1 for x in C*v))
+            q = (v.T*pairing*v)[0] % 2
+            check_value = -sp.Rational(v[2]+v[3],2) % 2
+            assert q == check_value
+            ns_counts[q] += 1
+            t_counts[-q % 2] += 1
+        check("sixteen distinct classes exhaust NS order-two part", len(classes) == 16)
+        target_count = tuple(t_counts.get(q,0) for q in
+                             [0,sp.Rational(1,2),1,sp.Rational(3,2)])
+        check("transcendental order-two value distribution", target_count == (4,8,4,0))
+
+        # All 35 two-dimensional subspaces, represented by their three nonzero
+        # vectors.  Bits 1,2,4,8 denote e,f,p,k, respectively.
+        G = sp.Matrix([[0,1,0,0],[1,0,0,0],[0,0,2,0],[0,0,0,-6]])
+        planes = sorted({tuple(sorted((u,v,u^v)))
+                         for u in range(1,16) for v in range(u+1,16)})
+        check("all two-planes are enumerated without duplication", len(planes) == 35)
+        types = Counter()
+        seven = []
+        matches = []
+        matrices = {}
+        for plane in planes:
+            generators = sp.Matrix.hstack(bit_vector(plane[0]),bit_vector(plane[1]))
+            basis = hermite_normal_form((2*sp.eye(4)).row_join(generators))
+            gram = basis.T*G*basis
+            assert basis.det() == 4 and integral(basis.inv()*2)
+            assert gram.det() == 192
+            snf = smith(gram)
+            types[snf] += 1
+            matrices[plane] = basis,gram
+            if snf == (2,2,4,12):
+                spectrum = quadratic_count(gram)
+                seven.append((plane,spectrum))
+                if spectrum == target_count:
+                    matches.append(plane)
+        check("Smith-type distribution of all 35 candidates", types == Counter({
+            (1,1,8,24):16,(2,2,2,24):12,(2,2,4,12):7}))
+        check("seven remaining candidates split into three quadratic types", (
+            Counter(spectrum for _,spectrum in seven)
+            == Counter({(8,0,8,0):3,(4,4,4,4):3,(4,8,4,0):1})))
+        check("exactly the radical plane matches the NS input", matches == [(4,8,12)])
+        basis,H = matrices[matches[0]]
+        check("selected integral basis is canonical", basis == sp.diag(2,2,1,1))
+        check("selected Gram is U(4) plus <2> plus <-6>", H == sp.Matrix([
+            [0,4,0,0],[4,0,0,0],[0,0,2,0],[0,0,0,-6]]))
+
+        # Independently verify the structural enumeration used in the proof.
+        e,f,p,k = [sp.eye(4)[:,j] for j in range(4)]
+        projection_one = set()
+        for r,s in [(p,k),(k,p),(p+k,p)]:
+            for u,up in [(e,f),(f,e),(e+f,f)]:
+                for eps in [0,1]:
+                    A = sp.Matrix.hstack(u+eps*s,2*up,r,2*s)
+                    half = A.T*G*A/2
+                    elim = sp.eye(4)
+                    elim[1,2] = -half[0,2]
+                    elim[1,3] = -half[0,3]
+                    assert integral(half) and integral(elim) and elim.det() == 1
+                    sigma = (u.T*G*u)[0]/2
+                    ss = (s.T*G*s)[0]
+                    rs = (r.T*G*s)[0]
+                    rr = (r.T*G*r)[0]
+                    expected = sp.diag(sp.Matrix([[sigma+eps*ss/2,1],[1,0]]),
+                                       sp.Matrix([[rr/2,rs],[rs,2*ss]]))
+                    assert elim.T*half*elim == expected
+                    rb = sum(int(r[j] % 2) << j for j in range(4))
+                    ub = sum(int((u+eps*s)[j] % 2) << j for j in range(4))
+                    projection_one.add(tuple(sorted([rb,ub,rb^ub])))
+        check("all eighteen projection-rank-one planes and Gram reductions", (
+            len(projection_one) == 18 and projection_one.issubset(set(planes))))
+
+        # Explicit unimodular isometry to <2>^2 + A2(-4).
+        M = sp.Matrix.hstack(p,e+f+k,e-f,e+2*f+2*k)
+        target = sp.diag(2,2,sp.Matrix([[-8,4],[4,-8]]))
+        check("explicit integral isometry to <2>^2 plus A2(-4)", (
+            M.det() == -1 and M.T*H*M == target and integral(M.inv())))
+        check("intrinsic characterization L=T intersect 2T-dual", all(
+            (all(x % 2 == 0 for x in G*bit_vector(mask))) == (mask & 3 == 0)
+            for mask in range(16)))
+
+        # Relative lattice markings induced by the two geometric maps.
+        TY = 2*G
+        pull = sp.diag(1,1,2,2)
+        push = sp.diag(2,2,1,1)
+        check("integer pullback scales pairing by two", pull.T*H*pull == 2*TY)
+        check("pushforward is the integral adjoint", pull.T*H == TY*push)
+        check("push-pull and both index-four images", (
+            push*pull == 2*sp.eye(4) and pull*push == 2*sp.eye(4)
+            and pull.det() == 4 and push.det() == 4))
+
+        # Full discriminant form, not only its order-two restriction.
+        D = sp.diag(sp.Rational(1,4),sp.Rational(1,4),
+                    sp.Rational(1,2),sp.Rational(1,6))
+        check("chosen discriminant generators are dual vectors", integral(H*D))
+        check("full discriminant Gram formula", D.T*H*D == sp.Matrix([
+            [0,sp.Rational(1,4),0,0],[sp.Rational(1,4),0,0,0],
+            [0,0,sp.Rational(1,2),0],[0,0,0,-sp.Rational(1,6)]]))
+        discriminant = []
+        for rs,ss,cc,dd in product(range(4),range(4),range(2),range(6)):
+            x = D*sp.Matrix([rs,ss,cc,dd])
+            q = (x.T*H*x)[0] % 2
+            assert q == (sp.Rational(rs*ss,2)+sp.Rational(cc*cc,2)
+                         -sp.Rational(dd*dd,6)) % 2
+            discriminant.append(x)
+        check("all 192 discriminant classes and their quadratic values", (
+            len({tuple(x) for x in discriminant}) == 192))
+        order2 = [x for x in discriminant if integral(2*x)]
+        radical = [x for x in order2
+                   if all(((x.T*H*y)[0] % 1) == 0 for y in order2)]
+        expected_radical = [sp.Matrix([sp.Rational(i,2),sp.Rational(j,2),0,0])
+                            for i,j in product(range(2),repeat=2)]
+        check("intrinsic radical of the order-two bilinear form", (
+            {tuple(x) for x in radical} == {tuple(x) for x in expected_radical}
+            and all((x.T*H*x)[0] % 2 == 0 for x in radical)))
+        ext_generators = sp.eye(4).row_join(sp.Matrix.hstack(e/2,f/2))
+        extension = hermite_normal_form((2*ext_generators).applyfunc(sp.Integer))/2
+        check("canonical isotropic extension recovers T(X)", (
+            basis*extension == sp.eye(4) and extension.T*H*extension == G))
+
+        print(f"\nAll {len(CHECKS)} exact check groups passed.")
+        print("Smith types:",dict(types))
+        print("Seven candidate order-two spectra:",seven)
+        print("Selected plane: span(p,k); Ttilde = U(4) + <2> + <-6>.")
+
+
+    main()
+
+
+verify_d12_integral_transcendental()

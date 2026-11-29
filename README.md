@@ -1,6 +1,6 @@
 # K3曲面族と保型形式
 
-2026-11-30 / v1.3
+2026-11-30 / v1.4
 
 **最初に [研究方針](00_research_plan.md) を読む。** 本文の正本は [papers/k3-modular.tex](papers/k3-modular.tex)。提供された11本のTeX資料を、特異点・楕円構造・格子・周期・保型形式の順に整理した、一つの日本語研究ノートである。完成した公表論文ではなく、証明付きの計算、既知結果、条件付きの主張、未解決箇所を分けている。
 
@@ -21,16 +21,16 @@
 
 | 方向 | 確定した構造 | 本文の入口 |
 |---|---|---|
-| Fermat型 | 六次被覆・逆周期式とCM−15の二次Hecke節点。Fermat点 `Y²=X³+s¹²+1` の全MW格子を十六本で生成し、整固有部分のglue商 `(Z/3)²⊕(Z/2)⁴`、行列式1296、次数48の最小定義体を確定 | 「Fermat型族の周期写像と六次被覆構造」「Fermat点の全MW格子」 |
-| 判別式12 | (1,2)偏極Aの三つの主偏極商と整数実乗法。別のNikulin被覆は12 I2・MW階数4で、半切断と2-descentにより全格子を確定。元のKummer曲面と超越格子の階数・行列式192・判別群が一致するが、位数2の判別形式から非Kummerと分かる | 「判別式12の二次元K3族」「二次被覆の非Kummer性」 |
+| Fermat型 | 六次被覆・CM−15節点・全十六本のMW基底。次数48のGalois群 `C3⋊SD16` と全整数作用、有理切断の全群 `4I₂`、次数16の中間体上のCoxeter–Todd固定格子K₁₂（最小切断756本） | 「Fermat型族の周期写像と六次被覆構造」「次数48のGalois作用、有理切断、Coxeter–Todd格子」 |
+| 判別式12 | 三つの主偏極商と整数実乗法。別のNikulin被覆の全MW・NSと非Kummer性。35候補を選別して `T(Ỹ)=U(4)⊕〈2〉⊕〈−6〉` を確定し、元のT_Xと共通有理空間で全直交群が一致することを証明 | 「判別式12の二次元K3族」「非Kummer被覆の整数超越格子」 |
 | 判別式21 | 幾何学的glueと実際の3次商によるlevel3（指数324）。階数4の二階周期系・対数解・局所逆周期、A1反射とA2特殊点を明示。(1,3)偏極の四つの主偏極商から符号を変える次数4のHilbert対応を得る | 「判別式21：四つの抽象的glueと商曲面による選別」「係数から得る正則周期と二階Picard–Fuchs系」 |
-| 例外型隣接 | `E7→E6→D5` の判別式制限と準引戻し。D5正規化の導手 `(a,b)²=a²B5` と一次法線係数 `H45/ℓ∝a²H32` を比較。三次式の三枝からD4 trialityとD4/C4/F4の不変式環・次数2と3の被覆を得る | 「隣接する特異点族」「三枝を分離する三次式とD4のtriality」 |
+| 例外型隣接 | `E7→E6→D5→A4` の正規化・判別式・準引戻し。D5の導手と法線係数の二乗、A4の一次因子を比較。A4の非正規なHodge錐は偶数部分を取ると正規化と一致し、粗Proj同型の背後に係数商stackの安定化群の差が残る。D4 trialityも記述 | 「隣接する特異点族」「非正規なHodge錐と正規な粗空間」 |
 
 Fermat型の格子定理、Kummer判定、格子の一意性、自由な保型形式環、準引戻しの一般定理は指定した一次文献を入力とする。一般の指数16のglueはKumar–Kuwataの既知構成であり、ここではFermat係数の全基底と整数行列を明示する。整数Hilbert群にはHauffe–Waschbüsch–Krieg、位数3の不変格子にはGarbagnati–Prieto、周期系の完全性には代数的period mapとmonodromyの既約性を用いる。例外型の係数周期同定にはClingher–Malmendier–Williams 2026のプレプリントも使う。直接の証明と外部入力の境界は本文に記した。D12で主偏極を持たないのは構成したAについての主張であり、新被覆の非Kummer性とは別に証明する。
 
 三つのD12商の選択は `P¹(F₂)`、D21の四glueは三次元有限二次形式の等方直線 `P¹(F₃)` で説明される。D21では、補助格子の四つの上格子とHilbert群が動かす四つの下格子を区別する。後者の作用はA4、前者では選んだTを固定するC3作用。実際の係数族にはさらにdeterminant −1のA1反射がある。Frobenius基底で書いた整数成分の行列だけから、幾何学的な整数標識や全monodromyは決まらない。
 
-次はD12の三つの種数2曲線と別のfibration、Fermatの全基底上のGalois作用、D21の局所逆周期と実・整数標識の比較、D5からA4への隣接とD4 trialityの境界を掘り下げる。D12の直接的な底変換は非Kummerとなり、D21の有理係数平面からElkies–KumarのK3模型へのdominant有理写像も存在しない。この二つの障害を本文に証明付きで保持し、別の対応を探す入口にする。係数族の全monodromy、特殊点表の全格子・stabilizer、点配置商の整数係数Picard群、stackと境界の比較は未完成。新規性の全体調査と人間による最終確認は未了である。
+次はD12の三つの種数2曲線と別のfibration、Fermatの算術作用と格子の全対称性、D21の局所逆周期と実・整数標識の比較、A4の交差層とD4 trialityの境界を掘り下げる。D12の直接的な底変換は非Kummerとなり、D21の有理係数平面からElkies–KumarのK3模型へのdominant有理写像も存在しない。この二つの障害を本文に証明付きで保持し、別の対応を探す入口にする。係数族の全monodromy、特殊点表の全格子・stabilizer、点配置商の整数係数Picard群、stackと境界の比較は未完成。新規性の全体調査と人間による最終確認は未了である。
 
 ## 組版
 
@@ -42,7 +42,7 @@ latexmk
 
 出力は `build/k3-modular.pdf` と `build/k3-modular.synctex.gz`。`.latexmkrc` と `.vscode/` はresearch-hubの設定に基づき、LaTeX Workshopのlatexmkレシピと同じ出力先を使う。PDF・組版中間物はGitに含めない。
 
-**組版確認状況：** 2026-11-30、LuaHBTeX 1.18.0 / latexmk 4.86で102頁のPDFとSyncTeXを生成した。全102頁の概観と主要8頁の拡大表示を確認した。未解決参照・引用、Overfull/Underfull、Missing character、BibTeX警告は零。目次のRSFSに4.5pt→5ptのサイズ代替警告とその集計警告だけが残る。VS Code UI上での操作とSyncTeX往復は未実施。実行環境ではLuaTeX-ja等とType1 mapを補い、フォントキャッシュを出力先内に配置した。通常のTeX Live環境では上記コマンドを用いる。
+**組版確認状況：** 2026-11-30、LuaHBTeX 1.18.0 / latexmk 4.86で114頁のPDFとSyncTeXを生成した。全114頁の概観と新規結果の主要5頁の拡大表示を確認した。未解決参照・引用、Overfull/Underfull、Missing character、BibTeX警告は零。目次のRSFSに4.5pt→5ptのサイズ代替警告とその集計警告だけが残る。VS Code UI上での操作とSyncTeX往復は未実施。実行環境ではLuaTeX-ja等とType1 mapを補い、フォントキャッシュを出力先内に配置した。通常のTeX Live環境では上記コマンドを用いる。
 
 ## 数式計算の再現
 
@@ -64,12 +64,12 @@ python scripts/verify_d21.py
 | `verify_ade.py` | 三正規形の全係数、同時Laurent族、Fermat模型のresultant、Jacobi基底 |
 | `verify_shiga.py` | 隣接正規形の変換、平方完成、resultantの特化、点配置・粗商・重み |
 | `verify_toric.py` | 楕円変換、判別式、period係数恒等式、交差行列、Siegel/CDの式 |
-| `verify_exceptional.py` | Z/Q隣接とHodge形式、判別式の定数・符号、I4/I5の例、E8/E7/D5への根の射影、正規化・導手、境界次数と準引戻しの多重度、triality被覆 |
-| `verify_fermat.py` | F6とInose商、周期式、Hecke節点とCM−15の核・類体・Hodge格子、整Φ6部分、全十六本の数体上の交点、tetracode・四つの二進glue、全Gram行列とSmith標準形 |
-| `verify_d12.py` | K3の2-isogeny、三つのアーベル商の整数H₁/H¹・実乗法・NS/T・Humbert平面、二次曲線模型、別のNikulin被覆、明示半切断、2-descentによる飽和、NSのSmith標準形と非Kummer証明書、補助quarticの不変量 |
+| `verify_exceptional.py` | Z/Q隣接とHodge形式、判別式の定数・符号、I4/I5の例、E8/E7/D5/A4への根の射影、正規化・導手、境界次数と準引戻しの多重度、triality被覆、A4の偶数部分と安定化群 |
+| `verify_fermat.py` | F6とInose商、周期式、Hecke節点とCM−15の核・類体・Hodge格子、整Φ6部分、全十六本の数体上の交点、tetracode・四つの二進glue、全Gram行列とSmith標準形、次数48のGalois作用と全中間固定格子、Coxeter–Toddへの整数同型と最小切断756本 |
+| `verify_d12.py` | K3の2-isogeny、三つのアーベル商の整数H₁/H¹・実乗法・NS/T・Humbert平面、二次曲線模型、別のNikulin被覆、明示半切断、2-descentによる飽和、NSのSmith標準形と非Kummer証明書、全35候補と超越格子の一意選択、全直交群の復元、補助quarticの不変量 |
 | `verify_d21.py` | 全2187元の有限二次形式と四glue、局所商・可除因子・変形入力、Hilbert作用、SL₂(O/3)全648元とlevel、商前不変格子、二階周期系と平坦接続、対数解・逆周期、A1/A2、境界monodromy、符号変更の偏極 |
 
-四方向の追加分を含む7本の厳密計算を2026-11-30に実行し、全項目成功。TeXの356個のlabelに重複がなく、参照先と36件の引用キーに欠落がない。Fermatの全MW格子、D12の半切断・飽和・非Kummer性、D21の周期系、D5の導手・法線係数・trialityは担当を分けたAIによる独立点検も行った。計算が確認する恒等式・有限データと、Bertini・局所Torelli・幾何学的飽和・周期系の完全性の論証は本文で区別する。新規性の全体調査、人間による最終確認、形式証明は未実施。
+四方向の追加分を含む7本の厳密計算を2026-11-30に実行し、全項目成功。TeXの405個のlabelに重複がなく、参照先と38件の引用キーに欠落がない。Fermatの全MW・Galois降下・Coxeter–Todd固定格子、D12の半切断・飽和・整数超越格子・全直交群、D21の周期系、例外型の導手・法線係数・trialityは担当を分けたAIによる独立点検も行った。計算が確認する恒等式・有限データと、Bertini・局所Torelli・幾何学的飽和・周期系の完全性の論証は本文で区別する。新規性の全体調査、人間による最終確認、形式証明は未実施。
 
 ## 現行資料
 
