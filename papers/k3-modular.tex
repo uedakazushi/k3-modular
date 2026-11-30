@@ -1,4 +1,4 @@
-% K3曲面族と保型形式：統合研究ノート。2026-11-30 / v1.11
+% K3曲面族と保型形式：統合研究ノート。2026-11-30 / v1.12
 % LuaLaTeXはrepoの.latexmkrcで指定する。
 \RequirePackage{fix-cm}
 \documentclass[a4paper,11pt]{ltjsarticle}
@@ -52,7 +52,7 @@
 \setlength{\emergencystretch}{2em}
 \title{K3曲面族と保型形式\\\large 特異点・楕円構造・周期写像の統合研究ノート}
 \author{}
-\date{2026年11月30日\quad v1.11}
+\date{2026年11月30日\quad v1.12}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -85,6 +85,13 @@ Jacobianへの次数4写像を因数分解する三つのNikulin中間商の
 全直交商は三角群 $\Delta(2,4,6)$ による商で、次数6の有理函数を明示する。
 最大order商のBaba--Granath座標は $j=-16(t^2-1)^2/(t^2+3)^3$ となり、
 その種数2模型とMestre障害 $(3,t^2+3)_{\Q(t)}$ を得る。
+元の主偏極面の曲線は
+$y^2=(x^2-2x-2)(x^4-4x^3-8mx-4m)$、
+$m=-((t-\sqrt{-3})/(t+\sqrt{-3}))^3$ と表され、
+そのMestre障害は定数Hamilton類 $(-1,-1)$ となる。
+両曲線の定数二次体上の模型、三つの自己Richelot対応、全自己準同型の最小定義体を明示する。
+両面間の全isogeny次数は $2m^2$ で主偏極の相似は存在しない一方、
+最小双次数 $(2,2)$ の曲線対応を構成する。
 例外型では隣接、導手、準引戻しを保型形式環と結び、重み付きblowupとHodge二乗根を求める。
 唯一の境界曲線に沿う中心fiberの正規化は次数6の弱del Pezzo曲面を与える。
 楕円導手から中心fiberの $H^3=\Z/2$ と混合Hodge構造、補空間の整数分裂を計算する。
@@ -182,7 +189,17 @@ BFSの具体的な曲線から実模型を持たない二つの面を構成し�
 元の主偏極面とその最大order商の種数2模型も別々に扱う。
 第\ref{sec:c11d12-BG-comparison}節では後者のBaba--Granath座標とsexticを明示し、
 Mestre conic $U^2-3V^2=(t^2+3)W^2$ によりgenericな $\Q(t)$ 模型の非存在を証明する。
-$\Q(i)(t)$ と $\Q(\sqrt3)(t)$ では定義できる。
+$\Q(i)(t)$ と $\Q(\sqrt3)(t)$ 上の具体的な模型と、三つの内部CM点の滑らかな模型を
+第\ref{sec:c12d12-maximal-descent}節で与える。
+第\ref{sec:c12d12-hom-polarization}節では整数Hom加群から全次数 $2m^2$ と主偏極の相似障害を決め、
+二つの型 $(1,2)$ の偏極の三商が全て元の $(A,d)$ を復元することを証明する。
+この商とBendingの既知の公式\cite[Theorems~5.1 and~6.1]{Bending1999}を結び、
+第\ref{sec:c12d12-original-curve}節で元の曲線の六次式、三つの自己Richelot対応、
+全自己準同型の最小定義体を明示する。
+第\ref{sec:c12d12-original-arithmetic}節では元の曲線の障害が定数 $(-1,-1)$ であることを示し、
+$\Q(i)(t)$ 上の五次模型を与える。幾何学的曲線の同定と、元のK3係数模型が指定するtwistの復元を区別する。
+BendingとBaba--Granathの既知の族・一般isogeny公式を入力とし、
+ここでの $t$ 係数との照合と簡約式の新規性は未確認である。
 別に明示したNikulin被覆は、十二本の $I_2$ と全MW格子を持つがKummerではない。
 元のKummer曲面と判別群・行列式が一致しても、位数2の判別形式が両者を区別する。
 さらに35候補を分類して超越格子を決定し、元のK3の超越格子と全直交群が一致することを示す。
@@ -12470,29 +12487,970 @@ $D=t^2+3$、$w^2=6D$ を用いれば、係数は具体的に
 \]
 従って有限の $t$ について $t(t^2-1)(t^2-9)(t^2+3)\ne0$ なら、
 この式の滑らかな完備化は種数2である。
-$t=0,\pm3$ ではこの表示のsexticが退化するので、
-それらのCM点の滑らかな模型は本式からは主張しない。
-$\Q(i)(t)$ 上の模型も前命題によって存在するが、
-式\eqref{eq:c11d12-BG-sextic}の係数をその体へ移す具体的な変数変換は別途必要である。
-また、この式は最大order商の曲線を与えるものであり、
-元の $(A,d)$ の六分岐点の復元を代替しない。
+$t=0,\pm3$ ではこの表示のsexticが退化するが、
+次節で定数二次体上の模型へ変換すると三点でも滑らかな式を得る。
+元の $(A,d)$ の曲線は第\ref{sec:c12d12-original-curve}節で別に同定する。
+
+\subsubsection{最大order商の定数二次体上の模型と三つのCM特殊値}
+\label{sec:c12d12-maximal-descent}
+
+定理\ref{thm:c11d12-BG-parameter}で同定した最大order商の曲線を、
+二種類の定数二次体上に具体的に定義する。
+以下の同定は幾何学的同型類についてのものであり、BGの選択した模型からは
+明示した二次twistを介して変数変換する。
+二次twist $C^{(e)}$ は $C:y^2=f(x)$ に対して $y^2=e f(x)$ と書く。
+入力となるBGのsexticは既知の式\eqref{eq:c11d12-BG-sextic}
+\cite[Theorem~3.14]{BabaGranath2008}である。
+
+\begin{theorem}[$\Q(\sqrt3)$ 上の七項式]
+\label{thm:c12d12-maximal-sqrt3}
+$\kappa^2=3$、$D=t^2+3$ とし、$\Q(\kappa)(t)$ 上で
+\begin{equation}\label{eq:c12d12-maximal-beta}
+ \beta=\frac{t(t^2-9)}{\kappa(t^2-1)},\qquad
+ \lambda=\frac{2}{\beta^2+9}
+        =\frac{6(t^2-1)^2}{D^3}
+\end{equation}
+と置く。次の曲線のJacobianは、genericな $t$ で幾何学的に
+$(A_*,\theta_*)$ と主偏極同型である：
+\begin{align}
+ C_{*,t}^{(3)}:\quad Y^2=g_{\beta,\lambda}(X):={}&
+  (\beta+3)X^6+6X^5+3\lambda(\beta-3)X^4-8\lambda X^3\notag\\
+ &-3\lambda^2(\beta+3)X^2+6\lambda^2X-\lambda^3(\beta-3).
+ \label{eq:c12d12-maximal-sqrt3}
+\end{align}
+このbinary sexticの判別式は
+\begin{equation}\label{eq:c12d12-maximal-sqrt3-disc}
+ \operatorname{disc}g_{\beta,\lambda}
+  =-2^{21}3^{12}\lambda^{13}
+  =-\frac{2^{34}3^{25}(t^2-1)^{26}}{D^{39}}.
+\end{equation}
+特に有限の $t$ で $(t^2-1)D\ne0$ なら、滑らかな完備化は種数2である。
+\end{theorem}
+
+\begin{proof}
+$v^2=\lambda$ と置けば、BGの係数は
+\[
+ s=4v,\qquad c=144\lambda-32=-16\beta^2\lambda
+\]
+となる。BGの右辺を $F_s(x)$ とすると、次の多項式恒等式を得る：
+\begin{equation}\label{eq:c12d12-maximal-sqrt3-identity}
+ (X-v)^6 F_s\left(4\beta v\frac{X+v}{X-v}\right)
+   =-2^{18}\beta^6v^7g_{\beta,\lambda}(X).
+\end{equation}
+従って $\Q(\kappa)(t,v)$ 上で、式\eqref{eq:c12d12-maximal-sqrt3}は
+BG模型の $-v$ twistへ
+\[
+ x=4\beta v\frac{X+v}{X-v},\qquad
+ \widetilde y=\frac{512\beta^3\lambda^2}{(X-v)^3}Y,
+ \qquad \widetilde y^2=-vF_s(x)
+\]
+によって同型になる。底のM\"obius変換の行列式は
+$-8\beta v^2\ne0$ であり、逆変換は
+\[
+ X=v\frac{x+4\beta v}{x-4\beta v},\qquad
+ Y=\frac{(X-v)^3}{512\beta^3\lambda^2}\widetilde y
+\]
+である。従ってBG模型と幾何学的には同型である。
+恒等式\eqref{eq:c12d12-maximal-sqrt3-identity}は、BGの係数へ
+$s=4v$, $c=-16\beta^2v^2$ を代入して展開するだけで検証できる。
+この段階では $\lambda=v^2$ 以外の関係さえ必要ない。
+
+次数6のbinary formの判別式は、変数変換の行列式の30乗、
+形式の定数倍の10乗によって変わる。
+既出の $\operatorname{disc}F_s=2^{39}3^{12}s^6c^{15}$ と
+上の恒等式から式\eqref{eq:c12d12-maximal-sqrt3-disc}が従う。
+これは $\lambda(\beta^2+9)=2$ の下での整数係数の恒等式でもある。
+最高次係数が0になる場合も、binary sexticの判別式が非零なら
+無限遠を含む六つの分岐点は相異なるので、種数2の結論は変わらない。
+\end{proof}
+
+\begin{corollary}[三つの内部CM点の滑らかな曲線]
+\label{cor:c12d12-maximal-three-CM}
+$t=0,3,-3$ では式\eqref{eq:c12d12-maximal-sqrt3}は滑らかであり、
+三つの特殊化は $\Q(\sqrt3)$ 上で、同じ $\Q$ 上の曲線
+\begin{equation}\label{eq:c12d12-maximal-CM24-curve}
+ C_{24}:\quad W^2=(Z^2+2Z+2)
+                 (Z^4+4Z^3-16Z^2+8Z+4)
+\end{equation}
+と同型である。右辺の判別式は $-2^{34}3^6$ である。
+\end{corollary}
+
+\begin{proof}
+三点とも $\beta=0$, $\lambda=2/9$ である。
+$H(Z)$ を式\eqref{eq:c12d12-maximal-CM24-curve}の右辺とすると
+\[
+ 243g_{0,2/9}(Z/3)=H(Z).
+\]
+従って $Z=3X$, $W=9\kappa Y$ が求める同型である。
+判別式は直接計算、または式\eqref{eq:c12d12-maximal-sqrt3-disc}から得られる。
+genericなIgusa不変量の一致はこの滑らかな特殊化へ延び、
+$j(0)=j(\pm3)=-16/27$ の同じ幾何学的曲線を与える。
+ここで正則化したのはBGの旧表示で退化していた曲線模型である。
+\end{proof}
+
+\begin{theorem}[$\Q(i)$ 上のconicからのsextic]
+\label{thm:c12d12-maximal-i}
+$i^2=-1$ とし、$\Q(i)[t,z]$ 内で
+\begin{gather}
+ U=-t(z^2+3)+6iz,\qquad
+ V=i(z^2+3)-2tz,\qquad W=z^2-3,\label{eq:c12d12-Mestre-param}\\
+ A=2D W,\qquad B=U+V,\qquad C=U+3V\notag
+\end{gather}
+と置く。次の三次式に、これらの二次式を代入する：
+\begin{align}
+ P_t(A,B,C)={}&-D A(A^2+12DC^2)
+   +18(t^2-1)B(A^2-4DC^2)\notag\\
+ &-2t(t^2-9)C(3A^2+4DC^2).
+ \label{eq:c12d12-maximal-i-cubic}
+\end{align}
+すると
+\begin{equation}\label{eq:c12d12-maximal-i}
+ C_{*,t}^{(i)}:\quad Y^2=P_t(A(z),B(z),C(z))
+\end{equation}
+はgenericに $(A_*,\theta_*)$ の幾何学的種数2曲線を定義する。
+右辺のbinary sexticの判別式は
+\begin{equation}\label{eq:c12d12-maximal-i-disc}
+ -2^{64}3^{30}(t^2-1)^6D^{31}.
+\end{equation}
+従って有限の $t$ で $(t^2-1)D\ne0$ なら滑らかな種数2曲線を与え、
+特に $t=0,\pm3$ でも退化しない。
+\end{theorem}
+
+\begin{proof}
+式\eqref{eq:c12d12-Mestre-param}は、Mestre conic上の
+$[t:i:1]$ を通る直線を使う有理パラメータ表示であり、
+\[
+ U^2-3V^2=DW^2,\qquad A^2-6DB^2=-2DC^2
+\]
+を満たす。これらの恒等式は展開で確認できる。
+$w^2=6D$、$n=4(t^2-1)/D^2$、$m=4t(t^2-9)/D^2$ と置くと
+$s=nw$, $c=-2Dm^2$ である。
+$\widehat F(X)=m^{-6}F_s(mX)$ と正規化すれば、
+その係数はBG式で $c$ を $-2D$ に置き換え、
+$X^5,X^3,X$ の三係数にさらに $m$ を掛けたものになる。
+
+$Q=A+Bw$ と書き、$Q\bar Q=-2DC^2$ を用いて両辺を展開すると
+\begin{equation}\label{eq:c12d12-conic-cubic-identity}
+ C^6\widehat F(Q/C)=\frac{32}{D}Q^3P_t(A,B,C)
+\end{equation}
+を得る。この恒等式はconic上の分岐六点を記録する三次式を与える。
+具体的なM\"obius変換も次のように書ける。
+\[
+ g=3i-t,\quad r=3(t-i),\quad
+ \epsilon=1-\frac r w,\quad
+ L_\pm=gz-r\pm w,\quad q=\frac{2D\epsilon}{g}
+\]
+と置くと
+\[
+ C=\frac{L_-L_+}{g},\qquad
+ Q=\frac{2D\epsilon}{g^2}L_-^2,
+ \qquad \frac QC=q\frac{L_-}{L_+}.
+\]
+従って式\eqref{eq:c12d12-conic-cubic-identity}は
+\[
+ L_+^6 F_s\left(mq\frac{L_-}{L_+}\right)
+     =(16D\epsilon m^3)^2\epsilon\,P_t(A,B,C)
+\]
+となる。よって $\Q(i)(t,w)$ 上では、式\eqref{eq:c12d12-maximal-i}から
+BG模型の $\epsilon$ twistへの同型は
+\[
+ x=mq\frac{L_-}{L_+},\qquad
+ \widetilde y=\frac{16D\epsilon^2m^3}{L_+^3}Y,
+ \qquad\widetilde y^2=\epsilon F_s(x)
+\]
+である。その逆変換はgenericに
+\[
+ z=\frac1g\left(r-w\frac{x+mq}{x-mq}\right),\qquad
+ Y=\frac{L_+^3}{16D\epsilon^2m^3}\widetilde y
+\]
+となる。底の変換行列の行列式は $4mD\epsilon w$ であり、
+BGの判別式へこの変換則を適用すると式\eqref{eq:c12d12-maximal-i-disc}を得る。
+これらの変数変換には $m g\ne0$ を仮定しているが、
+多項式模型\eqref{eq:c12d12-maximal-i}の滑らかさは表示した判別式で独立に判定できる。
+\end{proof}
+
+二つの定数体上の模型を同じ体へ引き戻しても、
+指定したBG模型と自動的に同じ算術的twistになるとは主張しない。
+ここで決定したのは最大order商の幾何学的曲線の具体的な定義と、
+BG模型へのtwistを含む明示的な同型である。
+元の $(A,d)$ の模型は第\ref{sec:c12d12-original-curve}節以下で扱い、
+次数2 isogeny自体の算術的降下とは区別する。
+
+\subsubsection{非最大orderから最大orderへのHom加群と偏極障害}
+\label{sec:c12d12-hom-polarization}
+
+この節では $t$ はvery generalとし、既出の主偏極面
+$(A,d)$、$(A_*,\theta_*)$ と次数2の商
+$f=f_*:A\to A_*$ を固定する。
+$f^*\theta_*=h=a_0+b_0$ は型 $(1,2)$ であり、
+$d=a_0+b_0+c_0$ は主偏極である。
+以下は幾何学的なisogenyと偏極の主張であり、
+各写像の指定された数体上への降下を別途主張するものではない。
+またCM特殊点では自己準同型代数が増えるため、以下の次数分類をそのまま適用しない。
+
+有理homologyを $f$ で同定して
+\[
+ B=\operatorname{End}^0(A)=\operatorname{End}^0(A_*)=(-1,3)_{\Q},\qquad
+ \Lambda=H_1(A,\Z)\subset\Lambda_*:=H_1(A_*,\Z)=\mathcal O\Lambda
+\]
+と書く。$i=\iota$, $r=\rho$, $k=ir$ とし、
+$i^2=-1$, $r^2=k^2=3$, $ir=-ri$ を用いる。
+定理\ref{thm:c11d12-integral-order}と補題\ref{lem:c11d12-mod2-order}により
+\[
+ \operatorname{End}(A)=\mathcal R=\Z[ i,r],\qquad
+ \operatorname{End}(A_*)=\mathcal O=\mathcal R+\Z\alpha,
+ \qquad \alpha=\frac{1+i+r+k}{2}.
+\]
+
+\begin{lemma}[整数Hom加群と導手]
+\label{lem:c12d12-Hom-modules}
+次の格子を定める。
+\begin{equation}\label{eq:c12d12-conductor}
+ \mathfrak p=\{a+bi+cr+ek\in\mathcal R:a+b+c+e\equiv0\pmod2\}.
+\end{equation}
+有理homology上の上記の同定で
+\begin{equation}\label{eq:c12d12-Hom-modules}
+ \operatorname{Hom}(A,A_*)=f\mathcal O,\qquad
+ \operatorname{Hom}(A_*,A)=\mathfrak p f^{-1}.
+\end{equation}
+右辺は有理準同型の合成として記したもので、表示された元は全て整数準同型である。
+特に二つの整数Hom加群の基底はそれぞれ
+\[
+ (f,fi,fr,f\alpha),\qquad
+ ((1+i)f^{-1},(i+r)f^{-1},(r+k)f^{-1},2f^{-1})
+\]
+と取れる。
+さらに $\zeta=-i-k$ とすると
+\begin{equation}\label{eq:c12d12-conductor-quotient}
+ \mathfrak p=(1+i)\mathcal O=\mathcal O(1+i)
+             =\zeta\mathcal O=\mathcal O\zeta,\qquad
+ \mathfrak p^2=2\mathcal O,\qquad
+ \mathcal O/\mathfrak p\cong\mathbb F_4.
+\end{equation}
+$\mathcal R$ は最後の剰余体の $\mathbb F_2$ の逆像であり、
+\begin{equation}\label{eq:c12d12-unit-index}
+ \mathcal O^\times/\mathcal R^\times\cong\mathbb F_4^\times\cong\Z/3.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+$q\Lambda\subset\Lambda_*$ とする。$2\Lambda_*\subset\Lambda$ なので
+$2q\in\mathcal R$ である。$q\notin\mathcal R$ のとき、
+$2q\bmod2\mathcal R$ は $\Lambda/2\Lambda$ 上で像が $H_*$ に含まれる非零作用である。
+定理\ref{thm:c11d12-three-QM-neighbors}の証明で示した正則表現
+$\mathcal R/2\mathcal R\cong\mathbb F_2[X,Y]/(X^2,Y^2)$ において、
+rank 1の非零元は
+$N=(1+\bar i)(1+\bar r)=2\alpha\bmod2\mathcal R$ だけであった。
+従って $q\in\alpha+\mathcal R$ である。
+逆包含は $\mathcal O\Lambda=\Lambda_*$ より従い、第一のHom加群を得る。
+
+逆向きについては $q\Lambda_*\subset\Lambda$ なら $q\in\mathcal R$ であり、
+$\Lambda_*=\Lambda+\alpha\Lambda$ より必要十分条件は $q\alpha\in\mathcal R$ である。
+$q=a+bi+cr+ek$ と書くと、上の正則表現では
+$qN=(\bar a+\bar b+\bar c+\bar e)N$ だから、これは
+式\eqref{eq:c12d12-conductor}に等しい。表示した四元の基底行列の行列式は
+$\mathcal R$ の基底に関して絶対値2であり、確かに $\mathfrak p$ の基底である。
+
+$i,r\mapsto1$、$\alpha\mapsto\omega$、$\omega^2+\omega+1=0$ により
+$\mathcal O\twoheadrightarrow\mathbb F_4$ が定まる。
+これは $\alpha^2=\alpha+1$ と補題\ref{lem:c11d12-mod2-order}の積の式で直接確かめられ、
+その核は $\mathfrak p$ である。従って $\mathfrak p$ は両側idealで
+$[\mathcal O:\mathfrak p]=4$ である。
+$1+i,\zeta\in\mathfrak p$ の被約normはそれぞれ $2,-2$ だから、
+これらが生成する左右idealも指数4を持ち、式\eqref{eq:c12d12-conductor-quotient}の等号を得る。
+さらに $(1+i)^2=2i$ と $i\in\mathcal O^\times$ より $\mathfrak p^2=2\mathcal O$。
+剰余体内の $\mathbb F_2$ の逆像が $\mathcal R$ であることは基底から分かる。
+
+命題\ref{prop:c11d12-BG-polarized-order}の
+\[
+ J=-r-3i-k,\qquad
+ \beta=\frac{1+J}{2}=1-i-\alpha
+\]
+は $\beta^2-\beta+1=0$ を満たす単元で、剰余体の非自明元 $\omega$ に移る。
+従って単元群の剰余写像は全射である。
+その核は $\mathcal R^\times$ であり、
+実際 $u\in\mathcal R\cap\mathcal O^\times$ なら
+$u^{-1}=\bar u/\operatorname{Nrd}(u)\in\mathcal R$ となる。
+これで式\eqref{eq:c12d12-unit-index}が従う。
+\end{proof}
+
+\begin{theorem}[全次数と主偏極の相似障害]
+\label{thm:c12d12-degree-obstruction}
+$A$ と $A_*$ の間の非零準同型は全てisogenyであり、
+いずれの向きでも、その次数の集合は正確に
+\begin{equation}\label{eq:c12d12-degree-spectrum}
+ \{\,2m^2:m\in\Z_{>0}\,\}
+\end{equation}
+である。特に、$g:A\to A_*$ と整数 $n>0$ で
+$g^*\theta_*=nd$ を満たすものはなく、逆向きにも存在しない。
+この不存在は両面上の主偏極を他の主偏極へ取り替えても成立する。
+
+次数2の $A\to A_*$ は全て $f$ と $A_*$ の自己同型との合成であり、
+そのkernelはただ一つ $H_*$ である。
+次数2の $A_*\to A$ のkernelはちょうど三つである。
+\end{theorem}
+
+\begin{proof}
+$B$ はdivision algebraで、$H_1(A,\Q)$ はrank 1の $B$ 加群である。
+従ってその上の $q\in B^\times$ の有理行列式は
+$\operatorname{Nrd}(q)^2$ に等しい。
+式\eqref{eq:c12d12-Hom-modules}より
+\begin{equation}\label{eq:c12d12-degree-formula}
+ \deg(fq)=2\operatorname{Nrd}(q)^2\quad(q\in\mathcal O\setminus\{0\}),
+ \qquad
+ \deg(qf^{-1})=\frac{\operatorname{Nrd}(q)^2}{2}
+       \quad(q\in\mathfrak p\setminus\{0\}).
+\end{equation}
+第二式で $q=\zeta u$, $u\in\mathcal O$ と書けば
+$\operatorname{Nrd}(q)=-2\operatorname{Nrd}(u)$ だから、
+どちらの向きでも次数は $2m^2$ の形に限られる。
+
+全ての $m>0$ が現れることも確認しておく。
+最大order $\mathcal O$ には、任意の正整数 $m$ に対し
+被約norm idealが $m\Z$ である整な局所主右idealが存在する。
+実際、splitな素数 $p$ では $M_2(\Z_p)$ の
+$\operatorname{diag}(p^{v_p(m)},1)$、分岐素数では最大orderの一様化元の
+$v_p(m)$ 乗が生成する右idealを取り、格子の局所大域対応で貼り合わせればよい。
+$B$ は $\Q$ 上indefiniteで、最大orderはEichler orderなので、
+これらのidealは主idealである\cite[Theorem~28.2.11(a)]{Voight2021}。
+$q\mathcal O\subset\mathcal O$ と書けば $q\in\mathcal O$、
+$|\operatorname{Nrd}(q)|=m$ であり、両向きで次数 $2m^2$ を得る。
+
+主偏極の引戻しが $g^*\theta_*=nd$ なら交点数から
+$2\deg g=(nd)^2=2n^2$、すなわち $\deg g=n^2$ となる。
+これは $n^2=2m^2$ に非零整数解がないことに反する。
+同じ論証は任意の主偏極と逆向きについて有効である。
+
+第一の式で次数が2となるのは $q\in\mathcal O^\times$ のときだけである。
+共通の有理homology上で $fq=q_*f$ と書けるため、kernelは $H_*$ に等しい。
+逆向きの次数2の写像は全て $\zeta u f^{-1}$、$u\in\mathcal O^\times$ である。
+二つが同じkernelを持つ必要十分条件は $A$ の自己同型による後合成で結ばれることである。
+$\zeta\mathcal O=\mathcal O\zeta$ で、
+$\mathcal R=\{x\in\mathcal O:\operatorname{Trd}(x)\in2\Z\}$ だから
+$\zeta$ は $\mathcal R$ も正規化する。
+従ってkernelの個数は
+$[\mathcal O^\times:\mathcal R^\times]=3$ となる。
+\end{proof}
+
+\begin{theorem}[二つの $(1,2)$ 偏極と三つの逆商]
+\label{thm:c12d12-three-inverse-quotients}
+$\eta=r+i$, $\zeta=-i-k$ とし、
+\begin{equation}\label{eq:c12d12-two-12-polarizations}
+ \lambda_{\ell_+}=\lambda_{\theta_*}(2+\zeta),\qquad
+ \lambda_{\ell_-}=\lambda_{\theta_*}(2-\zeta)
+\end{equation}
+で $A_*$ 上の偏極を定める。いずれも型 $(1,2)$ であり、
+\begin{equation}\label{eq:c12d12-three-inverse-maps}
+ g_q=qf^{-1}:A_*\longrightarrow A,\qquad
+ q\in\{\zeta,\eta,\eta-\zeta\}
+\end{equation}
+は $\ell_+$ の三つの位数2 isotropic商を全て与える。
+より具体的に
+\begin{equation}\label{eq:c12d12-pullback-adjoint}
+ g_q^*d=\ell_+,\qquad f^*\ell_+=2d,\qquad
+ f^\dagger=(2-\zeta)f^{-1},\qquad (f^\dagger)^*d=\ell_-.
+\end{equation}
+ここで $f^\dagger=\lambda_d^{-1}\widehat f\lambda_{\theta_*}$ は
+二つの主偏極による随伴であり、次数2である。
+
+両偏極のkernelは同じ
+$K=\ker(\zeta:A_*\to A_*)\cong(\Z/2)^2$ である。
+$u=\zeta-1\in\mathcal O^\times$ と置くと
+\begin{equation}\label{eq:c12d12-two-signs}
+ u^*\ell_+=\ell_-,\qquad u|_K=\operatorname{Id}.
+\end{equation}
+従って $\ell_-$ の三つの商は $g_q\circ u$ で与えられ、
+両符号のいずれについても三つの主偏極商は全て $(A,d)$ と同型である。
+
+さらに $J=-r-3i-k$、$\beta=(1+J)/2$ とすると
+\begin{equation}\label{eq:c12d12-cyclic-three-quotients}
+ \operatorname{Aut}(A_*,\ell_+)=\langle\beta\rangle\cong\Z/6,
+ \qquad
+ \zeta\beta=\eta,\quad
+ \eta\beta=\eta-\zeta,\quad
+ (\eta-\zeta)\beta=-\zeta.
+\end{equation}
+特にこの自己同型群は三つの商kernelを巡回する。
+\end{theorem}
+
+\begin{proof}
+$\zeta$ は $\theta_*$ に関してもRosati対称であることが
+命題\ref{prop:c11d12-BG-polarized-order}から分かる。
+$2\pm\zeta$ の二つの実固有値は $2\pm\sqrt2>0$、被約normは2である。
+従って式\eqref{eq:c12d12-two-12-polarizations}はampleな整数偏極で、
+その次数が4であることから型 $(1,2)$ となる。
+
+$\lambda_d=\lambda_{a_0}(1+r+i)$ と
+$\lambda_h=\lambda_{a_0}(1+r)$ より
+\[
+ f^\dagger f=\lambda_d^{-1}\lambda_h
+ =(r+i-1)(1+r)=2+i+k=2-\zeta.
+\]
+共通の有理homology上で $ff^\dagger$ も $2-\zeta$ である。
+この式と $(2-\zeta)(2+\zeta)=2$ から $f^*\ell_+=2d$ を得る。
+また $f^\dagger$ の随伴は $f$ なので、
+$(f^\dagger)^*d=\lambda_{\theta_*}(ff^\dagger)=\ell_-$ となる。
+補題\ref{lem:c12d12-Hom-modules}により $g_q$ は整数準同型で次数2である。
+命題\ref{prop:c11d12-three-self-Richelot}による $q^*d=2d$ と
+$g_qf=q$ を使うと
+$f^*g_q^*d=2d=f^*\ell_+$ である。
+有限isogenyによる $\NS$ の引戻しは単射だから $g_q^*d=\ell_+$ を得る。
+同命題で三つの $\ker q$ が相異なり $H_*$ を含むことも証明済みなので、
+$\ker g_q=\ker q/H_*$ は相異なる三直線である。
+
+$\zeta^2=2$ で、$\zeta\pm1$ はnorm $-1$ の単元だから
+$2\pm\zeta=\zeta(\zeta\pm1)$ より
+$K(\ell_+)=K(\ell_-)=\ker\zeta$ となる。
+その位数は4で、$\zeta^2=2$ より全て2-torsionである。
+型 $(1,2)$ の偏極核の三直線は全てisotropicであり、これで三商を尽くす。
+$u$ は $\theta_*$ に関して対称で、
+$u^2(2+\zeta)=2-\zeta$ であるから $u^*\ell_+=\ell_-$。
+$K$ 上で $u=-1=1$ なのでkernelは各々保存される。
+
+最後の自己同型群も整数計算で決定できる。
+$\mu_h=-3i-k$ とすると
+\[
+ \mu_h(2+\zeta)=2J,\qquad
+ \mu_d=(-k)(1+r+i)=J.
+\]
+従って $\ell_+$ と $d$ のRosati作用は $B$ 上で等しい。
+$\kappa=-J$ とし、$q=A+B\eta+C\zeta+D\kappa\in\mathcal O$ と書くと、
+$B,C\in\Z$ で、$A,D$ はともに整数またはともに半整数である。
+これは $\mathcal O=\mathcal R+\Z(1-\kappa)/2$ から従う。
+式\eqref{eq:c11d12-principal-Rosati-norm}はこの格子上でも有効なので、
+$q^{\dagger_{\ell_+}}q=1$ の必要条件は
+\[
+ A^2+2(B^2+BC+C^2)+3D^2=1.
+\]
+従って $B=C=0$ で、残る解は
+$q=\pm1,\pm\beta,\pm\beta^2$ だけである。
+これらは $\beta^2-\beta+1=0$ と $\beta J=J\beta$ から実際に偏極を保つ。
+表示した三つの積は四元数関係から直接得られ、三kernelの巡回も従う。
+\end{proof}
+
+\begin{lemma}[最大orderの対称な平方根2の一意性]
+\label{lem:c12d12-unique-sqrt2}
+$\theta_*$ のRosati作用に関して対称な
+$\varepsilon\in\operatorname{End}(A_*)$ が $\varepsilon^2=2$ を満たすなら
+$\varepsilon=\pm\zeta$ である。
+従ってこの主偏極面上の平方根2作用から作る
+$\theta_*(2\pm\varepsilon)$ の三つの主偏極商は、
+いずれも定理\ref{thm:c12d12-three-inverse-quotients}の $(A,d)$ を与える。
+\end{lemma}
+
+\begin{proof}
+$X^2-2$ は $\Q$ 上既約なので $\operatorname{Trd}(\varepsilon)=0$ である。
+$\mathcal O\setminus\mathcal R$ の元は奇数の被約traceを持つため、
+$\varepsilon=bi+cr+ek$、$b,c,e\in\Z$ と書ける。
+pure quaternionのRosati対称性は
+$\mu_h\varepsilon+\varepsilon\mu_h=0$ と同値であり、
+その左辺は $6(b-e)$ である。
+従って $b=e$ で、$\varepsilon^2=2b^2+3c^2$。
+これが2となるのは $b=\pm1$, $c=0$ のときだけである。
+\end{proof}
+
+\begin{proposition}[曲線間の最小双次数対応と転置]
+\label{prop:c12d12-minimal-correspondence}
+$(A,d)\cong(\operatorname{Jac}(C),\Theta_C)$、
+$(A_*,\theta_*)\cong(\operatorname{Jac}(C_*),\Theta_{C_*})$ とする。
+次数2の $f$ をJacobian上で誘導する既約有効対応
+$Z\subset C\times C_*$ で、両射影の次数がともに2となるものが存在する。
+その転置対応は $f^\dagger$ を誘導する。
+$C$ と $C_*$ の間の両因子を支配する既約対応では、
+どちらかの射影の次数を1にすることはできないので、この双次数 $(2,2)$ は最小である。
+ここで対応の双次数と、主偏極の定数倍を引き戻す $(2,2)$-isogenyは別の概念である。
+\end{proposition}
+
+\begin{proof}
+$\ker f=\{0,\tau\}$ とする。
+種数2の非零2-torsionは一意な相異なるWeierstrass点の組により
+$\tau=[w_1-w_2]$ と書ける。
+$C$ をtheta曲線として $A$ に埋め込むと、
+$C\cap(C+\tau)$ は $w_1,w_2$ に対応する二点を含む。
+両点での接線は異なる。実際、theta曲線のGauss写像は種数2のcanonical写像であり、
+相異なるWeierstrass点のcanonical像は異なる。
+$C\cdot(C+\tau)=d^2=2$ なので、この二点が全交点であり、いずれも横断的である。
+従って $D=f(C)\subset A_*$ は一つの通常二重点を持ち、
+それ以外は滑らかで、正規化は $C$ である。
+その数値類 $e=f_*d$ は
+$f^*e=2d=f^*\ell_+$ を満たすため $e=\ell_+$、特に
+\[
+ e^2=4,\qquad e\cdot\theta_*=4.
+\]
+平行移動により唯一の二重点を $0\in A_*$ に移す。
+
+種数2のAbel写像
+\[
+ \pi:\operatorname{Sym}^2C_*\longrightarrow A_*,\qquad
+ x+y\longmapsto[x+y-K_{C_*}]
+\]
+は原点のblowupであり、例外曲線は
+$E=|K_{C_*}|\cong\PP^1$ である
+\cite[Section~3.1, p.~79]{Skorobogatov2010}。
+$D$ の狭義変換 $\widetilde D$ は $C$ と同型で、数値類は
+$\pi^*e-2E$ である。
+$\operatorname{Sym}^2C_*$ 上の普遍次数2因子をこの $C$ に引き戻して
+$Z\subset C\times C_*$ を得る。
+第一射影は有限平坦な次数2の射である。
+固定した $y\in C_*$ に対して
+$X_y=\{y+z:z\in C_*\}$ の数値類は
+$\pi^*\theta_*-E$ だから、第二射影の次数は
+\[
+ (\pi^*e-2E)\cdot(\pi^*\theta_*-E)
+ =e\cdot\theta_*-2=2.
+\]
+
+この対応は既約かつ被約である。
+もし $C\times\{y\}$ 型の成分を持てば、$\widetilde D\subset X_y$ となり、
+$D$ の類が $\theta_*$ となるため矛盾する。
+残る可約または非被約の場合には、第一射影の次数2という条件から、
+第一射影の次数1の成分が存在する。
+その正規化は $C$ であり、第二射影は非定数なので
+Riemann--Hurwitzにより $C\cong C_*$ となる。
+しかし両Jacobianの整数自己準同型環の被約判別式は12と6で異なるので、これは不可能である。
+
+対応の各fiberのAbel和は $f(x)$ と一定の平行移動との差である。
+従って次数0因子に誘導される準同型は正確に $f$ である。
+交点形式のPoincar\'e双対性により、転置対応の準同型は
+主偏極に関する随伴 $f^\dagger$ に一致する。
+最後に、一般の既約対応で一方の射影の次数が1なら、
+その正規化からの他方の射影も、同じRiemann--Hurwitzの議論で次数1となる。
+再び $C\cong C_*$ を強制するので、どちらの射影にも次数2以上が必要である。
+\end{proof}
+
+\subsubsection{元の主偏極面の曲線と三つの自己Richelot対応}
+\label{sec:c12d12-original-curve}
+
+最大order商の曲線に加え、元の非最大orderの主偏極面 $(A_t,d)$ も
+短い六次式によって表せる。本節の同定は主偏極を含む幾何学的同定であり、
+元のK3係数模型から指定したtwistのアーベル面を基礎体上に復元する主張とは区別する。
+
+\begin{lemma}[Bending座標とBaba--Granath座標]
+\label{lem:c12d12-bending-coordinate}
+次のBendingの族を考える：
+\begin{align}
+ F_N(X)={}&(N-1)X^6-6NX^5+3(N+1)X^4-8N^2X^3\notag\\
+ &\quad+3(N-1)X^2+6NX+N+1.
+ \label{eq:c12d12-bending-input}
+\end{align}
+$N\ne0$, $N^2\ne-1$ の下で、この曲線のJacobianは判別式6の最大order作用を持つ
+\cite[Theorem~6.1]{Bending1999}。
+その主偏極付きmoduli点のBaba--Granath座標は
+\begin{equation}\label{eq:c12d12-bending-j}
+ j=-\frac{4(N^2+1)^2}{27N^2}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+最大order作用は引用した定理の入力である。
+座標の規格化は、二元六次形式の不変量で直接照合する。
+次数 $p,q$ の二元形式のtransvectantを
+\[
+ (F,G)_r=\frac{(p-r)!(q-r)!}{p!q!}
+ \sum_{k=0}^r(-1)^k\binom rk
+ \frac{\partial^rF}{\partial X^{r-k}\partial Z^k}
+ \frac{\partial^rG}{\partial X^k\partial Z^{r-k}}
+\]
+と規格化し、
+\[
+ A=(F,F)_6,\quad H=(F,F)_4,\quad
+ B=(H,H)_4,\quad C=(H,(H,H)_2)_4,\quad D=\operatorname{Disc}(F)
+\]
+と置く。これらの重み $(2,4,6,10)$ の射影不変量は滑らかな種数2曲線の
+幾何学的同型類を決める
+\cite[Sections~3--4]{CleryFaberVanDerGeer2017}。
+式\eqref{eq:c12d12-bending-input}を斉次化し、$m=N^2$ と置くと
+\begin{align*}
+ A_N&=-\frac45(4m^2-19m+4),\\
+ B_N&=\frac{128}{1875}(16m^4-287m^3+123m^2-287m+16),\\
+ C_N&=-\frac{1024}{140625}
+ (64m^6+3678m^5+1014m^4-24883m^3+1014m^2+3678m+64),\\
+ D_N&=2^{18}3^6m^2(m+1)^6.
+\end{align*}
+一方、式\eqref{eq:c11d12-BG-sextic}の右辺を $F_{\mathrm{BG},s}$ と書き、
+\[
+ s^2=\frac{8(m+1)^2}{9m},\qquad c=9s^2-32,
+ \qquad Q=\frac{2^{15}(m-1)^6}{m^4}
+\]
+と代入すると、四つの恒等式
+\[
+ (A,B,C,D)(F_{\mathrm{BG},s})
+    =(QA_N,Q^2B_N,Q^3C_N,Q^5D_N)
+\]
+を得る。これはtransvectantの定義からの有限個の多項式恒等式である。
+$m(m-1)(m+1)\ne0$ の範囲では重み付き不変量が一致し、
+$s^2=-6j$ より式\eqref{eq:c12d12-bending-j}となる。
+$m=1$ ではBGのこのsextic表示が退化するが、Bending側は滑らかである。
+座標式はmoduli曲線上の有理函数の恒等式として延長される。
+\end{proof}
+
+\begin{theorem}[元の主偏極面の明示曲線]
+\label{thm:c12d12-original-sextic}
+\begin{equation}\label{eq:c12d12-original-sextic}
+ C_m:\quad y^2=F_m(x):=(x^2-2x-2)(x^4-4x^3-8mx-4m)
+\end{equation}
+と置く。この曲線は $m\ne0,-1$ で滑らかである。
+$r^2=-3$ とし、
+\begin{equation}\label{eq:c12d12-m-of-t}
+ m(t)=-\left(\frac{t-r}{t+r}\right)^3
+\end{equation}
+と置けば、very generalな $t$ に対して
+\[
+ (\operatorname{Jac}(C_{m(t)}),\Theta_{C_{m(t)}})
+       \cong(A_t,d)
+\]
+が複素数上の主偏極アーベル面として成り立つ。
+従って式\eqref{eq:c12d12-original-sextic}は
+$\Q(\sqrt{-3})(t)$ 上の元の幾何学的種数2曲線の模型を与える。
+その滑らかな係数域は、既出の $B^\circ$ と一致する。
+\end{theorem}
+
+\begin{proof}
+まずBendingの明示2-isogeny
+\cite[Theorem~5.1]{Bending1999}を式\eqref{eq:c12d12-bending-input}へ適用する。
+$a^3=N$ と置き、入力座標を $X\mapsto X-1$ とすると、同定理の係数は
+\[
+ U=-\frac{2(a^2+a-1)}{a-1},\quad
+ V=\frac{2a(a+1)}{a-1},\quad
+ W=\frac{4(a^4-a^3+2a^2+a+1)}{a^2+a+1},\quad
+ \Delta=a^3-1
+\]
+となる。これは有理函数体上の計算であり、中間表示の分母が消える有限個の点は
+このchartによる証明から除いてよい。
+出力曲線の右辺を非零の定数倍まで $A_a(z)B_a(z)$ とすると、
+\begin{align*}
+ A_a(z)={}&(a^2+2a-2)z^2-2(a+2)(2a-1)z+2(2a^2+2a-1),\\
+ B_a(z)={}&8a^4z^4-40a^4z^3+72a^4z^2-56a^4z+16a^4\\
+ &\quad-4a^3(z-1)^4+a(z-2)^4+4(z-1)(z-2)^3.
+\end{align*}
+この出力は、同定理の係数変換を代入して展開すれば得られる。
+さらに
+\begin{equation}\label{eq:c12d12-bending-output-transform}
+ z=\frac{x+2a}{x+a},\qquad
+ (x+a)^6A_a(z)B_a(z)=a^3F_{a^6}(x)
+\end{equation}
+という恒等式が成立する。
+従って幾何学的な出力曲線は $C_m$、$m=a^6=N^2$ である。
+表示された右辺の $a^3=N$ というtwistを、基礎体上で平方と仮定してはいない。
+
+偏極付き同定を確認する。Bendingの2-isogenyは、入力曲線上のRosati対称な
+$\sqrt2$ 乗法 $\varepsilon$ に対する
+$\Theta(2+\varepsilon)$、または符号を替えた同じ構成の主偏極商を与える。
+補題\ref{lem:c12d12-unique-sqrt2}により、最大order面上では
+$\varepsilon=\pm\zeta$ である。
+定理\ref{thm:c12d12-three-inverse-quotients}により、
+$\theta_*(2\pm\zeta)$ の三つの位数2核から得られる主偏極商は、
+いずれも $(A_t,d)$ と同型である。
+従って上の出力が所望の主偏極面を与える。
+
+前補題と既出の $j(t)$ を等置すると
+\[
+ -\frac{4(m+1)^2}{27m}
+       =-\frac{16(t^2-1)^2}{(t^2+3)^3}.
+\]
+その二解は式\eqref{eq:c12d12-m-of-t}とその逆数である。
+両者が同じ幾何学的曲線を与えることも
+\begin{equation}\label{eq:c12d12-m-inversion}
+ x^6F_m(-2/x)=8mF_{1/m}(x)
+\end{equation}
+から直接分かる。
+
+最後に、
+\begin{equation}\label{eq:c12d12-original-discriminant}
+ \operatorname{Disc}_xF_m=-2^{22}3^6m^2(m+1)^6
+\end{equation}
+である。例えば二因子それぞれの判別式とresultantは
+$12$、$-2^{12}3^3m^2(m+1)^2$、$-48(m+1)^2$ なので、
+積の判別式公式からこの式を得る。
+また
+\[
+ m(t)+1=\frac{6r(t^2-1)}{(t+r)^3}.
+\]
+従って $m=0,\infty,-1$ の逆像は正確に
+$t=r,-r,1,-1,\infty$ となる。
+\end{proof}
+
+\begin{proposition}[三つの自己Richelot対応の方程式]
+\label{prop:c12d12-explicit-three-Richelot}
+$b^3=m$、$h^2=b^2-b+1$ と置き、
+\begin{align*}
+ G_0(x)&=x^2-2x-2,\\
+ G_1(x)&=x^2-2(1+h)x+2b(b-1-h),\\
+ G_2(x)&=x^2-2(1-h)x+2b(b-1+h)
+\end{align*}
+と定めると $F_m=G_0G_1G_2$ である。
+三つの $b$ は、元の $(A,d)$ の三つの自己Richelot核を明示する。
+その共通部分 $H_*$ は、$x=1\pm\sqrt3$ という二つのWeierstrass点の差である。
+
+より具体的に、添字をmodulo 3で読み、
+\[
+ H_i=G_{i+1}'G_{i+2}-G_{i+1}G_{i+2}',\qquad
+ \Delta_b=\det\bigl([x^j]G_i\bigr)_{0\le i,j\le2}
+\]
+と置くと
+\begin{equation}\label{eq:c12d12-self-Richelot-identity}
+ \Delta_b=8h(b^2-b+1),\qquad
+ \frac{H_0H_1H_2}{\Delta_b}
+        =\frac{x^6}{4m}F_m(2b/x).
+\end{equation}
+$N^2=m$ を選べば、$C_m$ からこのRichelot双対曲線への同型は
+\begin{equation}\label{eq:c12d12-self-Richelot-isom}
+ (x,y)\longmapsto\left(\frac{2b}{x},\frac{4Ny}{x^3}\right)
+\end{equation}
+で与えられる。
+\end{proposition}
+
+\begin{proof}
+因子分解と式\eqref{eq:c12d12-self-Richelot-identity}は、
+$h^2=b^2-b+1$ を用いる直接の多項式恒等式である。
+特に
+\[
+ H_0=4h(x^2+2bx-2b^2)
+\]
+となる。$m\ne0,-1$ なら $b\ne0$、$h\ne0$ なので
+Richelot行列式は非零である。
+Richelotの公式\cite[Section~3]{Bending1999}から、
+$y^2=H_0H_1H_2/\Delta_b$ は表示した分割の主偏極商である。
+同式へ $x\mapsto2b/x$ を代入すると
+式\eqref{eq:c12d12-self-Richelot-isom}を得る。
+
+異なる $b$ が同じ分割を与えるなら、対応する $H_0$ の非零定数倍も一致するはずである。
+ところが最高次係数を1にした $H_0$ の一次係数は $2b$ なので、これは不可能である。
+三分割は全て $G_0$ の二根を一対に持つから、三kernelはその差を含む。
+四次元symplectic $\mathbb F_2$ 空間で一つの非零点を含む最大isotropic平面は
+ちょうど三つなので、これらが既出の三kernelを尽くす。
+
+微分に対する作用も記しておく。
+$a^3=N$、$b=a^2$ とすると、Richelot isogenyを上の曲線同型の逆と合成した
+自己準同型 $\varepsilon_a$ の微分行列は、基底 $(dx/y,x\,dx/y)$ に対して
+\begin{equation}\label{eq:c12d12-self-Richelot-differential}
+ E_a=\begin{pmatrix}0&-1/a\\-2a&0\end{pmatrix}.
+\end{equation}
+実際、Richelot isogenyの微分行列は恒等行列であり、
+式\eqref{eq:c12d12-self-Richelot-isom}の微分行列を逆にすればこの式となる。
+$\omega^2+\omega+1=0$ とすると
+\[
+ E_a^2=2I,\qquad
+ E_a+E_{a\omega}+E_{a\omega^2}=0,\qquad
+ E_aE_{a\omega}+E_{a\omega}E_a=-2I.
+\]
+微分表現は標数0で忠実である。
+従って $\eta=\varepsilon_a$、$\zeta=-\varepsilon_{a\omega}$ とすれば、
+既出の $\eta^2=\zeta^2=(\eta-\zeta)^2=2$ と
+$\eta\zeta+\zeta\eta=2$ を再現する。
+各Richelot自己isogenyは偏極を2倍し、平方が2なのでRosati対称でもある。
+\end{proof}
+
+\begin{corollary}[全自己準同型の定義体]
+\label{cor:c12d12-original-End-field}
+$k=\Q(m)$ とし、式\eqref{eq:c12d12-original-sextic}の幾何学的genericなJacobianを考える。
+$a^6=m$、$\omega^2+\omega+1=0$ とすると、全ての幾何学的自己準同型が定義される
+最小の拡大は
+\begin{equation}\label{eq:c12d12-original-End-field}
+ k(a,\omega)=\Q(m)(a,\omega)
+\end{equation}
+である。その次数は12、Galois群は位数12の二面体群 $C_6\rtimes C_2$ である。
+
+式\eqref{eq:c12d12-m-of-t}の模型を $K=\Q(r)(t)$ 上で考えると、
+全自己準同型の最小定義体は正確に
+\[
+ K(a),\qquad a^2=-\frac{t-r}{t+r}
+\]
+という二次拡大である。
+\end{corollary}
+
+\begin{proof}
+まず $b=a^2$ とする。$h$ の符号を変えると $G_1,G_2$ が交換されるだけなので、
+Richelot分割とそのisogenyは $k(b)$ 上で定義される。
+この降下は公式からも確認できる：
+$G_1(x)H_1(z)+G_2(x)H_2(z)=0$ は符号を変えるだけであり、
+$yt=G_1(x)H_1(z)(x-z)$ はその零集合上で不変である。
+曲線同型\eqref{eq:c12d12-self-Richelot-isom}は $N=a^3$ を用いて $k(a)$ 上で定義される。
+従って $\varepsilon_a,\varepsilon_{a\omega}$ は $k(a,\omega)$ 上で定義される。
+これらが全整数環を生成することも確認する。
+$\eta=\varepsilon_a$、$\zeta=-\varepsilon_{a\omega}$、$\kappa=\eta\zeta-1$ と置くと、
+上の関係式から $\Z[\eta,\zeta]$ は基底 $1,\eta,\zeta,\kappa$ を持つorderで、
+その被約trace pairingのGram行列は
+\[
+ \operatorname{diag}\!\left(2,
+  \begin{pmatrix}4&2\\2&4\end{pmatrix},-6\right)
+\]
+である。行列式は $-144$、従って被約判別式は12となる。
+前の幾何学的同定と定理\ref{thm:c11d12-integral-order}による全自己準同型環も
+被約判別式12なので、このorderの指数は1である。
+従って $\varepsilon_a,\varepsilon_{a\omega}$ は全整数環を生成し、上の体は十分である。
+
+逆に全自己準同型がある拡大体上で定義されれば、
+その微分行列の係数も同じ体に属する。
+式\eqref{eq:c12d12-self-Richelot-differential}の二つの行列は $a$ と $a\omega$ を含むので、
+その体は $a,\omega$ を含まなければならない。
+これが最小性を示す。
+$X^6-m$ は $m$ の付値でEisensteinであり、$\Q(m)(a)=\Q(a)$ の定数体は $\Q$ なので、
+さらに $\omega$ を加えた次数は12である。
+生成元は $a\mapsto-\omega a$ と、$a$ を固定して $\omega\mapsto\omega^{-1}$ とする共役であり、
+後者は前者を逆元へ移す。
+
+$K=\Q(r)(t)$ では既に $\omega$ が含まれ、
+$b=-(t-r)/(t+r)$ と置けば $m=b^3$ となる。
+従って上の体は $K(a)$、$a^2=b$ に縮む。
+$b$ の $t=r$ における付値は1なので平方ではなく、この拡大は正確に二次である。
+\end{proof}
+
+\paragraph{計算と先行結果の境界。}
+Bendingの最大order族と2-isogenyの一般公式、およびRichelotの商公式は既知の入力である。
+ここではその入力を元の偏極 $d$ へ照合し、出力の簡約、$t$ との対応、
+三つの自己対応と全自己準同型の定義体を明示した。
+この組合せと簡約式の新規性は未確認である。
+係数恒等式・判別式・微分行列は厳密な記号計算で再現できるが、
+その計算を偏極付き同定や全自己準同型環の定理の形式証明と扱わない。
+
+\subsubsection{元の主偏極曲線の定義体と定数Brauer障害}
+\label{sec:c12d12-original-arithmetic}
+
+式\eqref{eq:c12d12-original-sextic}の変数を $u$ と書き、
+函数体のgenericな曲線について降下を調べる。
+特殊値で自己同型群が増大する場合に、genericな降下障害をそのまま特殊化しない。
+
+\begin{theorem}[元の曲線の定数Mestre障害]
+\label{thm:c12d12-original-Mestre}
+$K=\Q(t)$、$r^2=-3$、$L=K(r)$ とし、$m(t)$ は式\eqref{eq:c12d12-m-of-t}で定める。$C_{m(t)}$ の幾何学的同型類は $K$ 上のmoduli点を定めるが、
+そのMestre障害は定数類
+\begin{equation}\label{eq:c12d12-original-Brauer}
+ (-3,-2)_K\cong(-1,-1)_K
+\end{equation}
+である。対応するconicは
+\begin{equation}\label{eq:c12d12-original-conic}
+ U^2+3V^2+2W^2=0.
+\end{equation}
+従ってgenericな曲線は $\Q(t)$ 上にも $\R(t)$ 上にも模型を持たない。
+一方、$\Q(\sqrt{-3})(t)$ と $\Q(i)(t)$ 上には模型を持つ。
+最大order商の障害 $(3,t^2+3)_K$ と式\eqref{eq:c12d12-original-Brauer}は別の類である。
+\end{theorem}
+
+\begin{proof}
+恒等式\eqref{eq:c12d12-m-inversion}により $C_m$ と $C_{1/m}$ は幾何学的に同型である。
+$\sigma\in\operatorname{Gal}(L/K)$ は $m(t)$ を $m(t)^{-1}$ へ移すので、
+この幾何学的同型類は $K$ 上で不変である。
+前節で $(\operatorname{Jac}C_m,\Theta)$ を $(A,d)$ と同定したため、
+命題\ref{prop:c11d12-three-self-Richelot}とTorelliからgenericな
+$\operatorname{Aut}(C_m)$ はhyperelliptic involutionだけである。
+従って共役曲線のhyperelliptic底を同定する射影変換は一意で、
+式\eqref{eq:c12d12-m-inversion}の
+\[
+ M=\begin{pmatrix}0&-2\\1&0\end{pmatrix},\qquad M\sigma(M)=-2I
+\]
+が $\operatorname{PGL}_2(L)$ の降下cocycleを与える。
+このcocycleに対応する二次巡回代数は $(L/K,-2)=(-3,-2)_K$。
+そのSeveri--Brauer conicは
+$U^2-(-3)V^2=(-2)W^2$、すなわち式\eqref{eq:c12d12-original-conic}である。
+
+このconicが曲線の降下障害そのものであることを確認する。
+曲線のcanonical linear systemは次数2のhyperelliptic写像を与え、
+その底のGalois降下が上のconicである。
+$K$ 上の種数2曲線ならcanonical写像の底は
+$\mathbf P(H^0(C,\omega_C)^\vee)\cong\mathbf P^1_K$ なので、このconicは分裂しなければならない。
+逆にconicの有理点による種数2曲線の復元はMestreの降下判定
+\cite[p.~313]{Mestre1991}を適用できる。
+ここではgenericな自己同型群の仮定を上で確認した。
+
+Hamilton四元数 $\mathbf I^2=\mathbf J^2=-1$、
+$\mathbf K=\mathbf I\mathbf J$ の中で
+$\mathbf I+\mathbf J+\mathbf K$ と $\mathbf I-\mathbf J$ はそれぞれ平方 $-3,-2$ を持ち、
+反交換し、代数全体を生成する。これが式\eqref{eq:c12d12-original-Brauer}の同型を与える。
+conicの左辺は実数上正定値であり、$\R(t)$ はorderableなので非零の有理点を持たない。
+最後に $L$ 上では $[r:1:0]$、$K(i)$ 上では $[1:i:1]$ がconic上の点である。
+最大order商の障害は $t^2+3$ に非零のBrauer residueを持つが、定数類はその水平付値で非分岐であるから、
+二つの類は $K$ 上で異なる。
+\end{proof}
+
+\begin{proposition}[二次定数体上の五次模型]
+\label{prop:c12d12-original-Qi-model}
+$K_i=\Q(i)(t)$ とし、
+\begin{equation}\label{eq:c12d12-kappa}
+ \kappa(t)=-\frac{4it(t^2-9)}{t^2-1}
+\end{equation}
+と置く。曲線
+\begin{equation}\label{eq:c12d12-original-quintic}
+ C_t^{(i)}:\quad
+ y^2=x\bigl(x^4+8x^3+\kappa(t)x^2+16x-4\bigr)
+\end{equation}
+は元の主偏極面 $(A_t,d)$ に対応する幾何学的種数2曲線の $K_i$ 模型である。
+五次式 $P_\kappa$ の判別式は
+\begin{equation}\label{eq:c12d12-quintic-discriminant}
+ \operatorname{disc}_xP_\kappa=-2^{10}(\kappa^2-432)^2,
+ \qquad
+ \kappa(t)^2-432=-\frac{16(t^2+3)^3}{(t^2-1)^2}.
+\end{equation}
+従って有限の $t$ で $(t^2-1)(t^2+3)\ne0$ なら滑らかである。
+特に $t=0,\pm3$ では、全て同じ $\Q$ 上の滑らかな曲線
+\[
+ y^2=x(x^4+8x^3+16x-4)
+\]
+を与える。この三点の $\Q$ 模型の存在はgenericな障害の非分裂と両立する。
+\end{proposition}
+
+\begin{proof}
+$K_i(r)$ 上で $a=1+ir$ と置くと
+$a\sigma(a)=-2$ である。hyperelliptic底の変数を
+\begin{equation}\label{eq:c12d12-original-Mobius-descent}
+ u=a\frac{z+r}{z-r},\qquad
+ z=r\frac{u+a}{u-a}
+\end{equation}
+で取り直す。$r\ne0$、$a\ne0$ なのでこれは可逆な射影変換であり、
+$\sigma(u)=-2/u$ を満たす。
+$m=m(t)$ を代入すると、係数の恒等式として
+\begin{align}
+ &\frac{(t+r)^3}{a^3}(z-r)^6
+   F_{m(t)}\left(a\frac{z+r}{z-r}\right)\notag\\
+ &\qquad=432i(t^2-1)
+ x\bigl(x^4+8x^3+\kappa(t)x^2+16x-4\bigr),
+ \qquad z=i(x+1)
+ \label{eq:c12d12-original-descent-identity}
+\end{align}
+を得る。左辺のGalois不変性は
+式\eqref{eq:c12d12-m-inversion}と
+$\sigma((t+r)^3/a^3)/((t+r)^3/a^3)=ma^6/8$ からも直接分かる。
+この恒等式は分岐divisorを同定し、非零の係数を平方根で吸収すれば曲線の幾何学的同型を与える。
+従って式\eqref{eq:c12d12-original-quintic}はその幾何学的同型類の $K_i$ 模型である。
+これは二次twistの選択を含み、既に選んだ $L$ 上の模型と共通体上で同型であるとは、
+平方根の存在を確認せずには主張しない。
+判別式は五次多項式のresultantから直接得る。
+$\kappa(0)=\kappa(3)=\kappa(-3)=0$ と $432\ne0$ が最後の主張を与える。
+三点では $m(t)=1$ であり、$C_1$ の変換
+$(u,y)\mapsto(-2/u,2\sqrt2\,y/u^3)$ は位数4の自己同型となる。
+その平方はhyperelliptic involutionなので、genericな自己同型群の仮定が実際に崩れる。
+上のgenericな主偏極moduliの同定は、これらの滑らかな特殊化へ延長される。
+\end{proof}
+
+\paragraph{曲線模型・isogeny・K3対応の定義体。}
+式\eqref{eq:c12d12-m-of-t}と式\eqref{eq:c12d12-original-quintic}は、
+元の主偏極面の幾何学的種数2方程式と、その二種類の二次定数体上の模型を決定する。
+最大order商側の模型、Bendingのisogeny公式を使う模型、ここで選んだtwistを
+同じ函数体上で一斉に同定するには、各座標変換の平方係数を揃える必要がある。
+元のK3係数族からJacobianへの有理対応を指定した基礎体上で書く問題、
+全二パラメータ族のmonodromy、特殊値で増大する全自己同型群の分類は別に残す。
 
 \paragraph{比較の範囲と残る係数問題。}
 二パラメータ族の一般点での「主偏極を持たない」という結論と、
-本節の判別曲線上での「主偏極が現れる」という結論は両立する。
-一方、本節では自己準同型代数が全実数体から非可換四元数代数へ変わるので、
-定理\ref{thm:c9d12-minimal-field}をこの曲線へそのまま特殊化することはできない。
-元の $(A_t,d)$ の存在は複素数上の結果であり、その $\Q(t)$ 上の模型やtheta因子の降下、
-種数2方程式、全二パラメータ族のmonodromyはなお未決定である。
-一方、最大order商 $(A_*,\theta_*)$ については $j(t)$ と種数2方程式を明示し、
-genericな $\Q(t)$ 模型の非存在と二種類の二次定数拡大上での存在を証明した。
-整数超越格子、非最大orderと三つの主偏極商、五点の慣性と良い極限、
-判別核への周期一様化と全超越monodromyは本節で決定した。
-残る係数問題では、元の主偏極面 $(A_t,d)$ と、最大orderの主偏極商 $(A_*,\theta_*)$ を区別する。
-特に $t=\pm1$ で $ab=0$ となることだけから、この曲線上の極限をcuspとは呼べない。
-本族のfinite monodromyの結論は、これらがcompact周期曲線の内点へ至ることを示す。
-四元数判別式6の一般理論は既知であり、ここでの $q$ 係数・fiber・格子との
-具体的な結合の先行性は未確認である。
+判別曲線上での「主偏極が現れる」という結論は両立する。
+判別曲線では自己準同型代数が全実数体から非可換四元数代数へ変わるので、
+定理\ref{thm:c9d12-minimal-field}をそのまま特殊化することはできない。
+元の $(A_t,d)$ と最大order商 $(A_*,\theta_*)$ の幾何学的種数2方程式、
+各Mestre障害と二次定数体上の模型は上で決定した。
+両面間の整数Hom加群、全isogeny次数、逆向きの三つの主偏極商、
+元曲線の三つの自己Richelot対応と全自己準同型の最小定義体も確定した。
+整数超越格子、三つの商のorder、五点の慣性と良い極限、
+判別核への周期一様化と全超越monodromyは既出の定理で決定している。
+
+残る課題は、選んだ曲線模型のtwistを共通の函数体上で揃え、
+元のK3係数模型からJacobianおよび曲線間の対応を有理函数で書くことと、
+元の二パラメータ族の全monodromyを決めることである。
+特殊値で自己同型群が増大する場合にはgenericな定義体・次数分類を再適用せず、別に調べる。
+特に $t=\pm1$ で $ab=0$ となることだけから、その極限をcuspとは呼べない。
+finite monodromyによりこれらはcompact周期曲線の内点へ至る。
+四元数判別式6の一般理論、Bendingの最大order族とisogeny公式、
+Baba--Granathの曲線とMestre障害は既知の入力である。
+ここでの $q$ 係数・fiber・格子・明示曲線との具体的な結合の先行性は未確認である。
 
 \subsubsection{対角の特殊点と二パラメータ族の無限遠}
 
@@ -16602,7 +17560,10 @@ Jacobianの整数格子、七個の指数2偶拡大、十五個のBrauer kernel�
 判別曲線の正規化・fiber・整数三次格子・根の軌道、四元数orderと三つの主偏極商、
 Humbert判別式とRichelot核、五点の座標拡大と慣性・極限格子、
 三角群・判別核・$S_3$ 商・周期写像の分岐恒等式、
-Clifford作用と偏極付きBG基底、$j(t)$ とMestre障害の四元数同型、sextic判別式。
+Clifford作用と偏極付きBG基底、$j(t)$ とMestre障害の四元数同型、sextic判別式、
+整数Hom・導手・全次数・逆三商と偏極、Bending係数と四不変量、
+元曲線の三自己Richelot・微分行列・定義体、定数Hamilton障害と五次模型、
+最大order商の定数二次体模型・twist・順逆変換・CM特殊化。
 \item \texttt{verify\_d21.py}：有限二次形式の全2187元、四つの最大等方部分群、
 局所商の六つのchart、三つの可除因子類、基底集合の49strata、
 係数の指標とKoszul cohomologyの入力、Hermitian模型、
@@ -16682,11 +17643,12 @@ $Z_{11}/Q_{10}$ の係数と保型形式の対応には、2026年のプレプリ
 判別曲線では第\ref{sec:c10d12-quaternionic}節により主偏極が現れ、
 整数超越格子 $\langle2,2,-6\rangle$、全整数order、五点の位数2の慣性、
 良い極限と内部CM点、判別核への周期一様化と全monodromyを決定した。
-元の主偏極面 $(A_t,d)$ のtheta因子・種数2方程式を求める際には、
-三つの自己Richelot核と最大orderへの唯一の2次商を使い、
-比較する偏極と曲線を各段階で指定する。
-最大order商では第\ref{sec:c11d12-BG-comparison}節の明示sexticとMestre conicを使い、
-二次定数拡大上の模型・isogenyの係数と元のtheta因子の復元を進める。
+第\ref{sec:c12d12-maximal-descent}--\ref{sec:c12d12-original-arithmetic}節で、
+元の主偏極面と最大order商の曲線方程式、二種類のMestre障害、
+定数二次体上の模型、全isogeny次数と三つの自己Richelot対応を決定した。
+次にはBendingの次数2公式と、既に明示した座標変換・twistを同じ函数体へ揃え、
+命題\ref{prop:c12d12-minimal-correspondence}の最小双次数 $(2,2)$ 対応を方程式にする。
+そのJacobian準同型と元のK3係数族からの対応を照合し、定義体と偏極を各段階で指定する。
 全実自己準同型体を仮定する最小体定理は、この四元数乗法曲線へそのまま適用しない。
 JacobianのNS/T、全次数集合、六偏極の分類を再び未解決扱いにしない。
 \item \textbf{格子の追加対称性を曲面で実現する。}

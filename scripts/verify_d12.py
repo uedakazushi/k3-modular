@@ -2945,3 +2945,607 @@ def verify_d12_bg_comparison():
 
 if __name__ == "__main__":
     verify_d12_bg_comparison()
+
+
+# Discriminant-12 explicit curves, polarized Hom modules and arithmetic descent.
+# Each verification is isolated: helper names, imports and symbols stay local.
+
+
+def verify_d12_v12_hom_polarization():
+    'Exact Hom modules, conductor, Rosati forms and inverse degree-two quotients.'
+    #!/usr/bin/env python3
+    from itertools import product
+    import sympy as S
+    from sympy.matrices.normalforms import hermite_normal_form
+
+    GROUPS = []
+
+
+    def checked(name, condition):
+        assert condition, name
+        GROUPS.append(name)
+
+
+    def zero(value):
+        if isinstance(value, S.MatrixBase):
+            return all(S.expand(entry) == 0 for entry in value)
+        return S.expand(value) == 0
+
+
+    def multiply(x, y):
+        x0, x1, x2, x3 = x
+        y0, y1, y2, y3 = y
+        return S.Matrix([
+            x0*y0-x1*y1+3*x2*y2+3*x3*y3,
+            x0*y1+x1*y0-3*x2*y3+3*x3*y2,
+            x0*y2+x2*y0-x1*y3+x3*y1,
+            x0*y3+x3*y0+x1*y2-x2*y1,
+        ]).applyfunc(S.expand)
+
+
+    def conjugate(q):
+        return S.diag(1, -1, -1, -1)*q
+
+
+    def norm(q):
+        return S.expand(multiply(q, conjugate(q))[0])
+
+
+    def inverse(q):
+        return conjugate(q)/norm(q)
+
+
+    def rosati(q, mu):
+        return multiply(multiply(inverse(mu), conjugate(q)), mu)
+
+
+    one, i, r, k = [S.eye(4)[:, j] for j in range(4)]
+    alpha = (one+i+r+k)/2
+    eta = r+i
+    zeta = -i-k
+    J = -r-3*i-k
+    beta = (one+J)/2
+    mu_h = -3*i-k
+    O = S.Matrix.hstack(one, i, r, alpha)
+    P = S.Matrix.hstack(one+i, i+r, r+k, 2*one)
+
+    checked("order and conductor bases",
+            O.det() == S.Rational(1, 2)
+            and abs(P.det()) == 2
+            and all(z.q == 1 for z in O.inv()*P)
+            and abs((O.inv()*P).det()) == 4)
+
+    checked("conductor is a two-sided O ideal",
+            all(all(z.q == 1 for z in P.inv()*multiply(x, y))
+                and all(z.q == 1 for z in P.inv()*multiply(y, x))
+                for x in P.columnspace() for y in O.columnspace()))
+
+    for generator in (one+i, zeta):
+        left = S.Matrix.hstack(*(multiply(generator, b) for b in O.columnspace()))
+        right = S.Matrix.hstack(*(multiply(b, generator) for b in O.columnspace()))
+        checked("left and right principal conductor: " + str(tuple(generator)),
+                hermite_normal_form(left) == hermite_normal_form(P)
+                and hermite_normal_form(right) == hermite_normal_form(P))
+
+    products = S.Matrix.hstack(*(multiply(x, y)
+                                for x in P.columnspace()
+                                for y in P.columnspace()))
+    checked("conductor square equals twice O",
+            hermite_normal_form(products) == hermite_normal_form((2*O).applyfunc(S.Integer)))
+
+
+    def f4_multiply(a, b):
+        coeff0 = ((a & 1)*(b & 1)) ^ ((a >> 1)*(b >> 1))
+        coeff1 = ((a & 1)*(b >> 1)) ^ ((a >> 1)*(b & 1)) ^ ((a >> 1)*(b >> 1))
+        return coeff0 | (coeff1 << 1)
+
+
+    def residue(q):
+        c = O.inv()*q
+        assert all(x.q == 1 for x in c)
+        return (int(c[0]+c[1]+c[2]) % 2) | ((int(c[3]) % 2) << 1)
+
+
+    checked("explicit F4 quotient and unit generator",
+            all(residue(multiply(a, b)) == f4_multiply(residue(a), residue(b))
+                for a in O.columnspace() for b in O.columnspace())
+            and all(residue(a) == 0 for a in P.columnspace())
+            and residue(beta) == 2
+            and f4_multiply(2, 2) == 3
+            and f4_multiply(2, 3) == 1)
+
+    # The faithful mod-2 representation used in the manuscript is regular.
+    # In the basis (1,X,Y,XY), multiplication is multiplication of monomials,
+    # with X^2=Y^2=0.  This enumerates all elements, not a numerical sample.
+    monomials = [(0, 0), (1, 0), (0, 1), (1, 1)]
+
+
+    def regular_matrix(coefficients):
+        matrix = [[0]*4 for _ in range(4)]
+        for col, v in enumerate(monomials):
+            for a, exponent in zip(coefficients, monomials):
+                w = (v[0]+exponent[0], v[1]+exponent[1])
+                if max(w) < 2:
+                    matrix[monomials.index(w)][col] ^= a
+        return matrix
+
+
+    def binary_rank(matrix):
+        rows = [sum(value << j for j, value in enumerate(row)) for row in matrix]
+        rank = 0
+        for col in range(4):
+            pivot = next((j for j in range(rank, 4) if (rows[j] >> col) & 1), None)
+            if pivot is None:
+                continue
+            rows[rank], rows[pivot] = rows[pivot], rows[rank]
+            for j in range(4):
+                if j != rank and ((rows[j] >> col) & 1):
+                    rows[j] ^= rows[rank]
+            rank += 1
+        return rank
+
+
+    ranks = {v: binary_rank(regular_matrix(v)) for v in product(range(2), repeat=4)}
+    checked("all sixteen mod-2 elements and unique rank-one action",
+            [v for v, rank in ranks.items() if rank == 1] == [(0, 0, 0, 1)]
+            and {rank: list(ranks.values()).count(rank) for rank in (0, 1, 2, 4)}
+            == {0: 1, 1: 1, 2: 6, 4: 8})
+
+    a, b, c, e = S.symbols("a b c e", integer=True)
+    q = a*one+b*i+c*r+e*k
+    checked("reverse Hom denominator and norm parity",
+            all(all(x.q == 1 for x in multiply(v, alpha))
+                == (sum(v) % 2 == 0)
+                for v in (S.Matrix(x) for x in product(range(2), repeat=4)))
+            and norm(q) == a*a+b*b-3*c*c-3*e*e
+            and all(int(norm(S.Matrix(v))) % 2 == sum(v) % 2
+                    for v in product(range(2), repeat=4)))
+
+    left_q = S.Matrix.hstack(*(multiply(q, x) for x in (one, i, r, k)))
+    checked("determinant equals square of reduced norm",
+            S.factor(left_q.det()-norm(q)**2) == 0
+            and norm(zeta) == -2)
+
+    checked("three Richelot generators and the order-six cycle",
+            all(multiply(x, x) == 2*one for x in (eta, zeta, eta-zeta))
+            and multiply(zeta, beta) == eta
+            and multiply(eta, beta) == eta-zeta
+            and multiply(eta-zeta, beta) == -zeta
+            and multiply(beta, beta)-beta+one == S.zeros(4, 1)
+            and multiply(multiply(beta, beta), beta) == -one)
+
+    mu_d = multiply(-k, one+r+i)
+    D0 = multiply(inverse(one+r+i), one+r)
+    checked("polarized adjoint and the two pullback factors",
+            mu_d == J and D0 == 2*one-zeta
+            and multiply(mu_h, 2*one+zeta) == 2*J
+            and multiply(2*one-zeta, 2*one+zeta) == 2*one
+            and rosati(zeta, mu_h) == zeta)
+
+    u = zeta-one
+    checked("unit identifies both signs preserving the kernel",
+            norm(u) == -1
+            and multiply(u, zeta+one) == one
+            and multiply(multiply(u, u), 2*one+zeta) == 2*one-zeta
+            and residue(u) == 1)
+
+    A, B, C, D = S.symbols("A B C D", real=True)
+    kappa = -J
+    q_polarized = A*one+B*eta+C*zeta+D*kappa
+    trace_half = multiply(rosati(q_polarized, J), q_polarized)[0]
+    checked("positive Rosati trace on the enlarged integral lattice",
+            zero(trace_half-(A*A+2*(B*B+B*C+C*C)+3*D*D)))
+
+    unit_candidates = []
+    for AA, BB, CC, DD in product(range(-2, 3), repeat=4):
+        if BB % 2 or CC % 2 or (AA-DD) % 2:
+            continue
+        if AA*AA+2*(BB*BB+BB*CC+CC*CC)+3*DD*DD == 4:
+            unit_candidates.append((AA*one+BB*eta+CC*zeta+DD*kappa)/2)
+    expected_units = [one, -one, beta, -beta, multiply(beta,beta), -multiply(beta,beta)]
+    checked("complete positive-trace enumeration gives C6",
+            {tuple(v) for v in unit_candidates} == {tuple(v) for v in expected_units}
+            and all(multiply(rosati(v, J), v) == one for v in expected_units))
+
+    v = b*i+c*r+e*k
+    checked("unique symmetric square-root-two equation",
+            multiply(mu_h, v)+multiply(v, mu_h) == 6*(b-e)*one
+            and zero(multiply(v.subs(e,b), v.subs(e,b))-(2*b*b+3*c*c)*one)
+            and [(bb,cc) for bb,cc in product(range(-1,2),repeat=2)
+                 if 2*bb*bb+3*cc*cc == 2] == [(-1,0),(1,0)])
+
+    # Pullback to NS(A), then blow up the ordinary double point of e.
+    source_gram = S.diag(-2, 6, -2)
+    pullbacks = S.Matrix([[1, 2], [1, 2], [0, 2]])
+    target_gram = pullbacks.T*source_gram*pullbacks/2
+    blowup_gram = S.diag(target_gram, S.Matrix([[-1]]))
+    strict_transform = S.Matrix([0, 1, -2])
+    point_divisor = S.Matrix([1, 0, -1])
+    checked("curve correspondence intersection numbers",
+            target_gram == S.Matrix([[2, 4], [4, 4]])
+            and (strict_transform.T*blowup_gram*point_divisor)[0] == 2
+            and (strict_transform.T*blowup_gram*strict_transform)[0] == 0
+            and (strict_transform.T*blowup_gram*S.Matrix([0,0,1]))[0] == 2)
+
+    for number, name in enumerate(GROUPS, 1):
+        print(f"PASS {number:02d}: {name}")
+    print(f"PASS: {len(GROUPS)} exact algebra groups; geometry and class-number inputs are proved/cited in the text.")
+
+
+def verify_d12_v12_original_curve():
+    'Original nonmaximal QM sextic and its three explicit Richelot self-correspondences.'
+    import sympy as s
+
+
+    def verify_original_qm_curve():
+        a, b, h, x, z, m, t, r, w = s.symbols("a b h x z m t r w")
+        count = 0
+
+        def check(name, expression):
+            nonlocal count
+            assert s.cancel(expression) == 0, (name, s.factor(expression))
+            count += 1
+            print("PASS", name, flush=True)
+
+        def reduce_h(expression):
+            numerator, denominator = s.cancel(expression).as_numer_denom()
+            return s.rem(numerator, h**2 - b**2 + b - 1, h) / denominator
+
+        # Bending, Theorems 5.1 and 6.1: exact input and output normalization.
+        N = a**3
+        FN = ((N - 1) * x**6 - 6 * N * x**5 + 3 * (N + 1) * x**4
+              - 8 * N**2 * x**3 + 3 * (N - 1) * x**2 + 6 * N * x + N + 1)
+        U = -2 * (a**2 + a - 1) / (a - 1)
+        V = 2 * a * (a + 1) / (a - 1)
+        W = 4 * (a**4 - a**3 + 2 * a**2 + a + 1) / (a**2 + a + 1)
+        S = (W * (U - V) * (U + V) + 4 * (V**2 + 4)) / (4 * U)
+
+        def bending_sextic(u, v, ww, dd, variable):
+            u, v, ww, dd = [s.factor(value) for value in (u, v, ww, dd)]
+            ss = s.factor((ww * (u - v) * (u + v) + 4 * (v**2 + 4)) / (4 * u))
+            quartic = sum(s.factor(value) * variable**power for power, value in enumerate([
+                16/v**2 - 4*ss*u/v**2 + ww*u**2/v**2,
+                -4*ss/v + 2*ww*u/v,
+                -8/v + ss*u/v + ww,
+                ss,
+                1,
+            ]))
+            return s.factor(dd*(variable**2 + u*variable + v)*quartic)
+
+        check("Bending input after x=X-1", FN.subs(x, x - 1)
+              - bending_sextic(U, V, W, a**3 - 1, x))
+        den = (U - V)**2 * (W * (V - 1) - 4 * V) + 4 * (V - 2)**2
+        Up = s.factor(2 * (V - U + 2) / (U - 2))
+        Vp = s.factor(2 * (U - V) / (U - 2))
+        Wp = s.factor((W * (U - V) * (V**3 + V**2 * (U - 8)
+                                 + 4 * (V * (U + 1) - U))
+              + 4 * (V**4 - 8 * (V**3 - V**2 * (U + 1)
+                                 + V * (U**2 - 2 * (U - 2)) - 2))) / den)
+        Dp = s.factor((a**3 - 1) * (U - 2) * den / (4 * U * V * (V - 2)))
+        check("Bending U prime", Up + 2 * (a + 2) * (2*a - 1)/(a**2 + 2*a - 2))
+        check("Bending V prime", Vp - 2 * (2*a**2 + 2*a - 1)/(a**2 + 2*a - 2))
+        check("Bending W prime", Wp - 4 * (3*a**2 - 5*a + 4)*(4*a**2 + 5*a + 3)/(8*a**4 - 4*a**3 + a + 4))
+        check("Bending Delta prime", Dp - (a**2 + 2*a - 2)*(8*a**4 - 4*a**3 + a + 4))
+        Az = ((a**2 + 2*a - 2)*z**2 - 2*(a + 2)*(2*a - 1)*z
+              + 2*(2*a**2 + 2*a - 1))
+        Bz = (8*a**4*z**4 - 40*a**4*z**3 + 72*a**4*z**2 - 56*a**4*z + 16*a**4
+              - 4*a**3*(z - 1)**4 + a*(z - 2)**4 + 4*(z - 1)*(z - 2)**3)
+        check("Bending output factors", bending_sextic(Up, Vp, Wp, Dp, z) - Az*Bz)
+        F = (x**2 - 2*x - 2)*(x**4 - 4*x**3 - 8*m*x - 4*m)
+        check("Mobius output is N twist of original curve",
+              (x + a)**6 * (Az*Bz).subs(z, (x + 2*a)/(x + a)) - a**3*F.subs(m, a**6))
+
+        # Smoothness and reciprocal parameter.
+        check("sextic discriminant", s.discriminant(F, x) + 2**22*3**6*m**2*(m + 1)**6)
+        check("quartic discriminant", s.discriminant(x**4 - 4*x**3 - 8*m*x - 4*m, x)
+              + 2**12*3**3*m**2*(m + 1)**2)
+        check("quadratic-quartic resultant",
+              s.resultant(x**2 - 2*x - 2, x**4 - 4*x**3 - 8*m*x - 4*m, x)
+              + 48*(m + 1)**2)
+        check("reciprocal parameter isomorphism", x**6*F.subs(x, -2/x) - 8*m*F.subs(m, 1/m))
+
+        # Three self-Richelot factorizations, with b^3=m and h^2=b^2-b+1.
+        A = x**2 - 2*x - 2
+        B = x**2 - 2*(1 + h)*x + 2*b*(b - 1 - h)
+        C = x**2 - 2*(1 - h)*x + 2*b*(b - 1 + h)
+        G = [A, B, C]
+        H = [s.diff(G[(i+1) % 3], x)*G[(i+2) % 3]
+             - G[(i+1) % 3]*s.diff(G[(i+2) % 3], x) for i in range(3)]
+        det = s.Matrix([[s.expand(g).coeff(x, j) for j in range(3)] for g in G]).det()
+        check("quartic splitting", reduce_h(B*C - (x**4 - 4*x**3 - 8*b**3*x - 4*b**3)))
+        check("Richelot determinant", det - 8*h*(b**2 - b + 1))
+        check("first Richelot quadratic", H[0] - 4*h*(x**2 + 2*b*x - 2*b**2))
+        check("self-Richelot polynomial identity", reduce_h(
+            4*b**3*s.prod(H) - det*x**6*F.subs(m, b**3).subs(x, 2*b/x)))
+
+        def E(aa):
+            return s.Matrix([[0, -1/aa], [-2*aa, 0]])
+
+        def matrix_check(name, matrix, omega=False):
+            for value in matrix:
+                if omega:
+                    numerator, denominator = s.cancel(value).as_numer_denom()
+                    value = s.rem(numerator, w**2 + w + 1, w)/denominator
+                check(name, value)
+
+        matrix_check("differential square", E(a)**2 - 2*s.eye(2))
+        matrix_check("three differential matrices sum to zero", E(a) + E(a*w) + E(a*w**2), True)
+        matrix_check("mixed anticommutator", E(a)*E(a*w) + E(a*w)*E(a) + 2*s.eye(2), True)
+
+        eta, zeta = E(a), -E(a*w)
+        order_basis = [s.eye(2), eta, zeta, eta*zeta-s.eye(2)]
+        trace_gram = s.Matrix([[s.trace(u*v) for v in order_basis] for u in order_basis])
+        expected_gram = s.diag(2, s.Matrix([[4, 2], [2, 4]]), -6)
+        gram_remainders = [s.rem(s.cancel(value).as_numer_denom()[0], w*w+w+1, w)
+                           for value in trace_gram-expected_gram]
+        determinant_remainder = s.rem(
+            s.cancel(trace_gram.det()+144).as_numer_denom()[0], w*w+w+1, w)
+        assert all(value == 0 for value in gram_remainders) and determinant_remainder == 0
+        print("PASS: one exact matrix group for the trace Gram, determinant -144 and reduced discriminant 12.")
+
+        # Parameter equation uses the independently established j(N) identity.
+        mt = -((t-r)/(t+r))**3
+        relation = -4*(mt+1)**2/(27*mt) + 16*(t**2-1)**2/(t**2+3)**3
+        numerator, denominator = s.cancel(relation).as_numer_denom()
+        check("parameter equation r^2=-3", s.rem(numerator, r**2+3, r)/denominator)
+        numerator, denominator = s.cancel(mt+1 - 6*r*(t**2-1)/(t+r)**3).as_numer_denom()
+        check("five deleted coefficient points", s.rem(numerator, r**2+3, r)/denominator)
+        print(f"All {count} exact scalar identities passed.")
+
+    verify_original_qm_curve()
+
+
+def verify_d12_v12_original_arithmetic():
+    'Arithmetic descent identities for the original nonmaximal QM curve.'
+    import sympy as S
+
+    def verify_original_arithmetic():
+        count = 0
+        def checked(label, condition):
+            nonlocal count
+            assert bool(condition), label
+            count += 1
+        def zero(expr):
+            return S.cancel(expr) == 0
+        def reduce_num(expr, generator, square):
+            n = S.together(expr).as_numer_denom()[0]
+            return S.expand(S.rem(n, generator**2-square, generator))
+        x,z,t,r,h,m,k = S.symbols('x z t r h m k')
+        def F(u, mm):
+            return (u*u-2*u-2)*(u**4-4*u**3-8*mm*u-4*mm)
+        checked('reciprocal geometric isomorphism',zero(x**6*F(-2/x,m)-8*m*F(x,1/m)))
+        mt=-((t-r)/(t+r))**3
+        jt=-16*(t*t-1)**2/(t*t+3)**3
+        checked('m(t) and BG parameter',reduce_num(-4*(mt+1)**2/(27*mt)-jt,r,-3)==0)
+        checked('conjugation sends m to inverse',zero(mt*mt.subs(r,-r)-1))
+        M=S.Matrix([[0,-2],[1,0]])
+        checked('PGL2 descent cocycle',M*M==-2*S.eye(2))
+        Qi=S.Matrix([[S.I,0],[0,-S.I]])
+        Qj=S.Matrix([[0,1],[-1,0]])
+        Qk=Qi*Qj; aa=Qi+Qj+Qk;bb=Qi-Qj
+        checked('Hamilton generator square -3',(aa*aa+3*S.eye(2)).applyfunc(S.simplify)==S.zeros(2))
+        checked('Hamilton generator square -2',(bb*bb+2*S.eye(2)).applyfunc(S.simplify)==S.zeros(2))
+        checked('Hamilton generators anticommute',(aa*bb+bb*aa).applyfunc(S.simplify)==S.zeros(2))
+        checked('Hamilton generators span the algebra',S.Matrix.hstack(*[S.Matrix(4,1,list(v)) for v in [S.eye(2),aa,bb,aa*bb]]).det()!=0)
+        checked('conic point over Q(sqrt(-3))',reduce_num(r*r+3,r,-3)==0)
+        checked('conic point over Q(i)',1+3*S.I**2+2==0)
+        a=1+S.I*r
+        checked('norm of Mobius coefficient',reduce_num(a*a.subs(r,-r)+2,r,-3)==0)
+        u=a*(z+r)/(z-r)
+        checked('inverse Mobius map',zero(r*(u+a)/(u-a)-z))
+        checked('equivariant Mobius map',reduce_num(u.subs(r,-r)+2/u,r,-3)==0)
+        scale=(t+r)**3/a**3
+        checked('scaling descent cocycle',reduce_num(scale.subs(r,-r)/scale-mt*a**6/8,r,-3)==0)
+        # Compute the complete binary-form identity without rational expansion in m.
+        rr=S.I*h; av=1-h
+        X=av*(z+rr);Y=z-rr
+        q=X*X-2*X*Y-2*Y*Y
+        p=(t+rr)**3*(X**4-4*X**3*Y)+(t-rr)**3*(8*X*Y**3+4*Y**4)
+        polynomial=S.rem(S.expand(q*p*(-5-3*h)/4),h*h-3,h).expand()
+        checked('all descended coefficients in Q(i)[t]',not polynomial.has(h))
+        kt=-4*S.I*t*(t*t-9)/(t*t-1)
+        quintic=x*(x**4+8*x**3+k*x*x+16*x-4)
+        checked('complete descent identity',zero(polynomial.subs(z,S.I*(x+1))-432*S.I*(t*t-1)*quintic.subs(k,kt)))
+        checked('quintic discriminant',S.factor(S.discriminant(quintic,x))==-2**10*(k*k-432)**2)
+        checked('coefficient discriminant identity',zero(kt*kt-432+16*(t*t+3)**3/(t*t-1)**2))
+        checked('three smooth internal specializations',all(kt.subs(t,p)==0 for p in (0,3,-3)) and S.discriminant(quintic.subs(k,0),x)!=0)
+        checked('original sextic discriminant',S.factor(S.discriminant(F(x,m),x))==-2**22*3**6*m*m*(m+1)**6)
+        print(f'PASS: original-curve arithmetic and descent ({count} groups).')
+        return count
+
+    verify_original_arithmetic()
+
+
+def verify_d12_v12_maximal_descent():
+    'Constant quadratic-field models of the maximal-order quotient.'
+    #!/usr/bin/env python3
+
+    import sympy as sp
+
+
+    def bg_binary(X, Z, s, c, odd_multiplier=1):
+        return (
+            (-4 + 3 * s) * X**6
+            + 6 * odd_multiplier * c * X**5 * Z
+            + 3 * c * (28 + 9 * s) * X**4 * Z**2
+            - 4 * odd_multiplier * c**2 * X**3 * Z**3
+            + 3 * c**2 * (28 - 9 * s) * X**2 * Z**4
+            + 6 * odd_multiplier * c**3 * X * Z**5
+            - c**3 * (4 + 3 * s) * Z**6
+        )
+
+
+    def sqrt3_form(X, beta, lam):
+        return (
+            (beta + 3) * X**6 + 6 * X**5
+            + 3 * lam * (beta - 3) * X**4 - 8 * lam * X**3
+            - 3 * lam**2 * (beta + 3) * X**2 + 6 * lam**2 * X
+            - lam**3 * (beta - 3)
+        )
+
+
+    def reduced_numerator(expr, generator, square):
+        numerator = sp.together(expr).as_numer_denom()[0]
+        return sp.Poly(numerator, generator).rem(
+            sp.Poly(generator**2 - square, generator)
+        ).as_expr()
+
+
+    def main():
+        X, beta, v, t, z, w = sp.symbols("X beta v t z w")
+        D = t**2 + 3
+        lam = 2 / (beta**2 + 9)
+        lam_t = 6 * (t**2 - 1)**2 / D**3
+        beta_t_squared = t**2 * (t**2 - 9)**2 / (3 * (t**2 - 1)**2)
+        assert sp.cancel(2 / (beta_t_squared + 9) - lam_t) == 0
+
+        # The change of variables is exact even before imposing beta^2+9=2/v^2.
+        g = sqrt3_form(X, beta, v**2)
+        transformed = bg_binary(
+            4 * beta * v * (X + v), X - v, 4 * v, -16 * beta**2 * v**2
+        )
+        assert sp.expand(transformed + 2**18 * beta**6 * v**7 * g) == 0
+        forward_x = 4 * beta * v * (X + v) / (X - v)
+        inverse_X = v * (forward_x + 4 * beta * v) / (forward_x - 4 * beta * v)
+        assert sp.cancel(inverse_X - X) == 0
+
+        actual_g = sqrt3_form(X, beta, lam)
+        disc_g = sp.discriminant(actual_g, X)
+        assert sp.cancel(disc_g + 2**21 * 3**12 * lam**13) == 0
+        expected_t_disc = -2**34 * 3**25 * (t**2 - 1)**26 / D**39
+        assert sp.cancel(-2**21 * 3**12 * lam_t**13 - expected_t_disc) == 0
+
+        H = (X**2 + 2*X + 2) * (X**4 + 4*X**3 - 16*X**2 + 8*X + 4)
+        assert sp.expand(243 * sqrt3_form(X/3, 0, sp.Rational(2, 9)) - H) == 0
+        assert sp.discriminant(H, X) == -2**34 * 3**6
+
+        # Independent conic-to-cubic identity with free coefficients.
+        A, B, C, a0, c0, n, m = sp.symbols("A B C a0 c0 n m")
+        Q = A + B*w
+        cubic = 8 * (
+            -4*A**3 + 24*c0*A*C**2
+            + 3*n*a0*B*(A**2 + 2*c0*C**2)
+            + 3*m*c0*C*A**2 - 2*m*c0**2*C**3
+        )
+        difference = sp.expand(bg_binary(Q, C, n*w, c0, m) - Q**3*cubic)
+        difference = sp.Poly(difference, A).rem(
+            sp.Poly(A**2 - a0*B**2 - c0*C**2, A)
+        ).as_expr()
+        difference = sp.Poly(difference, w).rem(sp.Poly(w**2-a0, w)).as_expr()
+        assert sp.expand(difference) == 0
+
+        # Explicit parametrization over Q(i), with no extra exceptional t values.
+        I = sp.I
+        U = -t*(z**2+3) + 6*I*z
+        V = I*(z**2+3) - 2*t*z
+        W = z**2-3
+        assert sp.expand(U**2 - 3*V**2 - D*W**2) == 0
+        At, Bt, Ct = 2*D*W, U+V, U+3*V
+        assert sp.expand(At**2 - 6*D*Bt**2 + 2*D*Ct**2) == 0
+
+        P = (
+            -D*A*(A**2+12*D*C**2)
+            + 18*(t**2-1)*B*(A**2-4*D*C**2)
+            - 2*t*(t**2-9)*C*(3*A**2+4*D*C**2)
+        )
+        n_t = 4*(t**2-1)/D**2
+        m_t = 4*t*(t**2-9)/D**2
+        assert sp.cancel(cubic.subs({a0: 6*D, c0: -2*D, n: n_t, m: m_t}) - 32*P/D) == 0
+
+        g0 = 3*I-t
+        r = 3*(t-I)
+        epsilon = 1-r/w
+        Lplus, Lminus = g0*z-r+w, g0*z-r-w
+        assert reduced_numerator(Ct-Lminus*Lplus/g0, w, 6*D) == 0
+        assert reduced_numerator(At+Bt*w-2*D*epsilon*Lminus**2/g0**2, w, 6*D) == 0
+
+        q = 2*D*epsilon/g0
+        forward = m_t*q*Lminus/Lplus
+        inverse = (r-w*(forward+m_t*q)/(forward-m_t*q))/g0
+        assert sp.cancel(inverse-z) == 0
+        determinant = 2*m_t*q*g0*w
+        assert sp.cancel(determinant-4*m_t*D*epsilon*w) == 0
+
+        P_t = sp.Poly(P.subs({A: At, B: Bt, C: Ct}), z, domain=sp.QQ_I.poly_ring(t))
+        disc_P = P_t.discriminant()
+        expected_P = -2**64 * 3**30 * (t**2-1)**6 * D**31
+        assert sp.expand(disc_P-expected_P) == 0
+        assert all(expected_P.subs(t, point) != 0 for point in (0, 3, -3))
+        print(
+            "PASS: exact sqrt(3) model and twist isomorphism; both sextic discriminants; "
+            "Mestre parametrization and universal conic-cubic identity; "
+            "Q(i) Mobius map and inverse; smooth CM24 specializations."
+        )
+
+    main()
+
+
+def verify_d12_v12_bending_bg_invariants():
+    'Direct normalized-transvectant computation and comparison of four Bending/BG invariants.'
+    import sympy as S
+
+
+    def verify_bending_bg_invariants():
+        x, z, N, s, m = S.symbols("x z N s m")
+
+        def transvectant(f, g, r):
+            p = S.Poly(f, x, z).total_degree()
+            q = S.Poly(g, x, z).total_degree()
+            result = sum(
+                (-1)**k * S.binomial(r, k)
+                * S.diff(f, x, r-k, z, k)
+                * S.diff(g, x, k, z, r-k)
+                for k in range(r+1)
+            )
+            normalization = (S.factorial(p-r) * S.factorial(q-r)
+                             / (S.factorial(p) * S.factorial(q)))
+            return S.expand(normalization * result)
+
+        def invariants(f):
+            A = S.factor(transvectant(f, f, 6))
+            H = transvectant(f, f, 4)
+            B = S.factor(transvectant(H, H, 4))
+            C = S.factor(transvectant(H, transvectant(H, H, 2), 4))
+            D = S.factor(S.discriminant(f.subs(z, 1), x))
+            return A, B, C, D
+
+        def substitute_square(expression, variable, square):
+            polynomial = S.Poly(expression, variable)
+            if any(power[0] % 2 for power, coefficient in polynomial.terms()):
+                raise AssertionError("The calculated invariant is not even")
+            return S.factor(sum(coefficient * square**(power[0]//2)
+                                for power, coefficient in polynomial.terms()))
+
+        bending = (
+            (N-1)*x**6 - 6*N*x**5*z + 3*(N+1)*x**4*z**2
+            - 8*N**2*x**3*z**3 + 3*(N-1)*x**2*z**4
+            + 6*N*x*z**5 + (N+1)*z**6
+        )
+        c = 9*s**2 - 32
+        bg = (
+            (-4+3*s)*x**6 + 6*c*x**5*z + 3*c*(28+9*s)*x**4*z**2
+            - 4*c**2*x**3*z**3 + 3*c**2*(28-9*s)*x**2*z**4
+            + 6*c**3*x*z**5 - c**3*(4+3*s)*z**6
+        )
+        bending_values = invariants(bending)
+        bg_values = invariants(bg)
+        v = 8*(m+1)**2/(9*m)
+        Q = 2**15*(m-1)**6/m**4
+        for name, weight, bending_value, bg_value in zip(
+                ("A", "B", "C", "discriminant"), (1, 2, 3, 5),
+                bending_values, bg_values):
+            left = substitute_square(bg_value, s, v)
+            right = Q**weight * substitute_square(bending_value, N, m)
+            assert S.cancel(left-right) == 0, name
+            print(f"PASS direct Bending/BG invariant {name}: factor Q^{weight}")
+        print("PASS: four exact scalar identities from directly calculated A, B, C and discriminants.")
+
+    verify_bending_bg_invariants()
+
+
+if __name__ == "__main__":
+    verify_d12_v12_hom_polarization()
+    verify_d12_v12_original_curve()
+    verify_d12_v12_original_arithmetic()
+    verify_d12_v12_maximal_descent()
+    verify_d12_v12_bending_bg_invariants()
