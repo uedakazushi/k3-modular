@@ -1,4 +1,4 @@
-% K3曲面族と保型形式：統合研究ノート。2026-11-30 / v1.14
+% K3曲面族と保型形式：統合研究ノート。2026-11-30 / v1.15
 % LuaLaTeXはrepoの.latexmkrcで指定する。
 \RequirePackage{fix-cm}
 \documentclass[a4paper,11pt]{ltjsarticle}
@@ -52,7 +52,7 @@
 \setlength{\emergencystretch}{2em}
 \title{K3曲面族と保型形式\\\large 特異点・楕円構造・周期写像の統合研究ノート}
 \author{}
-\date{2026年11月30日\quad v1.14}
+\date{2026年11月30日\quad v1.15}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -99,7 +99,11 @@ $\lambda=(t+1)/2$ のLegendre族の明示twistであることを示す。
 さらにcanonicalなPrymのKummer面を $\Q(m)$ 上の $12I_2$ 型楕円式で与え、
 元JacobianのKummerからの次数2写像と二形式を明示する。
 元のK3側にも $I_0^*+2I_4+5I_2$ 型の別pencilを構成し、
-周期商の $S_3$ を符号まで正確な曲面写像で実現する。
+全MW基底・最小切断体と、周期商の $S_3$ を符号まで正確に求める。
+粗体 $\Q(j)$ 上の二重平面を三次ノルムで明示する。
+三つのfiberwise二次商と接線比からの別被覆は、整数超越格子により全て非Kummerとなる。
+このpencilの全切断とfiber成分から作る互いに素な $(-2)$ 曲線は最大十四本であり、
+十六本のKummer配置には少なくとも二本の多重切断が必要である。
 元の係数模型とJacobianのKummer模型の直接同定はなお未完成である。
 例外型では隣接、導手、準引戻しを保型形式環と結び、重み付きblowupとHodge二乗根を求める。
 唯一の境界曲線に沿う中心fiberの正規化は次数6の弱del Pezzo曲面を与える。
@@ -223,6 +227,12 @@ $P_m^\vee$ に由来することを区別する。
 第\ref{sec:c14d12-original-alternate}節では元の係数曲面を直接変換して別pencilと
 忠実な $S_3$ 作用を得る。平面deckの固定曲線数5と6の相違が、
 そのdeckを保持する六接線比較への具体的障害である。
+命題\ref{prop:c15d12-coarse-norm}では粗体上の模型を三次ノルムで明示する。
+第\ref{sec:c15d12-split-isogenies}節で元pencilと三つの二次商の全MW基底・最小係数体を求め、
+第\ref{sec:c15d12-three-quotient-lattices}節で三商が全て非Kummerであることを証明する。
+第\ref{sec:c15d12-tangent-ratio-cover}節の接線比による別被覆も非Kummerとなる。
+第\ref{sec:c15d12-fourteen-curves}節では全切断とfiber成分による配置の上限十四本を証明する。
+従って直接比較の次段階では、多重切断または別の楕円構造を用いる。
 BendingとBaba--Granathの既知の族・一般isogeny公式、MumfordのPrym理論を入力とし、
 ここでの $t$ 係数との照合と簡約式の新規性は未確認である。
 別に明示したNikulin被覆は、十二本の $I_2$ と全MW格子を持つがKummerではない。
@@ -15651,8 +15661,8 @@ Shioda--Tateと判別式公式\cite[Theorem~8.7]{Shioda1990}から
 という切断がある。Weierstrass座標では
 $X=0$, $Y=2d\sqrt d\,K^2AB$ となり、三つの非零2-torsion切断のいずれでもない。
 全torsionを上で確定したので、この切断は非torsionである。
-この\emph{指定した切断}の最小定義体は $k(\sqrt d)$ であるが、
-MW群全体の最小定義体を決めた結果ではない。
+この\emph{指定した切断}の最小定義体は $k(\sqrt d)$ である。
+第\ref{sec:c15d12-split-isogenies}節では第二切断を構成し、全MW群とその最小定義体を決める。
 
 \begin{theorem}[元の係数族上の正確な $S_3$ 作用]
 \label{thm:c14d12-coefficient-S3}
@@ -15808,6 +15818,141 @@ $g^*\Omega_{Y_{g(t)}}=\Omega_{Y_t}/g'(t)$。
 粗moduli体上の模型との明示同型は、なお別の比較問題である。
 \end{proof}
 
+\begin{proposition}[粗体上の三次ノルム模型]
+\label{prop:c15d12-coarse-norm}
+$c=-4/j$ とし、三次エタール代数
+\[
+ E_c=\Q(c)[e]/(e^3-ce-c)
+\]
+に対して
+\begin{align}
+ N_c(X_0,X_1,X_2)
+ &=\operatorname{Norm}_{E_c/\Q(c)}(X_0+X_1e+X_2e^2)\notag\\
+ &=X_0^3+2cX_0^2X_2+c^2X_0X_2^2-cX_0X_1^2
+       -3cX_0X_1X_2\notag\\
+ &\hspace{8mm}+cX_1^3-c^2X_1X_2^2+c^2X_2^3,
+ \label{eq:c15d12-cubic-norm}\\
+ Q_c(X_0,X_1,X_2)
+ &=-3X_0^2+4cX_1^2+12cX_1X_2-4cX_0X_2
+ \label{eq:c15d12-coarse-conic}
+\end{align}
+と置く。系\ref{cor:c14d12-original-Kummer-descent}の降下は、
+重み付き射影空間 $\mathbb P(1,1,1,3)$ 内の二重平面
+\begin{equation}\label{eq:c15d12-coarse-norm-plane}
+ \mathcal Z^2=-6(2X_1+3X_2)N_c(X_0,X_1,X_2)Q_c(X_0,X_1,X_2)
+\end{equation}
+の滑らかな極小模型で与えられる。これは $\Q(c)=\Q(j)$ 上の式であり、
+$\Q(t)$ への底変換後に元の $Y_t$ と同型になる。定数二次twistの曖昧さはない。
+$X_2=1$ のchartで
+\begin{equation}\label{eq:c15d12-coarse-norm-form}
+ \frac{\Omega_{Y_t}}{j'(t)}
+ =-\frac{c^2}{2}\frac{dX_0\wedge dX_1}{\mathcal Z}
+\end{equation}
+となる。
+
+$Q_c=0$ は $[0:0:1]$ を持つ有理な二次曲線である。
+そのGram行列の行列式は $4c^2(27-4c)$。
+三次因子 $N_c$ は $\Q(t)$ 上で三接線に分解し、
+$Q_c=0$ と残る直線 $2X_1+3X_2=0$ の二交点の分離体は
+\[
+ \Q(c)\bigl(\sqrt{c(4c-27)}\bigr)
+ =\Q(j)\bigl(\sqrt{27j+16}\bigr)
+\]
+である。以上はgenericな函数体上の記述であり、
+$c=0,27/4,\infty$ におけるこの平面模型の退化を
+滑らかなK3の退化と同一視しない。
+\end{proposition}
+
+\begin{proof}
+三接線の方程式を座標に取り、
+\[
+ [u:v:w]=[\mathsf A:\mathsf C:\mathsf A+\mathsf B+\mathsf C]
+\]
+とする。式\eqref{eq:c14d12-S3-plane}は
+\begin{equation}\label{eq:c15d12-symmetric-plane}
+ \mathcal W^2
+ =d\,uvw\{u^2+v^2+w^2-2uv-2vw-2wu\}
+       \{u-(a+1)v+aw\}
+\end{equation}
+となり、$\sigma$ は $u,w$ を、$\tau$ は $u,v$ を交換する。
+
+$c=(t^2+3)^3/[4(t^2-1)^2]$ に対して
+\begin{equation}\label{eq:c15d12-cubic-roots}
+ e_1=\frac{t^2+3}{2(t-1)},\qquad
+ e_2=-\frac{t^2+3}{t^2-1},\qquad
+ e_3=-\frac{t^2+3}{2(t+1)}
+\end{equation}
+は $e^3-ce-c$ の三根である。
+この多項式は $c$ でEisensteinであり、判別式 $c^2(4c-27)$ は
+$\Q(c)$ の平方でない。その分解体は、次数6の拡大 $\Q(t)$ そのものである。
+実際、$\sigma$ は $e_1,e_3$ を、$\tau$ は $e_1,e_2$ を交換する。
+従って
+\begin{equation}\label{eq:c15d12-norm-coordinate-change}
+ u_i=X_0+e_iX_1+e_i^2X_2\quad
+ ((u_1,u_2,u_3)=(u,v,w)),\qquad
+ \mathcal W=r\mathcal Z,\quad r=-e_3
+\end{equation}
+で定めた $X_0,X_1,X_2,\mathcal Z$ はGalois不変である。
+縦座標については
+$\sigma(r)=r/a$、$\tau(r)=r$ が
+式\eqref{eq:c14d12-S3-plane}の縦座標の変換則と正確に一致する。
+
+Vandermonde行列 $V=(1,e_i,e_i^2)_{i=1}^3$ の行列式は
+\[
+ \det V=-\frac{t(t^2-9)(t^2+3)^3}{4(t^2-1)^3}\ne0
+\]
+である。逆変換はLagrange補間式
+\[
+ X_0+X_1T+X_2T^2
+ =\sum_{i=1}^3
+   \frac{u_i\{T^2+e_iT+e_i^2-c\}}{3e_i^2-c}
+\]
+で明示されるので、この変換は函数体の同型を与える。
+
+根の基本対称式とNewton和から
+\begin{align*}
+ uvw&=N_c,\\
+ u^2+v^2+w^2-2uv-2vw-2wu&=Q_c,\\
+ \sum_i e_iu_i&=c(2X_1+3X_2)
+\end{align*}
+が得られる。また $(e_1,e_2,e_3)=e_1(1,-a-1,a)$ だから、
+第四直線は $c(2X_1+3X_2)/e_1$ である。
+最後に
+\[
+ \frac{d}{e_1}=-\frac{6r^2}{c}
+\]
+を代入すると式\eqref{eq:c15d12-coarse-norm-plane}を得る。
+従って係数 $-6$ も元の算術模型から決まり、平方根を選ぶ必要はない。
+滑らかな極小模型の同定は、前系のGalois降下とこの函数体の同型から従う。
+
+二形式の符号も追える。$\mathsf C=1$ で
+$d\mathsf A\wedge d\mathsf B/\mathcal W=-b\Omega_Y$。
+$(\mathsf A,\mathsf B,\mathsf C)$ から $(u,v,w)$ への行列式は $-1$ なので、
+$X_2=1$ で
+\[
+ \Omega_Y=\frac{\det V}{br}
+              \frac{dX_0\wedge dX_1}{\mathcal Z}.
+\]
+$br=(t^2+3)/4$ と $j'(t)$ の表示を用いれば、
+$(\det V)/(brj')=-c^2/2$ となる。
+
+二次曲線の有理点と行列式は表示式から分かる。
+例えば有理パラメータ表示は
+\[
+ [X_0:X_1:X_2]
+ =[4c(3s-1):4cs(3s-1):3-4cs^2]
+\]
+である。第四直線上で $X_1=-3X_2/2$ を代入すると
+$-3X_0^2-4cX_0X_2-9cX_2^2$ を得、その判別式は $4c(4c-27)$。
+$c=-4/j$ で $c(4c-27)=4(27j+16)/j^2$ となるので主張の分離体を得る。
+\end{proof}
+
+この模型の分岐conicは粗体上で分裂している。一方、
+命題\ref{prop:c14d12-coarse-Kummer-descent}の六接線模型に現れる接触conicは
+元曲線のMestre障害を表す。二つのconicは異なる対合から得られるものであり、
+この分裂性の違いからK3面自体の非同型を推論しない。
+元のK3商と種数2側のKummerの直接比較は依然として必要である。
+
 \begin{proposition}[平面deckを保つCremona比較への障害]
 \label{prop:c14d12-plane-deck-obstruction}
 very generalな $t$ で、元の $Y_t$ 上のinvolution
@@ -15846,13 +15991,936 @@ ordinary triple点からの一本、計五本である。
 本節は元の $X_t$ から既存の明示2-isogenyで得た $Y_t$ を、
 式\eqref{eq:c14d12-original-split-Weierstrass}へ直接移す。
 別の二次被覆 $\widetilde Y_t$ や、種数1構造のJacobian $J_t$ を経由しない。
-得られた三つの有理2-torsion点は、種数2側の明示Kummer曲面と比較するための新しい入力である。
-ただし、本節の式だけで $\operatorname{Km}(\operatorname{Jac}C_m)$ との具体的写像を得たとはしない。
+得られた三つの有理2-torsion点からの商は、次の二節で全切断と整数格子まで決定する。
+その三商は全て非Kummerなので、canonicalなPrym Kummerをこの三つから選ぶことはできない。
+本節の式だけで $\operatorname{Km}(\operatorname{Jac}C_m)$ との具体的写像を得たとはしない。
 その同定には、平面deckと異なるinvolution、または対応する別の楕円構造を選ぶ必要がある。
 また曲線の中央二次twistはKummer商に移ると消えるため、
 Kummer曲面の同定だけから曲線側の指定twistを一意に復元することもできない。
 本節の恒等式、判別式、二形式は有理数上の厳密計算で再現できる。
 局所解消と格子からのMW決定は本文の証明によるものであり、有限検算と区別する。
+
+\subsubsection{元曲面の全切断と三つの二次isogeny}
+\label{sec:c15d12-split-isogenies}
+
+前節の別pencilには、全Mordell--Weil群と算術作用まで決められる利点がある。
+以下では $t$ を不定元とし、$k=\Q(t)=\Q(a)$、
+$A=K+1$, $B=(a+1)K+a$, $d=6a/(a+1)$ とする。
+$\overline k(K)$ 上の幾何的MW群と、$F(K)$ 上の有理切断群を区別する。
+\[
+ C=2K+1,\qquad H=4(a+1)K^2+4aK-1,\qquad
+ L=(a+2)K+a+1,\qquad J=2(a+1)K+2a+1
+\]
+と略記する。この $C,H,L,J$ は本小節の底の多項式である。
+
+\begin{theorem}[直交する二切断と全MW群]
+\label{thm:c15d12-split-MW-basis}
+式\eqref{eq:c14d12-original-split-Weierstrass}の二切断
+\begin{align}
+ P&=\bigl(0,\,2d\sqrt d\,K^2AB\bigr),
+ \label{eq:c15d12-section-P}\\
+ Q&=\left(-\frac{dK^2}{a+1},\,
+       \frac{6\sqrt6\,a^2K^2JL}{(a+1)^3}\right)
+ \label{eq:c15d12-section-Q}
+\end{align}
+は幾何的MW群の自由部分の全基底であり、高さ行列は
+\begin{equation}\label{eq:c15d12-split-MW-Gram}
+ \begin{pmatrix}1&0\\0&3/2\end{pmatrix}.
+\end{equation}
+従って
+\[
+ \mathcal E_t(\overline k(K))
+ =\mathcal E_t[2]\oplus\Z P\oplus\Z Q,
+ \qquad \mathcal E_t[2]\cong(\Z/2)^2.
+\]
+全幾何的切断の最小定義体は、係数体 $k$ に対して
+\begin{equation}\label{eq:c15d12-split-MW-field}
+ k(\sqrt d,\sqrt6),\qquad [k(\sqrt d,\sqrt6):k]=4
+\end{equation}
+である。任意の代数拡大 $F/k$ に対して
+\begin{equation}\label{eq:c15d12-split-MW-arithmetic}
+ \mathcal E_t(F(K))
+ =\mathcal E_t[2]\oplus
+ \begin{cases}\Z P&\sqrt d\in F,\\0&\sqrt d\notin F\end{cases}
+ \oplus
+ \begin{cases}\Z Q&\sqrt6\in F,\\0&\sqrt6\notin F.\end{cases}
+\end{equation}
+特に $k(K)$ 上の有理切断は四つの2-torsionだけであり、
+$\C(t)(K)$ 上の自由部分は $Q$ が生成する階数1の群である。
+これらは不定元 $t$ の函数体上の主張であり、CM特殊化での階数増大を排除しない。
+\end{theorem}
+
+\begin{proof}
+$r_1=4dK^2AB$, $r_2=-dKB$, $r_3=dKA$ と置く。
+第二の切断について
+\begin{align*}
+ X_Q-r_1&=-\frac{dK^2J^2}{a+1},\\
+ X_Q-r_2&=\frac{daKL}{a+1},&
+ X_Q-r_3&=-\frac{dKL}{a+1}
+\end{align*}
+なので、積を取ると式\eqref{eq:c15d12-section-Q}の $Y_Q^2$ と一致する。
+第一の切断は既出のものと同じである。
+
+二切断は有限の $K$ で多項式座標を持ち、無限遠の極小座標
+$X_\infty=K^{-4}X$, $Y_\infty=K^{-6}Y$ でも有限である。
+従って $P\cdot O=Q\cdot O=0$。
+$I_0^*$ の三つの非零単成分を、$X/K$ の剰余根
+$0,-da,d$ に対応して $r_1,r_2,r_3$ のarmと呼ぶ。
+$P,Q$ は共に $r_1$ のarmに達する。
+無限遠の $I_4$ では $X-r_2,X-r_3$ と $Y$ の極小座標での位数から、
+双方が成分2に達する。残りの非自明な到達成分は、
+$P$ では $A=0,B=0$ の $I_2$ の成分1、
+$Q$ では $L=0$ の $I_2$ の成分1だけである。
+局所寄与を表にすると
+\[
+\begin{array}{c|ccccc}
+ &K=0&I_4\ (K=\infty)&I_2\ (A=0)&I_2\ (B=0)&I_2\ (L=0)\\\hline
+ \operatorname{contr}_v(P)&1&1&1/2&1/2&0\\
+ \operatorname{contr}_v(Q)&1&1&0&0&1/2
+\end{array}
+\]
+となり、他のfiberでの自己寄与は0である。
+高さ公式\cite[Section~11.8]{SchuettShioda2010}から
+\[
+ \langle P,P\rangle=4-1-1-\tfrac12-\tfrac12=1,
+ \qquad
+ \langle Q,Q\rangle=4-1-1-\tfrac12=\tfrac32.
+\]
+
+$[d]$ と $[6]$ は $k^\times/k^{\times2}$ で独立である。
+実際、$d=6a/(a+1)$ は $a=0,-1$ に奇数付値を持ち、
+$6$ は $\Q(a)$ の平方でない定数である。
+$\operatorname{Gal}(\overline k/k)$ のある元は $P$ を $-P$ に移し $Q$ を固定する。
+高さのGalois不変性から $\langle P,Q\rangle=0$。
+よって二切断は独立であり、その生成する格子の行列式は $3/2$ となる。
+定理\ref{thm:c14d12-original-split-fibration}で得た全MW自由部分の行列式も
+$3/2$ なので、生成部分群の指数は1である。
+これは行列式だけから新しいNS格子を推測する議論ではなく、
+既に決まった全MW行列式に対する飽和の判定である。
+
+三つの非零2-torsion切断は $k(K)$ 上にあり、Galois作用は基底 $P,Q$ に対して
+それぞれ $\sqrt d,\sqrt6$ の二次characterで対角化される。
+基底上の式にtorsionの平行移動は含まれないので、
+全群の固定部分を取れば式\eqref{eq:c15d12-split-MW-arithmetic}を得る。
+二つのcharacterは独立であり、全切断を個々に定義する最小体も
+式\eqref{eq:c15d12-split-MW-field}のとおりである。
+\end{proof}
+
+\begin{proposition}[三つのfiberwise商と正確な二形式]
+\label{prop:c15d12-three-fiberwise-quotients}
+$\{i,j,k\}=\{1,2,3\}$ とし
+\[
+ \alpha_i=2r_i-r_j-r_k,\quad
+ \beta_i=(r_i-r_j)(r_i-r_k),\quad
+ \gamma_i=(r_j-r_k)^2=\alpha_i^2-4\beta_i
+\]
+と置く。$T_i=(r_i,0)$ による商は、$k(K)$ 上で
+\begin{equation}\label{eq:c15d12-three-quotient-equations}
+ \mathcal E_i':\quad y_i^2=x_i(x_i^2-2\alpha_i x_i+\gamma_i)
+\end{equation}
+となる。$z_i=X-r_i$ とすれば、次数2写像は
+\begin{equation}\label{eq:c15d12-three-quotient-maps}
+ x_i=z_i+\alpha_i+\frac{\beta_i}{z_i},\qquad
+ y_i=Y\left(1-\frac{\beta_i}{z_i^2}\right)
+\end{equation}
+であり、正確に
+\[
+ \phi_i^*\left(\frac{dK\wedge dx_i}{y_i}\right)
+ =\frac{dK\wedge dX}{Y}=-b\,\Omega_Y
+\]
+を満たす。双対写像の $z_i,Y$ 座標は
+\begin{equation}\label{eq:c15d12-three-dual-maps}
+ z_i=\frac{x_i-2\alpha_i+\gamma_i/x_i}{4},\qquad
+ Y=\frac{y_i(1-\gamma_i/x_i^2)}8
+\end{equation}
+である。両向きの合成は $[2]$ であり、双対による二形式の引戻し倍率は2である。
+\end{proposition}
+
+\begin{proof}
+$Y^2=z_i(z_i^2+\alpha_i z_i+\beta_i)$ に代入すれば全ての式を確認できる。
+$T_i$ による平行移動は
+$(z_i,Y)\mapsto(\beta_i/z_i,-\beta_iY/z_i^2)$ であり、
+表示された $x_i,y_i$ はこの作用で不変である。
+$x_i$ から $z_i$ を復元する方程式は二次式なので、
+これが実際の不変函数体と次数2商である。
+また $\partial x_i/\partial X=1-\beta_i/z_i^2$ だから二形式の主張が従う。
+双対との合成は楕円曲線の通常の倍点式と直接一致する。
+\end{proof}
+
+\begin{theorem}[三商のfiber、全torsion、MW指数と判別式]
+\label{thm:c15d12-three-quotient-fibers}
+式\eqref{eq:c15d12-three-quotient-equations}の極小楕円曲面を $Z_i$ とする。
+very generalな複素パラメータについて、三つともK3曲面で、
+全torsionは $\Z/2$、MW階数は2である。
+その他の不変量は
+\begin{equation}\label{eq:c15d12-three-quotient-table}
+\begin{array}{c|c|c|c|c}
+ i&\text{fiber}&[\operatorname{MW}(Z_i)_{\mathrm{free}}:
+ \phi_i\operatorname{MW}(Y_t)_{\mathrm{free}}]
+ &\det\operatorname{MW}(Z_i)_{\mathrm{free}}&|\det\NS(Z_i)|\\\hline
+ 1&I_0^*+I_8+I_4+I_2+4I_1&2&3/2&96\\
+ 2&I_0^*+3I_4+2I_2+2I_1&4&3/8&96\\
+ 3&I_0^*+I_8+I_4+I_2+4I_1&2&3/2&96
+\end{array}
+\end{equation}
+となる。特に、三つの判別式だけではKummer性、整数超越格子の同型型、
+または三曲面の同型を判定できない。
+\end{theorem}
+
+\begin{proof}
+係数の因数分解は
+\[
+\begin{array}{c|c|c|c}
+ i&\alpha_i/(dK)&\beta_i/(d^2K^2)&\gamma_i/(d^2K^2)\\\hline
+ 1&BC^2+AH&ABC^2H&L^2\\
+ 2&-(BC^2+L)&BLC^2&A^2H^2\\
+ 3&L-AH&-AHL&B^2C^4
+\end{array}
+\]
+である。従って $\Delta_i=256\beta_i\gamma_i^2$ は
+\begin{align*}
+ \Delta_1&=256d^6K^6ABC^2HL^4,\\
+ \Delta_2&=256d^6K^6A^4BC^2H^4L,\\
+ \Delta_3&=-256d^6K^6AB^4C^8HL.
+\end{align*}
+$K=0$ では $v(c_4)=2$, $v(\Delta)=6$ で $I_0^*$ となる。
+他の有限の零点では $c_4$ は単数であり、無限遠の極小座標では
+$v_\infty(\Delta_i)=8,2,2$、$c_4$ は単数である。
+各fiberの位置は
+\[
+\begin{array}{c|ccccccc}
+ &0&\infty&C=0&A=0&B=0&H=0\text{ の各点}&L=0\\\hline
+ Z_1&I_0^*&I_8&I_2&I_1&I_1&I_1&I_4\\
+ Z_2&I_0^*&I_2&I_2&I_4&I_1&I_4&I_1\\
+ Z_3&I_0^*&I_2&I_8&I_1&I_4&I_1&I_1
+\end{array}
+\]
+である。Euler数は24、表示式は底 $\mathbb P^1$ 上の極小Weierstrass式で
+基本線束が $\mathcal O(2)$ だから、極小曲面はK3となる。
+
+各 $\beta_i$ は $\overline k(K)$ の平方でないので、
+$\mathcal E_i'$ の二次因子は分裂せず、非零2-torsionは $(0,0)$ だけである。
+加法fiber $I_0^*$ の成分群へのtorsionの単射
+\cite[Lemmas~7.3 and~7.8]{SchuettShioda2010}から、これが全torsionとなる。
+両向きのisogenyの合成が $[2]$ なので、MW階数はsourceと同じ2である。
+
+自由部分の指数を決めるため、標準の二次descentをここで具体化する。
+$z_i=X-r_i$ のsquareclassを取る準同型を
+\[
+ \delta_i:\mathcal E_t(\overline k(K))
+ \longrightarrow \overline k(K)^\times/\overline k(K)^{\times2}
+\]
+とし、$O$ では1、$T_i$ では $\beta_i$ と定める。
+その核は双対写像の像である。
+この事実は、双対の式から像の $z_i$ が平方となることと、逆に
+$z_i=w^2\ne0$ なら
+\[
+ x_i=\alpha_i+2w^2+\frac{2Y}{w},\qquad y_i=2wx_i
+\]
+が持上げを与えることから直接確認できる。
+$T_i$ の場合は $\beta_i$ が平方であることが必要十分となる。
+準同型性は、直線の交点による加法で三点の $z_i$ 座標の積が平方となることから従う。
+
+幾何的係数体では非零定数は平方である。
+全基底 $P,Q$ と二つの独立な2-torsionの像は次の表になる。
+\[
+\begin{array}{c|cc|cc|c}
+ i&\text{第一torsion}&\text{第二torsion}&\delta_i(P)&\delta_i(Q)
+ &\dim_{\mathbb F_2}\operatorname{im}\delta_i\\\hline
+ 1&KB&KAH&AB&1&3\\
+ 2&KB&KL&KB&KL&2\\
+ 3&KAH&KL&KA&KL&3
+\end{array}
+\]
+第一・第二torsionは順に、$i=1$ で $T_2,T_3$、
+$i=2$ で $T_1,T_3$、$i=3$ で $T_1,T_2$ を表す。
+各次元は相異なる因子 $K,A,B,H,L$ の付値を法2で見れば決まる。
+$H$ の二根も単純で他の因子と交わらず、この表では同時に現れるため、
+$\overline k$ 上で $H$ が分裂しても次元は変わらない。
+
+双対の自由部分での像の指数を $j_i$ とすると、双対はtargetの全torsionを殺すので
+$|\operatorname{im}\delta_i|=4j_i$ である。
+順方向の自由指数を $i_i$ とすれば、階数2での合成が $[2]$ だから
+$i_ij_i=4$。従って $i_i=16/|\operatorname{im}\delta_i|=2,4,2$ となる。
+高さは次数2のisogenyで2倍されるので
+\[
+ \det\operatorname{MW}(Z_i)_{\mathrm{free}}
+ =\frac{2^2(3/2)}{i_i^2}=\frac6{i_i^2}.
+\]
+自明格子の行列式の絶対値はそれぞれ256、1024、256であり、
+全torsionの位数2とShiodaの判別式公式から
+$|\det\NS(Z_i)|=96$ を得る。
+\end{proof}
+
+\begin{corollary}[三商の全MW基底と最小切断体]
+\label{cor:c15d12-target-bases}
+$\varepsilon=\sqrt d$, $q_6=\sqrt6$ とし、平方根の選択を
+\[
+ \zeta^2=-a,\qquad \lambda^2=a+1,\qquad
+ \theta_1=\frac{a-1-2\zeta}{a+1},\quad
+ \theta_2=2a+1+\frac{2q_6a}{\varepsilon},\quad
+ \theta_3=\frac{a+2-2\lambda}{a}
+\]
+で固定する。各商には次の切断がある。
+\begin{align}
+ R_1:\quad x_1&=d\theta_1KL,&
+ y_1&=\frac{2q_6\zeta}{a+1}KJx_1,
+ \label{eq:c15d12-target-R1}\\
+ R_2:\quad x_2&=-dA^2H,&y_2&=\varepsilon Cx_2,
+ \label{eq:c15d12-target-R2}\\
+ S_2:\quad x_2&=d\theta_2KAH,&y_2&=2\varepsilon KJx_2,
+ \label{eq:c15d12-target-S2}\\
+ R_3:\quad x_3&=d\theta_3KBC^2,&
+ y_3&=\frac{2q_6}{\lambda}KJx_3.
+ \label{eq:c15d12-target-R3}
+\end{align}
+双対写像を $\psi_i$ と書くと、符号も含めて
+\[
+ \psi_1(R_1)=Q,\quad \psi_2(R_2)=P+T_1,\quad
+ \psi_2(S_2)=Q+T_3,\quad \psi_3(R_3)=Q+T_2.
+\]
+三商の自由部分の全基底と高さ行列は、それぞれ
+\[
+ \begin{array}{c|c|c}
+ i&\text{基底}&\text{高さ行列}\\\hline
+ 1&(\phi_1(P),R_1)&\operatorname{diag}(2,3/4)\\
+ 2&(R_2,S_2)&\operatorname{diag}(1/2,3/4)\\
+ 3&(\phi_3(P),R_3)&\operatorname{diag}(2,3/4)
+ \end{array}
+\]
+である。全幾何的切断を個々に定義する最小体は
+\begin{equation}\label{eq:c15d12-target-MW-fields}
+ k(\varepsilon,q_6,\zeta),\quad
+ k(\varepsilon,q_6),\quad
+ k(\varepsilon,q_6,\lambda)
+\end{equation}
+で、$k$ 上の次数は順に8、4、8である。
+$k(K)$ 上の有理切断群は三商とも $\Z/2$。
+$\C(t)(K)$ 上では三商とも
+$\Z\phi_i(Q)\oplus\Z/2$ となり、自由生成元の高さは3である。
+\end{corollary}
+
+\begin{proof}
+式\eqref{eq:c15d12-three-dual-maps}へ代入すると、表示された双対像を直接確認できる。
+例えば $P+T_1$ の $X-r_2$ 座標は $dC^2/4$、
+$Y$ 座標は $-d\varepsilon C^2H/8$ である。
+前証明の逆持上げで $w=\varepsilon C/2$ を選べば $R_2$ を得る。
+残りの三点に対する $w$ は順に
+$q_6\zeta KJ/(a+1)$、$\varepsilon KJ$、$q_6KJ/\lambda$ である。
+従って $2R_1=\phi_1Q$、
+$2R_2=\phi_2P+T_2'$、$2S_2=\phi_2Q+T_2'$、
+$2R_3=\phi_3Q+T_3'$ となる。
+ここで $T_i'=(0,0)$ は商の非零torsion切断である。
+
+高さのisogenyとの両立性から表示した直交行列が従う。
+その行列式は定理\ref{thm:c15d12-three-quotient-fibers}の全MW行列式と一致するので、
+これらは全基底である。座標は有限の $K$ で多項式であり、
+無限遠の極小座標でも有限なので、四切断とも零切断との交点数は0である。
+
+基底を定義するのに式\eqref{eq:c15d12-target-MW-fields}の体は十分である。
+$i=1,3$ では $\phi_i(P)$ の縦座標から $\varepsilon$ を、
+$R_i$ の横座標から $\zeta$ または $\lambda$ を、
+その縦座標から $q_6$ を回収できる。
+$i=2$ では $R_2$ から $\varepsilon$ を、$S_2$ の横座標から $q_6$ を回収できる。
+従ってこれらの体は必要でもある。
+表示した平方類の独立性は $a=0,-1$ の付値と定数6から従い、次数も決まる。
+
+$k(K)$ 上のrankは $k$ 上のisogenyによってsourceと同じ0である。
+$\C(t)$ 上では $q_6$ は定数である。
+$i=1$ のGalois作用は、$\varepsilon$ の符号変更で $\phi_1P$ を反転し、
+$\zeta$ の符号変更で $R_1\mapsto R_1+T_1'$ とする。
+$i=3$ では $\lambda$ の符号変更が同じ役割を持つ。
+$i=2$ では $\varepsilon$ の符号変更が
+$R_2\mapsto-R_2$, $S_2\mapsto S_2+T_2'$ と作用する。
+自由基底の係数とtorsionを併せて固定部分を取ると、
+それぞれ $2R_1$, $2S_2$, $2R_3$ が自由部分を生成する。
+上の倍点関係から、torsionを加えることにより $\phi_iQ$ を生成元として取れる。
+\end{proof}
+
+\paragraph{検算と残る比較。}
+再現計算では第二切断、三商と双対の恒等式、二形式、判別式、$c_4$ の付値、
+平方類の有限線形代数とMW指数を確認する。
+局所解消による到達成分、Galois不変な高さpairingと全基底の論証は上の証明に置く。
+有限個の代数恒等式の確認と、その幾何学的証明を区別する。
+次節では判別形式と整数超越格子を決定し、三商が全て非Kummerであることを示す。
+
+\subsubsection{三つの商の整数超越格子とKummer比較の障害}
+\label{sec:c15d12-three-quotient-lattices}
+
+前節の三商は全て $|\det T|=96$ を持つが、この一致から
+canonicalなPrym Kummer面との同型を結論することはできない。
+本節では、半切断の接触成分から飽和した $\NS$ を構成し、
+その判別形式と元の整数超越格子の七つの部分格子を用いて区別する。
+以下の主張はvery generalな複素 $t$ に対するものである。
+
+\begin{theorem}[三つのfiberwise商は全て非Kummer]
+\label{thm:c15d12-three-quotient-integral-T}
+命題\ref{prop:c15d12-three-fiberwise-quotients}の $r_i$ に対応する商K3面を
+$Z_i$ と書く。このとき整数格子として
+\begin{equation}\label{eq:c15d12-three-quotient-T}
+ T(Z_1)\cong T(Z_3)\cong\langle4,4,-6\rangle,
+ \qquad T(Z_2)\cong\langle8,2,-6\rangle.
+\end{equation}
+従って三つともKummer曲面ではなく、いずれも
+$\operatorname{Km}(P_m)$ へのcanonicalな $H_*$ 商とは一致しない。
+これはこの楕円構造の三つのtranslation involutionについての主張であり、
+元の $Y_t$ に別のKummer商が存在する可能性を排除しない。
+また $Z_1,Z_3$ の抽象整数格子の同型から、両曲面のHodge同型や曲面同型を
+ここで結論するものではない。
+\end{theorem}
+
+\begin{proof}
+商側の $\NS$ を、torsionのglueを含めて構成する。
+系\ref{cor:c15d12-target-bases}の全MW基底
+$(\phi_1P,R_1)$、$(R_2,S_2)$、$(\phi_3P,R_3)$ と、
+各商の唯一の非零2-torsion $\mathcal T_i=(0,0)$ を用いる。
+以下の成分表では、必要に応じて基底切断の符号を変え、または
+$\mathcal T_i$ を加えて正規化する。全基底と高さ行列は変わらない。
+零切断との交点数は以下の高さ式から改めて確認する。
+
+$I_n$ の成分を $\Z/n$ で番号付けし、$I_0^*$ の三つの非単位成分を
+$\epsilon_1,\epsilon_2,\epsilon_3$ とする。
+$\epsilon_1$ は $\mathcal T_i$ が会う成分である。
+$Z_1$ では列を
+$K=0,\infty,-1/2,L=0$ の順に、$Z_3$ では
+$K=0,-1/2,\infty,B=0$ の順に取ると、成分表を
+\begin{equation}\label{eq:c15d12-quotient-components-13}
+\begin{array}{c|cccc}
+ &I_0^*&I_8&I_2&I_4\\\hline
+ \phi_1P&0&4&0&0\\
+ R_1&\epsilon_2&2&0&1\\
+ \mathcal T_1&\epsilon_1&4&0&2\\\hline
+ \phi_3P&\epsilon_1&0&0&2\\
+ R_3&\epsilon_2&2&0&1\\
+ \mathcal T_3&\epsilon_1&4&0&2
+\end{array}
+\end{equation}
+と正規化できる。$Z_2$ では列を
+$K=0,\infty,-1/2,A=0,H_+=0,H_-=0$ の順に取る。
+ここで $H_+,H_-$ は二次式 $H$ の二つの一次因子を表す。このとき
+\begin{equation}\label{eq:c15d12-quotient-components-2}
+\begin{array}{c|cccccc}
+ &I_0^*&I_2&I_2&I_4&I_4&I_4\\\hline
+ R_2&0&1&1&2&1&1\\
+ S_2&\epsilon_2&0&0&1&1&1\\
+ \mathcal T_2&\epsilon_1&0&0&2&2&2
+\end{array}
+\end{equation}
+となる。これらの基底切断は零切断と交わらない。
+
+この成分表の決定は、半切断の座標の選択に依存せず確認できる。
+乗法fiberで核が単位成分にあるとき、$I_n\to I_{2n}$ の成分写像は
+$j\mapsto2j$ であり、非単位2-torsionが核なら
+$I_{2n}\to I_n$ は $j\mapsto j\bmod n$ である。
+$I_0^*$ は $K=0$ で良い還元を持つ曲線の二次twistなので、
+三つの非単位成分と良い還元の非零2-torsionを対応させれば、
+成分写像は通常の2-isogenyの2-torsion上の写像となる。
+従って $R_1,R_3,S_2$ は $\epsilon_2$ または $\epsilon_3$ を通る。
+
+$R_1,R_3$ の $I_8,I_4$ 成分はそれぞれ $2$ または $6$、$1$ または $3$。
+これらと $I_0^*$ の自己補正の和は $13/4$ である。
+高さ $3/4$ と高さ公式から、残る $I_2$ 成分は0で、零切断との交点は0となる。
+各cycleの向きを選べば式\eqref{eq:c15d12-quotient-components-13}を得る。
+
+$S_2$ についても $I_0^*$ と三つの $I_4$ の補正の和が $13/4$ なので、
+二つの $I_2$ 成分は0となる。$R_2$ の $I_0^*$ 成分は0または $\epsilon_1$、
+$A=0$ の $I_4$ 成分は0または2である。
+$H$ の二根での成分は奇数であり、その補正の和は $3/2$。
+高さ $1/2$ と $R_2\cdot O\ge0$ を用いると、
+$R_2\cdot O=0$、総補正は $7/2$ である。
+もし $I_0^*$ と $A=0$ の両方で非単位成分を通れば、
+$R_2+\mathcal T_2$ の総補正は $3/2$ となり、
+同じ高さ公式が $(R_2+\mathcal T_2)\cdot O=-1$ を与えて矛盾する。
+従って二つの $I_2$ 成分はともに1で、前記の二fiberでは片方だけ非単位である。
+$\mathcal T_2$ を加えて、式\eqref{eq:c15d12-quotient-components-2}の最初の行を選べる。
+最後に $\langle R_2,S_2\rangle=0$ と交点数の整性から、
+$H$ の二根での両切断の相対的な向きは二箇所で同じである。
+必要なら $S_2$ に $\mathcal T_2$ を加え、各cycleの向きを選ぶことで表の第二行を得る。
+ここで用いた自己・相互補正は負のCartan行列の逆行列である
+\cite[\S11.8, Table~4]{SchuettShioda2010}。
+
+計算の全入力を明示して、判別群を求める。
+$\mathcal R_i$ を表のfiberの負の根格子の直和とする。
+二つの自由基底の高さを $h_1,h_2$ として
+\[
+ \mathcal R_{i,\Q}\perp\langle-h_1\rangle\perp\langle-h_2\rangle
+\]
+内で考える。成分 $c$ の負の基本weightを $\lambda(c)$、
+単位成分では $\lambda(0)=0$ とする。
+$D_4$ では中心を先頭に置き、その後を $\epsilon_1,\epsilon_2,\epsilon_3$ に対応する三端とする。
+従って負のCartan行列は
+\[
+ \begin{pmatrix}-2&1&1&1\\1&-2&0&0\\1&0&-2&0\\1&0&0&-2\end{pmatrix}
+\]
+であり、$A_n$ では通常の鎖の順を使う。
+明示的には負のCartan行列を $G_R$、成分を示す単位ベクトルを $e_c$ として
+$\lambda(c)=G_R^{-1}e_c$ である。
+各表の第一・第二・第三行のweightの和を $\lambda_p,\lambda_q,\lambda_T$ と置けば、
+\begin{equation}\label{eq:c15d12-NS-lattice-recipe}
+ \NS(Z_i)\cong U\perp\Gamma_i,\qquad
+ \Gamma_i=
+ \mathcal R_i+\Z(\lambda_p+e)+\Z(\lambda_q+f)+\Z\lambda_T,
+ \quad e^2=-h_1,\ f^2=-h_2,\ e\cdot f=0.
+\end{equation}
+全MW基底と全torsionを用いているため、この生成格子は全 $\NS$ であり、
+さらに飽和を仮定していない。
+
+この有理座標表示から整数基底を取り、Smith変形と位数2の判別類を計算すると
+\begin{equation}\label{eq:c15d12-quotient-discriminant-table}
+\begin{array}{c|c|c|rrrr}
+ i&|\det\Gamma_i|&A_{\Gamma_i}&
+ \multicolumn{4}{c}{\#\{x\in A_{\Gamma_i}[2]:q(x)=c\}}\\
+ &&&c=0&c=1&c=1/2&c=3/2\\\hline
+ 1,3&96&\Z/2\oplus\Z/4\oplus\Z/12&2&2&2&2\\
+ 2&96&\Z/2\oplus\Z/2\oplus\Z/24&2&2&0&4
+\end{array}
+\end{equation}
+となる。判別形式の値は $\Q/2\Z$ 内で読む。
+これは式\eqref{eq:c15d12-NS-lattice-recipe}だけから再現できる有限整数計算である。
+具体的には分母を払った生成列のHermite基底を $B$ とし、Gram行列
+$B^tGB$ を作る。位数2の判別類は、この整数Gram行列 $H_i$ について
+$H_iv\equiv0\pmod2$ を満たす $v\in\{0,1\}^{17}$ と一対一に対応し、
+値は $v^tH_iv/4\bmod2\Z$ である。
+よって表の最後の四列は、三次元の二進kernelの八元だけの検査で得られる。
+
+次に整数超越格子を、行列式からの推測を避けて決める。
+定理\ref{thm:c11d12-integral-T}により
+\[
+ L=T(Y_t)=\bigl(\Z^3,4\operatorname{diag}(1,1,-3)\bigr).
+\]
+商写像の整数pullbackの像を $M_i=\phi_i^*T(Z_i)\subset L$ とすると、
+超越部分でのpushforward--pullbackの合成が2であることから
+\[
+ 2L\subset M_i\subset L,\qquad T(Z_i)\cong M_i(1/2).
+\]
+行列式96より $[L:M_i]^2=2^3\cdot96/192=4$ なので、$[L:M_i]=2$。
+従って $M_i/2L$ は $L/2L$ の七つの平面の一つである。
+
+$L$ の整数等長群のmodulo 2での像は座標置換群 $S_3$ である。
+実際、$\operatorname{diag}(1,1,-3)$ をmodulo 2にすると標準内積であり、
+その三次元直交群は座標置換群になる。
+最初の二座標の交換と、$v=(1,2,1)^t$ に対する整数反射
+\[
+ I-v\,{}^tv\operatorname{diag}(1,1,-3)
+\]
+が、modulo 2でそれぞれ $(12),(13)$ を与えるので全射である。
+平面の法線ベクトルのweightにより、七平面は三つの整数軌道に分かれる。
+代表とその半分の格子は
+\begin{equation}\label{eq:c15d12-seven-plane-types}
+\begin{array}{c|c|c|c}
+ \text{法線}&M(1/2)&A_{M(1/2)}&
+ q_{M(1/2)}|_{A[2]}\text{ の値}\\\hline
+ (1,0,0)&\langle8,2,-6\rangle&\Z/2\oplus\Z/2\oplus\Z/24
+       &0,1,1/2\\
+ (1,1,0)&\langle4,4,-6\rangle&\Z/2\oplus\Z/4\oplus\Z/12
+       &0,1,1/2,3/2\\
+ (1,1,1)&A_2(2)\perp\langle-8\rangle&\Z/2\oplus\Z/2\oplus\Z/24
+       &0,1
+\end{array}
+\end{equation}
+となる。第一・第二行はそれぞれ
+$(2e_1,e_2,e_3)$、$(e_1+e_2,e_1-e_2,e_3)$ を基底に取ればよい。
+第三行では
+\[
+ (1,1,0),\qquad(2,-1,1),\qquad(2,-2,2)
+\]
+が指数2の部分格子の基底であり、そのGram行列が表示された直和を与える。
+これらは全候補を尽くす整数基底による分類である。
+
+K3格子のunimodularityより $q_{T(Z_i)}=-q_{\Gamma_i}$ である。
+式\eqref{eq:c15d12-quotient-discriminant-table}のSmith群は
+$i=1,3$ を第二型に限定する。$i=2$ では第一型と第三型だけが群として候補だが、
+位数2に半整数値があるため第三型は排除される。
+これで式\eqref{eq:c15d12-three-quotient-T}が整数同型として従う。
+最後に、どちらの格子も半分が奇格子である。
+Picard数19の場合のKummer判定
+\cite[Corollary~4.4(i)]{Morrison1984}により、三曲面は全て非Kummerである。
+\end{proof}
+
+この結果は、前節の自由MW群の像の指数が $2,4,2$ と異なるにもかかわらず、
+三商の超越格子の行列式が同じ96になる理由も説明する。
+canonicalなPrym Kummerと同じ行列式を持つだけでは比較先を選べない。
+元の $Y_t$ と種数2側のKummerを直接結ぶには、ここで扱った三つの
+fiberwise translationとは異なるNikulin involution、または異なる楕円構造を探す必要がある。
+
+\subsubsection{接線の比を平方根化するNikulin被覆と全Mordell--Weil格子}
+\label{sec:c15d12-tangent-ratio-cover}
+
+元の $Y_t$ からKummer表示を取り出す別の候補として、
+式\eqref{eq:c14d12-S3-plane}の二接線の比 $\mathsf A/\mathsf C$ を平方根化する。
+この操作は元の $Y_t$ への別の次数2被覆を与えるが、その被覆もKummer面ではない。
+以下ではその全MW群と整数超越格子まで決定し、単なる式の不一致より強い障害を記録する。
+$a=(1-t)/(1+t)$、$d=6a/(a+1)$ とし、$a$ は不定元とする。
+
+\begin{theorem}[接線比からの別の次数2被覆]
+\label{thm:c15d12-tangent-ratio-cover}
+$\Q(a)$ 上の曲面
+\begin{equation}\label{eq:c15d12-cover-quartic}
+ \mathcal Z_a:\quad
+ \eta^2=d(s-z)(s+z)(2s+z^2+1)
+                   (2as+(a+1)z^2-1)
+\end{equation}
+の滑らかな極小模型はK3面であり、
+\begin{equation}\label{eq:c15d12-cover-map}
+ K=\frac{z^2}{2s},\qquad U=2s,\qquad V=\frac{z\eta}{s}
+\end{equation}
+は元の $Y_t$ への次数2写像を与える。
+そのdeck変換は $\alpha(z,s,\eta)=(-z,s,-\eta)$ で、symplecticである。
+二形式は正確に
+\begin{equation}\label{eq:c15d12-cover-form}
+ \alpha^*\frac{dz\wedge ds}{\eta}=\frac{dz\wedge ds}{\eta},
+ \qquad
+ \pi^*\Omega_Y=-\frac{2}{b_0}\frac{dz\wedge ds}{\eta},
+ \qquad b_0=\frac{1+t}{2}
+\end{equation}
+となる。
+
+$w=z^2$, $c=a+1$ と置き、
+\[
+ C=\frac d2(w-1)^2(w-c),\qquad
+ X=\frac{C}{s+(w+1)/2},\qquad
+ Y=\frac{C\eta}{(s+(w+1)/2)^2}
+\]
+とすれば、同じ曲面の楕円構造は
+\begin{equation}\label{eq:c15d12-cover-Weierstrass}
+ Y^2=(X-e_1)(X-e_2)(X-e_3),\qquad
+ \begin{cases}
+ e_1=d(z-1)^2(w-c),\\
+ e_2=d(z+1)^2(w-c),\\
+ e_3=-ad(w-1)^2.
+ \end{cases}
+\end{equation}
+very generalなパラメータで
+\begin{equation}\label{eq:c15d12-cover-MW-T}
+ \begin{aligned}
+ \text{fiber}=2I_4+8I_2,\quad
+ &\operatorname{MW}_{\mathrm{tors}}=(\Z/2)^2,\\
+ \operatorname{MW}_{\mathrm{free}}\cong
+ \left\langle\frac12\right\rangle\perp A_2\!\left(\frac12\right),
+ &\quad T(\mathcal Z_a)\cong\langle8,2,-6\rangle.
+ \end{aligned}
+\end{equation}
+従って $\mathcal Z_a$ はKummer面ではない。
+\end{theorem}
+
+\begin{proof}[被覆と楕円構造]
+射影式で $\mathsf C=1$, $\mathsf A=z^2$, $\mathsf B=2s$,
+$\mathcal W=2z\eta$ と置けば式\eqref{eq:c15d12-cover-quartic}となり、
+既存の $K=\mathsf A/\mathsf B$, $U=\mathsf B/\mathsf C$,
+$\mathcal W=UV$ が式\eqref{eq:c15d12-cover-map}を与える。
+函数体拡大は $z^2=KU$ である。
+$KU$ は $\Q(a)(K,U)$ の平方でなく、
+式\eqref{eq:c14d12-original-split-cubic}の右辺を $F$ とすると
+$F/(KU)$ も因子 $U-4K$ の奇数付値を持つので平方ではない。
+従って二重拡大 $\Q(a)(K,U)(\sqrt F)$ 内でも $KU$ は平方でなく、写像の次数は正確に2。
+表示されたdeck変換とJacobian $2z/s$ から二形式の式が従う。
+
+四次式の有理分岐点 $s=-(w+1)/2$ を零点に選ぶと、表示した順変換で
+式\eqref{eq:c15d12-cover-Weierstrass}を得る。
+逆変換は $s=C/X-(w+1)/2$, $\eta=CY/X^2$ である。
+\[
+ P_\pm(z)=cz^2\pm2az-1
+\]
+と置けば根の差と判別式は
+\begin{align*}
+ e_1-e_2&=-4dz(w-c),&e_1-e_3&=d(z-1)^2P_+(z),\\
+ e_2-e_3&=d(z+1)^2P_-(z),&
+ \Delta&=256d^6z^2(w-1)^4(w-c)^2P_+(z)^2P_-(z)^2.
+\end{align*}
+$a(a+1)(a^2+a+1)\ne0$ なら一般の零点は互いに異なる。
+$z=\pm1$ は $I_4$、$z=0,\infty,\pm\sqrt c$ と $P_\pm=0$ の四点は $I_2$ である。
+有限部分の判別式の次数は22なので、無限遠の極小座標
+$X_\infty=z^{-4}X$, $Y_\infty=z^{-6}Y$ で位数2となる。
+各点で残りの根は相異なり、$c_4$ は単数である。
+従って最小Weierstrass模型の基本線束は $\mathcal O_{\PP^1}(2)$、
+極小解消はK3面となる。
+
+全2-torsionは表示されている。いずれの非零2-torsionも、
+対応する二つの根の差がともに平方になることはない。
+従って非零2-torsionは2で割れず、位数4の切断は存在しない。
+奇数torsionは各fiberの成分群で零となるため、高さ公式に反する。
+従って全torsionは $(\Z/2)^2$ である。
+写像は二形式を保つdeckを持つのでNikulin商であり、
+超越有理Hodge構造のrankは元の $Y_t$ と同じ3、従って $\rho(\mathcal Z_a)=19$。
+自明格子は $U\perp A_3(-1)^2\perp A_1(-1)^8$ でrank 16だからMW階数は3である。
+以下で全MW格子と整数 $T$ を証明する。
+\end{proof}
+
+\paragraph{三つの自由生成切断と半和。}
+\[
+ \beta^2=c,\qquad \delta^2=\frac da,\qquad
+ 3a\lambda^2+(2a+4)\lambda-a=0,\qquad r=a\lambda+1
+\]
+とする。以下の切断は $\overline{\Q(a)}(z)$ 上にある。
+\begin{align}
+ X_P&=\frac d\lambda(w-1)(w-c),&
+ Y_P&=\frac{2d\delta}{\lambda}(w-1)(w-c)(rw-r-a),
+ \label{eq:c15d12-cover-section-P}\\
+ X_S&=0,&Y_S&=da\delta(w-1)^2(w-c),
+ \label{eq:c15d12-cover-section-S}\\
+ X_Q&=-ad(w-c)(w-c^{-1}),&
+ Y_Q&=da^2\beta\delta\,z(w-c)(w-c^{-2}).
+ \label{eq:c15d12-cover-section-Q}
+\end{align}
+さらに $P_-(z)=\beta^2z^2-2az-1$ を用いて
+\begin{align}
+ X_R&=d\frac{\beta+1}{\beta-1}(z-\beta)(w-1)
+                    \bigl((2\beta-1)z-\beta+2\bigr),
+ \label{eq:c15d12-cover-section-R-X}\\
+ Y_R&=-2d\delta\frac{\beta+1}{\beta-1}(z-\beta)(w-1)
+                    (\beta z+1)P_-(z)
+ \label{eq:c15d12-cover-section-R-Y}
+\end{align}
+とすると、楕円曲線の群法則で正確に
+\begin{equation}\label{eq:c15d12-cover-half-sum}
+ 2R=S+Q
+\end{equation}
+が成立する。各式はWeierstrass式へ代入して検算できる。
+半和の式は、$S+Q$ の三つの $X-e_i$ の平方根を取り、
+通常の二等分公式を適用しても得られる。
+
+全切断の $X,Y$ はそれぞれ次数4以下、6以下の多項式なので、零切断と交わらない。
+局所高さの計算から
+\[
+ \langle P,P\rangle=\frac12,\qquad
+ \langle S,S\rangle=1,\qquad
+ \langle Q,Q\rangle=3,\qquad
+ \langle P,S\rangle=0
+\]
+となる。例えば $P$ は二つの $I_4$ で成分1または3、
+$z=\pm\beta$ と $P_+$、$P_-$ の各一根で非単位成分を通るので、
+$4-2(3/4)-4(1/2)=1/2$。
+$S$ の寄与は二つの $I_4$ で各1、$\pm\beta$ で各 $1/2$、
+$Q$ の寄与は $\pm\beta$ で各 $1/2$ だけである。
+$P,S$ の局所交叉寄与の和は2であり、
+$\langle P,S\rangle=-P\cdot S$ とCauchy--Schwarzから $P\cdot S=0$ が従う。
+
+自己同型 $(z,X,Y)\mapsto(-z,X,Y)$ は $P,S$ を保ち、$Q$ を $-Q$ に移す。
+従って $\langle P,Q\rangle=\langle S,Q\rangle=0$。
+式\eqref{eq:c15d12-cover-half-sum}より $P,S,R$ の高さ行列は
+\begin{equation}\label{eq:c15d12-cover-height}
+ \begin{pmatrix}
+ 1/2&0&0\\0&1&1/2\\0&1/2&1
+ \end{pmatrix},\qquad \det=\frac38.
+\end{equation}
+符号を一つ反転すれば後ろの二次ブロックは $A_2(1/2)$ である。
+
+\paragraph{2-descentによる飽和。}
+$k=(\lambda+1)/(\lambda-1)$、$l$ を $P_+(z)$ のもう一つの根とする。
+幾何学的な定数体の平方を省略し、2-descentの最初の二成分
+$(X-e_1,X-e_2)$ を記すと、次の表を得る。
+$T_i=(e_i,0)$ とする。
+\begin{equation}\label{eq:c15d12-cover-descent-table}
+\begin{array}{c|c|c}
+ &X-e_1&X-e_2\\\hline
+ P&(z-\beta)(z+\beta)(z-1)(z-k)&(z-\beta)(z+\beta)(z+1)(z+k)\\
+ S&(z-\beta)(z+\beta)&(z-\beta)(z+\beta)\\
+ R&(z-\beta)(z-1)&(z-\beta)(z+1)(z+k)(z+l)\\
+ T_1&z(z-\beta)(z+\beta)(z-k)(z-l)&z(z-\beta)(z+\beta)\\
+ T_3&(z-k)(z-l)&(z+k)(z+l)
+\end{array}
+\end{equation}
+第一成分の $z$, $z-l$, $z-k$, $z+\beta$, $z-1$ の付値をこの順に見れば、
+五つの行が平方類として独立である。
+MW階数3とtorsion $(\Z/2)^2$ から $\operatorname{MW}/2\operatorname{MW}$ の次元は5なので、
+$P,S,R$ とtorsionの生成する部分群は2で飽和している。
+
+自明格子の行列式は $4^2 2^8=4096$。
+これらの切断とtorsionが生成するNS部分格子の行列式は
+$4096(3/8)/4^2=96$ である。
+残る指数は奇数だが、その平方は96を割る必要があり、従って指数1である。
+よって式\eqref{eq:c15d12-cover-height}は全自由MW格子の行列であり、
+$|\det\NS(\mathcal Z_a)|=96$。
+
+\paragraph{整数超越格子と非Kummer性。}
+成分の番号を $P$ が両 $I_4$ で1を通るように選び、必要なら $P$ の符号を変える。
+NSの整数構造は次の成分表で再現できる。
+\begin{equation}\label{eq:c15d12-cover-components}
+\begin{array}{c|cc|cccccccc}
+ &1&-1&0&\infty&\beta&-\beta&k&l&-k&-l\\\hline
+ P&1&1&0&0&1&1&1&0&1&0\\
+ S&2&2&0&0&1&1&0&0&0&0\\
+ R&1&3&0&0&1&0&0&0&1&1\\
+ T_1&2&0&1&1&1&1&1&1&0&0\\
+ T_3&2&2&0&0&0&0&1&1&1&1
+\end{array}
+\end{equation}
+最初の二列は $I_4$、残りは $I_2$ である。
+$O,F$、二つの $A_3$ 鎖、八つの $A_1$、$P,S,R$ を順に並べ、
+$O^2=P^2=S^2=R^2=-2$, $O\cdot F=P\cdot F=S\cdot F=R\cdot F=1$、
+$O,P,S,R$ は相互に交わらず、根成分への交点を表から入れると、
+行列式1536の19次交点行列となる。
+$T_1,T_3$ は $O$ と交わらず、前者は $R$ と一度だけ交わり、
+それ以外の $P,S,R$ との交点は零である。
+この二つを加える指数4の拡大から、NSの判別群と2-torsion上の二次形式は
+\begin{equation}\label{eq:c15d12-cover-discriminant}
+ A_{\NS}\cong\Z/2\oplus\Z/2\oplus\Z/24,
+ \quad
+ \{q_{\NS}(x):0\ne x\in A_{\NS}[2]\}
+ =\{0,1,1,3/2,3/2,3/2,3/2\}\pmod{2\Z}
+\end{equation}
+となる。これは表示した交点行列の逆行列とSmith標準形からの有限整数計算である。
+$T(Y_t)=\langle4,4,-12\rangle$ と次数2写像の整数像に関する
+第\ref{sec:c15d12-three-quotient-lattices}節の七平面分類
+\eqref{eq:c15d12-seven-plane-types}を使うと、
+この被覆では写像の向きが逆なので、この適用を確認しておく。
+$L=T(Y_t)$ と置くと、$\pi^*L\cong L(2)$ の $T(\mathcal Z_a)$ 内の指数は4であり、
+$2T(\mathcal Z_a)\subset\pi^*L$ である。
+従って $M=2(\pi^*)^{-1}T(\mathcal Z_a)\subset L$ は指数2で、
+$T(\mathcal Z_a)\cong M(1/2)$ となるため、同じ七平面分類を使える。
+行列式96、上の判別群、非整数値を持つ2-torsion判別形式は
+$T(\mathcal Z_a)\cong\langle8,2,-6\rangle$ を選ぶ。
+Kummer面の超越格子は偶格子の2倍であり、その全normは4の倍数である。
+ここにはnorm 2の元があるためKummer面ではない。
+同じ抽象整数格子を持つ他の商とのHodge同型・曲面同型は、この計算だけからは結論しない。
+
+\begin{corollary}[全切断の最小係数体]
+\label{cor:c15d12-cover-MW-field}
+$\Q(a)$ の代数閉包を固定する。式\eqref{eq:c15d12-cover-Weierstrass}の
+全幾何MW切断を定義する最小の代数拡大は
+\begin{equation}\label{eq:c15d12-cover-MW-field}
+ L=\Q(a)\bigl(\sqrt{a+1},\sqrt6,\sqrt{a^2+a+1}\bigr),
+ \qquad [L:\Q(a)]=8.
+\end{equation}
+これは楕円底 $z$ に関する係数体であり、K3面自体の最小定義体とは異なる。
+\end{corollary}
+\begin{proof}
+全基底 $P,S,R$ とtorsionが $L(z)$ 上にあることは表示式から従う。
+逆に全切断が定義されれば、$X_P$ の係数から $\lambda$、従って
+$\sqrt{a^2+a+1}$ を回収でき、$Y_S$ から $\delta$ を回収できる。
+$X_R$ は $\beta\mapsto-\beta$ で不変でない。実際、その差は
+$4d\beta(w-1)P_-(z)/a$ であるため、残る二次拡大から $\beta$ も回収する。
+従って $\beta\delta=\sqrt6$ も必要である。
+三つの平方類の独立性は $a+1$ と $a^2+a+1$ の付値、及び定数6が
+$\Q$ の平方でないことから従う。
+\end{proof}
+
+\paragraph{比較問題への意味。}
+この被覆は、元の全2-torsion楕円構造に沿う三つの商とは別の函数体拡大である。
+$\operatorname{Km}(P_m^\vee)\to\operatorname{Km}(A_m)$ の式を構成する目的に対し、
+二接線比の平方根という自然な候補も非Kummer性で除外された。
+全MW・最小切断体・整数 $T$ とともに、この明示Nikulin対応を保持する。
+
+\subsubsection{既知fiber成分と全切断からのdisjoint配置の上限}
+\label{sec:c15d12-fourteen-curves}
+
+元の $Y_t$ は幾何学的にKummer面なので、十六本の互いに素な
+$(-2)$ 曲線を持つ。しかし、その配置を現在の楕円構造のfiber成分と
+切断だけから復元することはできない。ここでは有限高さの探索結果を、
+全切断についての正確な上限へ強める。
+
+\begin{proposition}[既知の曲線種では最大十四本]
+\label{prop:c15d12-fourteen-curves}
+very generalな複素パラメータ $t$ に対し、
+定理\ref{thm:c14d12-original-split-fibration}の楕円構造について、
+その全ての切断と既約な特異fiber成分だけから選んだ、
+互いに素な $(-2)$ 曲線の本数の最大値は正確に14である。
+従って、この楕円構造に関して十六本のKummer配置を構成するには、
+少なくとも二本の次数2以上の多重切断が必要である。
+\end{proposition}
+
+\begin{proof}
+$I_0^*$ の中央成分を $D_*$、単位成分以外の三端を $D_1,D_2,D_3$ とする。
+$I_4$ の非単位成分を、$K=\infty$ では
+$\Theta_{\infty,1},\Theta_{\infty,2},\Theta_{\infty,3}$、
+$C=0$ では $\Theta_{C,1},\Theta_{C,2},\Theta_{C,3}$ とする。
+五つの $I_2$ の非単位成分を
+$\Theta_A,\Theta_B,\Theta_L,\Theta_{H_+},\Theta_{H_-}$ と書く。
+$H_+,H_-$ は $H$ の二つの一次因子である。
+
+切断を一つも選ばない場合、fiberごとの最大本数は
+$I_0^*$ で4、各 $I_4$ で2、各 $I_2$ で1なので、合計は高々13である。
+少なくとも一つの切断を選ぶ場合、その切断による平行移動の逆を作用させる。
+平行移動は極小楕円K3面の自己同型へ延長し、fiber成分と切断の集合を保つので、
+零切断 $O$ を選んだ場合だけを考えればよい。
+
+$T_0=O$ とし、$T_1,T_2,T_3$ を前節と同じ三つの2-torsionとして
+\[
+ S_{n,m}^{j}=nP+mQ+T_j\qquad(j=0,1,2,3)
+\]
+と書く。定理\ref{thm:c15d12-split-MW-basis}により全切断がこの形である。
+成分0を単位成分とし、$D_4$ の三端の成分群を
+$\mathbb F_2^2=\{0,1,2,3\}$、$1+2=3$ と同定する。
+他のfiberでは $I_n$ の成分群を $\Z/n$ として、次の成分表を使う。
+\begin{equation}\label{eq:c15d12-source-component-table}
+\begin{array}{c|cccccccc}
+ &I_0^*&I_{4,\infty}&I_{4,C}&I_{2,A}&I_{2,B}&I_{2,L}&I_{2,H_+}&I_{2,H_-}\\\hline
+ P&1&2&0&1&1&0&0&0\\
+ Q&1&2&0&0&0&1&0&0\\
+ T_1&1&0&2&1&1&0&1&1\\
+ T_2&2&2&2&0&1&1&0&0
+\end{array}
+\end{equation}
+ここで $T_3=T_1+T_2$ である。$P,Q$ の行は前節の局所計算による。
+$T_i$ の行は三根の衝突から得られる。二根が衝突する $I_{2n}$ では、
+その二つのtorsionが成分 $n$ を通り、残るtorsionは単位成分を通る。
+$K=0$ の $I_0^*$ では良い還元の三つの非零2-torsionに三端を対応させる。
+従って全 $S_{n,m}^j$ の成分は、この表を成分群内で加算するだけで決まる。
+
+$S\ne O$ が $O$ と交わらなければ、高さ公式から
+\[
+ n^2+\frac32m^2=h(S)
+ =4-\sum_v\operatorname{contr}_v(S)\le4.
+\]
+従って $|n|\le2$, $|m|\le1$ であり、これらとtorsionの有限個の候補を
+接触成分表に代入すると、$O$ と交わらない切断は正確に23本となる。
+一方、$O$ と交わらないfiber成分は上に挙げた15本である。
+
+これら38本を次の13群に分ける。
+\begin{equation}\label{eq:c15d12-thirteen-intersecting-groups}
+\begin{array}{c|l}
+ 1&\Theta_{\infty,1},\ \Theta_{\infty,2}\\
+ 2&\Theta_{\infty,3}\\
+ 3&\Theta_{C,1},\ \Theta_{C,2}\\
+ 4&\Theta_{C,3}\\
+ 5&D_1,\ D_*\\
+ 6&S_{-1,0}^{3},\ S_{1,0}^{1},\ \Theta_{H_+}\\
+ 7&S_{-1,0}^{1},\ S_{1,0}^{3},\ \Theta_{H_-}\\
+ 8&S_{-1,0}^{0},\ S_{0,-1}^{3},\ S_{0,1}^{3},\ S_{1,0}^{2},\ \Theta_A\\
+ 9&S_{-1,-1}^{0},\ S_{-1,1}^{0},\ S_{1,0}^{0},\ \Theta_B\\
+ 10&S_{-1,0}^{2},\ S_{1,-1}^{0},\ S_{1,1}^{0},\ \Theta_L\\
+ 11&S_{-2,0}^{0},\ S_{0,-1}^{0},\ S_{0,0}^{1},\ S_{0,1}^{0},\ S_{2,0}^{0}\\
+ 12&S_{0,0}^{2},\ D_2\\
+ 13&S_{0,-1}^{2},\ S_{0,0}^{3},\ S_{0,1}^{2},\ D_3
+\end{array}
+\end{equation}
+各群内の異なる二曲線は正の交点数を持つ。
+fiber成分同士およびfiber成分と切断については接触成分表から分かる。
+二切断 $S=S_{n,m}^j$, $S'=S_{n',m'}^{j'}$ では
+\[
+ S\cdot S'
+ =2+S\cdot O+S'\cdot O
+    -nn'-\frac32mm'
+    -\sum_v\operatorname{contr}_v(S,S')
+\]
+を使えば直接確認できる。
+$D_4$ の三端の自己補正は1、異なる端の相互補正は $1/2$、
+$I_n$ の補正は $\min(c,c')(n-\max(c,c'))/n$ であり、
+切断の成分は $P,Q,T_1,T_2$ の成分を成分群内で加算して求める。
+従って表は全切断の分類と有限の有理数演算だけで検証できる。
+互いに素な配置は各群から高々一本しか取れないので、
+$O$ を含めて高々14本となる。
+
+上限は達成される。$O$ と $2P$ は互いに交わらず、
+どちらも全ての特異fiberで単位成分を通る。
+従って
+\[
+ O,\ 2P,\ D_1,D_2,D_3,\
+ \Theta_{\infty,1},\Theta_{\infty,3},\
+ \Theta_{C,1},\Theta_{C,3},\
+ \Theta_A,\Theta_B,\Theta_L,\Theta_{H_+},\Theta_{H_-}
+\]
+は互いに素な十四本である。
+最後に、この楕円構造に垂直な既約曲線はfiber成分であり、
+次数1の水平有理曲線は切断である。
+従って十六本の配置では、切断とfiber成分に属する部分配置が高々十四本であり、
+残る少なくとも二本は次数2以上の水平曲線である。
+\end{proof}
+
+この上限は高さ8などの打切り探索による観察ではない。
+平行移動と高さ公式が探索範囲を尽くすことを保証し、
+式\eqref{eq:c15d12-thirteen-intersecting-groups}が上限の有限証明書となる。
+次に十六曲線配置を探す際には、多重切断または別のpencilを明示的に取り入れる。
 
 \paragraph{比較の範囲と残る係数問題。}
 二パラメータ族の一般点での「主偏極を持たない」という結論と、
@@ -15870,7 +16938,10 @@ Bending模型との最小双次数対応とその最小定義体も上で明示�
 アーベル面の中央二次twistはKummer商で消えるので、曲線の二次twistを
 この対応だけから一意に復元することは目標としない。
 既に得た $\mathcal K_m\dashrightarrow\mathcal P_m$、双対被覆、
-元の係数曲面の全2-torsion pencilと $S_3$ 作用が比較の入力となる。
+元の係数曲面の全MW基底・最小切断体、$S_3$ 作用と粗体上のノルム模型が比較の入力となる。
+三つのfiberwise二次商と接線比からの別被覆は全て非Kummerであり、
+このpencilの全切断とfiber成分だけでは十六本のKummer配置を作れない。
+次は少なくとも二本の多重切断を含む配置、または別の楕円構造を構成する。
 平面deckを保つ比較は固定曲線数により排除され、
 六接線交点pencilのJacobian化は算術的torsorを失うので使えない。
 Prymの楕円商とLegendre族の関係も入力となるが、
@@ -15897,7 +16968,7 @@ Baba--Granathの曲線とMestre障害、MumfordのPrym理論は既知の入力�
 \begin{array}{c|c|c}
 (q_1,q_2)&追加特異点&T_X\\ \hline
 (-1/4,-1/4)&
-[1/2:\omega/2:-\omega^2:\omega:1],\ 
+[1/2:\omega/2:-\omega^2:\omega:1],\
 [1/2:\omega^2/2:-\omega:\omega^2:1]
 &\left(\begin{smallmatrix}4&2\\2&4\end{smallmatrix}\right)\\
 (1/32,1/32)&[1/8:1/8:1/2:1:1]

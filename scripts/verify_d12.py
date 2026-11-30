@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Exact certificates for D12 isogenies and quaternionic periods, 2026-11-30 / v1.14.
+"""Exact certificates for D12 isogenies and quaternionic periods, 2026-11-30 / v1.15.
 
 Run: python scripts/verify_d12.py
 Requires SymPy 1.14.0. The geometric arguments about the period-map dimension,
@@ -3553,7 +3553,7 @@ if __name__ == "__main__":
 
 """Exact checks for the normalized discriminant-12 degree-two correspondence.
 
-2026-11-30 / v1.14.  All calculations use rational function fields.
+2026-11-30 / v1.15.  All calculations use rational function fields.
 The script checks polynomial identities and differential matrices; it does
 not replace the geometric proof about Jacobians, adjoints or polarizations.
 """
@@ -4570,3 +4570,622 @@ def verify_d14_original_alternate():
 
 if __name__ == "__main__":
     verify_d14_original_alternate()
+
+
+def verify_d15_coarse_plane():
+    t, c, e = S.symbols("t c e")
+    x0, x1, x2 = S.symbols("x0 x1 x2")
+    checks = 0
+
+    def eq(left, right, label):
+        nonlocal checks
+        assert S.cancel(left-right) == 0, label
+        checks += 1
+        print(f"PASS {checks:02d}: {label}")
+
+    ct = (t*t+3)**3/(4*(t*t-1)**2)
+    j = -16*(t*t-1)**2/(t*t+3)**3
+    a = (1-t)/(1+t)
+    b = (1+t)/2
+    d = 3*(1-t)
+    es = [(t*t+3)/(2*(t-1)),
+          -(t*t+3)/(t*t-1),
+          -(t*t+3)/(2*(t+1))]
+    r = -es[2]
+    eq(ct, -4/j, "coarse parameter")
+    for i, ei in enumerate(es):
+        eq(ei**3-ct*ei-ct, 0, f"cubic root {i+1}")
+    eq(sum(es), 0, "sum of cubic roots")
+    eq(sum(es[i]*es[k] for i in range(3) for k in range(i+1, 3)),
+       -ct, "second symmetric coefficient")
+    eq(S.prod(es), ct, "third symmetric coefficient")
+    eq(S.discriminant(e**3-c*e-c, e), c*c*(4*c-27),
+       "cubic discriminant")
+    tp = (3-t)/(1+t)
+    for i in range(3):
+        eq(es[i].subs(t, -t), es[[2,1,0][i]], f"sigma root permutation {i+1}")
+        eq(es[i].subs(t, tp), es[[1,0,2][i]], f"tau root permutation {i+1}")
+    eq(r.subs(t,-t), r/a, "sigma vertical multiplier")
+    eq(r.subs(t,tp), r, "tau vertical multiplier")
+
+    mult = S.Matrix([[x0,c*x2,c*x1],
+                     [x1,x0+c*x2,c*(x1+x2)],
+                     [x2,x1,x0+c*x2]])
+    norm = (x0**3+2*c*x0*x0*x2+c*c*x0*x2*x2-c*x0*x1*x1
+            -3*c*x0*x1*x2+c*x1**3-c*c*x1*x2*x2+c*c*x2**3)
+    quad = -3*x0*x0+4*c*x1*x1+12*c*x1*x2-4*c*x0*x2
+    eq(mult.det(), norm, "explicit cubic norm")
+    eq(S.resultant(e**3-c*e-c, x0+x1*e+x2*e*e, e),
+       norm, "norm equals resultant")
+    us = [x0+x1*ei+x2*ei**2 for ei in es]
+    nt, qt = norm.subs(c,ct), quad.subs(c,ct)
+    eq(S.prod(us), nt, "norm splits into the three branch lines")
+    eq(sum(ui*ui for ui in us)-2*sum(us[i]*us[k] for i in range(3) for k in range(i+1,3)),
+       qt, "descended conic")
+    eq(sum(es[i]*us[i] for i in range(3)),ct*(2*x1+3*x2),
+       "trace hyperplane")
+    eq(us[0]-(a+1)*us[1]+a*us[2],
+       ct*(2*x1+3*x2)/es[0], "fourth branch line")
+    eq(d/es[0], -6*r*r/ct, "arithmetic square factor with its sign")
+    # The preceding factor identities give the complete sextic identity.
+    eq((d/es[0])*ct, -6*r*r, "complete sextic multiplier")
+    V = S.Matrix([[1,ei,ei**2] for ei in es])
+    det = -t*(t*t-9)*(t*t+3)**3/(4*(t*t-1)**3)
+    eq(V.det(), det, "nonzero Vandermonde determinant")
+    inverse = V.inv()
+    assert all(S.cancel(z) == 0 for z in V*inverse-S.eye(3))
+    checks += 1
+    print(f"PASS {checks:02d}: explicit inverse of the linear projective change")
+    invrows = [[(ei*ei-ct)/(3*ei*ei-ct) for ei in es],
+               [ei/(3*ei*ei-ct) for ei in es],
+               [1/(3*ei*ei-ct) for ei in es]]
+    assert all(S.cancel(z) == 0 for z in S.Matrix(invrows)*V-S.eye(3))
+    checks += 1
+    print(f"PASS {checks:02d}: Lagrange formula for the inverse coordinates")
+    # Forms: [u:v:w]=[A:C:A+B+C], W=r*zeta, x2=1.
+    va = us[1].subs(x2,1)
+    aa = S.cancel(us[0].subs(x2,1)/va)
+    bb = S.cancel((us[2]-us[0]-us[1]).subs(x2,1)/va)
+    jac = S.diff(aa,x0)*S.diff(bb,x1)-S.diff(aa,x1)*S.diff(bb,x0)
+    eq(jac*va**3/r, -det/r, "affine double-plane two-form")
+    eq(det/(b*r)/S.diff(j,t), -ct*ct/2, "exact descended two-form")
+    gram = S.Matrix([[-3,0,-2*c],[0,4*c,6*c],[-2*c,6*c,0]])
+    eq(gram.det(), 4*c*c*(27-4*c), "smoothness determinant of the conic")
+    eq(quad.subs({x0:0,x1:0,x2:1}),0,"rational point on the descended conic")
+    eq(quad.subs(x1,-3*x2/2),
+       -3*x0*x0-4*c*x0*x2-9*c*x2*x2,"intersection with the fourth line")
+    eq(S.discriminant(quad.subs({x1:-S.Rational(3,2),x2:1}),x0),
+       4*c*(4*c-27), "quadratic field of the two transverse intersections")
+    s = S.symbols("s")
+    parametrization = {x0:4*c*(3*s-1),x1:4*c*s*(3*s-1),x2:3-4*c*s*s}
+    eq(quad.subs(parametrization, simultaneous=True),0,
+       "rational parametrization of the descended conic")
+    print(f"PASS: {checks} exact coarse-plane checks; smooth minimal descent is proved in papers/k3-modular.tex.")
+
+
+
+def verify_d15_split_isogenies():
+    import sympy as s
+    from fractions import Fraction
+
+    N = 0
+    def check(name, expression=0):
+        nonlocal N
+        if expression is not True:
+            assert s.cancel(expression) == 0, (name, s.factor(expression))
+        N += 1
+        print(f'PASS {N}: {name}')
+
+    a, K = s.symbols('a K')
+    d = 6*a/(a+1)
+    A = K+1
+    B = (a+1)*K+a
+    C = 2*K+1
+    H = 4*(a+1)*K**2+4*a*K-1
+    L = (a+2)*K+a+1
+    J = 2*(a+1)*K+2*a+1
+    r = [4*d*K**2*A*B, -d*K*B, d*K*A]
+    x = s.symbols('x')
+    f = s.prod(x-ri for ri in r)
+    xP = 0
+    xQ = -d*K**2/(a+1)
+    yP2 = 4*d**3*K**4*A**2*B**2
+    yQ2 = 216*a**4*K**4*J**2*L**2/(a+1)**6
+    check('first section P', f.subs(x, xP)-yP2)
+    check('second section Q', f.subs(x, xQ)-yQ2)
+    check('Q first difference is a square times a constant', xQ-r[0]+d*K**2*J**2/(a+1))
+    check('Q second difference', xQ-r[1]-d*a*K*L/(a+1))
+    check('Q third difference', xQ-r[2]+d*K*L/(a+1))
+    check('root difference 12', r[0]-r[1]-d*K*B*C**2)
+    check('root difference 13', r[0]-r[2]-d*K*A*H)
+    check('root difference 23', r[1]-r[2]+d*K*L)
+    check('P height from local corrections', 4-(1+1+s.Rational(1,2)+s.Rational(1,2))-1)
+    check('Q height from local corrections', 4-(1+1+s.Rational(1,2))-s.Rational(3,2))
+    check('basis determinant', s.Matrix([[1,0],[0,s.Rational(3,2)]]).det()-s.Rational(3,2))
+
+    # Universal isogeny, deck transformation, dual map and differentials.
+    u,v,z = s.symbols('u v z')
+    g = z*(z*z+u*z+v)
+    c = u*u-4*v
+    zp = z+u+v/z
+    vf = 1-v/z**2
+    check('universal degree-two quotient identity', g*vf**2-zp*(zp**2-2*u*zp+c))
+    check('invariant differential', s.diff(zp,z)-vf)
+    check('deck fixes quotient x', zp.subs(z,v/z)-zp)
+    check('deck fixes quotient y', (-v/z**2)*vf.subs(z,v/z)-vf)
+    zdual=(zp-2*u+c/zp)/4
+    dupx=(3*z*z+2*u*z+v)**2/(4*g)-u-2*z
+    check('dual composition x is multiplication by 2', zdual-dupx)
+    dupy=-1+(3*z*z+2*u*z+v)*(z-dupx)/(2*g)
+    check('dual composition y is multiplication by 2', vf*(1-c/zp**2)/8-dupy)
+    check('dual differential multiplier', s.diff((z-2*u+c/z)/4,z)-2*(1-c/z**2)/8)
+
+    ps = [B*C*C+A*H, -(B*C*C+L), L-A*H]
+    bs = [d*d*K*K*A*B*C*C*H,d*d*K*K*B*L*C*C,-d*d*K*K*A*H*L]
+    cs = [d*d*K*K*L*L,d*d*K*K*A*A*H*H,d*d*K*K*B*B*C**4]
+    deltas = [256*d**6*K**6*A*B*C*C*H*L**4,
+              256*d**6*K**6*A**4*B*C*C*H**4*L,
+              -256*d**6*K**6*A*B**4*C**8*H*L]
+    finite_prod=A*B*C*H*L
+    R=s.QQ.frac_field(a)
+    for i in range(3):
+        js=[j for j in range(3) if j!=i]
+        ai=2*r[i]-r[js[0]]-r[js[1]]
+        bi=(r[i]-r[js[0]])*(r[i]-r[js[1]])
+        ci=(r[js[0]]-r[js[1]])**2
+        check(f'quotient {i+1} a coefficient', ai-d*K*ps[i])
+        check(f'quotient {i+1} b factor', bi-bs[i])
+        check(f'quotient {i+1} squared root difference', ci-cs[i])
+        check(f'quotient {i+1} discriminant', 256*bi*ci*ci-deltas[i])
+        c4=s.cancel(16*(4*ai*ai-3*ci))
+        c4poly=s.Poly(c4,K,domain=R)
+        assert min(m[0] for m,c0 in c4poly.terms())==2
+        assert c4poly.degree()==8
+        assert s.gcd(c4poly,s.Poly(finite_prod,K,domain=R)).degree()==0
+        check(f'quotient {i+1} minimal c4 valuations and coprimeness',True)
+        deg=s.Poly(deltas[i],K,domain=R).degree()
+        assert 24-deg==[8,2,2][i]
+        check(f'quotient {i+1} infinity discriminant valuation',True)
+
+    # Geometric 2-descent: columns K,A,B,H,L; H may split, but its two
+    # distinct simple roots enter with the same coefficient in this subgroup.
+    rows=[[[1,0,1,0,0],[1,1,0,1,0],[0,1,1,0,0],[0,0,0,0,0]],
+          [[1,0,1,0,0],[1,0,0,0,1],[1,0,1,0,0],[1,0,0,0,1]],
+          [[1,1,0,1,0],[1,0,0,0,1],[1,1,0,0,0],[1,0,0,0,1]]]
+    def rank2(mat):
+        mat=[row[:] for row in mat]
+        rank=0
+        for col in range(len(mat[0])):
+            k=next((k for k in range(rank,len(mat)) if mat[k][col]),None)
+            if k is None: continue
+            mat[rank],mat[k]=mat[k],mat[rank]
+            for j in range(len(mat)):
+                if j!=rank and mat[j][col]: mat[j]=[x^y for x,y in zip(mat[j],mat[rank])]
+            rank+=1
+        return rank
+    for i,rr in enumerate(rows):
+        rank=rank2(rr)
+        assert rank==[3,2,3][i]
+        check(f'quotient {i+1} geometric descent rank',True)
+        index=16//(2**rank)
+        assert index==[2,4,2][i]
+        detmw=Fraction(6,index**2)
+        dettriv=[256,1024,256][i]
+        assert Fraction(dettriv,4)*detmw==96
+        check(f'quotient {i+1} MW index, height determinant and NS determinant',True)
+
+
+
+    # Explicit saturated bases on all three targets. The auxiliary parameter
+    # rationalises the indicated square root; q represents sqrt(6).
+    wpar, q6 = s.symbols('wpar q6')
+    qY = 6*q6*a**2*K**2*J*L/(a+1)**3
+
+    def shifted_point(xx, yy, torsion_index):
+        jj = torsion_index
+        others=[z for z in range(3) if z!=jj]
+        beta=(r[jj]-r[others[0]])*(r[jj]-r[others[1]])
+        return (s.cancel(r[jj]+beta/(xx-r[jj])),
+                s.cancel(-beta*yy/(xx-r[jj])**2))
+
+    def verify_half(name, index, xhalf, yhalf, sx, sy, aval):
+        subs={a:aval}
+        xx=s.factor(xhalf.subs(subs))
+        yy=s.factor(yhalf.subs(subs))
+        ai=s.factor((d*K*ps[index]).subs(subs))
+        ci=s.factor(cs[index].subs(subs))
+        def reduce(e):
+            return s.factor(s.cancel(e).subs(q6**2,6))
+        check(name+' lies on target',reduce(yy**2-xx*(xx**2-2*ai*xx+ci)))
+        check(name+' dual x',reduce((xx-2*ai+ci/xx)/4-(sx-r[index]).subs(subs)))
+        check(name+' dual y with exact sign',reduce(yy*(1-ci/xx**2)/8-sy.subs(subs)))
+
+    # R1: wpar^2=-a, x=squared-root parameter theta1 times d*K*L.
+    xR1=d*(a-1-2*wpar)*K*L/(a+1)
+    yR1=2*q6*wpar*K*J*xR1/(a+1)
+    verify_half('R1',0,xR1,yR1,xQ,qY,-wpar**2)
+
+    # R3: wpar^2=a+1, dual image Q+T2.
+    xR3=d*(a+2-2*wpar)*K*B*C**2/a
+    yR3=2*q6*K*J*xR3/wpar
+    xS,yS=shifted_point(xQ,qY,1)
+    verify_half('R3',2,xR3,yR3,xS,yS,wpar**2-1)
+
+    # R2: express sqrt(d) as q6*(wpar-1)/(wpar+1).
+    aval=(wpar-1)**2/(4*wpar)
+    sd=q6*(wpar-1)/(wpar+1)
+    xR2=-d*A**2*H
+    yR2=sd*C*xR2
+    xS,yS=shifted_point(s.Integer(0),2*d*sd*K**2*A*B,0)
+    verify_half('R2',1,xR2,yR2,xS,yS,aval)
+
+    # S2: eta=wpar; sqrt(a(a+1))=(wpar^2-1)/(4*wpar).
+    xS2=d*wpar*K*A*H
+    yS2=2*sd*K*J*xS2
+    xS,yS=shifted_point(xQ,qY,2)
+    verify_half('S2',1,xS2,yS2,xS,yS,aval)
+    for i,gram in enumerate([s.diag(2,s.Rational(3,4)),
+                             s.diag(s.Rational(1,2),s.Rational(3,4)),
+                             s.diag(2,s.Rational(3,4))]):
+        check(f'target {i+1} full-basis determinant',gram.det()-[s.Rational(3,2),s.Rational(3,8),s.Rational(3,2)][i])
+
+    print(f'PASS: {N} exact algebra and finite linear-algebra checks.')
+
+
+def verify_c15d12_three_quotient_lattices():
+    import sympy as sp
+    from sympy.matrices.normalforms import hermite_normal_form, smith_normal_form
+    from collections import Counter
+    from itertools import product
+    from math import lcm
+
+    checks = 0
+    def check(name, condition):
+        nonlocal checks
+        assert bool(condition), name
+        checks += 1
+        print(f"PASS {checks}: {name}")
+
+    def negative_A(n):
+        mat = -2*sp.eye(n)
+        for j in range(n-1):
+            mat[j,j+1] = mat[j+1,j] = 1
+        return mat
+    def negative_D4():
+        mat = -2*sp.eye(4)
+        for j in (1,2,3):
+            mat[0,j] = mat[j,0] = 1
+        return mat
+    def f2_kernel(mat):
+        rows = [[int(mat[i,j])%2 for j in range(mat.cols)] for i in range(mat.rows)]
+        pivots = []
+        r = 0
+        for col in range(mat.cols):
+            chosen = next((j for j in range(r,mat.rows) if rows[j][col]),None)
+            if chosen is None:
+                continue
+            rows[r], rows[chosen] = rows[chosen], rows[r]
+            for j in range(mat.rows):
+                if j != r and rows[j][col]:
+                    rows[j] = [x^y for x,y in zip(rows[j],rows[r])]
+            pivots.append(col)
+            r += 1
+        free = [j for j in range(mat.cols) if j not in pivots]
+        ans=[]
+        for j in free:
+            vec=[0]*mat.cols; vec[j]=1
+            for row,pivot in enumerate(pivots):
+                vec[pivot]=rows[row][j]
+            ans.append(sp.Matrix(vec))
+        return ans
+    def two_torsion_values(gram):
+        basis=f2_kernel(gram)
+        ans=Counter()
+        for coeffs in product((0,1),repeat=len(basis)):
+            vec=sum((c*v for c,v in zip(coeffs,basis)),sp.zeros(gram.rows,1))
+            ans[sp.Mod((vec.T*gram*vec)[0]/4,2)] += 1
+        return ans
+    expected_values={
+        1:Counter({sp.Rational(0):2,sp.Rational(1):2,sp.Rational(1,2):2,sp.Rational(3,2):2}),
+        2:Counter({sp.Rational(0):2,sp.Rational(1):2,sp.Rational(3,2):4}),
+        3:Counter({sp.Rational(0):2,sp.Rational(1):2,sp.Rational(1,2):2,sp.Rational(3,2):2}),
+    }
+    for which in (1,2,3):
+        if which in (1,3):
+            blocks=[negative_D4(),negative_A(7),negative_A(1),negative_A(3)]
+            first=[0,4,0,0] if which==1 else [1,0,0,2]
+            profiles=[first,[2,2,0,1],[1,4,0,2]]
+            heights=[sp.Rational(2),sp.Rational(3,4)]
+        else:
+            blocks=[negative_D4(),negative_A(1),negative_A(1),negative_A(3),negative_A(3),negative_A(3)]
+            profiles=[[0,1,1,2,1,1],[2,0,0,1,1,1],[1,0,0,2,2,2]]
+            heights=[sp.Rational(1,2),sp.Rational(3,4)]
+        R=sp.diag(*blocks); n=R.rows
+        G=sp.diag(R,-heights[0],-heights[1])
+        columns=[sp.eye(n+2)[:,j] for j in range(n)]
+        for row,profile in enumerate(profiles):
+            vec=sp.zeros(n,1); offset=0
+            for block_index,component in enumerate(profile):
+                if component:
+                    pos=component if block_index==0 else component-1
+                    vec[offset+pos]=1
+                offset+=blocks[block_index].rows
+            lifted=sp.Matrix.vstack(R.inv()*vec,sp.zeros(2,1))
+            if row<2:
+                lifted[n+row]=1
+            columns.append(lifted)
+        generators=sp.Matrix.hstack(*columns)
+        denominator=lcm(*[int(x.q) for x in generators])
+        basis=hermite_normal_form((denominator*generators).applyfunc(sp.Integer))/denominator
+        gram=sp.simplify(basis.T*G*basis)
+        check(f'NS{which} generator recipe gives an integral lattice',all(x.q==1 for x in gram))
+        check(f'NS{which} is even',all(int(gram[j,j])%2==0 for j in range(gram.rows)))
+        check(f'NS{which} determinant',gram.det()==-96)
+        smith=[abs(int(x)) for x in smith_normal_form(gram,domain=sp.ZZ).diagonal() if abs(x)!=1]
+        expected=[2,2,24] if which==2 else [2,4,12]
+        check(f'NS{which} discriminant group',smith==expected)
+        check(f'NS{which} discriminant two-torsion values',two_torsion_values(gram)==expected_values[which])
+
+    # There are seven index-two sublattices, with exactly three O(L)-orbits.
+    N=sp.diag(1,1,-3); Lgram=4*N
+    v=sp.Matrix([1,2,1]); reflection=sp.eye(3)-v*v.T*N
+    check('integral reflection preserves L',reflection.T*Lgram*reflection==Lgram)
+    check('reflection induces coordinate transposition (13)',reflection.applyfunc(lambda x:int(x)%2)==sp.Matrix([[0,0,1],[0,1,0],[1,0,0]]))
+    normals=[v for v in product((0,1),repeat=3) if any(v)]
+    check('seven nonzero normals have orbit sizes 3,3,1',Counter(map(sum,normals))==Counter({1:3,2:3,3:1}))
+    bases=[sp.diag(2,1,1),sp.Matrix([[1,1,0],[1,-1,0],[0,0,1]]),sp.Matrix([[1,2,2],[1,-1,-2],[0,1,2]])]
+    forms=[sp.diag(8,2,-6),sp.diag(4,4,-6),sp.diag(sp.Matrix([[4,2],[2,4]]),-8)]
+    for i,(basis,form) in enumerate(zip(bases,forms),1):
+        check(f'plane type {i} has index two',abs(basis.det())==2)
+        check(f'plane type {i} integral Gram identity',basis.T*Lgram*basis/2==form)
+        check(f'plane type {i} determinant',form.det()==-96)
+    check('Kummer plane has integral discriminant values on two-torsion',set(two_torsion_values(forms[2]))=={sp.Rational(0),sp.Rational(1)})
+    check('weight-one plane has a half-integral two-torsion value',sp.Rational(1,2) in two_torsion_values(forms[0]))
+    check('both actual T halves are odd',any((x/2)%2 for x in forms[0].diagonal()) and any((x/2)%2 for x in forms[1].diagonal()))
+    print(f'PASS: {checks} exact algebra and lattice groups; geometry is proved in the manuscript.')
+    return checks
+
+
+def verify_d15_tangent_ratio_cover():
+    import sympy as sy
+    from sympy.matrices.normalforms import hermite_normal_form, smith_normal_form
+    from sympy.polys.domains import ZZ
+
+    count = 0
+    def eq(label, value):
+        nonlocal count
+        assert sy.cancel(value) == 0, label
+        count += 1
+        print(f'PASS cover {count}: {label}')
+    def ok(label, condition):
+        nonlocal count
+        assert condition, label
+        count += 1
+        print(f'PASS cover {count}: {label}')
+    a, d, z, s, K, U, q, b = sy.symbols('ca cd cz cs cK cU cq cb')
+    w = z*z
+    c = a+1
+    fs = d*(s-z)*(s+z)*(2*s+w+1)*(2*a*s+c*w-1)
+    ft = d*K*(U-4*K)*((K+1)*U+1)*((c*K+a)*U-1)
+    km, um = w/(2*s), 2*s
+    eq('degree-two map defining identity', ft.subs({K:km,U:um}, simultaneous=True)-w*fs/s**2)
+    jac = sy.Matrix([km,um]).jacobian([z,s]).det()
+    eq('two-form multiplier', jac/(z/s)-2)
+    eq('deck preserves quartic',fs.subs(z,-z)-fs)
+    E=[d*(z-1)**2*(w-c),d*(z+1)**2*(w-c),-a*d*(w-1)**2]
+    C=d*(w-1)**2*(w-c)/2
+    den=s+(w+1)/2
+    xm=C/den
+    eq('quartic to Weierstrass', C*C*fs/den**4-sy.prod(xm-e for e in E))
+    eq('inverse coordinate', C/xm-(w+1)/2-s)
+    pp=c*w+2*a*z-1;pm=c*w-2*a*z-1
+    eq('first root difference',E[0]-E[1]+4*d*z*(w-c))
+    eq('second root difference',E[0]-E[2]-d*(z-1)**2*pp)
+    eq('third root difference',E[1]-E[2]-d*(z+1)**2*pm)
+    discr=256*d**6*z**2*(w-1)**4*(w-c)**2*pp**2*pm**2
+    eq('discriminant',16*sy.prod((E[i]-E[j])**2 for i in range(3) for j in range(i))-discr)
+    ok('finite discriminant degree 22',sy.degree(discr,z)==22)
+    eq('quadratic discriminants',sy.discriminant(pp,z)-4*(a*a+a+1))
+    eq('no accidental common P roots',sy.resultant(pp,pm,z)+16*a*a*(a+1))
+    # Sections: Y is delta times Ybar, with delta^2=d/a.
+    Xp=d*(w-1)*(w-c)/q
+    Yp=2*d/q*(w-1)*(w-c)*((a*q+1)*w-(a*q+1)-a)
+    aq=-4*q/(3*q*q+2*q-1)
+    eq('section P', (Yp*Yp*d/a-sy.prod(Xp-e for e in E)).subs(a,aq))
+    Xs=sy.Integer(0);Ys=d*a*(w-1)**2*(w-c)
+    eq('section S',Ys*Ys*d/a-sy.prod(Xs-e for e in E))
+    Xq=-a*d*(w-c)*(w-1/c)
+    Yq=d*a*a*b*z*(w-c)*(w-1/c**2)
+    eq('section Q',(Yq*Yq*d/a-sy.prod(Xq-e for e in E)).subs(a,b*b-1))
+    Xr=d*(b+1)/(b-1)*(z-b)*(w-1)*((2*b-1)*z-b+2)
+    Yr=-2*d*(b+1)/(b-1)*(z-b)*(w-1)*(b*z+1)*(b*b*w-2*(b*b-1)*z-1)
+    eq('section R',(Yr*Yr*d/a-sy.prod(Xr-e for e in E)).subs(a,b*b-1))
+    # For addition take d=a,delta=1. All expressions for arbitrary d are
+    # recovered by X -> delta^2 X, Y -> delta^3 Y, delta^2=d/a.
+    sub={a:b*b-1,d:b*b-1}
+    EE=[e.subs(sub,simultaneous=True) for e in E]
+    aa2=-sum(EE);aa4=sum(EE[i]*EE[j] for i in range(3) for j in range(i))
+    xs,ys=Xs,Ys.subs(sub,simultaneous=True)
+    xq,yq=[v.subs(sub,simultaneous=True) for v in [Xq,Yq]]
+    xr,yr=[v.subs(sub,simultaneous=True) for v in [Xr,Yr]]
+    sl=sy.factor((yq-ys)/(xq-xs))
+    xsum=sy.factor(sl*sl-aa2-xs-xq)
+    ysum=sy.factor(-ys+sl*(xs-xsum))
+    dl=sy.factor((3*xr*xr+2*aa2*xr+aa4)/(2*yr))
+    xdouble=sy.factor(dl*dl-aa2-2*xr)
+    ydouble=sy.factor(-yr+dl*(xr-xdouble))
+    eq('2R=S+Q x',xdouble-xsum)
+    eq('2R=S+Q y',ydouble-ysum)
+    eq('P fixed by z sign',Xp.subs(z,-z)-Xp)
+    eq('P ordinate fixed by z sign',Yp.subs(z,-z)-Yp)
+    eq('Q negated by z sign',Yq.subs(z,-z)+Yq)
+    k=(q+1)/(q-1)
+    eq('marked root of P+',pp.subs(z,k).subs(a,aq))
+    eq('P first descent factor',Xp-E[0]-d*(1-q)/q*(w-c)*(z-1)*(z-k))
+    eq('P second descent factor',Xp-E[1]-d*(1-q)/q*(w-c)*(z+1)*(z+k))
+    eb=[e.subs(a,b*b-1) for e in E]
+    eq('R first descent factor',Xr-eb[0]-2*d/(b-1)*(z-b)*(z-1)*(b*z+1)**2)
+    eq('R second descent factor',Xr-eb[1]-2*d/(b-1)*(z-b)*(z+1)*(b*b*w-2*(b*b-1)*z-1))
+    eq('R third descent factor',Xr-eb[2]-d*(b+1)/(b-1)*(w-1)*(b*b*w-2*(b*b-1)*z-1))
+    eq('coefficient-field beta character',Xr-Xr.subs(b,-b)-4*d*b/(b*b-1)*(w-1)*(b*b*w-2*(b*b-1)*z-1))
+    # First-component square classes, columns z,z-l,z-k,z+b,z-1.
+    descent=sy.Matrix([[0,0,1,1,1],[0,0,0,1,0],[0,0,0,0,1],[1,1,1,1,0],[0,1,1,0,0]])
+    ok('five independent 2-descent classes',int(descent.det())%2==1)
+    components={
+      'P':[1,1,0,0,1,1,1,0,1,0],
+      'S':[2,2,0,0,1,1,0,0,0,0],
+      'R':[1,3,0,0,1,0,0,0,1,1],
+      'Q':[0,0,0,0,1,1,0,0,0,0],
+      'T1':[2,0,1,1,1,1,1,1,0,0],
+      'T3':[2,2,0,0,0,0,1,1,1,1]}
+    sizes=[4,4]+[2]*8
+    def contr(u,v):return sum(sy.Rational(min(i,j)*(n-max(i,j)),n) for i,j,n in zip(u,v,sizes))
+    for name,h in [('P',sy.Rational(1,2)),('S',1),('Q',3),('R',1),('T1',0),('T3',0)]:
+        eq('height '+name,4-contr(components[name],components[name])-h)
+    for u,v,h,inter in [('P','S',0,0),('P','R',0,0),('S','R',sy.Rational(1,2),0),('R','T1',0,1),('R','T3',0,0)]:
+        eq('height pairing '+u+','+v,2-inter-contr(components[u],components[v])-h)
+    height=sy.Matrix([[sy.Rational(1,2),0,0],[0,1,sy.Rational(1,2)],[0,sy.Rational(1,2),1]])
+    eq('height determinant',height.det()-sy.Rational(3,8))
+    # Reproduce the integral NS lattice directly from the geometric component table.
+    n=19;G=sy.zeros(n);G[0,0]=-2;G[0,1]=G[1,0]=1
+    fibers=[(4,[2,3,4]),(4,[5,6,7])]+[(2,[8+j]) for j in range(8)]
+    for typ,inds in fibers:
+        for i in inds:G[i,i]=-2
+        for i,j in zip(inds,inds[1:]):G[i,j]=G[j,i]=1
+    for j,name in enumerate(['P','S','R'],16):
+        G[j,j]=-2;G[j,1]=G[1,j]=1
+        for comp,(typ,inds) in zip(components[name],fibers):
+            if comp:G[j,inds[comp-1]]=G[inds[comp-1],j]=1
+    eq('integral intersection determinant before torsion',G.det()-1536)
+    inv=G.inv();tv=[]
+    for name in ['T1','T3']:
+        inter=sy.zeros(n,1);inter[1]=1
+        for comp,(typ,inds) in zip(components[name],fibers):
+            if comp:inter[inds[comp-1]]=1
+        if name=='T1':inter[18]=1
+        v=inv*inter;tv.append(v)
+        eq('torsion divisor norm '+name,(v.T*G*v)[0]+2)
+    gens=sy.eye(n).row_join(sy.Matrix.hstack(*tv));denom=sy.ilcm(*[u.q for u in gens])
+    basis=hermite_normal_form((denom*gens).applyfunc(lambda x:sy.Integer(x)))/denom
+    NS=basis.T*G*basis
+    ok('NS extension integral and even',all(x.q==1 for x in NS) and all(NS[i,i]%2==0 for i in range(n)))
+    eq('torsion extension index',1/basis.det()-4)
+    eq('NS discriminant',NS.det()-96)
+    smith=smith_normal_form(NS,domain=ZZ)
+    ok('NS Smith invariants',[abs(smith[i,i]) for i in range(n) if abs(smith[i,i])!=1]==[2,2,24])
+    arr=[[int(NS[i,j])%2 for j in range(n)] for i in range(n)];piv=[];row=0
+    for col in range(n):
+        lead=next((i for i in range(row,n) if arr[i][col]),None)
+        if lead is None:continue
+        arr[row],arr[lead]=arr[lead],arr[row]
+        for i in range(n):
+            if i!=row and arr[i][col]:arr[i]=[u^v for u,v in zip(arr[i],arr[row])]
+        piv.append(col);row+=1
+    ker=[]
+    for free in [j for j in range(n) if j not in piv]:
+        v=[0]*n;v[free]=1
+        for i,pivot in enumerate(piv):v[pivot]=arr[i][free]
+        ker.append(sy.Matrix(v))
+    values=[]
+    for mask in range(1,1<<len(ker)):
+        v=sum((ker[j] for j in range(len(ker)) if mask>>j&1),sy.zeros(n,1))/2
+        values.append((v.T*NS*v)[0]%2)
+    ok('NS two-torsion quadratic form',sorted(values)==[0,1,1]+[sy.Rational(3,2)]*4)
+    ok('full lattice has no possible odd residual index',all(96%(p*p) for p in sy.primerange(3,11)))
+    print(f'PASS: {count} tangent-cover checks; geometry and lattice classification are manuscript inputs.')
+
+
+
+def verify_c15d12_fourteen_curve_bound():
+    from fractions import Fraction as F
+    from itertools import product
+    count=0
+    def check(name,condition):
+        nonlocal count
+        assert condition,name
+        count+=1
+        print(f'PASS {count}: {name}')
+    # D4 arms use F2^2={0,1,2,3}; remaining component groups are cyclic.
+    # Fiber order: 0,infinity,C,A,B,L,H+,H-.
+    cp=[1,2,0,1,1,0,0,0]
+    cq=[1,2,0,0,0,1,0,0]
+    ct1=[1,0,2,1,1,0,1,1]
+    ct2=[2,2,2,0,1,1,0,0]
+    moduli=[None,4,4,2,2,2,2,2]
+    def components(n,m,t):
+        out=[]
+        for j in range(8):
+            if j==0:
+                x=(cp[j] if n%2 else 0)^(cq[j] if m%2 else 0)^(ct1[j] if t&1 else 0)^(ct2[j] if t&2 else 0)
+            else:
+                x=(n*cp[j]+m*cq[j]+(t&1)*ct1[j]+((t>>1)&1)*ct2[j])%moduli[j]
+            out.append(x)
+        return out
+    def correction(a,b):
+        ans=F(0)
+        for j,(x,y) in enumerate(zip(a,b)):
+            if not x or not y:continue
+            if j==0:ans+=F(1) if x==y else F(1,2)
+            else:ans+=F(min(x,y)*(moduli[j]-max(x,y)),moduli[j])
+        return ans
+    sections={}
+    for n,m,t in product(range(-2,3),range(-1,2),range(4)):
+        h=F(n*n)+F(3*m*m,2)
+        if h>4:continue
+        c=components(n,m,t)
+        o=(h-4+correction(c,c))/2
+        sections[(n,m,t)]={'n':n,'m':m,'t':t,'c':c,'o':o,'h':h}
+    def S(n,m,t):return ('S',n,m,t)
+    def C(v,j):return ('F',v,j)
+    def intersection(a,b):
+        if a[0]==b[0]=='S':
+            p,q=sections[a[1:]],sections[b[1:]]
+            return 2+p['o']+q['o']-F(p['n']*q['n'])-F(3*p['m']*q['m'],2)-correction(p['c'],q['c'])
+        if a[0]==b[0]=='F':
+            if a[1]!=b[1]:return 0
+            v,j=a[1:];ell=b[2]
+            if j==ell:return -2
+            if v==0:return 1 if 4 in (j,ell) else 0
+            n=moduli[v]
+            if n==2:return 2
+            return 1 if (j-ell)%n in (1,n-1) else 0
+        if a[0]=='F':a,b=b,a
+        return int(sections[a[1:]]['c'][b[1]]==b[2])
+    O=S(0,0,0)
+    section_candidates={S(*key) for key,value in sections.items() if value['o']==0}
+    fiber_candidates={C(0,j) for j in (1,2,3,4)}|{C(v,j) for v in range(1,8) for j in range(1,moduli[v])}
+    check('height at most four gives exactly forty-four section classes',len(sections)==44)
+    check('exactly twenty-three sections are disjoint from O',len(section_candidates)==23)
+    check('exactly fifteen fiber components are disjoint from O',len(fiber_candidates)==15)
+    check('all listed candidates have self-intersection minus two',all(intersection(c,c)==-2 for c in section_candidates|fiber_candidates))
+    groups=[
+      [C(1,1),C(1,2)],[C(1,3)],
+      [C(2,1),C(2,2)],[C(2,3)],
+      [C(0,1),C(0,4)],
+      [S(-1,0,3),S(1,0,1),C(6,1)],
+      [S(-1,0,1),S(1,0,3),C(7,1)],
+      [S(-1,0,0),S(0,-1,3),S(0,1,3),S(1,0,2),C(3,1)],
+      [S(-1,-1,0),S(-1,1,0),S(1,0,0),C(4,1)],
+      [S(-1,0,2),S(1,-1,0),S(1,1,0),C(5,1)],
+      [S(-2,0,0),S(0,-1,0),S(0,0,1),S(0,1,0),S(2,0,0)],
+      [S(0,0,2),C(0,2)],
+      [S(0,-1,2),S(0,0,3),S(0,1,2),C(0,3)],
+    ]
+    flat=[c for row in groups for c in row]
+    check('thirteen groups partition all thirty-eight candidates',len(flat)==len(set(flat))==38 and set(flat)==section_candidates|fiber_candidates)
+    for j,row in enumerate(groups,1):
+        check(f'group {j} contains only pairwise intersecting curves',all(intersection(c,e)>0 for k,c in enumerate(row) for e in row[:k]))
+    witness=[O,S(2,0,0),C(0,1),C(0,2),C(0,3),C(1,1),C(1,3),C(2,1),C(2,3)]+[C(v,1) for v in range(3,8)]
+    check('fourteen-curve witness has distinct minus-two classes',len(set(witness))==14 and all(intersection(c,c)==-2 for c in witness))
+    check('fourteen-curve witness is pairwise disjoint',all(intersection(c,e)==0 for k,c in enumerate(witness) for e in witness[:k]))
+    print(f'PASS: {count} exact curve-configuration groups; completeness follows from translation and the height bound proved in the manuscript.')
+    return count
+
+
+
+if __name__ == "__main__":
+    verify_d15_coarse_plane()
+    verify_d15_split_isogenies()
+    verify_c15d12_three_quotient_lattices()
+    verify_d15_tangent_ratio_cover()
+    verify_c15d12_fourteen_curve_bound()
