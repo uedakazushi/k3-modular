@@ -1695,7 +1695,7 @@ if __name__ == "__main__":
 #!/usr/bin/env python3
 """Exact arithmetic certificates for the D12 relative definition-field theorem.
 
-2026-11-30. Geometry and descent are proved in papers/richelot-descent.tex; this script
+2026-12-01. Geometry and descent are proved in papers/richelot-descent.tex; this script
 checks the explicit BFS specialization and the CM counterexample, not those
 geometric theorems. Requires Python 3 and SymPy.
 """
@@ -1811,6 +1811,33 @@ def verify_relative_definition_fields():
     j_rational = S.Rational(1728)*4*(-120)**3/(4*(-120)**3+27*506**2)
     check(j_rational == -12288000 and S.Poly(u**3+4, u, extension=S.sqrt(-3)).is_irreducible,
           "a rational target model exists although the chosen kernel field has degree three")
+
+    # The finite Hom^0 character has image mu_6, while the target's integral
+    # automorphisms are only +/-1.  This checks the exact quotient mu_6/mu_2
+    # in Proposition rd-cyclic-kernel-bound, not merely its numerical bound.
+    v, zeta = S.symbols("v zeta")
+    check(S.Poly(v**6-2, v, extension=S.sqrt(-3)).is_irreducible,
+          "the isogeny character is realized over a cyclic degree-six Kummer extension")
+
+    def reduce_cm(expression):
+        numerator = S.together(expression).as_numer_denom()[0]
+        return S.rem(S.rem(S.expand(numerator), v**6-2, v),
+                     zeta**2-zeta+1, zeta).expand()
+
+    phi_v = phi_x.subs(u, -v**4)
+    target_x = v*v*phi_v
+    target_y_factor = v**3*S.diff(phi_v, x)
+    check(reduce_cm(v**4*velu_a.subs(u, -v**4)+120) == 0 and
+          reduce_cm(v**6*velu_b-506) == 0,
+          "scaling the Velu quotient by (v^2,v^3) gives the fixed rational target")
+    check(reduce_cm(target_x.subs(v, zeta*v)-
+                    target_x.subs(x, zeta**2*x)) == 0 and
+          reduce_cm(target_y_factor.subs(v, zeta*v)-
+                    zeta**3*target_y_factor.subs(x, zeta**2*x)) == 0,
+          "sigma(f_v)=f_v o (zeta^2*x,zeta^3*y) holds as an exact rational-map identity")
+    check([j for j in range(6)
+           if S.rem(zeta**(4*j)-1, zeta**2-zeta+1, zeta) == 0] == [0, 3],
+          "the kernel stabilizer in mu_6 is exactly +/-1, with quotient C3")
 
 
 if __name__ == "__main__":

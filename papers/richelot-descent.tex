@@ -1,11 +1,11 @@
-% 実乗法アーベル面のRichelot商と相対最小定義体。2026-11-30 / v2.1
+% 実乗法アーベル面のRichelot商と相対最小定義体。2026-12-01 / v2.2
 \RequirePackage{fix-cm}
 \documentclass[a4paper,11pt]{ltjsarticle}
 \input{common/preamble}
 \hypersetup{pdftitle={実乗法アーベル面のRichelot商と相対最小定義体},pdfauthor={}}
 \title{実乗法アーベル面のRichelot商と相対最小定義体}
 \author{}
-\date{2026年11月30日\quad v2.1}
+\date{2026年12月1日\quad v2.2}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -14,7 +14,8 @@
 商の幾何学的同型類がある体上で定義されるための必要十分条件は、核がその体上で定義されることであり、
 最小体上の全ての模型は二次twistで尽くされる。
 自己準同型体が任意の数体 $F$ の場合にも、商の定義体から核の定義体への合成拡大は巡回であり、
-その次数は $F$ のunit根の個数の半分を割る。
+そのGalois群を $\operatorname{Hom}^0$ の有限指標と商の整数自己準同型環のunit根から決定する。
+特に、商の整数環が $F$ の全unit根を含めば、CMの場合にも核の体が相対最小定義体になる。
 これを $\Z[\sqrt3]$ 実乗法を持つアーベル面のRichelot商へ適用する。
 十五の核のうち八つは conductor を2倍し、偏極を忘れると四つの同型類を与える。
 四次resolventと判別式による二次twistを用いて、四つのfield of moduliと八つの最小定義体を明示する。
@@ -60,11 +61,14 @@ $K\supset k_H$ 上の全ての模型は商 $B_K/H$ の二次twistであり、
 この議論は、field of moduli上の特定の降下cocycleだけを調べる場合と異なり、
 全ての相対定義体を一度に制御する。
 自己準同型体が任意の数体 $F$ の場合には、商が $K$ 模型を持てば
-$Kk_H/K$ は巡回Galois拡大で、その次数は $|\mu(F)|/2$ を割る
+$Kk_H/K$ は巡回Galois拡大となる。
+商の幾何学的自己準同型環を $\mathcal O_A\subset F$ と同定すると、
+その次数は $[\mu(F):\mu(\mathcal O_A)]$ を割る
 （命題\ref{prop:rd-cyclic-kernel-bound}）。
-ここで $\mu(F)$ は $F$ のunit根の群である。
-$j=-12288000$ の楕円曲線の例はこの上界が3で達成されることを示し、
-unit根が $\pm1$ に限られるという条件の役割を明らかにする。
+ここで $\mu$ はunit根の群であり、常にこの上界は $|\mu(F)|/2$ を割る。
+従って $\mu(F)\subset\mathcal O_A$ ならCMの場合にも核の体は相対最小定義体となる。
+$j=-12288000$ の楕円曲線の例では、商の整数環から三次のunit根が失われ、
+核の定義体に必要な三次拡大がこの上界を実現する。
 
 実二次order $\mathcal O=\Z[\rho]$、$\rho^2=3$、$\varepsilon=2+\rho$ を固定する。
 一般の主偏極面 $(B,\theta)$ の全自己準同型環が $\mathcal O$ であるとき、
@@ -110,6 +114,15 @@ $F=\Q(\sqrt2,\sqrt{41+40\sqrt2})$ である。
 
 \subsection{先行研究との関係}
 
+field of moduliが定義体と一致しない現象は古典的である。
+Shimura \cite[\S3, Propositions~10 and 12, Theorem~2]{Shimura1972Rationality}は、
+一般の偶数次元主偏極アーベル多様体の降下不能を示し、
+実field of moduliを持つ偏極多様体についても複素共役のcocycle障害を構成している。
+本稿で扱うのは、既に基礎体上にある実乗法面から得られる指定された有限商であり、
+その非偏極同型類の全ての相対定義体を核の固定体から決定する問題である。
+数体例では、二つの主偏極が複素共役によって交換される一方、
+偏極を忘れた面にも実模型が存在しないことを示す。
+
 Bruin--Flynn--Shnidman \cite[Theorem~1.1, Proposition~3.4]{BruinFlynnShnidman2023}
 はfull $\sqrt3$-level構造を持つ種数2曲線の有理パラメータ表示と、
 $1+\sqrt3$ による自己Richelot対応を与えている。
@@ -138,7 +151,9 @@ Ribetの障害は、指定した幾何学的isogeny類に基礎体上の多様�
 \cite{MazurRubinSilverberg2007}を用いる。
 有限Galois像がunit根に入るという手法自体も基本的なものであり、例えば
 \cite[Lemma~4.3]{BruinFlynnShnidman2023}では実乗法を持つtorusのtwist分類に用いられている。
-ここでは $\operatorname{Hom}^0$ の一次元性から核の固定体による判定と巡回拡大の上界を取り出す。
+ここでは $\operatorname{Hom}^0$ の一次元性から核の固定体による判定を取り出す。
+さらに商の整数自己準同型環に属するunit根を区別し、
+核の安定化群を有限指標の逆像として正確に記述する。
 これらの降下命題、六偏極の配置、および具体的なresolventの記述について、
 一致する先行結果の有無の網羅的な確認は未了である。
 
@@ -156,7 +171,7 @@ Ribetの障害は、指定した幾何学的isogeny類に基礎体上の多様�
 
 \begingroup\small\tableofcontents\endgroup
 
-\section{全実自己準同型体と相対的な最小定義体}
+\section{自己準同型体と相対的な最小定義体}
 \label{sec:c9d12-minimal-field}
 
 固定した始域からの商について、核の定義体が商の全ての相対定義体を支配する。
@@ -246,7 +261,7 @@ $[-1]^\vee\lambda[-1]=\lambda$ と作用するため、この結論は全てのt
 証明が用いる数体の性質はunit根が $\pm1$ のみという点なので、
 全実数体という仮定は、この性質を持つ任意の自己準同型体へ弱められる。
 
-\begin{proposition}[unit根による巡回拡大の上界]
+\begin{proposition}[商の整数環が決める巡回核拡大]
 \label{prop:rd-cyclic-kernel-bound}
 $B/k$ を標数0の体上の幾何学的に単純なアーベル多様体とし、
 \[
@@ -255,35 +270,96 @@ $B/k$ を標数0の体上の幾何学的に単純なアーベル多様体とし�
 \]
 と仮定する。有限部分群 $H\subset B(\bar k)$ に対して
 $A=B_{\bar k}/H$ と置き、$k_H$ を式\eqref{eq:c9d12-kernel-field}で定める。
-代数的中間体 $k\subset K\subset\bar k$ 上に $A$ の模型が存在すれば、
-\begin{equation}\label{eq:rd-cyclic-kernel-bound}
- Kk_H/K\text{ は巡回Galois拡大},\qquad
- [Kk_H:K]\mid\frac{|\mu(F)|}{2}
+商写像 $\pi:B_{\bar k}\to A$ により
+\[
+ \mathcal O_A=\pi^{-1}\operatorname{End}_{\bar k}(A)\pi\subset F,
+ \qquad \mu(\mathcal O_A)=\mathcal O_A\cap\mu(F)
+\]
+と置く。このorderは $A$ の幾何学的同型類だけで決まり、
+それを与えるisogenyの選択によらない。
+代数的中間体 $k\subset K\subset\bar k$ 上に $A$ の模型 $A_0$ が存在するとする。
+kernelが $H$ のisogeny $f:B_{\bar k}\to(A_0)_{\bar k}$ による
+$\operatorname{Hom}^0(B_{\bar k},(A_0)_{\bar k})=fF$ の同定から得る
+有限指標を $\chi:G_K\to\mu(F)$ とすると、
+\begin{equation}\label{eq:rd-exact-kernel-group}
+ \begin{split}
+ \{\sigma\in G_K:\sigma H=H\}&=\chi^{-1}\bigl(\mu(\mathcal O_A)\bigr),\\
+ \operatorname{Gal}(Kk_H/K)&\cong
+ \operatorname{im}\chi/\bigl(\operatorname{im}\chi\cap\mu(\mathcal O_A)\bigr).
+ \end{split}
 \end{equation}
-が成り立つ。特に $\mu(F)=\{\pm1\}$ なら $k_H\subset K$ である。
+特に $Kk_H/K$ は巡回Galois拡大であり、
+\begin{equation}\label{eq:rd-cyclic-kernel-bound}
+ [Kk_H:K]\mid[\mu(F):\mu(\mathcal O_A)]
+                  \mid\frac{|\mu(F)|}{2}
+\end{equation}
+が成り立つ。また $A_0$ の全幾何学的自己準同型は $K$ 上で定義される。
 \end{proposition}
 \begin{proof}
-$K$ 模型 $A_0$ と、kernelが $H$ のisogeny
-$f:B_{\bar k}\to(A_0)_{\bar k}$ を選ぶ。
+まず二つのisogeny $f,f':B_{\bar k}\to A$ は
+$f'=f\circ a$ ($a\in F^\times$) と書ける。
+$F$ は可換なので
+\[
+ (f')^{-1}\operatorname{End}_{\bar k}(A)f'
+       =a^{-1}\bigl(f^{-1}\operatorname{End}_{\bar k}(A)f\bigr)a
+       =f^{-1}\operatorname{End}_{\bar k}(A)f
+\]
+であり、幾何学的同型で終域を取り替えてもこのorderは変わらない。
+これで $\mathcal O_A$ の独立性を得る。
+
+$K$ 模型 $A_0$ と $f$ を主張の通りに選ぶ。
 前定理の証明と同様に、
 $\operatorname{Hom}^0(B_{\bar k},(A_0)_{\bar k})=fF$ への作用は
 有限像の指標 $\chi:G_K\to F^\times$ を与える。
-その像は $\mu(F)$ に含まれる。
-指標を射影して
+ここでは $K/k$ が有限であることを要しない。
+$f$ は有限個の代数的係数で記述されるため、ある有限拡大 $M/K$ 上で定義され、
+$G_M$ が $fF$ 全体を固定するからである。
+従って $\operatorname{im}\chi\subset\mu(F)$ である。
+また $a\in F$ に対して
 \[
- \bar\chi:G_K\longrightarrow\mu(F)/\{\pm1\}
+ \sigma(faf^{-1})=f\chi(\sigma)a\chi(\sigma)^{-1}f^{-1}=faf^{-1}
 \]
-とする。$\sigma\in\ker\bar\chi$ なら $\sigma f=\pm f$ なので
-$\sigma H=H$ であり、$\ker\bar\chi$ は
-$S_H=\{\sigma\in G_K:\sigma H=H\}$ に含まれる。
-従って $S_H$ は巡回群 $\operatorname{im}\bar\chi$ の部分群の逆像であり、
-$G_K$ の正規部分群である。その固定体は $Kk_H$ だから、
-$\operatorname{Gal}(Kk_H/K)\cong G_K/S_H$ は
-$\operatorname{im}\bar\chi$ の商群となる。
-式\eqref{eq:rd-cyclic-kernel-bound}が従う。
-この議論は $\mu(F)$ が整数的自己準同型環に含まれることを仮定していない。
-用いたのは有理準同型空間への作用と、$f$ および $-f$ のkernelが等しいことだけである。
+なので、$A_0$ の全有理自己準同型、従って全整数自己準同型も $K$ 上にある。
+
+$\sigma H=H$ なら $f$ と $\sigma f$ は同じ有限部分群schemeをkernelに持つ。
+商の普遍性により唯一の幾何学的自己同型 $v$ があって
+$\sigma f=vf$ となる。
+従って $\chi(\sigma)=f^{-1}vf\in\mathcal O_A^\times$ であり、
+有限位数なので $\mu(\mathcal O_A)$ に属する。
+逆に $\chi(\sigma)\in\mu(\mathcal O_A)$ なら
+$v=f\chi(\sigma)f^{-1}$ は自己同型であり、
+$\sigma f=vf$ のkernelは $f$ のkernelと同じである。
+これが式\eqref{eq:rd-exact-kernel-group}の第一式を与える。
+
+この安定化群は有限巡回群 $\operatorname{im}\chi$ の部分群の逆像なので、
+$G_K$ の開正規部分群である。
+その固定体は $Kk_H$ であり、Galois対応が第二式を与える。
+さらにその商群は $\mu(F)/\mu(\mathcal O_A)$ の部分群と同型なので、
+式\eqref{eq:rd-cyclic-kernel-bound}を得る。
+$\pm1$ は常に $\mathcal O_A$ に属するが、他のunit根の整性は仮定していない。
 \end{proof}
+
+\begin{corollary}[unit根を失わない商の相対最小体]
+\label{cor:rd-unit-preserving-descent}
+前命題の仮定で $\mu(F)\subset\mathcal O_A$ とする。
+このとき任意の代数的中間体 $k\subset K\subset\bar k$ について
+\[
+ A\text{ が }K\text{ 模型を持つ}
+ \quad\Longleftrightarrow\quad k_H\subset K.
+\]
+従って $k_H$ は唯一の相対最小定義体である。
+特にこの結論は、$F$ がCM体でも $\mathcal O_A$ がその最大整環なら成り立つ。
+\end{corollary}
+\begin{proof}
+必要性は式\eqref{eq:rd-cyclic-kernel-bound}の上界が1となることによる。
+十分性は $K$ 上の有限部分群scheme $H$ による商 $B_K/H$ の存在である。
+最大整環はすべての代数的整数、従って $\mu(F)$ を含む。
+\end{proof}
+
+この系でCM体を許す場合、模型がすべて二次twistとなるとは限らない。
+例えば整数的自己準同型として三次または四次のunit根があれば、それらによるtwistも生じ得る。
+二次twistだけで尽くされるという定理\ref{thm:c9d12-minimal-field}の主張と、
+核の体が最小になるという上の系は区別する。
 
 \subsection{unit根が増える場合の明示的な反例}
 \label{sec:c9d12-cm-limit}
@@ -319,6 +395,31 @@ kernelの体と商の最小定義体を同一視できないことを示す。
 また $F=\Q(\sqrt{-3})$ では $|\mu(F)|=6$ なので、
 $K=k$ とした命題\ref{prop:rd-cyclic-kernel-bound}の上界
 $[k_H:k]\mid3$ は、この例で等号に達する。
+
+精密化した式\eqref{eq:rd-exact-kernel-group}も、この例では直接見ることができる。
+$v^6=2$、$u=-v^4$ と選ぶと、式\eqref{eq:c9d12-cm-velu}に続いて
+\[
+ (X,Y)\longmapsto(v^2X,v^3Y)
+\]
+とすれば $E_0$ へのisogeny $f_v$ になる。
+実際、$v^4(-30u^2)=-120$、$v^6\cdot253=506$ である。
+$X^2+X+1$ は $\mathbb F_2$ 上既約なので、整環 $\Z[\zeta_3]$ の $(2)$ は素イデアルである。
+その付値で $2$ の位数は1だから、$V^6-2$ にEisensteinの判定を適用して
+$[k(v):k]=6$ を得る。$k$ は六次のunit根を含むため、この拡大は巡回である。
+原始六次根 $\zeta\in k$ に対して $\sigma(v)=\zeta v$ と置くと、
+表示した有理式から
+\begin{equation}\label{eq:rd-cm-finite-character}
+ \sigma f_v=f_v\circ\iota_\zeta,
+ \qquad \iota_\zeta(x,y)=(\zeta^2x,\zeta^3y)
+\end{equation}
+を得る。従って有限指標の像は $\mu(F)=\mu_6$ 全体である。
+一方、$E_0$ の短いWeierstrass方程式では $X$ の係数と定数項が共に非零なので、
+原点を保つ幾何学的自己同型は $\pm1$ だけである。
+従って $\mu(\mathcal O_{E_0})=\{\pm1\}$ であり、
+\[
+ \operatorname{Gal}(k_H/k)\cong\mu_6/\{\pm1\}\cong C_3.
+\]
+ここで必要な三次拡大は、商の整数環から失われたunit根によって正確に測られる。
 
 
 \section{実乗法と主偏極商の整数幾何}
@@ -1106,10 +1207,8 @@ $\Sigma'=\tfrac12\Lambda$、さらに $\Sigma=\tfrac12\Lambda$ となる。
 同型の完全分類は上のnorm方程式とunitの議論による数学的証明であり、
 unitの有限範囲探索を証明の代わりには用いない。
 局所計数そのものを新規結果とはしない。
-六偏極配置との位置関係、偏極を忘れた同型の重複、
-
-候補のRichelot変換について、最大整環を保つ七核と
-判別式48へ降りる八核を区別する完全な整数判定が得られた。
+本節の整数判定により、六偏極配置との位置関係と偏極を忘れた同型の重複を保ったまま、
+最大整環を保つ七核と判別式48へ降りる八核を区別できる。
 
 
 \section{Richelot曲線と四次・八次被覆}
@@ -1700,7 +1799,9 @@ Jacobianの偏極を忘れると同型になるが、実アーベル面にはな
 
 全自己準同型が基礎体上にあるという仮定の下では、
 商の模型の存在と核の定義体の差は命題\ref{prop:rd-cyclic-kernel-bound}の巡回拡大で制約される。
+そのGalois群は有限指標と商の整数環のunit根によって正確に決まる。
 unit根が $\pm1$ だけならこの差は消え、相対最小定義体と全ての模型を決定できる。
+CMの場合にも、商の整数環が自己準同型体のunit根を全て含めば、核の体が相対最小定義体になる。
 一方、field of moduliは幾何学的同型類の安定化群の固定体であり、
 模型の存在を伴うとは限らない。実乗法面の数体例はこの相違を具体化している。
 
@@ -1710,7 +1811,7 @@ unit根が $\pm1$ だけならこの差は消え、相対最小定義体と全�
 また、偏極準同型の定義体を決定しても、それを表す個々の線束の降下障害は別に残る。
 
 整数行列、十五のmatching、八核のGalois作用、四次式と二次twist、数体例、
-CM反例の有理写像は、付属の \texttt{scripts/verify\_d12.py} により厳密演算で再現できる。
+CM反例の有理写像と有限指標の恒等式は、付属の \texttt{scripts/verify\_d12.py} により厳密演算で再現できる。
 Galois降下、Hodge locus、偏極の存在の証明は本文にあり、有限計算の出力だけに依存しない。
 必要な環境と実行方法はリポジトリのREADMEに記す。
 

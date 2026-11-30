@@ -1,11 +1,11 @@
-% 現行研究ノート。公表用五稿に含めない比較模型と未解決入力。2026-11-30 / v2.1
+% 現行研究ノート。公表用五稿に含めない比較模型と未解決入力。2026-12-01 / v2.2
 \RequirePackage{fix-cm}
 \documentclass[a4paper,11pt]{ltjsarticle}
 \input{common/preamble}
 \hypersetup{pdftitle={K3曲面族と保型形式：現行研究ノート},pdfauthor={}}
 \title{K3曲面族と保型形式：現行研究ノート\\\large 比較模型・未解決入力・研究間の接続}
 \author{}
-\date{2026年11月30日\quad v2.1}
+\date{2026年12月1日\quad v2.2}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -20,6 +20,10 @@
 \label{sec:notes-entry}
 
 現在の研究内容は次の五稿と本ノートに分担する。
+当面の最優先目標はA＝判別式21稿、B＝Fermat稿、C＝Richelot稿の公表用原稿の完成である。
+この呼称は別研究 \texttt{e14} のA/B/Cとは異なる。
+主定理の証明・一次文献比較・再現計算・叙述を優先し、
+以下の後続問題の解決を三稿公表の前提にはしない。
 \begin{center}
 \begin{tabularx}{\textwidth}{@{}p{31mm}X@{}}
 \toprule
@@ -37,7 +41,16 @@ Richelot稿\cite{K3Richelot2026} & 実乗法の整数偏極、六偏極、十五
 特に判別式12の二変数族と四元数乗法曲線のmonodromy、
 中心fiberのMHSと平滑化の極限MHS、格子の等長と曲面のHodge等長はそれぞれ別の問題である。
 
-再開する際の主な課題は次の通りである。
+三稿の現在の証明補強は各本文を正本とする。
+判別式21稿の補題「平方free判別式による整数比較の判定」は、
+monodromyの整数環と交点形式の判別式から整数格子を選ぶ条件を一般形で切り出す。
+PF系の同定に必要な有限指数性と、後の全monodromy・大域単射性との論理的な依存も同稿で分ける。
+Fermat稿の系「各切断の定義体と二つの短い切断軌道」は、
+中心pencilの全幾何的切断が16次体 $L$ 上にあり、各一本の正確な係数体も $L$ となることを示す。
+旧高さ4の32本は16本ずつの二Galois軌道になる。
+これらの証明全文は本ノートに重複させない。
+
+三稿の完成を優先した上で保持する後続課題は次の通りである。
 \begin{enumerate}
 \item 元のK3商とJacobian Kummerの係数体上の直接同定。
 四元数稿のnorm模型、全MW、十四曲線上限を入力とし、
@@ -63,9 +76,14 @@ $\tau=3[C_\infty]-[D]$ として表される。
 $\operatorname{CH}_1(X_0)\to H_2(X_0,\Z)$ は単射で、cokernelは $H_1(E,\Z)$ である。
 この結果は中心fiberについての通常のChow群と位相の計算であり、
 平滑化の整数LMHSや、$\tau$ の平滑化内での挙動を決めたものではない。
-またRichelot稿の命題「unit根による巡回拡大の上界」は、
+またRichelot稿の命題「商の整数環が決める巡回核拡大」は、
 商の定義体 $K$ と核の定義体 $k_H$ の差を
-$[Kk_H:K]\mid|\mu(F)|/2$ で制限する。
+$[Kk_H:K]\mid[\mu(F):\mu(\mathcal O_A)]\mid|\mu(F)|/2$ で制限する。
+ここで $\mathcal O_A$ は商の整数自己準同型環を $F$ 内へ移したorderであり、
+正確なGalois群は $\operatorname{Hom}^0$ の有限指標の像を
+$\mu(\mathcal O_A)$ との共通部分で割って得られる。
+従って商のorderが全unit根を含めばCMの場合にも核の体が相対最小体になる。
+CM楕円曲線の具体例では $\mu_6/\{\pm1\}$ が三次拡大を測る。
 全自己準同型が基礎体上で定義され、$\operatorname{End}^0(B)=F$ が数体であることが必要であり、
 非可換な四元数乗法へこの命題を転用しない。
 

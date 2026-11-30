@@ -1333,6 +1333,52 @@ def verify_fermat_hexagon_geometry(gn, nu, theta, cm, rot, inv, pq):
     return {'geometric_frame_group_order':len(group),'frame_permutations':frame_perms}
 
 
+def verify_fermat_central_section_orbits(gn, pq):
+    """Exact two-orbit certificate for the 32 shortest central sections.
+
+    This uses the arithmetic b,c actions, not geometric base transformations.
+    The statement about *every* section and every constant field is proved
+    from the full Jacobian MW basis and the minimality theorem in the paper.
+    """
+    from itertools import product
+    import sympy as sp
+
+    b4 = sp.Matrix([[0,-1,-1,0], [1,0,0,-1],
+                    [-1,-1,0,1], [1,-1,-1,0]])
+    c4 = sp.Matrix([[1,0,-1,0], [0,-1,0,1],
+                    [0,0,-1,0], [0,0,0,1]])
+    block = lambda a: sp.BlockMatrix([[a, -a],
+                                      [sp.zeros(4), -a]]).as_explicit()
+    conjugation = sp.Matrix([[1,-1], [0,-1]])
+    split = sp.Matrix.hstack(sp.eye(12)[:, :8], pq)
+    b, c = [split*sp.diag(block(a), conjugation, conjugation)*split.inv()
+            for a in (b4, c4)]
+    ident = sp.eye(12)
+    assert all(x.q == 1 for g in (b, c) for x in g)
+    assert all(g.T*gn*g == gn and g*pq[:, 0] == pq[:, 0]
+               and g*pq[:, 2] == pq[:, 2] for g in (b, c))
+    assert b**8 == c**2 == ident and c*b*c == b**3
+    group = [b**j*c**k for j, k in product(range(8), range(2))]
+    assert len({tuple(g) for g in group}) == 16
+
+    r0 = sp.Matrix([0,0,1,0,0,0,0,1,-1,-1,-1,0])
+    u1 = sp.Matrix([0,-1,1,-1,-1,0,0,0,-1,0,0,1])
+    orbits = [{tuple(g*v) for g in group} for v in (r0, u1)]
+    assert all(len(orbit) == 16 for orbit in orbits)
+    assert not orbits[0] & orbits[1]
+    for orbit, expected in zip(orbits, [(1,2), (2,1)]):
+        for vector in orbit:
+            v = sp.Matrix(vector)
+            assert (v.T*gn*v)[0] == 4
+            pair = tuple((pq[:, j].T*gn*v)[0] for j in (0, 2))
+            assert pair == expected and 4-sum(pair) == 1
+    print('PASS: central shortest sections form two free SD16 orbits of size 16',
+          flush=True)
+    print('PASS: the two orbits have rational height-pair invariants (1,2) and (2,1)',
+          flush=True)
+    return set.union(*orbits)
+
+
 def verify_fermat_neighbor_pencils(gm, n, pq, nu):
     from collections import Counter
     from fractions import Fraction
@@ -1416,6 +1462,10 @@ def verify_fermat_neighbor_pencils(gm, n, pq, nu):
     check('R=T3+T8-S1-S2-S3 is a new section defined over L',
           tuple(r0) in root_set and in_n(r0) and pairing(r0) == 3
           and sum(pairing(r) == 3 for r in roots) == 32)
+    central_orbits = verify_fermat_central_section_orbits(gn, pq)
+    check('two arithmetic orbits exhaust all old height-four central sections',
+          {tuple(n*sp.Matrix(v)) for v in central_orbits}
+          == {v for v in roots if pairing(v) == 3})
 
     explicit = [
         [(1,0,0,0), (0,1,0,0), (1,0,1,1), (0,-1,1,-1)],

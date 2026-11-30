@@ -1,4 +1,4 @@
-% 判別式21のK3族の整数周期とHilbertモジュラー境界。2026-11-30 / v2.1
+% 判別式21のK3族の整数周期とHilbertモジュラー境界。2026-12-01 / v2.2
 % LuaLaTeXはrepoの.latexmkrcで指定する。
 \RequirePackage{fix-cm}
 \documentclass[a4paper,11pt]{ltjsarticle}
@@ -6,7 +6,7 @@
 \hypersetup{pdftitle={判別式21のK3族の整数周期とHilbertモジュラー境界},pdfauthor={}}
 \title{判別式21のK3族の整数周期とHilbertモジュラー境界}
 \author{}
-\date{2026年11月30日\quad v2.1}
+\date{2026年12月1日\quad v2.2}
 \begin{document}
 \maketitle
 
@@ -158,12 +158,21 @@ $(-2,-3,-3,-2)$ で、交点行列の行列式は21である。
 \subsection{先行研究と本稿の位置}
 
 Hilbertモジュラー曲面の分類と本稿の明示的な周期計算を分ける必要がある。
-Hirzebruch--Zagier \cite[Chapter~I, Theorems~1 and~3]{HirzebruchZagier1977} は、
+Hirzebruch--Zagier \cite[Chapter~I, Theorems~2 and~3]{HirzebruchZagier1977} は、
 同符号の半平面積の商の $D=21$ の模型が有理曲面であることと、
 異符号の半平面積の商の模型がK3曲面のblow-upであることを既に示している。
 従って定理\ref{thm:d21-main-quadric}は複素Hilbert曲面の有理性そのものを新たに主張するものではない。
 本稿は、指定したK3族の係数から得る二重平面、その $\Q$ 有理パラメータ、
 二つのinvolution、九成分境界を同時に具体化する。
+
+toricなK3族の係数コンパクト化と算術周期商を比較する方法には、
+Hashimoto--Nagano--Ueda \cite[Theorems~1.1--1.2]{HashimotoNaganoUeda2014} の先例がある。
+同論文の二族の判別式は5と9であり、secondary stackの修正と
+toroidal compactificationの同型を与える。
+本稿の判別式21の完全交差族では、三重商の整数格子と絶対周期、
+係数開集合の代数的開埋込みまでを決定する。
+九成分の係数境界全体について同様のstack同型を得ることは、
+第\ref{sec:d21-questions}節の未解決問題として区別する。
 
 Elkies--Kumar \cite[\S11, Theorem~21]{ElkiesKumar2014} は、
 主偏極アーベル面の実乗法モジュライに対応する異符号の $Y_-(21)$ の方程式を求め、
@@ -177,6 +186,8 @@ $(1,3)$ 偏極面の四つの主偏極商として両成分を結ぶ。
 \cite[Theorem~2 and Corollary~2]{HauffeKrieg2022} を用いる。
 本稿で別に証明するのは、具体的な二変数族の\emph{幾何学的monodromy}がその群全体となること、
 およびmonodromyが生成する整数環からFrobenius標識を選び出すことである。
+後者の判定は、平方free判別式の格子についての
+補題\ref{lem:d21-squarefree-integral-rigidity}として一般形でも記述する。
 位数3のsymplectic商とその格子構造はGarbagnati--Prieto Monta\~nez
 \cite[\S\S3.2--3.5]{GarbagnatiPrieto2022} の一般論を入力とする。
 ここではその格子を、二本の $A_8$ 鎖、降下超平面類、三可除な因子によって係数模型内に構成する。
@@ -1434,17 +1445,28 @@ $K=0$ はこの基底での消去に現れる分母であり、
 それだけで真のGauss--Manin特異因子とは呼ばない。
 
 最後に、この解空間が一つの周期だけを含む補助系にとどまらないことを示す。
-既存の曲線と因子の標識を固定する有限被覆上で $N_\infty$-偏極を取る。
-格子偏極K3のperiod moduliとの比較
-\cite[Theorem~3.1, Proposition~3.3, Remark~3.4]{Dolgachev1996}と
-命題\ref{prop:d21-period-rank}により、二次元の係数族から二次元moduliへの
-period mapは一般点で階数2である。
-neatな有限levelを加えた算術period商に対して、
-Borelの代数化定理の再証明である
-\cite[\S4.6, Theorem~4.12]{BakkerKlinglerTsimerman2020}を適用できる。
-従ってこの写像は代数的、dominantかつgenerically finiteである。
-開集合を縮めて有限étaleにすると、monodromyの像はmoduli側の算術群の
-有限指数部分群となる。これは指数そのものを求める議論ではない。
+補題\ref{lem:c5d21-global-marking}の幾何学的な標識により、
+周期写像は $\widetilde{\mathrm O}^{+}(T)\backslash\mathcal D_T$ に値を取る。
+この段階では算術商を用いるだけで、係数空間がmoduli空間であることは仮定しない。
+実直交群の恒等成分に含まれるneatな有限指数部分群 $\Gamma'$ を選ぶ。
+monodromyの逆像に対応する有限位相被覆はRiemann存在定理
+\cite[Expos\'e~XII, Th\'eor\`eme~5.1]{SGA1}により有限\'etaleな
+代数的被覆 $\mathcal S'\to\mathcal S$ になる。
+Borel代数性 \cite[Theorem~4.12]{BakkerKlinglerTsimerman2020} を
+持上げ $\mathcal S'\to\Gamma'\backslash\mathcal D_T$ に適用する。
+命題\ref{prop:d21-period-rank}により階数は2なので、この代数的写像は
+dominantかつgenerically finiteである。
+
+従って両辺の稠密開集合 $V\subset\mathcal S'$、
+$U\subset\Gamma'\backslash\mathcal D_T$ を選べば、
+$V\to U$ は連結な有限\'etale被覆になる。
+よって $\pi_1(V)$ の像は $\pi_1(U)$ の有限指数部分群である。
+滑らかな複素多様体から真の代数的閉部分集合を除くとき、
+loopをその部分集合から避けることにより
+$\pi_1(U)\to\pi_1(\Gamma'\backslash\mathcal D_T)=\Gamma'$ は全射となる。
+従って本族のmonodromy像は $\Gamma'$ の有限指数部分群を含む。
+ここで用いたのは局所階数と代数性であり、後の全monodromyの等式や
+大域周期写像の単射性を先取りしていない。
 
 この有限指数部分群の標準4次元表現は複素数上で既約である。
 実際、$\PSL_2(\mathcal O)$ の上・下のunipotent行列の十分大きい冪を含み、
@@ -2450,6 +2472,61 @@ $M_1$ は $L_3(3)$ の判別群には非自明に作用する。
 前節の四択は、K3曲面の交点形式を同時に使うと一つに決まる。
 以下の整数標識は周期ベクトルをcohomologyに置く規約で記す。
 
+\begin{lemma}[平方free判別式による整数比較の判定]
+\label{lem:d21-squarefree-integral-rigidity}
+$(L,B)$ を階数 $n\ge3$ の非退化な整数格子とし、
+$D=|\det B|$ は平方freeであるとする。
+$H\subset\mathrm O(L)$ が
+\[
+ \Z[H]=\operatorname{End}_{\Z}(L)\cap
+        \operatorname{End}_{\Z}(L^\vee)
+\]
+を満たすと仮定する。
+$H$-不変な階数 $n$ の離散格子 $\Lambda\subset L\otimes\R$ と正数 $a$ に対し、
+$(\Lambda,aB)$ が整数格子で絶対判別式 $D$ を持つなら、
+ある $c>0$ について $\Lambda=cL$、$ac^2=1$ である。
+すなわち $c\,\mathrm{id}: (L,B)\to(\Lambda,aB)$ は整数等長写像である。
+\end{lemma}
+
+\begin{proof}
+$L^\vee/L$ の位数 $D$ は平方freeなので、この群は巡回群である。
+Smith標準形により、$L$ の整数基底を選んで
+\[
+ L=\Z^n,\qquad
+ L^\vee=D^{-1}\Z e_0\oplus\Z e_1\oplus\cdots\oplus\Z e_{n-1}
+\]
+と書ける。この基底で上の共通自己準同型環は
+\[
+ \{X\in\mathrm M_n(\Z):X_{j0}\in D\Z\quad(1\le j<n)\}
+\]
+である。対角射影と、下側の全ての行列単位に対する安定性から、
+ある $a_0,c>0$ により
+$\Lambda=a_0\Z e_0\oplus c\Z^{n-1}$ となる。
+$E_{0j}$ と $DE_{j0}$ に対する安定性は
+$d=c/a_0\in\Z_{>0}$、$D/d\in\Z$ を与える。
+従って
+\[
+ \Lambda=cL_d,\qquad L_d=d^{-1}\Z e_0\oplus\Z^{n-1},\qquad d\mid D.
+\]
+
+$t=ac^2$ と置く。$L\subset L_d$ なので、$tB$ は $L$ 上でも整数値を取る。
+$B$ の全成分の最大公約数は1である。
+実際、それを割る素数 $p$ があれば $p^n\mid\det B$ となり、平方free性に反する。
+B\'ezoutの等式から $t\in\Z_{>0}$ である。
+判別式を比較すると
+\[
+ D=t^n\frac{D}{d^2},\qquad t^n=d^2.
+\]
+$d$ の各素因子の指数は1であり、$n\ge3$ なので、
+素数ごとの付値 $n\operatorname{ord}_p(t)=2\operatorname{ord}_p(d)$ は
+$d=t=1$ を強制する。これが結論を与える。
+\end{proof}
+
+この補題は、群の整数行列表示だけで格子を決めるものではない。
+群環についての仮定と、比較する交点形式の整数性・判別式の一致が必要である。
+本族では命題\ref{prop:c6d21-monodromy-order}が前者を、
+幾何学的な飽和が後者を与える。
+
 \begin{theorem}[共通定数を除く整数比較]\label{thm:c6d21-integral-marking}
 $\mathbb T=N_\infty^\perp$ を二変数族の階数4の整数局所系とする。
 Frobenius周期ベクトルと幾何学的周期ベクトルの一定の比較行列を
@@ -2470,6 +2547,8 @@ Frobenius周期ベクトルと幾何学的周期ベクトルの一定の比較�
 共通の定数位相を掛けた後で $P$ は実であり、
 幾何学的形式の引戻しは $aG_F$、$a>0$ であるとしてよい。
 $\Lambda=P^{-1}\mathbb T_s$ は $H$-不変な実格子なので、
+補題\ref{lem:d21-squarefree-integral-rigidity}を $n=4$、$D=21$ に適用できる。
+以下にこの適用で指数が消える計算を具体的に記す。
 定理\ref{thm:c6d21-invariant-lattices}により $\Lambda=cL_d$、$c>0$、$d\mid21$ となる。
 形式を $L_d$ 上へ戻す倍率を $t=ac^2$ と書く。
 $e_0,e_3\in L_d$ のpairingが $-1$ であることと幾何学的交点形式の整数性から、

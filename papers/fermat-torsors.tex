@@ -1,4 +1,4 @@
-% Fermat型K3曲面の楕円構造と算術的torsor。2026-11-30 / v2.1
+% Fermat型K3曲面の楕円構造と算術的torsor。2026-12-01 / v2.2
 % LuaLaTeXはrepoの.latexmkrcで指定する。
 \RequirePackage{fix-cm}
 \documentclass[a4paper,11pt]{ltjsarticle}
@@ -7,7 +7,7 @@
 \title{Fermat型K3曲面の楕円構造と算術的torsor\\
 \large 整数Mordell--Weil格子、Nikulin商、最小定数体}
 \author{}
-\date{2026年11月30日\quad v2.1}
+\date{2026年12月1日\quad v2.2}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -15,7 +15,8 @@
 切断格子の有限配置から種数1 pencilを構成し、その算術的降下と整数超越格子を調べる。
 中心となるpencilは $\mathbb Q(t)$ 上でperiodとindexがともに2であるが、
 定数体の代数拡大 $K/\mathbb Q$ によって切断を得るための必要十分条件は
-$\mathbb Q((3+2\sqrt3)^{1/4},i)\subset K$ である。この唯一の最小定数体は次数16を持つ。
+$\mathbb Q((3+2\sqrt3)^{1/4},i)\subset K$ である。この唯一の最小定数体は次数16を持ち、
+さらに各々の幾何的切断の正確な係数体もこの体に一致する。
 そのJacobianへの次数4写像を二つのNikulin商に分解し、
 三つの中間商のMordell--Weil格子、整数超越格子、算術的torsorの相違を決定する。
 証明の基礎として、元の楕円構造の全十六切断からなる整数基底と次数48の最小切断体を明示する。
@@ -73,6 +74,7 @@ $\mathcal F$ のpencil $|D|$ は $\mathbb Q$ 上で
  L:=\mathbb Q((3+2\sqrt3)^{1/4},i)\subset K.
  \]
  特に唯一の最小定数体 $L$ の次数は16である。
+ 全幾何的切断が $L$ 上で定義され、各一本の正確な係数体も $L$ である。
  \item 幾何的fiberは十二本の $I_2$ 型で、Jacobianの全高さ格子は
  $\langle3/2\rangle^{\oplus4}$、torsionは $(\mathbb Z/2)^2$ である。
  曲面 $\mathcal F$ と $\mathcal J$ は幾何的に同型であるが、
@@ -81,7 +83,8 @@ $\mathcal F$ のpencil $|D|$ は $\mathbb Q$ 上で
 \end{theorem}
 
 模型と全MW群は定理\ref{thm:c8f-central-pencil}、
-最小定数体の必要十分条件は定理\ref{thm:c9f-minimal-constant-field}で証明する。
+最小定数体の必要十分条件は定理\ref{thm:c9f-minimal-constant-field}、
+各切断の正確な係数体は系\ref{cor:ft-all-central-section-fields}で証明する。
 有理数体上の非同型性は、両曲面のGalois不変なNSの階数が4と7であることから従う。
 periodとindexは $\mathbb Q(t)$ の有限拡大に関する不変量であるのに対し、
 上の次数16は底座標を固定する\emph{定数体拡大}についての結果である。
@@ -152,6 +155,10 @@ Kumar--Kuwata \cite[Theorems 7.7 and 7.11]{KumarKuwata2017}は、
 本稿ではこれらの一般結果を新規成果とは扱わず、
 $J$ 不変量が $0,1$ の対に対応する係数を固定して、
 切断の整数座標、全Galois作用、新しいpencilの因子類を計算する。
+有理楕円曲面の切断体とGalois作用を求める一般的な計算については、
+Butler--Elsenhans \cite[Theorem 1.2]{ButlerElsenhans2026}の算法もある。
+本稿の補助有理曲面の切断体は、三つの根と全格子への埋込みを用いて決定し、
+根の数値近似や特定の計算機代数系の出力を証明の前提にしない。
 
 同一の曲面の全切断とその定義体については、Salami--Shamsi Zargar
 \cite[Theorem 1.8 and Section 10]{SalamiZargar2025Shioda}
@@ -2998,6 +3005,65 @@ propernessによりgeneric sectionはこのfiberにも特殊化するので矛�
 以上より $H$ が非自明なら必ず矛盾するので $H=1$ である。
 従って $\operatorname{Gal}(\overline{\mathbb Q}/K)$ は $L$ を点ごとに固定し、$L\subset K$ となる。
 この議論は $K$ がGalois拡大であることを要求せず、無限代数拡大の場合も有限像に適用できる。
+\end{proof}
+
+\begin{corollary}[各切断の定義体と二つの短い切断軌道]
+\label{cor:ft-all-central-section-fields}
+中心pencilの全幾何的切断について
+\begin{equation}\label{eq:ft-all-central-section-fields}
+ C_t(\overline{\mathbb Q}(t))=C_t(L(t))
+\end{equation}
+が成り立ち、その各点の正確な定数係数体は $L$ である。
+従って任意の代数拡大 $K\subset\overline{\mathbb Q}$ に対し
+\begin{gather*}
+ C_t(K(t))=
+ \begin{cases}
+ C_t(\overline{\mathbb Q}(t)),&L\subset K,\\
+ \varnothing,&L\not\subset K,
+ \end{cases}\\
+ \operatorname{per}(C_t/K(t))=\operatorname{ind}(C_t/K(t))=
+ \begin{cases}1,&L\subset K,\\2,&L\not\subset K.\end{cases}
+\end{gather*}
+$\operatorname{Gal}(L/\mathbb Q)\simeq\operatorname{SD}_{16}$ は
+この切断集合に自由に作用する。
+命題\ref{prop:c8f-decompositions}の32本、すなわち旧楕円構造で高さ4を持つ新切断は、
+次の代表を持つ16本ずつの二つのGalois軌道に分かれる。
+\[
+ r_0=T_3+T_8-S_1-S_2-S_3,\qquad
+ u_1=-T_2+T_3-T_4-T_5-S_1+S_4.
+\]
+両軌道は旧高さ対
+$(\langle P_0,r\rangle,\langle Q_0,r\rangle)$ が
+それぞれ $(1,2)$、$(2,1)$ であることによって区別される。
+\end{corollary}
+\begin{proof}
+第\ref{sec:c8f-fiber-glue}節の零切断 $Z=S_{r_0}$ と四本 $S_{u_i}$ は
+すべて $L$ 上に定義される。
+従って $Z$ を零点に選ぶ同型 $C_t\simeq\mathcal J_t$ は $L(t)$ 上で定義され、
+四点 $S_{u_i}-Z$ は $\mathcal J_t(L(t))$ に属する。
+同節の高さ行列式の比較は、これらが\emph{全}自由部分の整数基底であることを証明している。
+全torsion $(\mathbb Z/2)^2$ は既に $\mathbb Q(t)$ 上で定義されるので、
+\[
+ \mathcal J_t(L(t))=\mathcal J_t(\overline{\mathbb Q}(t)).
+\]
+$Z$ を基点とするtorsor作用から式\eqref{eq:ft-all-central-section-fields}を得る。
+
+一つの幾何的切断の有理関数を定義する最小定数体を $K_P$ とすれば、
+上の等式より $K_P\subset L$ であり、
+定理\ref{thm:c9f-minimal-constant-field}より $L\subset K_P$ である。
+従って $K_P=L$ であり、表示した点集合の二分とGalois作用の自由性が従う。
+旧fiberの次数2の因子は任意の $K(t)$ 上にあるためindexは2を割る。
+種数1曲線で次数1の因子からはRiemann--Rochにより点が得られるので、
+点のない場合はindexが2である。periodもindexを割り、
+periodが1なら点があるから、表示したperiodとindexの式を得る。
+
+旧高さと新fiber類 $D$ はGalois不変なので、32本の集合は安定である。
+自由作用の各軌道は16本からなるため、軌道数は2である。
+表示した二元の高さ対は、式\eqref{eq:c4f-twelve-Gram}からそれぞれ
+$(1,2)$ と $(2,1)$ と計算される。
+$P_0,Q_0$ は有理なのでこれらの対は軌道上一定であり、二元は異なる軌道を代表する。
+\path{scripts/verify_fermat.py} は同じ二軌道を整数Galois行列でも直接構成し、
+各16元、互いに素、旧高さ4、新次数1であることを確認する。
 \end{proof}
 
 この例では旧fiberの二重切断が、$\mathbb Q(t)$ の次数2拡大で点を与える。
