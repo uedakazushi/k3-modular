@@ -1,11 +1,11 @@
-% 現行研究ノート。公表用五稿に含めない比較模型と未解決入力。2026-11-30 / v2.0
+% 現行研究ノート。公表用五稿に含めない比較模型と未解決入力。2026-11-30 / v2.1
 \RequirePackage{fix-cm}
 \documentclass[a4paper,11pt]{ltjsarticle}
 \input{common/preamble}
 \hypersetup{pdftitle={K3曲面族と保型形式：現行研究ノート},pdfauthor={}}
 \title{K3曲面族と保型形式：現行研究ノート\\\large 比較模型・未解決入力・研究間の接続}
 \author{}
-\date{2026年11月30日\quad v2.0}
+\date{2026年11月30日\quad v2.1}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -25,10 +25,10 @@
 \toprule
 原稿 & 証明を置く内容\\\midrule
 判別式21稿\cite{K3D212026} & 整数周期、全monodromy、代数的開埋込み、明示quadricと九成分境界、Hilbert cuspとの比較。\\
-Fermat稿\cite{K3Fermat2026} & 全MWとGalois作用、有限配置からの1404fiber類、三つのNikulin商、中心pencilの相対定数体。\\
-Richelot稿\cite{K3Richelot2026} & 実乗法の整数偏極、六偏極、十五核、resolvent、相対最小定義体と実模型の障害。\\
+Fermat稿\cite{K3Fermat2026} & 全MWとGalois作用、1404fiber類、三つのNikulin商、最小定数体、公開96次多項式の体と48次体への降下。\\
+Richelot稿\cite{K3Richelot2026} & 実乗法の整数偏極、六偏極、十五核、resolvent、相対最小定義体、一般の自己準同型体での巡回拡大上界。\\
 四元数稿\cite{K3Quaternionic2026} & 判別式12族の整数格子・order・周期orbifold、種数2曲線・Prym・Kummer模型と算術、別pencilの非Kummer商と十四曲線上限。\\
-例外型稿\cite{K3Exceptional2026} & 隣接正規形、Segre正規化・導手、保型境界、中心fiberの整数MHS、係数退化と有限chartの半安定化。\\
+例外型稿\cite{K3Exceptional2026} & 隣接正規形、Segre正規化・導手、保型境界、中心fiberの整数MHS・Chow群・低次ホモトピー、係数退化と局所半安定化。\\
 \bottomrule
 \end{tabularx}
 \end{center}
@@ -48,11 +48,26 @@ Richelot稿\cite{K3Richelot2026} & 実乗法の整数偏極、六偏極、十五
 \item Fermat型の1404fiber類の自己同型軌道と全fiber型。
 三中間商の全MW・整数Tと二つの共役型を既知の入力として使う。
 全切断体の次数48と先行論文の96は、補助模型の平行移動に使う $\sqrt2$ の追加で結ばれる。
-Fermat稿にその降下と体の比較を示し、公表前の重点点検対象とする。
+Fermat稿には、著者公開コード\cite{SalamiCode2025}の固定版との照合、
+96次多項式の体を同定する有理式証明書、および半線形降下を示す。
+証明書は \texttt{verify\_fermat.py} に収録しており、PARIやMapleなしで再検証できる。
+全基底の幾何学的証明と掲載定理との差について、人間による重点確認は残る。
 \item 例外型の無限遠 $D_{14}+A_2+A_1$ の同時解消と大域半安定化。
 有限chartのSNC模型、導手の整数MHS、反対留数から出発し、
 射影性と特殊化写像を確定してから整数LMHSとKulikov模型を論じる。
 \end{enumerate}
+
+滑らかな導手を持つ中心曲面の2-torsionは、例外型稿の命題
+「中心曲面のChow群と第二ホモトピー群」で
+$\tau=3[C_\infty]-[D]$ として表される。
+$\operatorname{CH}_1(X_0)\to H_2(X_0,\Z)$ は単射で、cokernelは $H_1(E,\Z)$ である。
+この結果は中心fiberについての通常のChow群と位相の計算であり、
+平滑化の整数LMHSや、$\tau$ の平滑化内での挙動を決めたものではない。
+またRichelot稿の命題「unit根による巡回拡大の上界」は、
+商の定義体 $K$ と核の定義体 $k_H$ の差を
+$[Kk_H:K]\mid|\mu(F)|/2$ で制限する。
+全自己準同型が基礎体上で定義され、$\operatorname{End}^0(B)=F$ が数体であることが必要であり、
+非可換な四元数乗法へこの命題を転用しない。
 
 \begingroup\small\tableofcontents\endgroup
 

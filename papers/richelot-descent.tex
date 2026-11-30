@@ -1,11 +1,11 @@
-% 実乗法アーベル面のRichelot商と相対最小定義体。2026-11-30 / v2.0
+% 実乗法アーベル面のRichelot商と相対最小定義体。2026-11-30 / v2.1
 \RequirePackage{fix-cm}
 \documentclass[a4paper,11pt]{ltjsarticle}
 \input{common/preamble}
 \hypersetup{pdftitle={実乗法アーベル面のRichelot商と相対最小定義体},pdfauthor={}}
 \title{実乗法アーベル面のRichelot商と相対最小定義体}
 \author{}
-\date{2026年11月30日\quad v2.0}
+\date{2026年11月30日\quad v2.1}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -13,6 +13,8 @@
 幾何学的に単純なアーベル多様体について、有限核による商の相対最小定義体を決定する。
 商の幾何学的同型類がある体上で定義されるための必要十分条件は、核がその体上で定義されることであり、
 最小体上の全ての模型は二次twistで尽くされる。
+自己準同型体が任意の数体 $F$ の場合にも、商の定義体から核の定義体への合成拡大は巡回であり、
+その次数は $F$ のunit根の個数の半分を割る。
 これを $\Z[\sqrt3]$ 実乗法を持つアーベル面のRichelot商へ適用する。
 十五の核のうち八つは conductor を2倍し、偏極を忘れると四つの同型類を与える。
 四次resolventと判別式による二次twistを用いて、四つのfield of moduliと八つの最小定義体を明示する。
@@ -57,7 +59,12 @@ $K\supset k_H$ 上の全ての模型は商 $B_K/H$ の二次twistであり、
 その有限Galois像が $\{\pm1\}$ に限られることである。
 この議論は、field of moduli上の特定の降下cocycleだけを調べる場合と異なり、
 全ての相対定義体を一度に制御する。
-unit根の仮定が必要なことは、$j=-12288000$ の楕円曲線を用いて示す。
+自己準同型体が任意の数体 $F$ の場合には、商が $K$ 模型を持てば
+$Kk_H/K$ は巡回Galois拡大で、その次数は $|\mu(F)|/2$ を割る
+（命題\ref{prop:rd-cyclic-kernel-bound}）。
+ここで $\mu(F)$ は $F$ のunit根の群である。
+$j=-12288000$ の楕円曲線の例はこの上界が3で達成されることを示し、
+unit根が $\pm1$ に限られるという条件の役割を明らかにする。
 
 実二次order $\mathcal O=\Z[\rho]$、$\rho^2=3$、$\varepsilon=2+\rho$ を固定する。
 一般の主偏極面 $(B,\theta)$ の全自己準同型環が $\mathcal O$ であるとき、
@@ -120,14 +127,19 @@ Brooks--Jetchev--Wesolowski \cite{BrooksJetchevWesolowski2017} の局所orderの
 本稿では複素実乗法面の整数格子を直接計算し、$7+8$ および $1+6+8$ の計数、
 偏極と非偏極同型類を同じ基底で照合する。
 
-全実乗法を持つアーベル多様体の定義体はRibet\cite{Ribet1994}が研究し、
+全実乗法を持つアーベル多様体の定義体はRibet\cite[Theorem~1.2, Proposition~3.1]{Ribet1994}が研究し、
 Guitart--Quer \cite[Section~3, Proposition~3.5]{GuitartQuer2014}
 などでisogeny類の降下がGalois cohomologyを用いて扱われている。
-本稿は基礎体上の始域を固定し、その有限商の幾何学的同型類を指定する。
+Ribetの障害は、指定した幾何学的isogeny類に基礎体上の多様体が存在するかを判定する。
+本稿の設定では、そのisogeny類は初めから $B/k$ を含むため、この障害は消えている。
+なお残る問題は、有限商として指定した幾何学的同型類そのものの降下である。
+従ってisogeny類の降下から、核の定義体や指定した商の最小定義体が直ちに決まるわけではない。
 二次twistの存在と通常のGalois降下は既知の一般論
 \cite{MazurRubinSilverberg2007}を用いる。
-ここでは有限Galois像を調べ、核の固定体による判定を取り出す。
-相対最小体定理、六偏極の配置、および具体的なresolventの記述について、
+有限Galois像がunit根に入るという手法自体も基本的なものであり、例えば
+\cite[Lemma~4.3]{BruinFlynnShnidman2023}では実乗法を持つtorusのtwist分類に用いられている。
+ここでは $\operatorname{Hom}^0$ の一次元性から核の固定体による判定と巡回拡大の上界を取り出す。
+これらの降下命題、六偏極の配置、および具体的なresolventの記述について、
 一致する先行結果の有無の網羅的な確認は未了である。
 
 \subsection{構成と適用範囲}
@@ -136,7 +148,8 @@ Guitart--Quer \cite[Section~3, Proposition~3.5]{GuitartQuer2014}
 第\ref{sec:rd-polarizations}節で $(1,2)$ 偏極から三つの主偏極商を構成し、
 整数周期基底と六偏極を求める。
 続いて十五の核、resolvent、monodromyと降下障害を扱い、最後に数体例を計算する。
-幾何学的分類では複素数上のvery generalな面を扱い、
+整数周期の構成では複素数上のvery generalな面を扱う。
+十五核の分類そのものには全自己準同型環が $\Z[\sqrt3]$ であれば十分であり、
 算術的降下では全自己準同型が基礎体上にあることを個別に仮定する。
 非可換な四元数乗法を持つ特殊曲線へ、定理\ref{thm:rd-main-descent}をそのまま適用することはできない。
 この場合の具体的なK3族と対応は別稿\cite{K3Quaternionic2026}で扱う。
@@ -189,7 +202,10 @@ $A$ の $K$ 模型の $K$ 同型類は $A_H$ の二次twistで尽くされ、
 kernelが $H$ のisogeny $f:B_{\bar k}\to(A_0)_{\bar k}$ を得る。
 $\operatorname{Hom}^0(B_{\bar k},(A_0)_{\bar k})$ は $F_{\mathrm{RM}}$ 上一次元である。
 始域の全自己準同型が $K$ 上で定義されているのでGalois作用はこの体上線型であり、
-$f$ 自身の定義に有限拡大しか要しないことから、その像は有限である。
+$\sigma f=f\circ\chi(\sigma)$ によって指標
+$\chi:\operatorname{Gal}(\bar k/K)\to F_{\mathrm{RM}}^\times$ が定まる。
+$f$ の定義に必要な有限拡大上では、$f$ と全ての $f\circ a$ ($a\in F_{\mathrm{RM}}$) が固定される。
+従って $\ker\chi$ は開部分群であり、指標の像は有限である。
 全実数体のunit根は $\pm1$ だけなので $\sigma f=\pm f$ となり、$H$ は不変である。
 逆に $H$ が不変なら有限部分群schemeとして $K$ 上に降下し、商 $B_K/H$ が存在する。
 $H$ の有限個の点は共通の有限拡大上で定義されるので、その安定化群は開部分群である。
@@ -216,7 +232,7 @@ $\operatorname{Aut}_{\bar k}(A_H)=\mathcal O_H^\times$ へのGalois作用は自�
 この二次twistの構成自体は既知であり、例えば
 \cite[Definition~1.1 and Example~1.5(ii)]{MazurRubinSilverberg2007}を参照できる。
 
-最後に $A_H/K$ 上の一つの偏極 $\lambda_0$ を取る。
+最後に $A_H/K$ は射影的なので、$K$ 上のample線束から一つの偏極 $\lambda_0$ を取れる。
 任意の幾何学的偏極 $\lambda$ に対し
 $\lambda_0^{-1}\lambda\in\operatorname{End}^0_{\bar k}(A_H)$ は $K$ 上で定義されるので、
 $\lambda$ も $K$ 上の準同型である。
@@ -229,6 +245,45 @@ $[-1]^\vee\lambda[-1]=\lambda$ と作用するため、この結論は全てのt
 基礎体の実乗法を忘れた別の降下問題へ無条件に移すことはできない。
 証明が用いる数体の性質はunit根が $\pm1$ のみという点なので、
 全実数体という仮定は、この性質を持つ任意の自己準同型体へ弱められる。
+
+\begin{proposition}[unit根による巡回拡大の上界]
+\label{prop:rd-cyclic-kernel-bound}
+$B/k$ を標数0の体上の幾何学的に単純なアーベル多様体とし、
+\[
+ \operatorname{End}^0_{\bar k}(B)=F\quad\text{は数体},\qquad
+ \operatorname{End}_{\bar k}(B)=\operatorname{End}_k(B)
+\]
+と仮定する。有限部分群 $H\subset B(\bar k)$ に対して
+$A=B_{\bar k}/H$ と置き、$k_H$ を式\eqref{eq:c9d12-kernel-field}で定める。
+代数的中間体 $k\subset K\subset\bar k$ 上に $A$ の模型が存在すれば、
+\begin{equation}\label{eq:rd-cyclic-kernel-bound}
+ Kk_H/K\text{ は巡回Galois拡大},\qquad
+ [Kk_H:K]\mid\frac{|\mu(F)|}{2}
+\end{equation}
+が成り立つ。特に $\mu(F)=\{\pm1\}$ なら $k_H\subset K$ である。
+\end{proposition}
+\begin{proof}
+$K$ 模型 $A_0$ と、kernelが $H$ のisogeny
+$f:B_{\bar k}\to(A_0)_{\bar k}$ を選ぶ。
+前定理の証明と同様に、
+$\operatorname{Hom}^0(B_{\bar k},(A_0)_{\bar k})=fF$ への作用は
+有限像の指標 $\chi:G_K\to F^\times$ を与える。
+その像は $\mu(F)$ に含まれる。
+指標を射影して
+\[
+ \bar\chi:G_K\longrightarrow\mu(F)/\{\pm1\}
+\]
+とする。$\sigma\in\ker\bar\chi$ なら $\sigma f=\pm f$ なので
+$\sigma H=H$ であり、$\ker\bar\chi$ は
+$S_H=\{\sigma\in G_K:\sigma H=H\}$ に含まれる。
+従って $S_H$ は巡回群 $\operatorname{im}\bar\chi$ の部分群の逆像であり、
+$G_K$ の正規部分群である。その固定体は $Kk_H$ だから、
+$\operatorname{Gal}(Kk_H/K)\cong G_K/S_H$ は
+$\operatorname{im}\bar\chi$ の商群となる。
+式\eqref{eq:rd-cyclic-kernel-bound}が従う。
+この議論は $\mu(F)$ が整数的自己準同型環に含まれることを仮定していない。
+用いたのは有理準同型空間への作用と、$f$ および $-f$ のkernelが等しいことだけである。
+\end{proof}
 
 \subsection{unit根が増える場合の明示的な反例}
 \label{sec:c9d12-cm-limit}
@@ -261,6 +316,9 @@ $(x,y)\mapsto(\zeta_3x,y)$ がこの三つの共役核を交換する。
 従って $E/H$ の幾何学的同型類は既に $k$ 上で定義されるが、$H$ は $k$ 上で定義されない。
 この例は、全自己準同型が基礎体上にあるという条件だけでは、
 kernelの体と商の最小定義体を同一視できないことを示す。
+また $F=\Q(\sqrt{-3})$ では $|\mu(F)|=6$ なので、
+$K=k$ とした命題\ref{prop:rd-cyclic-kernel-bound}の上界
+$[k_H:k]\mid3$ は、この例で等号に達する。
 
 
 \section{実乗法と主偏極商の整数幾何}
@@ -767,9 +825,10 @@ Brooks--Jetchev--Wesolowskiの一般的な格子解析と一致する
 現在の整数 $H_1$ 模型で直接証明する。
 とくに主偏極を忘れた際の同型の重複と、八つの核の立方体を明示する。
 
-以下、very generalな $(A,h)$ を固定し、前節の六つの主偏極面の一つを
-$(B,\theta)$ とする。$\rho^2=3$、
-$\mathcal O=\Z[\rho]$、$\varepsilon=2+\rho$ と置く。
+以下、$(B,\theta)$ を全自己準同型環が $\mathcal O=\Z[\rho]$、$\rho^2=3$ である
+複素主偏極アーベル面とし、$\varepsilon=2+\rho$ と置く。
+前節のvery generalな $(A,h)$ から得られる六つの主偏極面はこの仮定を満たすが、
+本節の分類ではそれ以上の一般性を仮定しない。
 $H\subset B[2]$ を主偏極に関して極大等方な部分群とし、
 \[
  g_H:B\longrightarrow C_H=B/H,\qquad g_H^*\theta_H=2\theta
@@ -788,7 +847,7 @@ $(C_H,\theta_H)$ は滑らかな種数2曲線のJacobianである。
 \]
 を持つ。内訳は $B[1+\rho]$ と、
 $(\mathcal O/2\mathcal O)^2$ 内の六つの自由階数1直和因子である。
-前節の $K_{3,3}$ の三辺は、この七つのうち三つを占める。
+前節の六偏極配置に由来する場合、$K_{3,3}$ の三辺は、この七つのうち三つを占める。
 \item 残る八つの商は
 \begin{equation}\label{eq:c7d12-order48}
  \operatorname{End}(C_H)=\mathcal O_2:=\Z[2\rho],\qquad
@@ -814,7 +873,7 @@ $H$ の逆像を $\widetilde H\subset\Lambda$ とすれば、
  \Lambda_H=H_1(C_H,\Z)=\Lambda+\frac12\widetilde H,
  \qquad [\Lambda_H:\Lambda]=4.
 \end{equation}
-前節により $\operatorname{End}^0(B)=\Q(\rho)$ である。
+仮定により $\operatorname{End}^0(B)=\Q(\rho)$ である。
 isogenyで同定した共通有理空間上でも
 $\operatorname{End}^0(C_H)=\Q(\rho)$ となる。
 この二次体の整数環は $\mathcal O$ なので
@@ -908,7 +967,7 @@ $\mathcal O_2$ の全unitは $\pm\varepsilon^{2n}$ である。
 八つの商がこの二類を尽くす。
 最後に $K=B[1+\rho]$ の商は自己isogeny $1+\rho$ で $B$ と同定され、
 $(1+\rho)^2=2\varepsilon$ から反対側の主偏極を与える。
-前節の三つの核はいずれも $\mathcal O$ 安定で互いに異なるので、七つのうち三つを占める。
+前節の構成における三つの核はいずれも $\mathcal O$ 安定で互いに異なるので、七つのうち三つを占める。
 \end{proof}
 
 \begin{proposition}[八つの核の立方体と四つの非偏極商]
@@ -1329,7 +1388,7 @@ $\Gamma=\operatorname{SL}_2(\mathcal O)$ である。
 実際、二次元 $\Q(\rho)$-空間の交代形式は行列式で変換され、
 trace pairingの非退化性により保存条件は行列式1となる。
 Jacobianである開集合と追加の座標非消滅条件を満たす開集合を取り、
-必要なら非自明な有限stabilizerを持つ点も除く。
+必要なら中心 $\{\pm I\}$ 以外の有限stabilizerを持つ点も除く。
 その $\mathcal D$ 内の逆像は連結である。
 これは連結複素多様体から局所有限な真の複素解析的部分集合を除いても経路連結であることによる。
 従って任意の $\gamma\in\Gamma$ に対し、標識付きの一般点 $z$ と $\gamma z$ を結ぶ経路を取れ、
@@ -1638,6 +1697,12 @@ $\delta=7s/2500$ と式\eqref{eq:c9d12-negative-polarization-square}からも直
 Jacobianの偏極を忘れると同型になるが、実アーベル面にはならない。
 
 \section{残る問題と再現資料}
+
+全自己準同型が基礎体上にあるという仮定の下では、
+商の模型の存在と核の定義体の差は命題\ref{prop:rd-cyclic-kernel-bound}の巡回拡大で制約される。
+unit根が $\pm1$ だけならこの差は消え、相対最小定義体と全ての模型を決定できる。
+一方、field of moduliは幾何学的同型類の安定化群の固定体であり、
+模型の存在を伴うとは限らない。実乗法面の数体例はこの相違を具体化している。
 
 本稿の被覆は実乗法と分岐核を指定したモジュライ問題についてのものである。
 個別のK3係数族へ適用するには、その係数から六つのWeierstrass点と三対分割を取り出す必要がある。

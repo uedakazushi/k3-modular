@@ -1,4 +1,4 @@
-% Fermat型K3曲面の楕円構造と算術的torsor。2026-11-30 / v2.0
+% Fermat型K3曲面の楕円構造と算術的torsor。2026-11-30 / v2.1
 % LuaLaTeXはrepoの.latexmkrcで指定する。
 \RequirePackage{fix-cm}
 \documentclass[a4paper,11pt]{ltjsarticle}
@@ -7,7 +7,7 @@
 \title{Fermat型K3曲面の楕円構造と算術的torsor\\
 \large 整数Mordell--Weil格子、Nikulin商、最小定数体}
 \author{}
-\date{2026年11月30日\quad v2.0}
+\date{2026年11月30日\quad v2.1}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -169,8 +169,11 @@ $\mathbb Q(t)$ 上で式\eqref{eq:ft-surface}と一致する。
 同論文の補助有理楕円曲面の最小切断体も $K_{\mathrm{MW}}$ であり、
 $\sqrt2$ による底変数の平行移動後、基礎体 $\mathbb Q(\sqrt2)$ を含む最小体は
 $K_{\mathrm{MW}}(\sqrt2)$、次数96となることを示す。
-この比較は二つの模型の最小体をそれぞれ証明するものであり、
-先行文献の補助多項式や全計算コードを再検証したという主張を含まない。
+命題\ref{prop:ft-published-field-certificate}では、著者公開コードの96次多項式が
+実際に $K_{\mathrm{MW}}(\sqrt2)$ を定義することも、小さい整数係数の証明書から確定する。
+底変数を戻した後に $\sqrt2$ の共役が全切断を固定することを明示し、
+公開コードの最初の切断と逆変換を照合する。
+この確認範囲と、先行文献の全計算コードの再実行とは区別する。
 
 Coxeter--Todd格子そのもの、その最短元と等長群は既知である
 \cite{ConwaySloane1983CT,NebeSloaneK12}。
@@ -1060,6 +1063,78 @@ $E'_6(H(u))$ と $\widetilde E'_6(H(v))$ の切断を対応させる。
 最後に $\beta_0=2^{1/6}$ とすると
 $\beta_0^2=\lambda$, $\beta_0^3=\sqrt2$, $\beta_0=\sqrt2/\lambda$ なので、
 表示した二つの96次体は等しい。
+
+この降下は係数の共役を追っても直接記述できる。
+$a=\sqrt2$ とし、$H=K(a)$ の $K$ 上の非自明な自己同型を $\gamma$ とする。
+$P(u)\in E'_6(K(u))$ に対応する切断を $\widetilde P(v)=P(v-a)$ と書くと、
+座標ごとの有理関数の恒等式として
+\begin{equation}\label{eq:ft-shifted-semilinear-descent}
+ {}^\gamma\widetilde P(v)=P(v+a)=\widetilde P(v+2a)
+\end{equation}
+を得る。ここで ${}^\gamma$ は係数だけへの作用である。
+従って底変数を戻した後は
+\[
+ {}^\gamma\!\left(\widetilde P(u+a)\right)
+ ={}^\gamma\widetilde P(u-a)
+ =\widetilde P(u+a)=P(u).
+\]
+これは選んだ三切断だけでなく、全切断に対する $\sqrt2$ の消去である。
+$u=s+s^{-1}$ と $X=s^2x$, $Y=s^3y$ の代入も $\gamma$ と可換なので、
+$\mathcal F$ への引き戻しでもこの固定性は保たれる。
+\end{proof}
+
+\begin{proposition}[公開96次多項式の体の同定]\label{prop:ft-published-field-certificate}
+Salami の公開計算資産 \cite{SalamiCode2025} の \path{min-pols}、
+$n=6$ の最終出力にある96次多項式を $F(x)$ とする。
+これは $\mathbb Q$ 上既約であり、その剰余体は
+\[
+ \mathbb Q[x]/(F)\simeq \mathbb Q(i,2^{1/6},\theta)=K(\sqrt2)
+\]
+である。従ってこの公開多項式は平行移動模型の96次体を定義する。
+\end{proposition}
+\begin{proof}
+使用する入力を、公開commit
+\texttt{d5a55c42a94b8dd37b4921e00948c0a7c05696c4}
+の同ファイルに固定する。
+$F$ は偶多項式であり、$F(x)=G(x^2)$ とすると $G$ はmonicな48次式、
+$G(0)=16$ である。
+$G$ の全係数と以下の六多項式の整数係数を
+\path{scripts/verify_fermat.py} の
+\texttt{verify\_published\_fermat\_field\_certificate} に収録する。
+そこでは有理式 $A_j(x)/B_j(x)$ の分子・分母を $x^2$ の係数列で表し、
+第2、第3の分母だけはさらに $x$ を掛ける。
+それらは次の次数と恒等式を持つ。
+\[
+\begin{array}{c|cc|c}
+j&\deg A_j&\deg B_j&p_j(z)\\\hline
+1&48&46&z^2+1\\
+2&76&77&z^6-2\\
+3&82&83&z^8-6z^4-3
+\end{array}
+\]
+\begin{align*}
+ \gcd(F,B_j)&=1\qquad(j=1,2,3),\\
+ A_1^2+B_1^2&\equiv0\pmod F,\\
+ A_2^6-2B_2^6&\equiv0\pmod F,\\
+ A_3^8-6A_3^4B_3^4-3B_3^8&\equiv0\pmod F.
+\end{align*}
+これらは整数係数の多項式除算と最大公約数計算による有限の証明書であり、
+収録したスクリプトは三つの剰余が零であることと三つの互いに素性を厳密演算で確認する。
+証明書の探索にはPARI/GP 2.17.3の \texttt{nfisincl} を用いたが、
+確認にはPARIや数値的な根の選択を要しない。
+
+既約性を先取りしないため、$F$ の任意のmonicな既約因子 $f$ を取り、
+$D=\mathbb Q[x]/(f)$ を代数閉包の中に埋め込む。
+分母の互いに素性から三つの $A_j/B_j$ は $D$ で定義され、
+それぞれ $p_j$ の根を与える。
+$p_1$ の根と $p_3$ の任意の根は、
+命題\ref{prop:c4f-galois-group}で示す正規体
+$L=\mathbb Q(i,\theta)$ を生成する。
+従って $L\subset D$ であり、とくに1の6乗根がすべて $D$ に含まれる。
+$p_2$ の任意の根に適切な1の6乗根を掛ければ $2^{1/6}$ となるので、
+$K(\sqrt2)=L(2^{1/6})\subset D$ である。
+補題\ref{lem:ft-shifted-splitting-field}より $[D:\mathbb Q]\ge96$。
+一方 $\deg f\le\deg F=96$ だから $f=F$ であり、体の同定も従う。
 \end{proof}
 
 \begin{remark}[既存の切断体の記述との比較]\label{rem:ft-splitting-field-comparison}
@@ -1076,15 +1151,40 @@ $\mathbb Q(i,\beta_0,\beta_1)$ を含むと記載され、
 元の $\mathbb Q$ 模型 $E'_6$ と $F^{(6)}$ の最小切断体は48次であることを示す。
 従って補助模型の96という次数を元模型の最小体の次数へ移すには、
 平行移動で加えた $\sqrt2$ に関する降下を区別する必要がある。
-上の比較は、全十六基底による上界と切断係数からの下界に基づく。
-先行文献が掲げる高次多項式への具体的な原始元の埋込みや、
-同文献の全補助コードの再検証は行っていない。
+命題\ref{prop:ft-published-field-certificate}は、公開96次多項式がこの補助体を
+定義することを具体的な埋込みの証明書で確認する。
+
+変数変換の向きにも注意が要る。
+掲載式(7.1)を用いる場合、元模型へ戻す逆変換は $v=u+\sqrt2$ であり、
+掲載式(7.3)にある $u-\sqrt2$ の代入とは逆向きである。
+著者公開ファイル \path{Points-6.mw} は、実際に
+\texttt{s := t + 1/t + sqrt(2)} の代入を用いている。
+その最初の切断は、同ファイルの $u_1=2^{1/6}$ と係数 $a_1,\ldots,h_1$ を用いると
+\[
+ \widetilde Q_1(v)=
+ \left(\lambda,\ v^3-3\sqrt2v^2+3v+\sqrt2\right)
+\]
+であり、正しい逆変換によって
+\[
+ \widetilde Q_1(u+\sqrt2)=(\lambda,u^3-3u)=Q_\lambda(u)
+\]
+となる。ここでは $u_1^3=\sqrt2$ が平行移動後の座標の定数項に現れるが、
+元模型の切断係数からは消える。
+一般の場合の消去は式\eqref{eq:ft-shifted-semilinear-descent}が与える。
+以上により、公開された96次多項式は補助模型の最小体を定義する。
+この同定は、元の $\mathbb Q$ 模型の最小次数を96とする
+掲載Theorem 1.5の記述との不一致を解消するものではない。
+元模型では平行移動を戻した後の48次体が最小となる。
+上の比較は全十六基底による上界、切断係数からの下界、
+公開多項式の証明書と必要な座標恒等式に基づく。
+先行文献の全補助コードを再実行したという主張は含まない。
 \end{remark}
 
 本節の有限検算は \path{scripts/verify_fermat.py} にまとめる。
 切断方程式、三進の群法則、交点からの高さ行列、四本の二進glue、
 全Gram行列とSmith標準形を正確な数体演算で確認する。
-補助有理模型の三切断と底変数の平行移動の恒等式も同じスクリプトで検算する。
+補助有理模型の三切断、底変数の平行移動と半線形降下の恒等式、
+公開96次多項式の三つの根の証明書も同じスクリプトで検算する。
 全MW群の階数・行列式、Galois降下、固定部分群の原始性の証明は本文に置き、
 有限計算による確認や形式証明とは区別する。
 

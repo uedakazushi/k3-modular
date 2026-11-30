@@ -21,7 +21,8 @@ def verify_fermat_auxiliary_field_identities():
     """Polynomial identities used to distinguish the 48- and 96-degree fields.
 
     Minimality and the quadratic subfield argument are proved in the paper;
-    this function checks the three sections and both changes of base variable.
+    this function checks the three sections, both changes of base variable,
+    and the semilinear descent after the quadratic translation.
     """
     import sympy as sp
 
@@ -43,10 +44,116 @@ def verify_fermat_auxiliary_field_identities():
     assert sp.expand(f6.subs(u, v-sq2)-shifted) == 0
     assert sp.expand((u**3-3*u).subs(u, v-sq2)
                      -(v**3-3*sq2*v**2+3*v+sq2)) == 0
-    print("PASS: 6 exact identities for the auxiliary splitting-field comparison")
+    # Salami's Points-6.mw, u1/a1/.../h1, at commit
+    # d5a55c42a94b8dd37b4921e00948c0a7c05696c4, uses this point and
+    # s := t + 1/t + sqrt(2).  The inverse translation has the plus sign.
+    published_first_y = v**3-3*sq2*v**2+3*v+sq2
+    assert sp.expand(published_first_y.subs(v, u+sq2)-(u**3-3*u)) == 0
+    alpha = sp.symbols("alpha")
+    for xx, yy in sections:
+        for coordinate in (xx, yy):
+            shifted_coordinate = sp.expand(coordinate.subs(u, v-alpha))
+            # gamma(alpha)=-alpha fixes K and the original base variable u.
+            assert sp.expand(shifted_coordinate.subs(alpha, -alpha)
+                             -shifted_coordinate.subs(v, v+2*alpha)) == 0
+            restored = sp.expand(shifted_coordinate.subs(v, u+alpha))
+            assert restored == coordinate
+    print("PASS: auxiliary sections, inverse translation, and quadratic descent")
+
+
+def verify_published_fermat_field_certificate():
+    """Identify the published degree-96 polynomial by exact certificates.
+
+    Source: Salami, K3Surface-Check-Codes, min-pols, n=6 FINAL POLYNOMIAL;
+    commit d5a55c42a94b8dd37b4921e00948c0a7c05696c4,
+    Git blob 5b6b745a58fa0bb851654d661131b37a89dbfe85.
+
+    Write F(x)=G(x^2).  Each list below contains coefficients in ascending
+    powers of z=x^2.  The three certified roots modulo F are
+        n_i(z)/d_i(z), n_beta(z)/(x*d_beta(z)),
+        n_theta(z)/(x*d_theta(z)).
+    They were found with PARI/GP 2.17.3 nfisincl(P,F,2), P equal to
+    x^2+1, x^6-2, and x^8-6*x^4-3.  Verification below only needs SymPy;
+    it checks integer polynomial remainders and denominator coprimality.
+    No numerical root approximation or unverified PARI output is trusted.
+
+    As proved in the paper, any irreducible factor of F then defines a field
+    containing Q(i, 2^(1/6), theta), of degree 96.  Since deg(F)=96, F is
+    irreducible and defines precisely this field.  The code checks the
+    finite certificates, not that field-degree argument.
+    """
+    zz = s.symbols("zz")
+
+    def polynomial(coefficients):
+        return s.Poly.from_dict({(j,): c for j, c in enumerate(coefficients)},
+                                zz, domain=s.ZZ)
+
+    g = polynomial([
+        16, -192, 5952, -107136, 47040, 11100480, -36342400, -466690176,
+        2039043744, 10140408384, -3551144256, -59947085664, -28906326560,
+        226658566944, 335238790464, -264936188160, -947952654768,
+        -211671563040, 1584642371552, 1857494219424, -269357950512,
+        -2140098596544, -1466119158960, 462845148528, 1202802958264,
+        542923569936, -121492247952, -135999555072, 72845748768,
+        99237655152, 2847107552, -47479784832, -31028442648, -4271878608,
+        5189233200, 3610711224, 930135832, -67617432, -137775120,
+        -50125200, -7996524, 671208, 763976, 238104, 47052, 6480, 612, 36, 1])
+    numerators = [
+        [-4, 24, -24, 2016, -4080, -11304, 68560, 144576, 13356, -82752,
+         100512, 122100, -250444, -449676, -249024, -23904, 43560, 33228,
+         14236, 3336, -156, -396, -126, -18, -1],
+        [8, -176, 2240, -14304, -171860, 2411048, 2137296, -73009804,
+         -77130496, 566740452, 1067258992, -1056460608, -3937423464,
+         -783142808, 6546179120, 5032729656, -7098073292, -12066373336,
+         289121060, 15176845108, 15231829632, 3752555532, -4914766464,
+         -5193774992, -1780624808, 396585188, 670159480, 299455520,
+         51054123, -13387602, -11559274, -3926451, -820482, -97809,
+         294, 2662, 529, 50, 2],
+        [48, -480, 22336, -329840, 1907824, 1370360, -27402992, -32029184,
+         187877408, 359324376, 865942968, 3016869712, 7290244960,
+         5548945728, -11706679208, -28521204008, -10267670760, 30853347108,
+         31686334168, -16440462064, -44538196576, -21713282864, 5711665024,
+         4609920264, -5047447348, -2713394240, 4256890256, 5100592732,
+         1721201412, -507663866, -664634560, -226099848, -3041960, 24758682,
+         9307482, 1233960, -225188, -148120, -37334, -5750, -534, -23],
+    ]
+    denominators = [
+        [0, -72, 624, 3280, -50064, -84792, 129696, 330528, -166752,
+         -967864, -779508, 291300, 729336, 213948, -207432, -142208,
+         12672, 42468, 15780, 48, -1758, -616, -96, -6],
+        [24, -8, -4848, 17480, 125688, 426664, -7015792, 47151604,
+         237373224, -116193924, -1544595916, -1327541620, 3171048604,
+         6064081452, -494237124, -9273916008, -4929367944, 10150714656,
+         16794036328, 7281117188, -5767705896, -9581323884, -5281497972,
+         -514621380, 1138918178, 808677618, 248177916, 14136602, -19835298,
+         -9544334, -2620616, -627451, -178454, -54801, -14047, -2647,
+         -341, -27, -1],
+        [96, -1328, 42896, -796848, 2834336, 18990912, -104576992,
+         -720829104, -580325088, 1067495136, 1716059104, -1066834720,
+         -4342981512, -9238335448, -19299006952, -17046626824, 19414797728,
+         59222118480, 40949859312, -25292665824, -61675685192, -39641656912,
+         -6584049808, 959842736, -4191544584, -3010927516, 2195786948,
+         3661084420, 1734454040, 45311104, -329293792, -157251924,
+         -22548660, 7813672, 4672264, 1020784, 62362, -27574, -10106,
+         -1794, -180, -8],
+    ]
+    assert g.degree() == 48 and g.LC() == 1 and g.nth(0) == 16
+    zp = polynomial([0, 1])
+    for j, (nn, dd) in enumerate(zip(numerators, denominators)):
+        nn, dd = polynomial(nn), polynomial(dd)
+        assert g.gcd(dd).degree() == 0, (j, "denominator is not a unit")
+        if j == 0:
+            residue = nn**2+dd**2
+        elif j == 1:
+            residue = nn**6-2*zp**3*dd**6
+        else:
+            residue = nn**8-6*zp**2*nn**4*dd**4-3*zp**4*dd**8
+        assert residue.rem(g).is_zero, (j, "root certificate failed")
+    print("PASS: published degree-96 polynomial; 3 unit denominators and 3 exact root certificates")
 
 
 verify_fermat_auxiliary_field_identities()
+verify_published_fermat_field_certificate()
 
 
 # The SL diagonal group modulo the projective grading element.

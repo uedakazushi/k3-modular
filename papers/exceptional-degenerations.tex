@@ -1,4 +1,4 @@
-% 例外型K3曲面の隣接と非正規境界。2026-11-30 / v2.0
+% 例外型K3曲面の隣接と非正規境界。2026-11-30 / v2.1
 % LuaLaTeXはrepoの.latexmkrcで指定する。
 \RequirePackage{fix-cm}
 \documentclass[a4paper,11pt]{ltjsarticle}
@@ -7,7 +7,7 @@
 \title{例外型K3曲面の隣接と非正規境界\\
 \large 正規化環・整数Hodge構造・導手近傍の退化}
 \author{}
-\date{2026年11月30日\quad v2.0}
+\date{2026年11月30日\quad v2.1}
 \begin{document}
 \maketitle
 
@@ -24,6 +24,8 @@ $X_0=\{Z^2+x^2(x+u^3+f_4uw^4+f_6w^6)=0\}\subset\PP(1,2,6,9)$
 滑らかな楕円導手$E$に対して、
 $H^2(X_0,\Z)=H^1(E,\Z)\oplus\Z(-1)$と$H^3(X_0,\Z)=\Z/2$を求め、
 解消上の導手補空間の整数混合Hodge構造も双対根格子を用いて分裂させる。
+中心曲面は単連結で、$\operatorname{CH}_1(X_0)=\Z\oplus\Z/2$、
+$\pi_2(X_0)=\Z^3\oplus\Z/2$となり、torsionを無限遠曲線と導手の差で表す。
 さらに平滑化項$tw^{12}x$を加えた射影平坦族を構成し、一般fiberのADE特異点と、
 有限導手近傍の半安定模型およびtube周期を明示する。
 これらの中心曲面・局所退化の結果は、未構成の大域Kulikov模型や極限整数Hodge構造の同定を仮定しない。
@@ -92,11 +94,26 @@ $E$は滑らかな反標準楕円曲線であり、$\widetilde S$は次数6の�
 \item $w=1$上の残差形式$\Omega_0=dx\wedge du/(2Z)$は
  $\widetilde S$上の$K_{\widetilde S}(E)$の消えない切断へ延び、
  留数は$du/(2v)$となる。
+\item $D=\nu(E)$、$C_\infty=\nu(\{w=0\})_{\mathrm{red}}$と置くと、
+ \[
+ \operatorname{CH}_1(X_0)
+   =\frac{\Z[C_\infty]\oplus\Z[D]}{\Z(6[C_\infty]-2[D])}
+   \simeq\Z\oplus\Z/2.
+ \]
+ $3[C_\infty]-[D]$は位数2の元である。
+ また$\pi_1(X_0)=0$、$\pi_2(X_0)\simeq\Z^3\oplus\Z/2$であり、
+ cycle class写像は完全列
+ \[
+ 0\longrightarrow\operatorname{CH}_1(X_0)
+ \longrightarrow H_2(X_0,\Z)\longrightarrow H_1(E,\Z)\longrightarrow0
+ \]
+ を与える。
 \end{enumerate}
 \end{theorem}
 
 証明は命題\ref{prop:c8e-del-pezzo}、命題\ref{prop:c8e-log-residue}、
-命題\ref{prop:c9e-central-cohomology}、定理\ref{thm:c9e-open-hodge}で与える。
+命題\ref{prop:c9e-central-cohomology}、定理\ref{thm:c9e-open-hodge}、
+命題\ref{prop:exc-chow-homotopy}で与える。
 核心は導手の二対一写像$E\to\PP(1,2)$である。
 そのコホモロジー完全列の制限写像は$(a,b)\mapsto6a-2b$となり、
 cokernelが2-torsionを与える。
@@ -104,6 +121,9 @@ cokernelが2-torsionを与える。
 有理係数へ移る前にHodge分裂を得られる。
 補空間の分裂は、特異曲面$S\setminus E$の留数同型を
 解消へ引き戻すことで構成する。
+Chow群の表示は、同じ導手写像を一次元サイクルに適用して得る。
+特にコホモロジーの2-torsionに対応するホモロジー類は、
+具体的な代数的サイクル$3C_\infty-D$で表される。
 
 \subsection{全形式環、コンパクト化、境界}
 
@@ -207,6 +227,10 @@ Kulikov退化とType I--IIIの関係は
 \cite[Definition~1.10, Theorem~7.1]{KLSV2018}に従う。
 本稿の整数分裂と2-torsionは、これらの一般論に加えて、
 指定した射影曲面の導手写像・可逆層・解消格子を計算することで得る。
+Chow群と低次ホモトピー群の計算には、主因子のproper pushforwardと局所化
+\cite[Tags 02RS, 0B5Z]{StacksChow}、および通常の貼合せとHurewicz定理
+\cite[\S\S1.2, 2.2, 4.G, Theorem~4.32]{Hatcher2002}を用いる。
+一般的な降下・貼合せ定理を新たに主張するのではなく、この中心曲面での群と生成元を決定する。
 Type II--IIIへの帰結には滑らかなK3への射影平滑化を別に仮定し、
 構成した重み付き係数模型にその仮定を無条件には適用しない。
 
@@ -2619,6 +2643,121 @@ $\ell^2=(\nu^*\ell)^2=K_{\widetilde S}^2=6$ である。
 係数の商stackの慣性や、第\ref{sec:c7e-root-stack}節の
 Hodge二乗根stackの記述とは別の主張である。
 その発生源は、導手を $D$ へ二対一で貼り合わせる写像における次数2である。
+
+\subsection{代数的サイクルと低次ホモトピー群}
+\label{sec:exc-chow-homotopy}
+
+同じ整数の貼合せから、torsionを表す代数的サイクルを指定できる。
+ここでも $\Delta_E\ne0$ とし、$C_w=\{w=0\}\subset S$、
+$C_\infty=\nu(C_w)_{\mathrm{red}}\subset X_0$ と置く。
+Chow群は複素数上の代数的サイクルを有理同値で割った通常の群とする。
+非正規曲面のPicard群やoperational Chow群を意味するものではない。
+
+\begin{proposition}[中心曲面のChow群と第二ホモトピー群]
+\label{prop:exc-chow-homotopy}
+次の表示と完全列が成り立つ。
+\begin{align}
+ \operatorname{CH}_1(X_0)
+ &\simeq\frac{\Z[C_\infty]\oplus\Z[D]}{\Z(6[C_\infty]-2[D])}
+   \simeq\Z\oplus\Z/2,
+ \label{eq:exc-chow-presentation}\\
+ 0\longrightarrow\operatorname{CH}_1(X_0)
+ &\xrightarrow{\mathrm{cl}} H_2(X_0,\Z)
+   \longrightarrow H_1(E,\Z)\longrightarrow0.
+ \label{eq:exc-chow-homology}
+\end{align}
+ここで $\mathrm{cl}$ はcycle class写像であり、
+$\tau=3[C_\infty]-[D]$ は位数がちょうど2の元である。
+また
+\begin{equation}\label{eq:exc-low-homotopy}
+ \pi_1(X_0)=0,\qquad
+ \pi_2(X_0)\simeq H_2(X_0,\Z)\simeq\Z^3\oplus\Z/2,
+ \qquad H_3(X_0,\Z)=0.
+\end{equation}
+最後の直和表示はアーベル群としての表示であり、
+式\eqref{eq:exc-chow-homology}の標準的な分裂は主張しない。
+\end{proposition}
+
+\begin{proof}
+まず $S\setminus C_w=\mathbb A^2$ であり、
+$\operatorname{CH}_1(\mathbb A^2)=0$ なので、局所化完全列により
+$\operatorname{CH}_1(S)$ は $[C_w]$ で生成される。
+$C_w=\PP(2,3)\simeq\PP^1$ 上の $\mathcal O_S(6)$ は次数1である。
+実際、$[u:v]\mapsto[u^3:v^2]$ は $\PP(2,3)\simeq\PP^1$ を与え、
+$\mathcal O_S(6)|_{C_w}$ はその $\mathcal O_{\PP^1}(1)$ である。
+この可逆層との交点数は有理同値を保つので、$[C_w]$ に非零の整数関係はなく、
+$\operatorname{CH}_1(S)=\Z[C_w]$ を得る。
+さらに $x/w^6=(-v^2-P_6)/w^6$ は $S$ 上の有理函数であり、
+その因子は $E-6C_w$ だから $[E]=6[C_w]$ である。
+
+$X_0\setminus D$ 上で $\nu$ は同型であり、$E$ は既約で
+$\nu_*[E]=2[D]$ である。従ってサイクル群には完全列
+\[
+ \Z([E],-2[D])\longrightarrow
+ Z_1(S)\oplus\Z[D]\longrightarrow Z_1(X_0)\longrightarrow0
+\]
+がある。$X_0$ は既約な曲面なので、その一次元サイクルの有理同値は
+$\operatorname{div}_{X_0}(f)$、$f\in\C(X_0)^\times$ によって生成される。
+正規化は有限双有理であり、$\C(X_0)=\C(S)$ と
+\[
+ \nu_*\operatorname{div}_S(f)=\operatorname{div}_{X_0}(f)
+\]
+が成立する\cite[Tag 02RS, Lemma~42.18.1]{StacksChow}。
+従って上のサイクル群の完全列を主因子で割ると
+式\eqref{eq:exc-chow-presentation}を得る。
+特に
+\[
+ \operatorname{div}_{X_0}(x/w^6)=2D-6C_\infty,
+ \qquad 2\tau=0.
+\]
+ベクトル $(3,-1)$ は $\Z^2$ でprimitiveであり、唯一の関係はその2倍なので、
+$\tau\ne0$ でもある。
+
+次に通常の複素位相を考える。
+$X_0$ は $S$ の $E$ 上の点を $p:E\to D$ のfiberごとに貼り合わせた
+位相的pushout $S\cup_E D$ である。
+実際、このpushoutから $X_0$ への写像は全単射で、
+始域はcompact、終域はHausdorffだから同相となる。
+$E$ は $S$ の滑らかな部分にある閉じた滑らかな曲線であり、
+tubular近傍を持つ。従って $E\hookrightarrow S$ はcofibrationで、
+このpushoutはhomotopy pushoutでもある
+\cite[Chapter~0, \S4.G]{Hatcher2002}。
+
+有理曲面 $\widetilde S$ は単連結である。
+$S$ は $\widetilde S$ の二つの例外曲線の木をそれぞれ一点へ収縮して得られ、
+各木は単連結なのでvan Kampenの定理により $S$ も単連結である。
+$D\simeq\PP^1$ も単連結、$E$ は連結であるから、
+homotopy pushoutにvan Kampenの定理を適用して $\pi_1(X_0)=0$ を得る。
+
+例外曲線の収縮のホモロジー完全列では、三本の例外曲線の類が
+primitive部分格子 $R$ をなすので
+\[
+ H_3(S,\Z)=\ker\bigl(R\to H_2(\widetilde S,\Z)\bigr)=0,
+ \qquad H_2(S,\Z)=H_2(\widetilde S,\Z)/R\simeq\Z
+\]
+となる。$\mathcal O_S(6)$ との評価が1となる $[C_w]$ が後者の生成元である。
+従って $\operatorname{CH}_1(S)\to H_2(S,\Z)$ は同型となる。
+homotopy pushoutのMayer--Vietoris完全列の肝要な部分は
+\[
+ 0\longrightarrow H_3(X_0,\Z)\longrightarrow H_2(E,\Z)
+ \xrightarrow{(\iota_*,-p_*)}H_2(S,\Z)\oplus H_2(D,\Z)
+ \longrightarrow H_2(X_0,\Z)\longrightarrow H_1(E,\Z)\longrightarrow0
+\]
+である。中央の写像は生成元に関して $1\mapsto(6,-2)$ となる。
+これは単射なので $H_3(X_0,\Z)=0$ であり、そのcokernelと
+式\eqref{eq:exc-chow-presentation}を比較すると、cycle class写像について
+式\eqref{eq:exc-chow-homology}を得る。
+$H_1(E,\Z)=\Z^2$ は自由なので、この完全列はアーベル群として分裂する。
+最後に、単連結性とHurewicz定理\cite[Theorem~4.32]{Hatcher2002}から
+$\pi_2(X_0)\simeq H_2(X_0,\Z)$ となる。
+\end{proof}
+
+普遍係数定理を用いれば、命題\ref{prop:c9e-central-cohomology}の
+$H^3(X_0,\Z)=\Z/2$ は
+$\operatorname{Ext}^1_{\Z}(H_2(X_0,\Z),\Z)$ としても得られる。
+このように中心曲面の2-torsionは代数的サイクルの有理同値と位相の双方に現れる。
+
+\subsection{導手補空間と双対根格子}
 
 \begin{theorem}[補空間の分裂と双対根格子]
 \label{thm:c9e-open-hodge}

@@ -1,4 +1,4 @@
-% 判別式21のK3族の整数周期とHilbertモジュラー境界。2026-11-30 / v2.0
+% 判別式21のK3族の整数周期とHilbertモジュラー境界。2026-11-30 / v2.1
 % LuaLaTeXはrepoの.latexmkrcで指定する。
 \RequirePackage{fix-cm}
 \documentclass[a4paper,11pt]{ltjsarticle}
@@ -6,7 +6,7 @@
 \hypersetup{pdftitle={判別式21のK3族の整数周期とHilbertモジュラー境界},pdfauthor={}}
 \title{判別式21のK3族の整数周期とHilbertモジュラー境界}
 \author{}
-\date{2026年11月30日\quad v2.0}
+\date{2026年11月30日\quad v2.1}
 \begin{document}
 \maketitle
 
@@ -1661,6 +1661,10 @@ $\partial F/\partial Y_3=a_3X_1X_2$ と
 $\partial G/\partial Y_1=2b_1X_1Y_1$ を用いる。
 $Y_3=0$ も対称である。これらで覆われない境界点は、
 既存の四曲線と六固定点の局所計算で滑らかである。
+この境界の議論は $\Delta$ の一般点という仮定を使わず、全ての $xy\ne0$ に適用される。
+またtorus内のJacobianの階数低下は必ず $\Delta=0$ を導くので、
+$\mathcal S=\{xy\Delta\ne0\}$ の全ての点で $Z_{x,y}$ は滑らかである。
+商の特異点は固定した六つの $A_2$ だけであり、それらの解消 $Y_{x,y}$ も滑らかである。
 従って商では固定した六つの $A_2$ を解消した後、
 一般の $\Delta$ 上で新しい特異点は上で求めた一つだけである。
 \end{proof}
@@ -2876,7 +2880,7 @@ $\Omega_Z=-\pi^*\Omega_Y/3$ を合わせればよい。
 である。$N_\infty$ の標識には式\eqref{eq:d21-chain-table}の各曲線と
 $H_X,H_Y$ の個別のラベルを含める。単に抽象的な格子の同型類を指定するのではない。
 
-\begin{lemma}[標識内の一様なample類]\label{lem:c8d21-ample}
+\begin{lemma}[標識内の一様なprimitive ample類]\label{lem:c8d21-ample}
 六つの $A_2$ の全例外曲線の和を
 \[
  E=e_1+e_2+e_4+e_5+e_7+e_8+
@@ -2886,7 +2890,7 @@ $H_X,H_Y$ の個別のラベルを含める。単に抽象的な格子の同型�
 \begin{equation}\label{eq:c8d21-ample}
  A=5H-E\in N_\infty,\qquad A^2=1038
 \end{equation}
-は $\mathcal S$ の全てのfiberでampleである。
+は $\mathcal S$ の全てのfiberでprimitiveかつampleである。
 \end{lemma}
 
 \begin{proof}
@@ -2898,7 +2902,7 @@ $H$ は商 $\bar Z=Z/\langle g\rangle$ 上のample Cartier類の引戻しであ�
  H^2=42,\qquad HE=0,\qquad E^2=-12,
  \qquad EE_i=-1
 \]
-を得る。特に $AE_i=1$ である。
+を得る。特に $AE_i=1$ なので $A$ は $\NS(Y)$ 内でprimitiveである。
 それ以外の既約曲線 $C$ に対し $n=HC$ と置くと $n\ge1$ である。
 随伴公式から $C^2\ge-2$ であり、Hodge index theoremを
 $H^\perp\subset\NS(Y)_\R$ に適用すると
@@ -3042,20 +3046,39 @@ $N_\infty$ の個別の標識を保つ曲面の同型が得られる。
 
 代数性にはBorelの定理を用いる
 \cite[Theorem~4.12]{BakkerKlinglerTsimerman2020}。
-適用はtorsion-freeな有限指数正規部分群 $\Gamma'\subset\Gamma$ に移って行う。
-monodromyの逆像に対応する $\mathcal S$ の有限\'etale被覆は代数的であり、
-その上で周期写像は滑らかな算術多様体 $\Gamma'\backslash\mathcal D_T$ へ持ち上がる。
+適用は実直交群の恒等成分に含まれるneatな有限指数正規部分群
+$\Gamma'\subset\Gamma$ に移って行う。特に $\Gamma'$ はtorsion-freeである。
+monodromyの逆像に対応する $\mathcal S$ の有限位相被覆は、
+Riemann存在定理\cite[Expos\'e~XII, Th\'eor\`eme~5.1]{SGA1}によって
+有限\'etaleな代数的被覆 $\mathcal S'\to\mathcal S$ になる。
+$\mathcal S'$ は滑らかな準射影多様体であり、その上で周期写像は
+滑らかな算術多様体 $\Gamma'\backslash\mathcal D_T$ へ持ち上がる。
 Borelの定理をこの持上げに適用し、有限群で降下すれば、もとの $\mathcal P$ の代数性が従う。
 これは有限安定化群を持つ粗商への任意の正則写像に、無条件で同定理を適用する議論ではない。
 
 命題\ref{prop:d21-period-rank}より局所周期写像の階数は2である。
 従って $\mathcal P$ は二次元の既約な算術商にdominantである。
-単射性によりquasi-finiteで、標数0なので一般次数は1、従って双有理である。
+代数的な射の複素閉点上のfiberは高々一点なのでquasi-finiteである。
+標数0なので函数体の有限拡大は分離的であり、単射性から一般次数は1、従って双有理である。
 算術商 $\mathcal M_T$ は正規であり、$\mathcal P$ は分離的である。
 Zariski's Main Theorem
 \cite[Tag~02LR]{StacksProject}により $\mathcal P$ は開埋込みとなる。
 実際、この定理で用いる $\mathcal M_T$ の $\mathcal S$ 内での正規化は、
 同じ函数体と正規性のため $\mathcal M_T$ 自身である。
+\end{proof}
+
+\begin{corollary}[周期像上の安定化群]\label{cor:c8d21-free-period-locus}
+$\mathcal D_T$ における $\mathcal P(\mathcal S)$ の逆像上で、$\Gamma$ の作用は自由である。
+従って、この周期開集合には算術群の有限安定化群による商分岐は存在しない。
+この結論もPicard数が上昇する点を含む。
+\end{corollary}
+
+\begin{proof}
+$\gamma\in\Gamma$ が $Y_s$ の周期直線を固定すれば、上の証明と同じgluingにより
+$\mathrm{id}_{N_\infty}\oplus\gamma$ は $H^2(Y_s,\Z)$ の整数Hodge isometryになる。
+これはample類 $A$ を固定するので、強Torelliにより、このisometryを誘導する
+$N_\infty$ の標識付き自己同型が存在する。
+補題\ref{lem:c8d21-coefficients}によりその自己同型は恒等であり、$\gamma=I_T$ である。
 \end{proof}
 
 \begin{remark}[証明が解決する範囲]\label{rem:c8d21-scope}
@@ -3064,7 +3087,7 @@ Zariski's Main Theorem
 しかし、既知のHilbert保型形式の具体的な商としての表示や、
 $\mathcal M_T\setminus\mathcal P(\mathcal S)$ の全成分、Baily--Borel境界上での各係数の零極は
 ここでは決定していない。従って局所級数と全形式環を結ぶ計算の役割は残る。
-証明に用いた外部結果はample判定、強Torelli、Borel代数性、Zariski's Main Theoremであり、
+証明に用いた外部結果はample判定、強Torelli、Riemann存在定理、Borel代数性、Zariski's Main Theoremであり、
 計算コードはこれらの代わりではなく、交点行列・トーラス作用・有限判別群の表示を検査する。
 \end{remark}
 
@@ -3161,10 +3184,8 @@ $W^2=\Delta_4(X,Y,Z)\subset\PP(1,1,1,2)$ はその射影的な双有理模型を
 \end{proposition}
 
 \begin{proof}
-$\Gamma$ の元が族の周期を固定すれば、定理\ref{thm:c8d21-global-period}の証明と同様に
-$N_\infty$ を点ごとに固定する曲面の自己同型を与える。
-補題\ref{lem:c8d21-coefficients}により、その自己同型は恒等である。
-従って $\Gamma$ の作用は、この周期開集合の逆像上で自由である。
+系\ref{cor:c8d21-free-period-locus}により $\Gamma$ の作用は、
+この周期開集合の逆像上で自由である。
 指数2の $\Gamma_0$ に移る写像はこの上で有限\'etaleであり、
 全monodromyの決定により引戻し被覆は連結である。
 
