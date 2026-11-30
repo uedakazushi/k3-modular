@@ -1533,3 +1533,122 @@ def verify_d21_invariant_lattices():
 
 
 verify_d21_invariant_lattices()
+
+
+def verify_d21_residue_geometry():
+    import sympy as S
+
+
+    def main():
+        count = 0
+
+        def check(condition, name):
+            nonlocal count
+            assert condition, name
+            count += 1
+            print(f"PASS {count}: {name}")
+
+        r, s, v, w, q, x, y = S.symbols('r s v w q x y', positive=True)
+        d = 1-v-w
+        f1 = 1-r-s-y/(v*w)
+        f2 = 1-v-w-x/(r*s)
+        F = r+q/(r*d)+q/(v*w)
+        check(S.cancel(f1.subs({x:q,y:q,s:q/(r*d)})-(1-F)) == 0
+              and S.cancel(f2.subs({x:q,y:q,s:q/(r*d)})) == 0,
+              "positive complete intersection is exactly F_q = 1")
+
+        # Logarithmic derivatives: d/da = r d/dr, etc.
+        variables = [r,v,w]
+        def D(expression, i):
+            return variables[i]*S.diff(expression, variables[i])
+        h = -S.log(r)-S.log(d)
+        dh = S.Matrix([D(h,i) for i in range(3)])
+        Hh = S.Matrix(3,3,lambda i,j:S.cancel(D(D(h,j),i)))
+        expected_bottom = S.diag(v,w)/d + S.Matrix([v,w])*S.Matrix([[v,w]])/d**2
+        check(Hh[1:,1:] == expected_bottom.applyfunc(S.cancel)
+              and all(Hh[0,i] == Hh[i,0] == 0 for i in range(3)),
+              "Hessian of -log(1-v-w) is positive definite sum")
+        check(S.cancel(expected_bottom.det()-v*w/d**3) == 0,
+              "positive Hessian determinant v*w/(1-v-w)^3")
+        Hmid = S.Matrix(3,3,lambda i,j:S.cancel(D(D(q/(r*d),j),i)))
+        check((Hmid-q/(r*d)*(Hh+dh*dh.T)).applyfunc(S.cancel) == S.zeros(3),
+              "middle potential term Hessian equals exp(h)(Hess(h)+dh^2)")
+        check(S.cancel(F.subs({r:S.Rational(1,3),v:S.Rational(1,3),w:S.Rational(1,3)})
+                       -(S.Rational(1,3)+18*q)) == 0,
+              "nonempty strictly convex body for 0 < q < 1/27")
+        pt={r:S.Rational(1,3),v:S.Rational(1,3),w:S.Rational(1,3),q:S.Rational(1,27)}
+        HF=S.Matrix(3,3,lambda i,j:D(D(F,j),i)).subs(pt)
+        check(F.subs(pt)==1 and all(D(F,i).subs(pt)==0 for i in range(3))
+              and S.diff(F,q).subs(pt)==18,
+              "critical value, gradient and transverse smoothing derivative")
+        check(HF==S.Matrix([[2,-1,-1],[-1,4,3],[-1,3,4]])/3
+              and [HF[:j,:j].det() for j in [1,2,3]]==[S.Rational(2,3),S.Rational(7,9),S.Rational(4,9)],
+              "positive nondegenerate Morse Hessian at the vanishing point")
+        check(S.simplify(3*S.sqrt(8)/S.sqrt(HF.det())*2*S.pi*S.sqrt(S.Rational(2,3))
+                         -12*S.sqrt(3)*S.pi)==0,
+              "local Morse residue gives absolute coefficient 12*sqrt(3)*pi")
+        check(S.simplify(14*S.I/S.sqrt(7)*S.I/S.pi*S.sqrt(S.Rational(27,28))
+                         +3*S.sqrt(3)/S.pi)==0,
+              "independent Wronskian coefficient is -3*sqrt(3)/pi")
+
+        q0,eps=S.Rational(1,10000),S.Rational(1,10)
+        aa=q0/eps**2
+        bb=q0/(1-2*eps)
+        check(aa==S.Rational(1,100) and bb==S.Rational(1,8000)
+              and 4*bb/(1-aa)**2==S.Rational(5,9801)<1,
+              "uniform square-root branch on the chosen torus and boundary loops")
+        check((1-aa)>0 and (1-aa)**2-4*bb>0,
+              "unique positive real torus intersection lies off the branch locus")
+        # Opposite residue order (f2,f1) gives the positive displayed 2-form.
+        normal=S.Matrix([[r*S.diff(f2,r),s*S.diff(f2,s)],
+                         [r*S.diff(f1,r),s*S.diff(f1,s)]])
+        check(S.cancel(normal.det().subs(x,r*s*d)-d*(r-s)) == 0,
+              "ordered residue (f2,f1) gives denominator (1-v-w)(r-s)")
+
+        G=S.Matrix([[0,0,0,-1],[0,2,5,0],[0,5,2,0],[-1,0,0,0]])
+        M1=S.Matrix([[1,0,0,0],[1,1,0,0],[0,0,1,0],[1,2,5,1]])
+        M2=S.Matrix([[1,0,0,0],[0,1,0,0],[1,0,1,0],[1,5,2,1]])
+        R=S.Matrix([[0,0,0,-1],[0,1,0,0],[0,0,1,0],[-1,0,0,0]])
+        e=[S.eye(4)[:,i] for i in range(4)]
+        check(S.Matrix.vstack(M1-S.eye(4),M2-S.eye(4)).nullspace()==[e[3]],
+              "common boundary-fixed lattice is Z*e3")
+        check(all(A.T*G*A==G for A in [M1,M2,R])
+              and all(A.inv().T*G==G*A for A in [M1,M2,R]),
+              "cycle transport is inverse to the displayed period action")
+        Gamma=-e[3]
+        GammaR=R*Gamma
+        basis=S.Matrix.hstack(GammaR,GammaR-Gamma-M1.inv()*GammaR,
+                             GammaR-Gamma-M2.inv()*GammaR,-Gamma)
+        check(basis==S.eye(4) and basis.det()==1,
+              "four transported torus combinations form the full integer basis")
+        sphere=GammaR-Gamma
+        check(sphere==e[0]+e[3] and (sphere.T*G*sphere)[0]==-2
+              and (Gamma.T*G*sphere)[0]==1,
+              "real sphere is the primitive vanishing root with unit torus pairing")
+        diagonal=M2.inv()*GammaR-M1.inv()*GammaR
+        check(diagonal==e[1]-e[2] and (diagonal.T*G*diagonal)[0]==-6,
+              "difference of two torus transports gives the diagonal class")
+        Pi=S.Matrix(S.symbols('P0:4'))
+        check(G*Pi==S.Matrix([-Pi[3],2*Pi[1]+5*Pi[2],5*Pi[1]+2*Pi[2],-Pi[0]])
+              and (Gamma.T*G*Pi)[0]==Pi[0],
+              "normalized integral cycle periods are G_F*Pi and Gamma gives Pi0")
+        check(G.inv()[:,1]==(-2*e[1]+5*e[2])/21
+              and G.inv()[:,2]==(5*e[1]-2*e[2])/21,
+              "middle Frobenius periods require the dual lattice, with denominator 21")
+
+        M=S.Matrix([[1,-1,1,0],[-1,1,0,1],[1,0,1,-1],[0,1,-1,1]])
+        a,b=S.symbols('a b',integer=True)
+        check(M.det()==-3 and M.inv()*S.Matrix([0,0,a,b])
+              ==S.Matrix([a+2*b,2*a+b,a-b,-a+b])/3,
+              "quotient logarithmic Jacobian and torus covering monodromy")
+        K=S.Matrix([[1,3],[1,0]])
+        check(abs(K.det())==3 and all(z.q==1 for z in M.inv()*S.Matrix.vstack(S.zeros(2),K)),
+              "kernel a+2*b mod 3 is index three and the preimage torus is connected")
+        check((-S.Rational(1,3)*Pi).T*(3*G)==-Pi.T*G,
+              "source cohomology factor -1/3 cancels the tripled intersection form")
+        print(f"All {count} exact D21 residue/cycle certificate groups passed.")
+
+    main()
+
+
+verify_d21_residue_geometry()

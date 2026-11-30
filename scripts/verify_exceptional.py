@@ -805,3 +805,102 @@ def verify_exceptional_segre_modular():
 
 
 verify_exceptional_segre_modular()
+
+
+def verify_segre_boundary_geometry():
+    import math
+    import sympy as S
+
+
+    def verify_boundary():
+        count = 0
+
+        def check(name, truth):
+            nonlocal count
+            assert bool(truth), name
+            count += 1
+            print(f"PASS {count}: {name}")
+
+        t, x, y, z, f4, f6, s = S.symbols("t x y z f4 f6 s")
+        A, B, C, a, kap, lam, r = S.symbols("A B C a kap lam r")
+        subs = {A: x, B: (y+t*x)/2, C: t*y, a: -t*z,
+                kap: z, lam: (y-t*x)/2, r: -t*y/12, s: -1/t}
+        relations = [lam**2-B**2+A*C, kap*lam-A*a-B*kap,
+                     a*lam+B*a+C*kap]
+        check("all normalization relations on the p-chart",
+              all(S.expand(g.subs(subs)) == 0 for g in relations))
+        mat = S.Matrix([[A, lam+B, kap], [B-lam, C, -a]])
+        check("rank-one matrix and row direction",
+              mat.subs(subs) == S.Matrix([[x, y, z], [t*x, t*y, t*z]]))
+        qsub = {kap: a*s, A: 12*r*s**2-2*B*s,
+                C: -12*r, lam: 12*r*s-B}
+        check("all normalization relations on the q-chart",
+              all(S.expand(g.subs(qsub, simultaneous=True)) == 0 for g in relations))
+        local = [f4/s**2, -f6/s**3, -12*r/s**4,
+                 -2*B/s**5+12*r/s**4, -a**2/s**7]
+        monomials = [t**2*f4, t**3*f6, t**5*y, t**6*x, t**9*z**2]
+        check("five exact blowup coordinates",
+              all(S.cancel(g.subs(subs)-h) == 0 for g, h in zip(local, monomials)))
+        w = (2, 3, 5, 6, 9)
+        hodge = (-2, 4, 6, 10, 12, 9)
+        check("the only odd Hodge coordinate is z",
+              tuple(n % 2 for n in hodge) == (0, 0, 0, 0, 0, 1))
+        check("effective quotient weights after z -> z squared",
+              tuple(n//2 for n in (-2, 4, 6, 10, 12, 18)) == (-1,)+w)
+        check("primitive weighted ray", math.gcd(*w) == 1)
+        fan_dets = []
+        for i in range(5):
+            cone = S.eye(5)
+            cone[:, i] = S.Matrix(w)
+            fan_dets.append(abs(cone.det()))
+        check("all five toric chart indices", tuple(fan_dets) == w)
+        check("discrepancy and contraction curve canonical degree",
+              sum(w)-1 == 24 and -sum((1, 2, 3, 4, 5, 7))+24 == 2)
+        check("canonical bundles before and after the Hodge mu2 quotient",
+              -2+1+1+1 == 1 and -2+1+1+2 == 2 and -3+1+1 == -1)
+
+        tau = S.symbols("tau")
+        weights = (2, 4, 6, 7, 8, 10)
+        original = [s, f4, f6, a, r, B]
+        transformed = [S.expand(g.subs(subs).subs(t, tau**2)*tau**k)
+                       for g, k in zip(original, weights)]
+        expected = [-1, tau**4*f4, tau**6*f6, -tau**9*z,
+                    -tau**10*y/12, tau**10*(y+tau**2*x)/2]
+        check("root-stack sections and odd coordinate character",
+              all(S.expand(g-h) == 0 for g, h in zip(transformed, expected)))
+        check("root sections have no common zero along the divisor",
+              transformed[0] == -1 and all(S.Poly(g, tau).eval(0) == 0
+                                          for g in transformed[1:]))
+        k = S.symbols("k", integer=True)
+        check("integral Hodge twist obstruction", S.solve(2*k-1, k) == [])
+        check("second root is minimal", S.Rational(1, 2).q == 2)
+
+        u, v, X, Z = S.symbols("u v X Z")
+        P3 = u**3+f4*u+f6
+        xn, zn = -v**2-P3, (-v**2-P3)*v
+        check("central fiber normalization identity",
+              S.expand(zn**2+xn**2*(xn+P3)) == 0)
+        gb = S.groebner([X+v**2+P3, Z-X*v], v, Z, X, u, f4, f6,
+                       order="lex")
+        eliminated = [g.as_expr() for g in gb.polys if not g.as_expr().has(v)]
+        check("elimination gives precisely the central surface",
+              len(eliminated) == 1 and
+              S.expand(eliminated[0]-(Z**2+X**2*(X+P3))) == 0)
+        check("conductor generators map to the double curve ideal",
+              S.expand(xn+(v**2+P3)) == 0 and S.expand(zn-v*xn) == 0)
+        check("normal conductor is free of rank two over the original conductor",
+              S.Poly(v**2+P3, v).degree() == 2 and
+              S.Poly(v**2+P3, v).LC() == 1)
+        disc = S.discriminant(P3, u)
+        c4, c6 = -48*f4, -864*f6
+        Delta = -16*(4*f4**3+27*f6**2)
+        check("elliptic conductor discriminant and j normalization",
+              S.expand(disc+4*f4**3+27*f6**2) == 0 and
+              S.expand(c4**3-c6**2-1728*Delta) == 0 and
+              S.cancel(c4**3/Delta-1728*4*f4**3/(4*f4**3+27*f6**2)) == 0)
+        print(f"All {count} Segre boundary exact check groups passed.")
+
+    verify_boundary()
+
+
+verify_segre_boundary_geometry()

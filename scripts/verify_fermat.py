@@ -981,6 +981,219 @@ def verify_fermat_symmetries():
 verify_fermat_symmetries()
 
 
+def verify_fermat_hexagon_geometry(gn, nu, theta, cm, rot, inv, pq):
+    """Use the existing N basis (T_1,...,T_8,S_1,...,S_4).
+
+    The seven matrices are the local variables of
+    verify_fermat_extension_groups.main; no external certificate or global is
+    needed.  The arithmetic matrices below are the established actions on M3.
+    """
+    from collections import Counter
+    from fractions import Fraction
+    from itertools import product, combinations
+    from math import isqrt
+    import sympy as s
+
+    checks = []
+    def check(name, condition):
+        assert condition, name
+        checks.append(name)
+        print('PASS:', name, flush=True)
+    def imat(m):
+        return tuple(tuple(int(m[i,j]) for j in range(m.cols)) for i in range(m.rows))
+    def act(m,v):
+        return tuple(sum(x*y for x,y in zip(row,v)) for row in m)
+    def neg(v):
+        return tuple(-x for x in v)
+    gg, nn, tt = map(imat, [gn,nu,theta])
+    def bil(x,y):
+        return sum(a*b for a,b in zip(x,act(gg,y)))
+    def hkey(v):
+        a=act(nn,v);b=act(nn,a)
+        return min(v,a,b,neg(v),neg(a),neg(b))
+    def disc(v):
+        return tuple(-x % 3 for x in act(tt,v))
+    def project(v):
+        return min(v,tuple(-x % 3 for x in v))
+
+    # Exhaustive norm-four enumeration with rational LDL bounds.
+    ll,dd=gn.LDLdecomposition(hermitian=False)
+    upper=[[Fraction(ll.T[j,k]) for k in range(12)] for j in range(12)]
+    diagonal=[Fraction(dd[j,j]) for j in range(12)]
+    coord=[0]*12;short=set()
+    def enumerate_norm(k,budget):
+        if k<0:
+            if budget==0:short.add(tuple(coord))
+            return
+        center=sum(upper[k][j]*coord[j] for j in range(k+1,12))
+        radius2=budget/diagonal[k]
+        bound=isqrt(radius2.numerator//radius2.denominator)+1
+        floor=(-center).numerator//(-center).denominator
+        for value in range(floor-bound,floor+bound+2):
+            cost=diagonal[k]*(value+center)**2
+            if cost<=budget:
+                coord[k]=value;enumerate_norm(k-1,budget-cost)
+        coord[k]=0
+    enumerate_norm(11,Fraction(4))
+    hexagons={}
+    for v in short:hexagons.setdefault(hkey(v),set()).add(v)
+    classes=Counter(disc(v) for v in short)
+    check('756 minimal sections form 126 hexagons and 252 ternary classes',
+          len(short)==756 and len(hexagons)==126
+          and set(map(len,hexagons.values()))=={6}
+          and len(classes)==252 and set(classes.values())=={3})
+
+    cols=[0,1,2,3,8,10]
+    dual3=3*gn.inv()[:,cols]
+    fv={tuple(int(x)%3 for x in dual3*s.Matrix(z)):z
+        for z in product(range(3),repeat=6)}
+    bb=imat(dual3.T*gn*dual3/3)
+    def fbil(x,y):
+        return sum(a*b for a,b in zip(x,act(bb,y)))%3
+    normone={v for v,z in fv.items() if fbil(z,z)==1}
+    check('all norm-one discriminant vectors are represented by minimal sections',
+          len(fv)==729 and set(classes)==normone)
+    vertices=sorted(hexagons)
+    index={v:i for i,v in enumerate(vertices)}
+    projected={project(disc(v)):i for i,v in enumerate(vertices)}
+    check('hexagon-to-projective-discriminant map is bijective',len(projected)==126)
+    adj=[set() for v in vertices]
+    for i,j in combinations(range(126),2):
+        r,t=vertices[i],vertices[j]
+        finite_zero=fbil(fv[disc(r)],fv[disc(t)])==0
+        actual_zero=all(bil(x,y)==0 for x in hexagons[r] for y in hexagons[t])
+        assert finite_zero==actual_zero
+        if finite_zero:adj[i].add(j);adj[j].add(i)
+    check('ternary orthogonality equals every cross-height being zero',True)
+    check('strongly regular parameters (126,45,12,18)',
+          set(map(len,adj))=={45}
+          and all(len(adj[i]&adj[j])==(12 if j in adj[i] else 18)
+                  for i,j in combinations(range(126),2)))
+    edges=[(i,j) for i in range(126) for j in adj[i] if i<j]
+    planes=set()
+    for i,j in edges:
+        r,t=fv[disc(vertices[i])],fv[disc(vertices[j])]
+        plane=tuple(sorted(tuple((a*x+b*y)%3 for x,y in zip(r,t))
+                           for a,b in product(range(3),repeat=2)))
+        assert all(fbil(v,v)!=0 for v in plane if any(v))
+        planes.add(plane)
+    check('2835 graph edges are distinct anisotropic glue planes',
+          len(edges)==len(planes)==2835)
+
+    frames=set();edge_frames={}
+    for edge in edges:
+        common=adj[edge[0]]&adj[edge[1]]
+        components=[];pool=set(common)
+        while pool:
+            v=min(pool);component={v}|(adj[v]&common)
+            assert len(component)==4 and all((component-{w})<=adj[w] for w in component)
+            assert not any((adj[w]&common)-component for w in component)
+            pool-=component;components.append(component)
+        assert len(components)==3
+        completions={tuple(sorted(set(edge)|c)) for c in components}
+        edge_frames[edge]=completions;frames.update(completions)
+    check('each edge has common-neighbor graph 3K4 and three six-frames',
+          len(frames)==567 and all(len(x)==3 for x in edge_frames.values())
+          and Counter(v for fr in frames for v in fr)=={i:27 for i in range(126)})
+    # One integral frame verifies the determinant and actual binary glue code.
+    fr=min(frames)
+    frame=s.Matrix.hstack(*(s.Matrix(v) for i in fr
+                           for v in [vertices[i],act(nn,vertices[i])]))
+    a2=s.Matrix([[2,-1],[-1,2]])
+    check('six orthogonal hexagons give A2(2)^6 of index 64',
+          frame.T*gn*frame==s.diag(*([2*a2]*6)) and abs(frame.det())==64)
+    fi=frame.inv()
+    check('frame quotient is killed by two',all(x.q==1 for x in 2*fi))
+    gens=[tuple(int(2*fi[i,j])%2 for i in range(12)) for j in range(12)]
+    code={(0,)*12}
+    for g in gens:code|={tuple((x+y)%2 for x,y in zip(c,g)) for c in list(code)}
+    wordwt=lambda c:sum(bool(c[2*j] or c[2*j+1]) for j in range(6))
+    check('actual index-64 glue has hexacode weight enumerator 1+45z4+18z6',
+          len(code)==64 and Counter(map(wordwt,code))=={0:1,4:45,6:18})
+
+    p0,p1,q0,q1=[tuple(int(x) for x in pq[:,j]) for j in range(4)]
+    distinguished=tuple(sorted([index[hkey(p0)],index[hkey(q0)]]))
+    hu=pq[:,0]+2*pq[:,1];hv=pq[:,2]+2*pq[:,3]
+    check('the distinguished glue edge is precisely the M6 pair P,Q',
+          distinguished in edge_frames and theta*hu/3==-pq[:,0]
+          and theta*hv/3==pq[:,2] and nu*pq[:,0]==pq[:,1]
+          and nu*pq[:,2]==-pq[:,2]-pq[:,3])
+    common=adj[distinguished[0]]&adj[distinguished[1]]
+    check('the twelve common hexagons are exactly the 72 minimal vectors of M3',
+          len(common)==12 and
+          {v for i in common for v in hexagons[vertices[i]]}
+          =={v for v in short if not any(v[8:])})
+    completions=sorted(edge_frames[distinguished])
+    frame_perms=[]
+    for name,g in [('C',cm),('R',rot),('I',inv)]:
+        m=imat(g)
+        perm={i:index[hkey(act(m,v))] for i,v in enumerate(vertices)}
+        assert tuple(sorted(perm[i] for i in distinguished))==distinguished
+        fp=tuple(completions.index(tuple(sorted(perm[i] for i in fr)))
+                 for fr in completions)
+        frame_perms.append(fp)
+        print('three-frame action',name,fp,flush=True)
+    group={(0,1,2)};todo=[(0,1,2)]
+    while todo:
+        x=todo.pop()
+        for g in frame_perms:
+            y=tuple(g[x[i]] for i in range(3))
+            if y not in group:group.add(y);todo.append(y)
+    print('geometric three-frame image order',len(group),flush=True)
+    check('the geometric three-frame action is cyclic of order three',len(group)==3)
+    b4=s.Matrix([[0,-1,-1,0],[1,0,0,-1],[-1,-1,0,1],[1,-1,-1,0]])
+    c4=s.Matrix([[1,0,-1,0],[0,-1,0,1],[0,0,-1,0],[0,0,0,1]])
+    # Only M3 vectors are acted upon here.  The identity block is padding,
+    # not a proposed full Galois action on N.  The marked M6 edge is restored
+    # as an unordered pair; its Galois invariance follows from the glue.
+    gal_perms=[]
+    for name,g4 in [('b',b4),('c',c4)]:
+        g3=s.BlockMatrix([[g4,-g4],[s.zeros(4),-g4]]).as_explicit()
+        m=imat(s.diag(g3,s.eye(4)))
+        perm={i:index[hkey(act(m,vertices[i]))] for i in common}
+        fp=tuple(completions.index(tuple(sorted(set(distinguished)|
+                       {perm[i] for i in fr if i not in distinguished})))
+                 for fr in completions)
+        gal_perms.append(fp)
+        print('three-frame arithmetic action',name,fp,flush=True)
+    for g in gal_perms:
+        assert all(g[g[i]]==i for i in range(3))
+    allgroup={(0,1,2)};todo=[(0,1,2)]
+    while todo:
+        x=todo.pop()
+        for g in frame_perms+gal_perms:
+            y=tuple(g[x[i]] for i in range(3))
+            if y not in allgroup:allgroup.add(y);todo.append(y)
+    check('arithmetic conjugation adds the reflection, giving full S3 triality',
+          len(allgroup)==6 and len(set(gal_perms))==1 and gal_perms[0]!=(0,1,2))
+    explicit=[[(1,0,0,0),(0,1,0,0),(1,0,1,1),(0,-1,1,-1)],
+              [(1,0,1,0),(1,0,0,1),(0,-1,1,0),(0,1,0,1)],
+              [(1,-1,1,0),(1,1,0,1),(0,0,1,0),(0,0,0,1)]]
+    natural=[]
+    for row in explicit:
+        natural.append(tuple(sorted(set(distinguished)|
+                    {index[hkey(tuple(r)+(0,)*8)] for r in row})))
+    check('three explicit D4 root frames in the T-basis',
+          set(natural)==edge_frames[distinguished])
+    natural_perms=[]
+    for name,g in [('C',cm),('R',rot),('I',inv)]:
+        m=imat(g)
+        p=tuple(natural.index(tuple(sorted(index[hkey(act(m,vertices[i]))] for i in fr)))
+                for fr in natural)
+        natural_perms.append(p)
+    for g4 in [b4,c4]:
+        g3=s.BlockMatrix([[g4,-g4],[s.zeros(4),-g4]]).as_explicit()
+        m=imat(s.diag(g3,s.eye(4)))
+        p=tuple(natural.index(tuple(sorted(set(distinguished)|
+                {index[hkey(act(m,vertices[i]))] for i in fr if i not in distinguished})))
+                for fr in natural)
+        natural_perms.append(p)
+    check('table C,R=(132), iota=1, b,c=(23) in the stated frame ordering',
+          natural_perms==[(2,0,1),(2,0,1),(0,1,2),(0,2,1),(0,2,1)])
+    print('All',len(checks),'hexagon/frame certificate groups passed.',flush=True)
+    return {'geometric_frame_group_order':len(group),'frame_permutations':frame_perms}
+
+
 def verify_fermat_extension_groups():
     from collections import Counter
     from fractions import Fraction
@@ -1242,6 +1455,7 @@ def verify_fermat_extension_groups():
               and all(tuple(c[:, j]) in special for j in range(4)))
         print('All', len(checks), 'Fermat extension/discriminant certificate groups passed.')
         print('Group completeness and the NS nonextension are proved in the TeX.')
+        verify_fermat_hexagon_geometry(gn, nu, theta, cm, rot, inv, pq)
 
 
     main()

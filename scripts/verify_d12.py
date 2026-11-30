@@ -1316,3 +1316,165 @@ def verify_d12_six_polarizations():
 
 
 verify_d12_six_polarizations()
+
+
+def verify_d12_all_richelot_neighbors():
+    from collections import Counter
+    from itertools import combinations, product
+    import sympy as s
+    from sympy.matrices.normalforms import hermite_normal_form
+
+    count = 0
+
+    def check(label, condition):
+        nonlocal count
+        assert condition, label
+        count += 1
+        print(f"PASS {count}: {label}")
+
+    I = s.eye(4)
+    Ea = s.Matrix([[0, 0, 1, 0], [0, 0, 0, 1],
+                   [-1, 0, 0, 0], [0, -1, 0, 0]])
+    J = s.Matrix([[0, 3, 0, 0], [1, 0, 0, 0],
+                  [0, 0, 0, 1], [0, 0, 3, 0]])
+    Ps = [I.copy(), I.copy(), I.copy()]
+    Ps[0][:, 0] = s.Matrix([1, 1, 0, 0])/2
+    Ps[1][:, 2] = s.Matrix([0, 0, 1, 1])/2
+    Ps[2][:, 0] = s.Matrix([1, 1, 1, 1])/2
+    P = Ps[0]
+    E = P.T*Ea*(I+J)*P
+    R = P.inv()*J*P
+
+    def integral(A):
+        return all(a.q == 1 for a in A)
+
+    def vector(n):
+        return s.Matrix([(n >> i) & 1 for i in range(4)])
+
+    def number(v):
+        return sum((int(a) % 2) << i for i, a in enumerate(v))
+
+    def lagrangians(F):
+        return sorted({tuple(sorted((0, a, b, a ^ b)))
+                       for a, b in combinations(range(1, 16), 2)
+                       if (vector(a).T*F*vector(b))[0] % 2 == 0})
+
+    def quotient_basis(h):
+        return hermite_normal_form(s.Matrix.hstack(2*I, *[vector(v) for v in h]))/2
+
+    def act(A, h):
+        return tuple(sorted(number(A*vector(v)) for v in h))
+
+    def pfaff(F):
+        return F[0, 1]*F[2, 3]-F[0, 2]*F[1, 3]+F[0, 3]*F[1, 2]
+
+    def pairing(F, G):
+        return pfaff(F+G)-pfaff(F)-pfaff(G)
+
+    hs = lagrangians(E)
+    vs = [quotient_basis(h) for h in hs]
+    stable = [h for h, V in zip(hs, vs) if integral(V.inv()*R*V)]
+    other = [h for h in hs if h not in stable]
+    K = tuple(v for v in range(16) if number((R+I)*vector(v)) == 0)
+    check("all fifteen Lagrangians, seven RM-stable and eight nonstable",
+          len(hs) == 15 and len(stable) == 7 and len(other) == 8)
+    check("ramified kernel and the six free rank-one O/2 submodules",
+          K in stable and all(len(set(K) & set(h)) == 2 for h in stable if h != K)
+          and all(len(set(K) & set(h)) == 1 for h in other))
+    internal = [tuple(v for v in range(16)
+                      if all(x % 2 == 0 for x in Q.inv()*(I+J)*P*vector(v)))
+                for Q in Ps]
+    check("the three old K3,3 edges occupy exactly three of the seven stable kernels",
+          len(set(internal)) == 3 and set(internal) <= set(stable) and K == internal[0])
+
+    C = s.Matrix.hstack(I[:, 1], I[:, 2]+I[:, 3], I[:, 2], I[:, 0])
+    E0 = s.Matrix([[0, 0, 1, 0], [0, 0, 0, 1],
+                   [1, 0, 0, 0], [0, 1, 0, 0]])
+    N0 = s.Matrix([[0, 0, 0, 1], [0, 0, 1, 0],
+                   [0, 0, 0, 0], [0, 0, 0, 0]])
+    check("explicit symplectic mod-two nilpotent normal form",
+          C.det() == 1 and all(x % 2 == 0 for x in C.T*E*C-E0)
+          and all(x % 2 == 0 for x in C.inv()*(R+I)*C-N0))
+    dirs = [s.Matrix([[1, 0], [0, 0]]), s.Matrix([[0, 0], [0, 1]]),
+            s.ones(2)]
+    cubes = {}
+    for bits in product(range(2), repeat=3):
+        X = sum((b*A for b, A in zip(bits, dirs)), s.zeros(2)) % 2
+        W = C*s.Matrix.vstack(X, s.eye(2))
+        h = tuple(sorted(number(W*s.Matrix(t)) for t in product(range(2), repeat=2)))
+        cubes[bits] = h
+    check("eight nonstable kernels are the vertices of a cube",
+          set(cubes.values()) == set(other)
+          and all((len(set(cubes[a]) & set(cubes[b])) == 2)
+                  == (sum(x != y for x, y in zip(a, b)) == 1)
+                  for a, b in combinations(cubes, 2)))
+    eps = 2*I+R
+    check("the positive unit exchanges antipodal vertices and fixes the seven stable planes",
+          all(act(eps, cubes[a]) == cubes[tuple(1-x for x in a)] for a in cubes)
+          and all(act(eps, h) == h for h in stable))
+
+    for h, V in zip(hs, vs):
+        c = 1 if h in stable else 2
+        F = 2*V.T*E*V
+        G = 2*c*V.T*E*R*V
+        check(f"kernel {h[1:]}: order conductor {c} and NS determinant {12*c*c}",
+              V.det() == s.Rational(1, 4) and integral(F) and integral(G)
+              and integral(c*V.inv()*R*V)
+              and (c == 1 or not integral(V.inv()*R*V))
+              and pfaff(F) == 1 and pfaff(G) == -3*c*c and pairing(F, G) == 0)
+
+    # O-basis (v, rho*v, w, rho*w), v=e0 and w=e3.
+    W = s.Matrix.hstack(I[:, 0], R*I[:, 0], I[:, 3], R*I[:, 3])
+    Jr = s.Matrix([[0, 3], [1, 0]])
+    generators = []
+    for t in [s.eye(2), Jr]:
+        for upper in [True, False]:
+            G = s.eye(4)
+            if upper:
+                G[:2, 2:] = t
+            else:
+                G[2:, :2] = t
+            G = W*G*W.inv()
+            check("integral SL2(O) transvection preserves polarization and RM",
+                  integral(G) and G.det() == 1 and G.T*E*G == E and G*R == R*G)
+            generators.append(tuple(number(G*vector(v)) for v in range(16)))
+    group = {tuple(range(16))}
+    queue = list(group)
+    for g in queue:
+        for h in generators:
+            gh = tuple(g[h[v]] for v in range(16))
+            if gh not in group:
+                group.add(gh)
+                queue.append(gh)
+    perms = {tuple(hs.index(tuple(sorted(g[v] for v in h))) for h in hs) for g in group}
+    orbits = {tuple(sorted({p[i] for p in perms})) for i in range(15)}
+    pairs = sorted({tuple(sorted((h, act(eps, h)))) for h in other})
+    pairperms = {tuple(pairs.index(tuple(sorted(tuple(sorted(g[v] for v in h)) for h in pair)))
+                       for pair in pairs) for g in group}
+    check("arithmetic reduction has order 48, with orbits 1,6,8 and S4 on four antipodal pairs",
+          len(group) == len(perms) == 48
+          and sorted(map(len, orbits)) == [1, 6, 8] and len(pairperms) == 24)
+
+    for h in other:
+        V = quotient_basis(h)
+        F = 2*V.T*E*V
+        Rd = V.inv()*R*V
+        next_hs = lagrangians(F)
+        lattices = [V*quotient_basis(k) for k in next_hs]
+        inverses = [A.inv() for A in lattices]
+        conductors = [next(c for c in (1, 2, 4) if integral(c*Ainv*R*A))
+                      for A, Ainv in zip(lattices, inverses)]
+        up = [i for i, c in enumerate(conductors) if c == 1]
+        check(f"D48 kernel {h[1:]}: unique D12 return, six D48 and eight D192 neighbors",
+              Counter(conductors) == {1: 1, 2: 6, 4: 8}
+              and integral(2*lattices[up[0]]) and abs((2*lattices[up[0]]).det()) == 1
+              and all(x % 2 == 0 for x in (7*I+4*Rd)-I))
+        eps_isos = [(i, j) for i, A in enumerate(lattices) for j, Ainv in enumerate(inverses)
+                    if integral(Ainv*eps*A)]
+        check(f"D48 kernel {h[1:]}: all fifteen target abelian surfaces are distinct",
+              eps_isos == [(up[0], up[0])])
+
+    print(f"All {count} D12 full Richelot-neighbor certificates passed.")
+
+
+verify_d12_all_richelot_neighbors()
