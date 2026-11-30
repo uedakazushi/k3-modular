@@ -1399,7 +1399,126 @@ def verify_fermat_neighbor_pencils(gm, n, pq, nu):
           sp.factor(map_residue-aa**2*(s**4-1)**2*curve/s**6) == 0)
     check('degree-four map relative differential factor is exactly two',
           sp.factor(sp.diff(xmap, s)*ww-2*ymap) == 0)
+    verify_fermat_nikulin(gm, n, pq, roots, pairs, components, projection, new_generators)
     print(f'Fermat neighbor pencil: {len(checks)} certificate groups passed.', flush=True)
+    return len(checks)
+
+
+
+
+def verify_fermat_nikulin(gm, n, pq, roots, pairs, components,
+                         projection, new_generators):
+    from itertools import product
+    import sympy as sp
+    from sympy.matrices.normalforms import smith_normal_form
+
+    checks = []
+
+    def check(title, value):
+        assert value, title
+        checks.append(title)
+        print('PASS', title, flush=True)
+
+    t, s, w, u, v, x, aa, bb = sp.symbols('t s w u v x aa bb')
+    A = t**4+4*t**3-6*t**2+4*t+1
+    B = 2*(t-1)*(t+1)**3
+    delta_e = 16*A**4*(B**2-4*A**2)
+    c4_e = 16*(B**2-3*A**2)
+    check('middle K3: four I4 and eight I1 with unit c4',
+          sp.degree(delta_e, t) == 23 and sp.degree(c4_e, t) == 8
+          and sp.degree(sp.gcd(c4_e, delta_e), t) == 0
+          and sp.Poly(c4_e, t).LC() == 16)
+    curve_f = w**2-aa*(s**4+1)-bb*s**2
+    first_u, first_v = aa*s**2, aa*s*w
+    check('first quotient equation and its involution',
+          sp.expand(first_v**2-first_u*(first_u**2+bb*first_u+aa**2)
+                    -aa**2*s**2*curve_f) == 0
+          and first_u.subs(s, -s) == first_u
+          and first_v.subs({s:-s, w:-w}, simultaneous=True) == first_v)
+    second_x = u+bb+aa**2/u
+    second_y = v*(1-aa**2/u**2)
+    curve_e = v**2-u*(u**2+bb*u+aa**2)
+    check('second quotient equation and translation by (0,0)',
+          sp.factor(second_y**2-second_x*((second_x-bb)**2-4*aa**2)
+                    -(1-aa**2/u**2)**2*curve_e) == 0
+          and sp.factor(second_x.subs(u, aa**2/u)-second_x) == 0
+          and sp.factor(second_y.subs({u:aa**2/u,v:-aa**2*v/u**2},
+                                      simultaneous=True)-second_y) == 0)
+    check('two relative differential factors are two and one',
+          sp.factor(sp.diff(first_u, s)*w-2*first_v) == 0
+          and sp.factor(sp.diff(second_x, u)*v-second_y) == 0)
+    check('three fixed-node sets of the Klein four action',
+          sp.expand(curve_f.subs({s:0,w:0})+aa) == 0
+          and sp.expand(curve_f.subs({s:1,w:0})+2*aa+bb) == 0
+          and sp.expand(curve_f.subs({s:sp.I,w:0})+2*aa-bb) == 0)
+    check('middle nodal fixed points and absence of fourth roots of torsion',
+          sp.expand((-bb/2)**2-aa**2-(bb**2-4*aa**2)/4) == 0
+          and sp.degree(sp.gcd(B+2*A, sp.diff(B+2*A, t)), t) == 0
+          and sp.degree(sp.gcd(B-2*A, sp.diff(B-2*A, t)), t) == 0)
+
+    gn = n.T*gm*n
+    split = sp.Matrix.hstack(sp.eye(12)[:, :8], pq)
+    delta = split*sp.diag(-sp.eye(8), sp.eye(4))*split.inv()
+    mn = pq[:, 0]+pq[:, 2]
+    r0n = sp.Matrix([0,0,1,0,0,0,0,1,-1,-1,-1,0])
+    tor1 = mn-delta*r0n
+    tor3 = sp.Matrix([0,0,1,-1,0,0,1,0,-1,0,-1,-1])
+    ns = sp.diag(sp.Matrix([[0,1],[1,0]]), -gm)
+
+    def section(r):
+        return sp.Matrix([1, (r.T*gm*r)[0]/2-1]+list(r))
+
+    def bits(r):
+        return tuple(int((section(r).T*ns*c)[0]) for c in components)
+
+    t1bits, t3bits = bits(n*tor1), bits(n*tor3)
+    check('two independent torsion sections reconstructed in the old NS',
+          projection*section(n*tor1) == sp.zeros(18,1)
+          and projection*section(n*tor3) == sp.zeros(18,1)
+          and sum(t1bits) == sum(t3bits) == 8
+          and t1bits != t3bits)
+    places = [j for j in range(12) if t1bits[j]]
+    allbits = [bits(r) for r in new_generators]+[t1bits,t3bits]
+    matrix = sp.Matrix([[b[j] for b in allbits] for j in places])
+    expected = sp.Matrix([[0,0,0,0,1,0],[1,1,1,1,1,0],
+                          [0,0,0,0,1,1],[0,0,0,0,1,1],
+                          [0,0,0,0,1,1],[1,1,1,1,1,0],
+                          [1,1,1,1,1,0],[1,1,1,1,1,1]])
+    check('exact eight-by-six isogeny descent matrix', matrix == expected)
+    kernel = {a for a in product(range(2), repeat=6)
+              if all(int(v) % 2 == 0 for v in matrix*sp.Matrix(a))}
+    check('descent kernel is the even-sum free lattice with zero torsion',
+          kernel == {a+(0,0) for a in product(range(2),repeat=4)
+                     if sum(a) % 2 == 0})
+    d4 = sp.Matrix([[1,-1,0,0],[0,1,-1,0],[0,0,1,-1],[0,0,1,1]]).T
+    height = sp.Rational(3,4)*d4.T*d4
+    check('full middle MW and NS determinants from the descent index',
+          abs(d4.det()) == 2 and height.det() == sp.Rational(81,64)
+          and height.det()*4**4/2**2 == 81)
+    U = sp.Matrix([[0,1],[1,0]])
+    tf, te = sp.diag(6*U,6*U), sp.diag(3*U,3*U)
+    check('integral transcendental pullback images and indices',
+          tf == 2*te and tf.det() == 1296 and te.det() == 81
+          and (2*sp.eye(4)).T*te*(2*sp.eye(4)) == 2*tf
+          and (2*sp.eye(4)).det() == 16)
+
+    check('central involution fixed lattice has even m pairing',
+          delta**2 == sp.eye(12) and delta*pq == pq
+          and (delta-sp.eye(12)).rank() == 8
+          and all(abs(v) == 1 for v in smith_normal_form(pq,domain=sp.ZZ).diagonal())
+          and all(int(v) % 2 == 0 for v in mn.T*gn*pq))
+    mul = lambda a,b: ((a[0]+3**a[1]*b[0]) % 8, (a[1]+b[1]) % 2)
+    group = list(product(range(8),range(2)))
+    involutions = {a for a in group if a != (0,0) and mul(a,a) == (0,0)}
+    conjugates_c = {mul(mul((j,0),(0,1)),((-j)%8,0)) for j in range(8)}
+    check('all SD16 involutions are b4 or conjugates of complex conjugation',
+          involutions == {(4,0)} | conjugates_c
+          and conjugates_c == {(2*j,1) for j in range(4)})
+    check('real specialization giving the constant-field obstruction',
+          A.subs(t,-1) == -12 and B.subs(t,-1) == 0
+          and delta_e.subs(t,-1) != 0)
+    print(f'Fermat Nikulin and constant descent: {len(checks)} certificate groups passed.',
+          flush=True)
     return len(checks)
 
 

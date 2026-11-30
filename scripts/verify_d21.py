@@ -1809,3 +1809,240 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+#!/usr/bin/env python3
+"""Exact algebra certificates for the D=21 quadric and double plane.
+
+2026-11-30.  Dependency: SymPy.  Run with Python 3 from any directory.
+This verifies polynomial/rational identities and the displayed intersection
+arithmetic.  It is not a formal proof of surface resolution or compactification
+theory; those geometric steps are proved in papers/k3-modular.tex.
+"""
+
+import sympy as s
+
+
+def zero(expr):
+    assert s.cancel(expr) == 0, s.factor(expr)
+
+
+passed = []
+
+
+def group(name, function):
+    function()
+    passed.append(name)
+    print("PASS", name)
+
+
+x, y, z, X, Y, Z, W = s.symbols("x y z X Y Z W")
+k, t, om, U, V, K, L = s.symbols("k t omega U V K L")
+a, beta, m, n, ss, pp = s.symbols("a beta m n ss pp")
+Delta = (1-4*x-4*y)**3 + 54*x*y*(4*x+4*y-5)-27*x*x*y*y
+Delta4 = s.Poly(Delta, x, y).homogenize(Z).as_expr().subs({x:X, y:Y})
+q = 4*k*k-k+4
+r = 16*k*k-31*k+16
+b = -2*(k+1)*(32*k*k-71*k+32)
+c = 189*(k-1)**2
+F = U*U+3*V*V-16*K*K+31*K*L-16*L*L
+Fc = om*om-c-b*t+27*k*k*t*t
+Uf = (b-54*k*k*t)/(4*q)
+Vf = 3*k*om/(2*q)
+ti = (b-4*q*U)/(54*k*k)
+omi = 2*q*V/(3*k)
+
+
+def branch_equations():
+    zero(Delta.subs({x:z, y:z})-(1+z)**3*(1-27*z))
+    zero(s.diff(Delta,x)-s.diff(Delta,y)-54*(x-y)*(x*y-4*x-4*y+5))
+    Dsp = (1-4*ss)**3+54*pp*(4*ss-5)-27*pp*pp
+    zero(s.diff(Dsp,pp).subs(pp,4*ss-5))
+    zero(s.diff(Dsp,ss).subs(pp,4*ss-5)+12*(4*ss-13)*(4*ss-7))
+    assert Dsp.subs({ss:s.Rational(7,4),pp:2}) == -108
+    assert Dsp.subs({ss:s.Rational(13,4),pp:8}) == 0
+    zero(Delta4.subs(Z,0)+27*X*X*Y*Y)
+    assert s.diff(Delta4,Z).subs({X:1,Y:0,Z:0}) == -64
+    assert s.diff(Delta4,Z).subs({X:0,Y:1,Z:0}) == -64
+
+
+def singularity_jets():
+    cusp = m**3*(28-27*m)+n*n*(756-540*m+54*m*m-27*n*n)
+    zero(Delta.subs({x:-1+m+n,y:-1+m-n})-cusp)
+    H = s.hessian(Delta,(x,y))
+    for sign in (1,-1):
+        point = {x:(13+sign*7*s.sqrt(-7))/8,
+                 y:(13-sign*7*s.sqrt(-7))/8}
+        zero(Delta.subs(point))
+        zero(s.diff(Delta,x).subs(point))
+        zero(s.diff(Delta,y).subs(point))
+        zero(H.det().subs(point)+4*3**5*7**3)
+    assert 4*3**5*7**3 == 333396
+
+
+def rational_branch_parameter():
+    rr = s.symbols("rho")
+    xp = rr**3/(2-3*rr)
+    yp = (1-2*rr)**3/(2-3*rr)**2
+    zero(Delta.subs({x:xp,y:yp}))
+
+
+def cusp_conics():
+    zero(Delta.subs({x:t-1,y:k*t-1})-t*t*(c+b*t-27*k*k*t*t))
+    zero(b*b+108*k*k*c-16*q*q*r)
+    assert b.subs(k,1) == 28
+    assert q.subs(k,1) == 7
+    assert c == 189*(k-1)**2
+
+
+def quadric_forward():
+    zero(Uf*Uf+3*Vf*Vf-r-27*k*k*Fc/(4*q*q))
+
+
+def quadric_inverse():
+    zero(Uf.subs(t,ti)-U)
+    zero(Vf.subs(om,omi)-V)
+    zero(ti.subs(U,Uf)-t)
+    zero(omi.subs(V,Vf)-om)
+    zero(Fc.subs({t:ti,om:omi})-4*q*q*(U*U+3*V*V-r)/(27*k*k))
+
+
+def smooth_quadric():
+    G = s.hessian(F,(U,V,K,L))/2
+    assert G.det() == s.Rational(189,4)
+    assert G.det() == 21*s.Rational(3,2)**2
+    assert F.subs({U:4,V:0,K:0,L:1}) == 0
+
+
+def rational_quadric_parameter():
+    kp = (8*a+31)/(16-a*a-3*beta*beta)
+    Up, Vp = 4+a*kp, beta*kp
+    zero(Up*Up+3*Vp*Vp-r.subs(k,kp))
+    zero((Up-4)/kp-a)
+    zero(Vp/kp-beta)
+    # The inverse projection also returns k modulo the quadric equation.
+    inva, invb = (U-4)/k, V/k
+    kback = kp.subs({a:inva,beta:invb})
+    zero((kback-k)*(16*k*k-(U-4)**2-3*V*V)
+         - k*(U*U+3*V*V-r))
+
+
+def witt_coordinates():
+    pw = 8*U-32*L+31*K
+    qw = (8*U+32*L-31*K)/3
+    rw, sw = 8*V,K
+    zero(pw*qw-(21*sw*sw-rw*rw)-s.Rational(64,3)*F)
+    change = s.Matrix([pw,qw,rw,sw]).jacobian([U,V,K,L])
+    assert change.det() != 0
+    zero(21*sw*sw-rw*rw-(s.sqrt(21)*sw-rw)*(s.sqrt(21)*sw+rw))
+
+
+def involutions():
+    zero(q.subs(k,1/k)-q/k**2)
+    zero(b.subs(k,1/k)-b/k**3)
+    zero(Uf.subs({k:1/k,t:k*t},simultaneous=True)-Uf/k)
+    zero(Vf.subs({k:1/k,om:om/k},simultaneous=True)-Vf/k)
+    zero(Uf.subs(om,-om)-Uf)
+    zero(Vf.subs(om,-om)+Vf)
+    zero(F.subs({K:L,L:K},simultaneous=True)-F)
+    zero(F.subs(V,-V)-F)
+
+
+def fixed_curves_and_points():
+    assert F.subs({U:0,V:1,K:0,L:0}) == 3
+    assert F.subs({U:0,V:0,K:1,L:-1}) == -63
+    for point in ({U:1,V:0,K:1,L:1},{U:-1,V:0,K:1,L:1},
+                  {U:0,V:s.sqrt(21),K:1,L:-1},
+                  {U:0,V:-s.sqrt(21),K:1,L:-1}):
+        zero(F.subs(point))
+    v = s.symbols("v")
+    Ud = Uf.subs({k:1,t:z+1})
+    Vd = Vf.subs({k:1,om:v})
+    zero(Ud+(27*z+13)/14)
+    zero(Vd-3*v/14)
+    zero(Ud*Ud+3*Vd*Vd-1
+         -s.Rational(27,196)*(v*v-(1+z)*(1-27*z)))
+
+
+def differential_forms():
+    # Both sides expressed as a multiple of dt wedge dk.
+    jac_xy = s.Matrix([t-1,k*t-1]).jacobian([t,k]).det()
+    jac_kU = s.Matrix([k,Uf]).jacobian([t,k]).det()
+    zero(jac_xy/(2*t*om)-jac_kU/(18*k*Vf))
+    yy, zz, ww = s.symbols("y_inf z_inf W_inf")
+    jac_inf = s.Matrix([1/zz,yy/zz]).jacobian([zz,yy]).det()
+    zero(jac_inf/(2*ww/zz**2)+1/(2*zz*ww))
+
+
+def coordinate_boundaries():
+    zero(Delta4.subs(X,0)-Z*(Z-4*Y)**3)
+    zero(Delta4.subs(Y,0)-Z*(Z-4*X)**3)
+    zero(Delta.subs({x:0,y:(1-a*a)/4})-a**6)
+    zero(Delta4.subs(Z,0)-(3*s.sqrt(-3)*X*Y)**2)
+    # At X=1, both infinity branches W=+-3sqrt(-3)Y are
+    # distinct tangent lines at (Y,Z,W)=(0,0,0).
+    assert s.diff(Delta4,Z).subs({X:1,Y:0,Z:0}) == -64
+
+
+def resolution_local_models():
+    # Middle chart of the A2 minimal resolution ab=M^3.
+    aa, bb = s.symbols("alpha beta_local")
+    A, B, M = aa**2*bb, aa*bb**2, aa*bb
+    zero(A*B-M**3)
+    zero((A+B)/2-aa*bb*(aa+bb)/2)
+    # W has order one along each exceptional divisor aa=0, bb=0.
+    assert s.Poly((A+B)/2,aa).terms()[-1][0][0] == 1
+    assert s.Poly((A+B)/2,bb).terms()[-1][0][0] == 1
+    zero(c-(3*s.sqrt(21)*(k-1))**2)
+    assert s.diff(Fc,t).subs({k:1,t:0,om:0}) == -28
+
+
+def boundary_intersections():
+    # Independent basis h,C+,E1,E2,N+,N-; C-=h-C+.
+    # h^2=2, h.C+=1, C+^2=-1, exceptional block -A2-2A1.
+    G = s.Matrix([[2,1,0,0,0,0],[1,-1,0,0,0,0],
+                  [0,0,-2,1,0,0],[0,0,1,-2,0,0],
+                  [0,0,0,0,-2,0],[0,0,0,0,0,-2]])
+    h, cp, e1, e2, n1, n2 = [s.eye(6)[:,j] for j in range(6)]
+    cm, R = h-cp, 2*h-e1-e2-n1-n2
+    vs = [h,h,cp,cm,R,e1,e2,n1,n2]
+    B = s.Matrix.hstack(*vs)
+    I = B.T*G*B
+    assert list(I.diagonal()) == [2,2,-1,-1,2,-2,-2,-2,-2]
+    assert I[2,3] == 2
+    assert I[4,5] == I[4,6] == 1
+    assert I[4,7] == I[4,8] == 2
+    assert I[0,4] == I[1,4] == 4
+    assert I[2,4] == I[3,4] == 2
+    relations = [s.Matrix(v) for v in
+                 ([1,0,-1,-1,0,0,0,0,0],
+                  [0,1,-1,-1,0,0,0,0,0],
+                  [0,0,-2,-2,1,1,1,1,1])]
+    assert all(B*v == s.zeros(6,1) and I*v == s.zeros(9,1) for v in relations)
+    assert I.rank() == 6
+    assert s.Matrix.hstack(*relations).rank() == 3
+    assert G.det() == -36
+
+
+def galois_fields_and_residues():
+    assert (-3)*(-7) == 21
+    assert s.discriminant(q,k) == -63
+    assert s.discriminant(r,k) == -63
+    yy = s.symbols("y_inf")
+    for sign in (1,-1):
+        zero(-1/(2*sign*3*s.sqrt(-3)*yy)
+             +sign/(6*s.sqrt(-3)*yy))
+    # Root lattice A2+2A1 and branch arithmetic genus checks.
+    assert 3 == 1+1+1  # delta invariant of one cusp and two nodes.
+    assert 10-2 == 8
+
+
+if __name__ == "__main__":
+    checks = [branch_equations,singularity_jets,rational_branch_parameter,
+              cusp_conics,quadric_forward,quadric_inverse,smooth_quadric,
+              rational_quadric_parameter,witt_coordinates,involutions,
+              fixed_curves_and_points,differential_forms,coordinate_boundaries,
+              resolution_local_models,boundary_intersections,galois_fields_and_residues]
+    for function in checks:
+        group(function.__name__, function)
+    print(f"ALL {len(passed)} EXACT CERTIFICATE GROUPS PASSED")

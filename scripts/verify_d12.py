@@ -1689,3 +1689,128 @@ def verify_d12_weierstrass_resolvent():
 
 if __name__ == "__main__":
     verify_d12_weierstrass_resolvent()
+
+
+#!/usr/bin/env python3
+"""Exact arithmetic certificates for the D12 relative definition-field theorem.
+
+2026-11-30. Geometry and descent are proved in papers/k3-modular.tex; this script
+checks the explicit BFS specialization and the CM counterexample, not those
+geometric theorems. Requires Python 3 and SymPy.
+"""
+
+
+def verify_relative_definition_fields():
+    import sympy as S
+    from itertools import permutations, product
+
+    def check(condition, message):
+        assert condition, message
+        print("PASS:", message)
+
+    x, z, T, U = S.symbols("x z T U")
+    s = S.sqrt(-31)
+    quartic = 8*x**4-11*x**3+9*x*x-16*x+20
+    source = (x+1)*quartic
+    reciprocal = z*(z+1)*(20*z**4-16*z**3+9*z*z-11*z+8)
+    check(S.expand(z**6*source.subs(x, 1/z)-reciprocal) == 0,
+          "BFS source under x=1/z has the stated six finite branch points")
+    A = [z*z+z,
+         z*z+(s-2)*z/5-(19+3*s)/40,
+         z*z+(-s-2)*z/5-(19-3*s)/40]
+    check(S.expand(20*S.prod(A)-reciprocal) == 0,
+          "canonical rational pair and two conjugate quadratic factors multiply correctly")
+    a = [S.Rational(1, 4), (41+7*s)/200, (41-7*s)/200]
+    check(all(S.simplify(S.discriminant(A[i], z)/4-a[i]) == 0 for i in range(3)),
+          "squared half-differences are 1/4 and (41 +/- 7sqrt(-31))/200")
+    s1 = S.simplify(sum(a))
+    s2 = S.simplify(sum(a[i]*a[j] for i in range(3) for j in range(i+1, 3)))
+    s3 = S.simplify(S.prod(a))
+    D = S.simplify(S.prod((a[i]-a[j])**2 for i in range(3) for j in range(i+1, 3)))
+    check((s1, s2, s3, D) == (S.Rational(33, 50), S.Rational(73, 400),
+                              S.Rational(1, 50), -S.Rational(1519, 6250000)),
+          "specialized symmetric coefficients and discriminant are exact")
+    R = T**4-2*s2*T*T-8*s3*T+s2*s2-4*s1*s3
+    check(S.expand(160000*R) == 160000*T**4-58400*T*T-25600*T-3119,
+          "fourfold resolvent has integral coefficients (160000,-58400,-25600,-3119)")
+    check(S.factor(S.discriminant(R, T)-4096*s3*s3*D) == 0 and S.Poly(R, T).is_irreducible,
+          "quartic resolvent is irreducible with discriminant -97216/244140625")
+    q = S.sqrt(2)/5
+    b2, bp2 = 41+40*S.sqrt(2), 41-40*S.sqrt(2)
+    check(S.expand(((T-q)**2-b2/400)*((T+q)**2-bp2/400)-R) == 0,
+          "the four roots are +/-sqrt(2)/5 +/-sqrt(41 +/-40sqrt(2))/20")
+    check(S.Poly(U**4-82*U*U-1519, U).is_irreducible and S.expand(b2*bp2) == -1519,
+          "the real quartic field has degree four and radical-product square class -31")
+    check(S.Poly(R, T).count_roots(-S.oo, S.oo) == 2 and
+          S.Poly(R, T).count_roots(-S.Rational(1,4), -S.Rational(1,5)) == 1 and
+          S.Poly(R, T).count_roots(S.Rational(3,4), S.Rational(4,5)) == 1,
+          "exact Sturm count places the two real moduli roots where s1+2T is positive")
+    check(S.Poly(quartic, x).is_irreducible and S.Poly(quartic, x).count_roots(-S.oo, S.oo) == 0,
+          "the original residual quartic is irreducible and has no real roots")
+
+    # Work in Q(sqrt(2),b,s), b^2=41+40sqrt(2), s^2=-31.
+    b = S.symbols("b", nonzero=True)
+    bp = 7*s/b
+    d2, d3 = (b+bp)/20, (b-bp)/20
+    for expression, expected in ((d2*d2, a[1]), (d3*d3, a[2]), (d2*d3, q)):
+        numerator = S.together(expression-expected).as_numer_denom()[0]
+        check(S.simplify(S.rem(numerator, b*b-b2, b, extension=[S.sqrt(2), s])) == 0,
+              "branch-point radicals lie in the degree-eight splitting field")
+    for sign in (1, -1):
+        t = q+sign*b/20
+        square = (S.Rational(1,2)+sign*b/10)**2
+        check(S.simplify(S.rem(S.expand(square-s1-2*t), b*b-b2, b, extension=S.sqrt(2))) == 0,
+              "over either real quartic root the polarization extension is sqrt(-31)")
+
+    # D4 is precisely the subgroup of the 48 pair-preserving permutations
+    # fixing the two rational branch points individually.
+    signs = list(product((1,-1), repeat=3))
+    pairs = [frozenset((e, tuple(-v for v in e))) for e in signs if e[0] == 1]
+    actions = []
+    conjugation = None
+    for sigma in permutations(range(3)):
+        if sigma[0] != 0:
+            continue
+        parity = (-1)**sum(sigma[i] > sigma[j] for i in range(3) for j in range(i+1,3))
+        for eta in signs:
+            if eta[0] != 1:
+                continue
+            action = {}
+            for e in signs:
+                f = [0]*3
+                for i in range(3):
+                    f[sigma[i]] = parity*eta[i]*e[i]
+                action[e] = tuple(f)
+            actions.append(action)
+            if sigma == (0,2,1) and eta == (1,1,1):
+                conjugation = action
+    check(len(actions) == 8 and all(len({g[e] for g in actions}) == 8 for e in signs),
+          "the specialized D4 acts regularly on all eight kernels")
+    check(all(len({frozenset(g[e] for e in pair) for g in actions}) == 4 for pair in pairs),
+          "the D4 action is transitive on the four unpolarized classes")
+    check(sum(conjugation[e] == e for e in signs) == 0 and
+          sum(frozenset(conjugation[e] for e in pair) == pair for pair in pairs) == 2,
+          "complex conjugation fixes two unpolarized classes and no polarization kernel")
+
+    # CM boundary example: E:y^2=x^3+1, H=< (u,sqrt(-3)) >, u^3=-4.
+    u = S.symbols("u")
+    division3 = 3*u**4+12*u
+    check(S.rem(division3, u**3+4, u) == 0,
+          "the CM counterexample kernel has order three")
+    velu_a, velu_b = -30*u*u, S.Integer(253)
+    phi_x = x+6*u*u/(x-u)-12/(x-u)**2
+    morphism_numerator = S.together((x**3+1)*S.diff(phi_x, x)**2
+                                   - phi_x**3-velu_a*phi_x-velu_b).as_numer_denom()[0]
+    check(S.rem(S.expand(morphism_numerator), u**3+4, u) == 0,
+          "the explicit degree-three Velu x map and derivative y map satisfy the target equation")
+    j_velu = 1728*4*velu_a**3/(4*velu_a**3+27*velu_b**2)
+    j_numerator = S.together(j_velu+12288000).as_numer_denom()[0]
+    check(S.rem(j_numerator, u**3+4, u) == 0,
+          "the Velu quotient has rational j=-12288000")
+    j_rational = S.Rational(1728)*4*(-120)**3/(4*(-120)**3+27*506**2)
+    check(j_rational == -12288000 and S.Poly(u**3+4, u, extension=S.sqrt(-3)).is_irreducible,
+          "a rational target model exists although the chosen kernel field has degree three")
+
+
+if __name__ == "__main__":
+    verify_relative_definition_fields()

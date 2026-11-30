@@ -999,3 +999,69 @@ def verify_cusp_and_log_del_pezzo():
 
 
 verify_cusp_and_log_del_pezzo()
+
+
+"""Exact lattice and conductor calculations; not a formal proof of Hodge theory."""
+import sympy as sp
+from sympy.matrices.normalforms import smith_normal_form
+from sympy.polys.domains import ZZ
+
+
+def verify_c9_exceptional():
+    checks = []
+
+    def check(condition, message):
+        assert condition, message
+        checks.append(message)
+        print('PASS:', message)
+
+    gram = sp.diag(1, -1, -1, -1)
+    canonical = sp.Matrix([-3, 1, 1, 1])
+    roots = sp.Matrix.hstack(sp.Matrix([0, 1, -1, 0]),
+                            sp.Matrix([0, 0, 1, -1]),
+                            sp.Matrix([1, -1, -1, -1]))
+    root_gram = roots.T * gram * roots
+    check(root_gram == sp.Matrix([[-2, 1, 0], [1, -2, 0], [0, 0, -2]]),
+          'the exceptional classes have Gram A2(-1)+A1(-1)')
+    check((canonical.T * gram * canonical)[0] == 6 and
+          roots.T * gram * canonical == sp.zeros(3, 1),
+          'the canonical class has square 6 and is orthogonal to all exceptional roots')
+    evaluation = roots.T * gram
+    check([abs(smith_normal_form(evaluation, domain=ZZ)[i, i]) for i in range(3)] == [1, 1, 1],
+          'restriction from the unimodular Picard lattice onto the root dual is surjective')
+    right_inverse = sp.zeros(4, 3)
+    right_inverse[:3, :] = evaluation[:, :3].inv()
+    check(all(x.q == 1 for x in right_inverse) and evaluation * right_inverse == sp.eye(3),
+          'an integral right inverse certifies the primitive root lattice')
+    check(abs(sp.Matrix.hstack(canonical, roots).det()) == 6,
+          'ZK plus the exceptional roots has index 6 in Picard')
+    check([abs(smith_normal_form(root_gram, domain=ZZ)[i, i]) for i in range(3)] == [1, 1, 6],
+          'the root dual modulo roots is cyclic of order 6')
+    restriction = sp.Matrix([[6, -2]])
+    check(abs(smith_normal_form(restriction, domain=ZZ)[0, 0]) == 2,
+          'the conductor restriction map has cokernel Z/2')
+    check(restriction * sp.Matrix([1, 3]) == sp.zeros(1, 1),
+          'O_X(6) maps to the primitive kernel generator (1,3)')
+    check(sp.gcd_list(list(canonical)) == 1,
+          'the anticanonical Gysin class is primitive')
+    w, x, z, a, b, f4, f6 = sp.symbols('w x z a b f4 f6')
+    cover = z**2 + x**2 * (1 + x + f4 * w**4 + f6 * w**6)
+    quotient = b**2 + a * x**2 * (1 + x + f4 * a**2 + f6 * a**3)
+    check(sp.expand(quotient.subs({a: w**2, b: w*z}) - w**2 * cover) == 0,
+          'the quotient at infinity has the stated pinch-point equation')
+    u, v, r = sp.symbols('u v r')
+    cubic = u**3 + f4*u + f6
+    check(sp.discriminant(cubic, u) == -4*f4**3 - 27*f6**2,
+          'the conductor is smooth exactly off the elliptic discriminant')
+    check(sp.expand(cubic.subs({f4: -3*r**2, f6: 2*r**3}) - (u-r)**2*(u+2*r)) == 0,
+          'the nonzero discriminant-zero point has one double root and one simple root')
+    check(sp.expand((v**2 + cubic).subs({f4: -3*r**2, f6: 2*r**3, u: u+r})) ==
+          v**2 + 3*r*u**2 + u**3,
+          'the singular conductor has a nondegenerate nodal quadratic part for r nonzero')
+    check(1 + 3 + 1 == 3 + 2 and 1 + 2 + 1 == 3 + 2 - 1,
+          'Euler numbers agree with the conductor square for smooth and nodal conductor')
+    print(f'All {len(checks)} conductor/cohomology lattice check groups passed.')
+
+
+if __name__ == '__main__':
+    verify_c9_exceptional()

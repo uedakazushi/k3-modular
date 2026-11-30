@@ -1,4 +1,4 @@
-% K3曲面族と保型形式：統合研究ノート。2026-11-30 / v1.8
+% K3曲面族と保型形式：統合研究ノート。2026-11-30 / v1.9
 % LuaLaTeXはrepoの.latexmkrcで指定する。
 \RequirePackage{fix-cm}
 \documentclass[a4paper,11pt]{ltjsarticle}
@@ -52,42 +52,32 @@
 \setlength{\emergencystretch}{2em}
 \title{K3曲面族と保型形式\\\large 特異点・楕円構造・周期写像の統合研究ノート}
 \author{}
-\date{2026年11月30日\quad v1.8}
+\date{2026年11月30日\quad v1.9}
 \begin{document}
 \maketitle
 \begin{abstract}
 特異点の変形、toric鏡映族、楕円K3曲面、HilbertおよびSiegel保型形式に関する
 提供資料を統合し、具体的な方程式から現れる構造を四つの方向へ発展させる。
-判別式12では三つの主偏極商の六つの種数2曲線がRichelotの $K_{3,3}$ 配置をなし、
-各頂点の全十五核は判別式12の七個と判別式48の八個に分かれる。
-後者は立方体をなし、対頂点が同じ非偏極面の二つの主偏極を表す。
-分岐点の三対から八曲線、四商の四次resolvent、偏極二重被覆の判別式twistを明示する。
-さらに一般の四次field of moduli上では商そのものが降下しないことを証明する。
-判別式48からは唯一の戻り辺、六つの同order商、八つの判別式192商を得る。
-非KummerなNikulin被覆・Jacobianを区別し、内在的Brauer類がKummer torsorを選ぶこと、
-四Kummer曲面間とJacobianへの全写像次数も決定する。
-判別式21では商前後の整数格子とlevel3、対角のlevel7逆周期、
-二変数族の全monodromyとその整数環を求める。
-正実解集合を明示的な消滅球面と同定し、小トーラスとの一点交差から
-Frobenius列の共通定数を $(2\pi i)^{-2}$ と決め、整数cycle基底をtransportで表示する。
-曲線標識から元の完全交差を復元し、周期写像が安定算術商への開埋込みであることを証明する。
-同符号Hilbert商は $w^2=\Delta(x,y)$、全直交群への二重商は係数交換で記述される。
-Fermat点では全十六切断の整数格子・Galois作用とCoxeter--Todd固定格子を求める。
-756本の最短切断は126個の六角形に分かれ、その直交グラフの2835辺がglue平面を表す。
-全MW格子は一辺を選び、これを含む三つの六角形frameには幾何的な $C_3$ と
-算術的な反転が作用する。三つの整固有部分は全格子から内在的に復元される。
-三frameの切断の和は1404個の異なる楕円pencilを与える。
-中心pencilは十二本の $I_2$ と高さ格子 $\langle3/2\rangle^{\oplus4}$ を持ち、
-$\Q(t)$ 上ではperiod=index=2、Jacobianの有理切断群は $(\Z/2)^2$ となる。
-元曲面とJacobianは幾何的に同型だが $\Q$ 上で非同型であり、両者を結ぶ次数4写像を明示する。
-例外型では $E_7\to E_6\to D_5\to A_4\to A_3$ の隣接と準引戻しを結び、
-Segre正規化を判別核の全保型形式環と同定する。
-有理型自由環との比較は重み $(2,3,5,6,9)$ のblowupとなり、
-Hodge線束の延長には例外因子の二乗根stackが必要になる。
-非 $\Q$-Gorensteinな曲線は唯一のBaily--Borel境界曲線であり、cuspも一つである。
-中心fiberの正規化は次数6の弱del Pezzo曲面を与え、
-その反標準楕円導手への対数留数がK3二形式を楕円一形式へ移す。
-既知の一般定理・有限配置と本書の直接証明を区別し、e14の固定版へ仮定付きで接続する。
+判別式21では整数格子、全monodromy、絶対periodを決定し、
+曲線標識からの再構成により周期写像の開埋込みを証明する。
+同符号Hilbert被覆 $w^2=\Delta(x,y)$ は、明示的な二次曲面
+$U^2+3V^2=16K^2-31KL+16L^2$ と $\Q$ 上双有理になる。
+二つのrulingは正確に $\Q(\sqrt{21})$ 上で分かれ、
+二重平面の解消上で九つの境界成分と座標の主因子を求める。
+Fermat型では全MW・Galois作用、Coxeter--Todd固定格子、最短切断の有限配置を明示し、
+三frameから1404個の異なる楕円pencilを作る。
+中心pencilは $\Q(t)$ 上でperiod=index=2だが、切断を持つ最小定数体は次数16となる。
+Jacobianへの次数4写像は二つのNikulin商に分かれ、
+中間曲面の超越格子 $U(3)^{\oplus2}$ と全MW格子 $D_4(3/4)$、
+対応の整数超越格子への作用を決定する。
+判別式12では六曲線のRichelot $K_{3,3}$、全十五核、判別式48へ降りる八核の立方体を記述する。
+四商のresolventと偏極二重被覆を明示し、全実自己準同型体の仮定のもとで
+商の唯一の相対最小定義体が核の体に一致することを証明する。
+具体的な種数2曲線から、実field of moduliを持つが実模型を持たない二つの面を得る。
+例外型では隣接、導手、準引戻しを保型形式環と結び、重み付きblowupとHodge二乗根を求める。
+唯一の境界曲線に沿う中心fiberの正規化は次数6の弱del Pezzo曲面を与える。
+楕円導手から中心fiberの $H^3=\Z/2$ と混合Hodge構造、補空間の整数分裂を計算する。
+既知理論と直接証明、中心fiberと平滑化の極限を区別し、e14の固定版へ仮定付きで接続する。
 本書は研究段階のノートであり、全内容の新規性調査と人間による最終確認は未了である。
 \end{abstract}
 \begingroup
@@ -136,6 +126,9 @@ $A_2(2)^{\oplus2}$ の全体を与える。
 第\ref{sec:c8f-neighbor-pencils}--\ref{sec:c8f-central-pencil}節では、
 この三frameから1404個のnef等方類を作り、共通する中心pencilの
 quartic、十二本の $I_2$、全MW高さ格子と算術的2-torsorを明示する。
+第\ref{sec:c9f-nikulin}節では、次数4写像を二つのNikulin商に分け、
+中間の全MW・超越格子と整数pullbackを決定する。
+同時に、period=index=2であっても、切断を持つ最小定数体は次数16になることを証明する。
 二次Hecke曲線の節点はCM判別式 $-15$ の非主イデアル類による二本のisogenyであり、
 そこでの六次被覆はPicard数20・MW階数18となる。
 \item \textbf{二次対応と非主偏極。}
@@ -157,6 +150,9 @@ $T_X=U\oplus\langle2\rangle\oplus\langle-6\rangle$ を確定する。
 二主偏極を選ぶ被覆には三次分割代数の判別式twistが必要である。
 普遍Hilbert族とfull $\sqrt3$-level族では実monodromyも決めるが、
 元の $q$ 係数から入力曲線を取り出す問題は残る。
+第\ref{sec:c9d12-minimal-field}--\ref{sec:c9d12-cm-limit}節では、
+全実自己準同型体を持つ商の相対最小定義体と二次twistを決める。
+BFSの具体的な曲線から実模型を持たない二つの面を構成し、unit根の仮定を外すCM反例も与える。
 別に明示したNikulin被覆は、十二本の $I_2$ と全MW格子を持つがKummerではない。
 元のKummer曲面と判別群・行列式が一致しても、位数2の判別形式が両者を区別する。
 さらに35候補を分類して超越格子を決定し、元のK3の超越格子と全直交群が一致することを示す。
@@ -188,6 +184,9 @@ Frobenius比と上半平面座標を比較する。
 これにより周期写像の一般次数1を証明し、一価の逆周期函数の存在を決める。
 第\ref{sec:c8d21-full-quotient}節では二種類の二重性を分け、
 同符号Hilbert被覆 $w^2=\Delta$ と全直交群への係数交換商を明示する。
+第\ref{sec:c9d21-quadric}--\ref{sec:c9d21-boundary}節では、前者を
+$\Q$ 上の有理な二次曲面へ移し、二つのrulingから $\Q(\sqrt{21})$ を回収する。
+次数2の弱del Pezzo解消上で、九成分の境界・座標の主因子・三つのGalois指標を求める。
 $(1,3)$ 偏極の四つの主偏極商は、Hilbert領域の符号を変える次数4の対応を与える。
 \item \textbf{特異点の隣接と保型形式の因子。}
 第\ref{sec:shiga-adjacent}節では $Q_{10}$ から $Z_{11}$ のHeegner因子への
@@ -213,6 +212,9 @@ $D_4/C_4/F_4$ の不変式環を次数2・3の有限被覆で結ぶ。
 さらに第\ref{sec:c8e-all-cusps}--\ref{sec:c8e-log-del-pezzo}節では全cuspを分類し、
 等方平面の商格子 $A_2(-1)\oplus A_1(-1)$ が、中心fiberの正規化を解消した
 弱del Pezzo曲面の標準類の直交補に再び現れることを示す。
+第\ref{sec:c9e-conductor-hodge}節では、中心fiberの整数コホモロジーと
+導手補空間の混合Hodge構造を計算する。2-torsionと双対根格子の指数6が現れるが、
+平滑化の極限構造との比較は別の課題として残す。
 \end{enumerate}
 
 これは既知理論を含む現在の到達点の案内であり、四項目全体の新規性を主張するものではない。
@@ -3053,6 +3055,181 @@ K3の二形式は導手楕円曲線の一形式へ対数留数で移る。
 全cuspの分類とこの係数模型での導手対の記述は本文で証明したが、
 同じ表示に関する文献上の新規性は未確認である。
 
+\subsection{導手の整数コホモロジーと二つの混合Hodge構造}
+\label{sec:c9e-conductor-hodge}
+
+前節の正規化は、中心fiberの位相に残る2-torsionと、導手の補空間に現れる
+双対根格子を同時に計算する。以下は特定の中心曲面とその補空間の結果であり、
+平滑化の極限混合Hodge構造とは区別する。
+$D=\{x=Z=0\}\subset X_0$ と置くと
+\[
+ D=\PP(1,2)\simeq\PP^1,\qquad
+ p=\nu|_E:E\longrightarrow D
+\]
+は次数2である。まず $\Delta_E=4f_4^3+27f_6^2\ne0$ とする。
+
+\begin{proposition}[中心fiberの2-torsionと楕円部分]
+\label{prop:c9e-central-cohomology}
+$\mathcal L_0=\mathcal O_{X_0}(6)$ は可逆層であり、
+$\ell=c_1(\mathcal L_0)$ と置くと
+\begin{equation}\label{eq:c9e-central-cohomology}
+ H^j(X_0,\Z)=
+ \begin{cases}
+ \Z,&j=0,4,\\
+ 0,&j=1,\\
+ H^1(E,\Z)\oplus\Z\ell,&j=2,\\
+ \Z/2,&j=3.
+ \end{cases}
+\end{equation}
+第2コホモロジーの分解は整数混合Hodge構造の分解であり、
+$\Z\ell\simeq\Z(-1)$、$H^1(E)$ は重さ1である。
+さらに $\ell^2$ の基本類上の値は6である。
+\end{proposition}
+\begin{proof}
+先に $S=\PP(1,2,3)$ の整数コホモロジーを、前節の解消から求める。
+$L=\Pic(\widetilde S)=H^2(\widetilde S,\Z)$、
+$R=K_{\widetilde S}^{\perp}$ と書く。
+三本の例外曲線は $R=A_2(-1)\oplus A_1(-1)$ の全基底をなし、
+$R$ はunimodularな $L$ のprimitive部分格子である。
+従って交点による写像 $L\to R^\vee$ は全射、kernelは $\Z K_{\widetilde S}$ である。
+三本の例外曲線を二点へ収縮する写像のcohomology完全列から
+\[
+ H^1(S,\Z)=H^3(S,\Z)=0,\quad
+ H^2(S,\Z)=\Z c_1(\mathcal O_S(6)),\quad H^4(S,\Z)=\Z
+\]
+を得る。ここで $\mathcal O_S(6)$ の引戻しは $-K_{\widetilde S}$ である。
+これは重み付き射影空間の一般的なコホモロジー計算に依存しない、この例での証明である。
+
+導手squareの定数層には完全列
+\begin{equation}\label{eq:c9e-conductor-sequence}
+ 0\longrightarrow\Z_{X_0}\longrightarrow
+ \nu_*\Z_S\oplus\Z_D\longrightarrow p_*\Z_E\longrightarrow0
+\end{equation}
+がある。最後の写像は二つの制限の差である。
+二重曲線の一般点では二枝上の値、分岐点では一つの値を比べれば、
+stalk上の完全性を直接確認できる。有限写像の高次直接像は零なので、
+この列から通常のコホモロジーの完全列が得られる。
+これはproperな導手squareによる混合Hodge構造の完全列でもある。
+
+$H^2(D,\Z)$ の生成元を $\eta=c_1(\mathcal O_D(2))$ とする。
+$\deg\mathcal O_S(6)|_E=E^2=6$、$\deg p=2$ より、肝要な部分は
+\begin{equation}\label{eq:c9e-central-smith}
+ 0\longrightarrow H^1(E,\Z)\longrightarrow H^2(X_0,\Z)
+ \longrightarrow\Z^2\xrightarrow{(a,b)\mapsto6a-2b}\Z
+ \longrightarrow H^3(X_0,\Z)\longrightarrow0.
+\end{equation}
+右の写像のSmith因子は2、kernelは $(1,3)$ で生成される。
+一方 $X_0$ が通る重み付き射影空間の非自明な局所安定化群は
+$\mu_2$ または $\mu_3$ である。
+$x$ 軸だけ、$Z$ 軸だけの点は方程式上にないので、$\mathcal O_{X_0}(6)$ は可逆である。
+その $S,D$ 上の制限はそれぞれ $\mathcal O_S(6),\mathcal O_D(6)$ であり、
+$\ell$ はkernelの生成元 $(1,3)$ へ写る。
+従って完全列は整数上でHodge類 $\ell$ により分裂する。
+残る次数も式\eqref{eq:c9e-conductor-sequence}から従い、
+$\ell^2=(\nu^*\ell)^2=K_{\widetilde S}^2=6$ である。
+\end{proof}
+
+この2-torsionは粗空間 $X_0$ の通常の整数コホモロジーにある。
+係数の商stackの慣性や、前節のHodge二乗根stackの記述とは別の主張である。
+その発生源は、導手を $D$ へ二対一で貼り合わせる写像における次数2である。
+
+\begin{theorem}[補空間の分裂と双対根格子]
+\label{thm:c9e-open-hodge}
+$V=S\setminus E$、$U=\widetilde S\setminus E$ と置く。
+留数と解消の引戻しは整数混合Hodge構造の同型
+\begin{equation}\label{eq:c9e-open-hodge}
+ H^2(V,\Z)\simeq H^1(E,\Z)(-1),\qquad
+ H^2(U,\Z)\simeq
+ R^\vee\otimes\Z(-1)\ \oplus\ H^1(E,\Z)(-1)
+\end{equation}
+を与える。右の $R^\vee$ は双対根格子を基礎とする階数3のTate部分を表す。
+三本の例外曲線自身が張る部分群の、このTate部分における指数は6であり、
+その商は
+\[
+ R^\vee/R\simeq\Z/3\oplus\Z/2.
+\]
+特に重さ2と3の間のextensionは、この補空間については整数上で分裂する。
+\end{theorem}
+\begin{proof}
+$E$ は $S$ の滑らかな部分にあり、$[E]=c_1(\mathcal O_S(6))$ は
+$H^2(S,\Z)$ の生成元である。
+従って $(S,V)$ のGysin完全列の部分
+\[
+ H^0(E,\Z)(-1)\longrightarrow H^2(S,\Z)
+ \longrightarrow H^2(V,\Z)\xrightarrow{\operatorname{Res}}
+ H^1(E,\Z)(-1)\longrightarrow H^3(S,\Z)=0
+\]
+において、最初の写像は同型であり、留数も同型となる。
+一方、滑らかな対 $(\widetilde S,E)$ のGysin完全列は
+\begin{equation}\label{eq:c9e-open-extension}
+ 0\longrightarrow L/\Z K_{\widetilde S}\longrightarrow H^2(U,\Z)
+ \xrightarrow{\operatorname{Res}}H^1(E,\Z)(-1)\longrightarrow0
+\end{equation}
+を与える。左辺は代数的類からなる重さ2の部分である。
+解消 $U\to V$ は $E$ の近傍で同型であるから、その引戻しと
+先の留数の逆写像を合成すれば、式\eqref{eq:c9e-open-extension}の整数Hodge分裂を得る。
+
+最後に、unimodularな $L$ からprimitive部分格子 $R$ への制限により
+$L/\Z K_{\widetilde S}\simeq R^\vee$ となる。
+例外曲線の類はこの同型で自然な包含 $R\hookrightarrow R^\vee$ に対応し、
+そのGram行列のSmith因子は $1,1,6$ である。
+これが指数と商を与える。ここで開曲面の通常の $H^2$ 全体に非退化交点形式が
+あると主張しているのではなく、compactな例外曲線との評価がこの双対格子を定める。
+\end{proof}
+
+\begin{proposition}[四つのpinch pointと導手の節点化]
+\label{prop:c9e-pinches-nodal}
+$\Delta_E\ne0$ のとき、$X_0$ の二重曲線 $D$ には四つの通常のpinch pointがある。
+それらは $p:E\to D$ の分岐点であり、三次式 $u^3+f_4u+f_6$ の三根と無限遠に対応する。
+$\Sigma$ 上の $\Delta_E=0$ の一点では $E$ は既約な節点三次曲線となり、
+同じ中心曲面の第2コホモロジーは
+\begin{equation}\label{eq:c9e-nodal-hodge}
+ H^2(X_0,\Z)\simeq\Z(0)\oplus\Z(-1)
+\end{equation}
+へ変わる。$H^3(X_0,\Z)=\Z/2$ はこの場合も残る。
+滑らかな導手の場合も節点の場合も $X_0$ はDu Bois特異点だけを持つ。
+\end{proposition}
+\begin{proof}
+$w=1$ で $P_3$ の単根の近くでは、$q=x+P_3(u)$ を新しい横断座標に取れるので、
+局所方程式は $Z^2+x^2q=0$ となる。分岐点以外では $q$ が単元であり、二枝は横断する。
+無限遠では $u=1$ の一様化chartに残る $\mu_2$ が
+$(w,x,Z)\mapsto(-w,x,-Z)$ と作用する。
+$a=w^2,b=wZ$ を不変座標に取ると
+\[
+ b^2+a x^2(1+x+f_4a^2+f_6a^3)=0.
+\]
+括弧内は単元なので、これも通常のpinch pointである。
+
+$\Sigma=\Proj\C[f_4,f_6]$ では $(f_4,f_6)\ne(0,0)$ であり、
+$\Delta_E=0$ は $P_3$ が二重根一つと単根一つを持つことと同値である。
+従って $E$ は節点を一つ持つ既約有理曲線となる。
+その $H^1(E,\Z)$ は重さ0の $\Z(0)$ であり、
+導手squareの完全列と $\ell$ による分裂は変わらない。
+これで式\eqref{eq:c9e-nodal-hodge}と2-torsionを得る。
+
+$S$ は商特異点、$D$ は滑らか、$E$ は滑らかまたは節点だけを持つ。
+これらはDu Boisである。
+導手squareに対する\cite[Theorem~3 and examples (a), (c)]{Steenbrink1981}を適用すると
+$X_0$ もDu Boisとなる。
+\end{proof}
+
+\begin{remark}[極限周期への適用範囲]
+仮にこの $X_0$ を中心fiberとし、一般fiberが滑らかなK3曲面であるproperな射影平滑化が
+与えられれば、\cite[Theorem~2]{Steenbrink1981}により特殊化写像は
+Deligneの $I^{p,q}$ で $pq=0$ を満たす成分に同型を誘導する。
+K3退化の分類\cite[Definition~1.10 and Theorem~7.1]{KLSV2018}を用いると、
+有限底変換後のmonodromyは、滑らかな導手では
+$N\ne0,N^2=0$ のType II、節点導手では $N^2\ne0$ のType IIIとなる。
+前者の重さ1の有理Hodge構造は $H^1(E,\Q)$ である。
+
+この条件付き帰結と、ここで無条件に計算した中心fiber・補空間のHodge構造を区別する。
+現行の係数族では一般fiberのDu Val解消も含めた特殊化比較、
+極限の整数格子、平滑化のextension類をまだ構成していない。
+従って $\Delta_E=0$ をBaily--Borelの唯一のcuspと同定するための最後の比較は残る。
+特に式\eqref{eq:c9e-open-hodge}の分裂から、平滑化の極限混合Hodge構造のextensionも
+分裂すると推論してはいけない。
+\end{remark}
+
 \section{隣接正規形の座標変換とHodge形式}
 \label{sec:shiga-transitions}
 
@@ -5874,6 +6051,286 @@ K3のnef平方零因子の一般理論と高さ理論は引用した既知結果
 1404個のpencilの自己同型軌道とfiber型の全分類、他のpencilの算術MW群、
 非自明な2-torsorの具体的な降下データは、次の自然な問題として残る。
 
+\subsection{二つのNikulin商と次数16の最小定数体}
+\label{sec:c9f-nikulin}
+
+次数4写像\eqref{eq:c8f-degree-four-map}の中間曲面は、
+単なるgeneric elliptic curveのisogeny以上の情報を持つ。
+以下でも $A=A(t)$, $B=B(t)$ は式\eqref{eq:c8f-quartic}の多項式である。
+
+\begin{theorem}[明示的な二段階のNikulin商]
+\label{thm:c9f-nikulin}
+\begin{equation}\label{eq:c9f-middle}
+ \mathcal E:\quad v^2=u(u^2+Bu+A^2)
+\end{equation}
+の相対極小模型はK3曲面であり、fiber配置は $4I_4+8I_1$ である。
+次数4写像は $\mathbb Q$ 上の次数2写像
+\begin{equation}\label{eq:c9f-factorization}
+ \mathcal F\dashrightarrow\mathcal E\dashrightarrow\mathcal J,
+ \qquad
+ (u,v)=(As^2,Asw),\qquad
+ (x,y)=\left(u+B+\frac{A^2}{u},\ v\left(1-\frac{A^2}{u^2}\right)\right)
+\end{equation}
+に分かれる。両写像は次のsymplectic involutionの商の最小解消である。
+\begin{equation}\label{eq:c9f-involutions}
+ \alpha(s,w)=(-s,-w),\qquad
+ \beta(u,v)=\left(\frac{A^2}{u},-\frac{A^2v}{u^2}\right).
+\end{equation}
+$\alpha$ の固定点は $A(t)=0$ の四fiberの $s=0,\infty$、計8点であり、
+$\beta$ の固定点は $\mathcal E$ の八つの $I_1$ fiberのnodeである。
+\end{theorem}
+\begin{proof}
+中間曲面のWeierstrass不変量は
+\[
+ c_4(\mathcal E)=16(B^2-3A^2),\qquad
+ \Delta(\mathcal E)=16A^4(B^2-4A^2).
+\]
+従って $A=0$ の四点で $I_4$、$B^2-4A^2=0$ の七つの有限点と無限遠で $I_1$ となる。
+全ての箇所で $c_4$ は単元であり、無限遠の判別式の位数は $24-23=1$ である。
+Weierstrass線束は $\mathcal O_{\mathbb P^1}(2)$ で、極小模型はK3曲面である。
+
+式\eqref{eq:c9f-factorization}の各段のgeneric次数は2で、
+表示したinvolutionがその非自明deck変換である。
+\[
+ \Omega_F=\frac{dt\wedge ds}{w},\quad
+ \Omega_E=\frac{dt\wedge du}{v},\quad
+ \Omega_J=\frac{dt\wedge dx}{y}
+\]
+とすると $\alpha^*\Omega_F=\Omega_F$, $\beta^*\Omega_E=\Omega_E$ であり、
+\begin{equation}\label{eq:c9f-forms}
+ \pi_1^*\Omega_E=2\Omega_F,\qquad \pi_2^*\Omega_J=\Omega_E
+\end{equation}
+となる。K3曲面の双有理自己写像は自己同型へ延びるので、
+両者は最小模型上のsymplectic involution、すなわちNikulin involutionである。
+
+$\alpha$ の固定点は $s=0,\infty$ に限られ、そこで $w=0$, $A=0$ となる。
+無限遠では $z=1/s$, $W=w/s^2$ を用いる。
+$A$ の零点は単純なので、これらの点の曲面自体は滑らかで、
+局所座標 $(s,w)$ または $(z,W)$ で作用は $(-1,-1)$ となる。
+第二段は有理2-torsion $(0,0)$ による平行移動である。
+有限の $I_1$ fiberではnode $(u,v)=(-B/2,0)$ が固定され、
+無限遠の極小座標ではnodeは $(-1,0)$ である。
+$A=0$ の局所 $A_3$ 解消では $u=v=0$ の切断は中央の番号2の成分を通る。
+従って $I_4$ では2-torsionがcomponent groupの非零な位数2の元となり、
+成分を二つずらすので固定点はない。
+以上が各々の8点を全て与える。
+\end{proof}
+
+全次数4写像のdeck群も明示できる。
+\[
+ \alpha_1(s,w)=(-s,-w),\quad
+ \alpha_2(s,w)=(s^{-1},-w/s^2),\quad
+ \alpha_3(s,w)=(-s^{-1},w/s^2)
+\]
+は $\mathbb Q$ 上のsymplecticなKlein四元群を作る。
+それぞれの固定点は、四点ずつの底の集合
+$A=0$, $B+2A=0$, $B-2A=0$ 上にあり、後二者では
+それぞれ $s=\pm1$, $s=\pm i$、かつ $w=0$ となる。
+$B-2A$ の零点には射影的な無限遠を含める。
+従って十二本の $I_2$ の24個のnodeは、三つの8点集合に分かれる。
+
+\subsubsection{中間曲面の全MWと超越格子}
+
+\begin{theorem}\label{thm:c9f-middle-lattice}
+中間曲面の全MW格子と超越格子は
+\begin{equation}\label{eq:c9f-lattices}
+ \mathcal E(\overline{\mathbb Q}(t))_{\mathrm{tors}}=\mathbb Z/2,
+ \qquad \operatorname{MWL}(\mathcal E)=D_4(3/4),\qquad
+ T(\mathcal E)=U(3)^{\oplus2}.
+\end{equation}
+ここで $D_4=\{(a_1,\ldots,a_4)\in\mathbb Z^4:\sum a_i\equiv0\pmod2\}$ は標準Euclid形式を持つ。
+また $\mathcal E(\mathbb Q(t))=\mathbb Z/2$ である。
+第一段のpullbackは、整数格子全体の同型
+\begin{equation}\label{eq:c9f-first-pullback}
+ \pi_1^*:T(\mathcal E)(2)\xrightarrow{\sim}T(\mathcal F)=U(6)^{\oplus2}
+\end{equation}
+を与える。
+\end{theorem}
+\begin{proof}
+$\mathcal E$ と $\mathcal J$ は2-isogenousなので幾何的Picard数はともに18、MW階数は4である。
+全component groupの指数は4だから、高さ公式によりtorsionの指数も4を割る。
+二次因子 $u^2+Bu+A^2$ は $\overline{\mathbb Q}(t)$ 上で分裂しないので、
+非零2-torsionは $(0,0)$ だけである。
+これを半分にする点が存在すれば、倍加公式からその $u$ 座標は $\pm A$ であり、
+$B+2A$ または $B-2A$ が平方となる必要がある。
+しかし両多項式は単純零を持つので平方でない。従ってtorsionは正確に $\mathbb Z/2$ である。
+
+高さ格子の飽和は次の有限2-descentで決める。
+$\pi_2$ の像は、$\mathcal J$ 上のsquare class写像
+\[
+ d(P)=[x(P)]\in\overline{\mathbb Q}(t)^*/\overline{\mathbb Q}(t)^{*2},
+ \qquad d(O)=1,\quad d((0,0))=[B^2-4A^2]
+\]
+の核である。実際、$x=z^2$ ならば
+$u=(x-B\pm y/z)/2$、$v=zu$ により逆像を作れ、逆向きは $x=v^2/u^2$ である。
+chordの三交点の $x$ 座標の積が平方になることから $d$ は群準同型である。
+
+前節の零切断 $Z$ と四生成切断を使って $\mathcal F$ を幾何的に $\mathcal J$ と同定する。
+$\alpha_1(Z)-Z$ に対応する2-torsionを $\kappa_1$、$\alpha_3(Z)-Z$ を $\kappa_3$ とする。
+$\kappa_1$ は $\mathcal J$ の $(0,0)$ に対応する。
+その旧MW座標も明示できる。新quarticの $w\mapsto-w$ は、
+旧fiber上では $P\mapsto m-P$ である。従って $\alpha_1$ は旧切断 $r$ を
+$m-\delta r$ へ送り、$\alpha_3$ は旧底の作用 $\delta\iota$ である。
+基底 $(T_1,\ldots,T_8,S_1,\ldots,S_4)$ において、$\alpha_1(Z)$ と $\alpha_3(Z)$ の旧MW座標は
+\begin{equation}\label{eq:c9f-torsion-coordinates}
+ \begin{aligned}
+ r_1&=(1,-1,2,-1,0,0,1,0,-1,1,-1,0),\\
+ r_3&=(0,0,1,-1,0,0,1,0,-1,0,-1,-1).
+ \end{aligned}
+\end{equation}
+これらの新高さが零であることも、前節の射影\eqref{eq:c8f-height-projection}で確認できる。
+$\kappa_1$ がnonidentity成分を通る八本の $I_2$ だけが、$d$ の奇数valuationに寄与する。
+その箇所でのvaluationの偶奇は、点がnonidentity成分を通るかどうかに等しい。
+これは極小Weierstrass式のnodeを解消すると $x$ の垂直位数がその成分で1となることから従う。
+他の四本では $x$ はnodeで単元であり、切断との水平交点は全て偶数の寄与となる。
+
+命題\ref{prop:c8f-decompositions}の11対と $O+S_m$ を用い、
+列を四自由生成元、$\kappa_1,\kappa_3$ の順に並べたvaluation行列は、八fiberを適当に並べると
+\begin{equation}\label{eq:c9f-descent-matrix}
+ \begin{pmatrix}
+ 0&0&0&0&1&0\\1&1&1&1&1&0\\
+ 0&0&0&0&1&1\\0&0&0&0&1&1\\0&0&0&0&1&1\\
+ 1&1&1&1&1&0\\1&1&1&1&1&0\\1&1&1&1&1&1
+ \end{pmatrix}\quad\text{over }\mathbb F_2
+\end{equation}
+となる。この行列は既知のNS座標による交点の有限証明書として検査する。
+階数は3で、核は四自由座標の和が偶数、二torsion座標が零という条件である。
+従って $\pi_2$ の自由部分の像は $D_4\subset\mathbb Z^4$ である。
+isogenyは高さを次数2倍するため、$\operatorname{MWL}(\mathcal J)=(3/2)I_4$ から
+$\operatorname{MWL}(\mathcal E)=D_4(3/4)$ を得る。
+特に行列式は $81/64$ であり、Shiodaの判別式公式は
+\[
+ |\det\NS(\mathcal E)|=\frac{4^4}{2^2}\frac{81}{64}=81
+\]
+を与える。
+
+$\pi_1^*T(\mathcal E)$ は $T(\mathcal F)$ の階数4の部分格子であり、
+形式は次数2倍される。その行列式は $2^4\cdot81=1296=|\det T(\mathcal F)|$ なので指数1である。
+既知の $T(\mathcal F)=U(6)^{\oplus2}$ を半分にすれば式\eqref{eq:c9f-lattices}を得る。
+有理MW階数は有理な2-isogenyで保たれ、$\mathcal J(\mathbb Q(t))$ の階数が0なので、
+$\mathcal E(\mathbb Q(t))$ は表示した2-torsionだけとなる。
+\end{proof}
+
+\subsubsection{periodが2でも最小定数体の次数は16になる}
+
+\begin{theorem}[最小定数体の鋭い決定]
+\label{thm:c9f-minimal-constant-field}
+$K\subset\overline{\mathbb Q}$ を代数拡大とする。
+中心pencil\eqref{eq:c8f-quartic}が $K(t)$ 上に点を持つための必要十分条件は
+\begin{equation}\label{eq:c9f-minimal-constant-field}
+ L=\mathbb Q\bigl((3+2\sqrt3)^{1/4},i\bigr)\subset K
+\end{equation}
+である。従って $t$ を保つ $\mathcal F\simeq\mathcal J$ の同型の最小定数体は、
+正確に次数16の $L$ である。
+この主張は、pencilを保つ条件を外した曲面同型の最小定義体の分類ではない。
+\end{theorem}
+\begin{proof}
+$L$ 上には式\eqref{eq:c8f-zero-section}の切断 $Z$ があるので十分性は既知である。
+必要性を示す。$K(t)$ 上の点の閉包のNS類を
+$aE+bF+r$、$r\in M$ と書けば、$D$ との交点は
+$2a+2b-\langle m,r\rangle=1$ なので $\langle m,r\rangle$ は奇数である。
+この $r$ は $\operatorname{Gal}(\overline{\mathbb Q}/K)$ で固定される。
+
+全切断の係数体のGalois群は $C_3\rtimes\operatorname{SD}_{16}$ で、
+正規な三次部分の生成元を $\tau$ とする。
+\[
+ v=(1+\tau+\tau^2)r\in M^\tau=N
+\]
+は整数元であり、trace作用素は全Galois作用と可換なので、同じ群で固定される。
+$m$ は有理だから $\langle m,v\rangle=3\langle m,r\rangle$ も奇数である。
+
+$N$ 上の像を $H\subset\operatorname{Gal}(L/\mathbb Q)=\operatorname{SD}_{16}$ とする。
+この2群の非自明部分群はinvolutionを含む。
+表示 $b^8=c^2=1$, $cbc=b^3$ から、その全involutionは
+$b^4$ と $b^{2j}c$ $(0\le j<4)$ であり、後四つは全て $c$ に共役である。
+$b^4$ の $N$ における固定格子は $M_6=A_2(2)^{\oplus2}$ であり、
+$m=P_0+Q_0$ とこの格子の全元との高さ対は偶数となる。
+
+他方、$N^c$ に $m$ との高さ対が奇数の元 $v$ があるとする。
+$c$ は複素共役なので、旧MW切断 $S_v$ は実数体上の実際の因子である。
+式\eqref{eq:c8f-new-degree}と $h(v)\in2\mathbb Z$ から、その新pencilでの次数は奇数となる。
+実数体上の旧fiber $F$ は次数2だから、整数線形結合により
+generic curve上に実数体上の次数1線束を作れる。
+Riemann--Rochにより $\mathbb R(t)$ 上の点が存在することになる。
+ところが $t=-1$ の滑らかなfiberは
+\[
+ w^2=-12(s^4+1)
+\]
+であり、無限遠を含めて実点を持たない。
+propernessによりgeneric sectionはこのfiberにも特殊化するので矛盾する。
+ここでは $c$ 不変類を抽象的に因子へ降下させたのではなく、旧切断 $S_v$ そのものを用いている。
+従ってPicard群の降下障害を仮定していない。
+同じ偶奇の障害は $m$ のGalois不変性により $c$ の全ての共役に適用できる。
+
+以上より $H$ が非自明なら必ず矛盾するので $H=1$ である。
+従って $\operatorname{Gal}(\overline{\mathbb Q}/K)$ は $L$ を点ごとに固定し、$L\subset K$ となる。
+この議論は $K$ がGalois拡大であることを要求せず、無限代数拡大の場合も有限像に適用できる。
+\end{proof}
+
+この例では旧fiberの二重切断が、$\mathbb Q(t)$ の次数2拡大で点を与える。
+その拡大が定数体の拡大であることは意味しない。
+ここで最小定数体が次数16になることは、この二つの問題の差を具体化する。
+
+\subsubsection{明示的降下と超越格子上の次数4写像}
+
+最小体上の同型は、平方根を一度使ってから平行移動で消す形で明示できる。
+$a^2=A(t)$ とし、既出の写像
+\[
+ f_a(s,w)=\left(2a\frac{w+a}{s^2}+B,
+                 2as\left(\frac{(w+a)^2}{s^4}-A\right)\right)\in\mathcal J
+\]
+を用いる。$R=Z$ を新pencilの点と見なして
+\begin{equation}\label{eq:c9f-descent-isomorphism}
+ \iota_R(P)=f_a(R)-f_a(P)
+\end{equation}
+と置く。差は $\mathcal J$ の群法則で取る。
+$a$ の符号を替えた二つの $f_a$ は同じ微分 $-ds/w$ を持ち、平行移動だけ異なるので、
+式\eqref{eq:c9f-descent-isomorphism}は $a$ に依存せず $L(t)$ 上に降下する。
+これは $R$ を零点へ送り、$\iota_R^*(dx/y)=ds/w$ を満たす。
+従って滑らかな最小K3模型上の $L$ 同型 $\mathcal F\simeq\mathcal J$ を与える。
+Galois共役との差は、点 $f_a(\sigma R)-f_a(R)$ による平行移動である。
+この表示はtorsorの降下cocycleを具体的な旧切断 $R$ から再構成する。
+
+\begin{corollary}[pullbackの整数像]
+\label{cor:c9f-transcendental-correspondence}
+$\Psi=\pi_2\pi_1$ とすると、上の整数Hodge等長を用いて
+\begin{equation}\label{eq:c9f-transcendental-images}
+ \Psi^*=2\iota_R^*:T(\mathcal J)\longrightarrow T(\mathcal F),\qquad
+ \Psi^*T(\mathcal J)=2T(\mathcal F),\qquad
+ \pi_2^*T(\mathcal J)=2T(\mathcal E)
+\end{equation}
+である。後二つの指数はともに16である。
+特に $\mathbb Q$ 上の有理係数対応 $\frac12\Gamma_\Psi$ は、
+全整数超越格子のHodge等長を実現する。
+\end{corollary}
+\begin{proof}
+$\Psi$ と $\iota_R$ を比較すると、generic elliptic curve上では
+\[
+ \Psi(P)=[2]\iota_R(P)+\Psi(R)
+\]
+である。実際、右辺と左辺は同じ相対微分 $2ds/w$ を持ち、$R$ で一致する。
+曲面上の平行移動は正則2形式を保つので、超越格子に恒等的に作用する。
+より一般に、超越格子の有理Hodge準同型で $H^{2,0}$ を零へ送るものは零である。
+その像は有理な $(1,1)$ 部分となるが、超越格子はそのような非零部分を持たないからである。
+この事実を $\Psi^*-2\iota_R^*$ に適用すると最初の等式を得る。
+第二の等式は $\iota_R$ の整数同型性から従い、第三は
+式\eqref{eq:c9f-first-pullback}の全射性と $\Psi^*=\pi_1^*\pi_2^*$ から従う。
+階数が4なので $[T:2T]=16$ である。
+\end{proof}
+
+同じ対応の $\ell$ 進実現もGalois同変である。
+pullbackを2で割っても整数超越格子を保つことは上で証明したので、
+比較同型により $\ell=2$ を含めて整数超越Galois表現の等長を得る。
+これは全 $H^2$ のGalois表現の等長ではない。
+実際、両曲面の代数部分の不変階数は4と7で異なる。
+
+\paragraph{主張と検証の範囲.}
+二段階の方程式、固定点、極小判別式、2-descentの行列と核は有限計算で再現する。
+最小定数体はSD16のinvolution分類、奇数trace、実fiberの障害を組み合わせた証明である。
+一般のNikulin・高さ理論と、本模型の全MW・整数像・最小定数体の明示的な決定を区別する。
+これらの具体的な組合せの新規性は未確認であり、
+他の二つのKlein四元群の中間商の全格子、pencilを忘れた有理形の最小同型体はここでは分類しない。
+
 \subsection{二次isogenyの曲線と交換分岐の接触}
 
 \(n\)-isogenousな楕円曲線対に対応する部分曲線は、古典的なモジュラー多項式
@@ -8142,7 +8599,9 @@ $\sigma(H)=\varepsilon H\ne H$ と矛盾する。
 その固定体、すなわち $k$ に相対的なfield of moduliが $k(T)$ であり、各核の固定体は $k(T,W)$ となる。
 従って上の議論がこの二次拡大に適用される。
 これは特定したfield of moduli上の降下不能であり、
-全ての拡大体の間で唯一の最小定義体を主張するものではない。
+指定した基礎体と代数閉包に相対的な唯一の最小定義体は、
+全自己準同型が基礎体上にあるという仮定を明示した
+定理\ref{thm:c9d12-minimal-field}で決定する。
 \end{proof}
 
 \paragraph{到達範囲と次の係数比較。}
@@ -8162,6 +8621,308 @@ Richelotの曲線公式と種数2の二等分点のmatching表示は既知の構
 付属コードは十五matching、48標識変換、四次判別式、八次式、
 奇置換のtwist、および具体的なRichelot公式を厳密演算で検証する。
 period領域からのmonodromyの等号は上の数学的証明であり、有限計算そのものの結論とは区別する。
+
+\subsection{全実自己準同型体と相対的な最小定義体}
+\label{sec:c9d12-minimal-field}
+
+補題\ref{lem:c8d12-kernel-descent}は、反対二核の交換を調べるだけでなく、
+固定した基礎体を含む全ての定義体を同時に決める。
+以下の「模型」は原点を持つアーベル多様体の模型を意味し、平行移動を同型群に加えない。
+また偏極の定義体とは偏極準同型 $A\to A^\vee$ の定義体であり、
+個別のample線束やtheta因子の降下とは区別する。
+
+\begin{theorem}[kernelが決める唯一の相対最小体]
+\label{thm:c9d12-minimal-field}
+$k$ を標数0の体、$\bar k$ を固定した代数閉包とする。
+$B/k$ は幾何学的に単純で、
+\[
+ \operatorname{End}^0_{\bar k}(B)=F_{\mathrm{RM}}
+ \quad\text{は全実数体},\qquad
+ \operatorname{End}_{\bar k}(B)=\operatorname{End}_k(B)
+\]
+と仮定する。有限部分群 $H\subset B(\bar k)$ に対し
+$A=B_{\bar k}/H$ と置き、
+\begin{equation}\label{eq:c9d12-kernel-field}
+ k_H=\bar k^{\{\sigma\in\operatorname{Gal}(\bar k/k):\sigma H=H\}}
+\end{equation}
+をkernelの定義体とする。このとき次が成り立つ。
+\begin{enumerate}
+\item 任意の代数的中間体 $k\subset K\subset\bar k$ について
+\begin{equation}\label{eq:c9d12-field-equivalence}
+ A\text{ が }K\text{ 模型を持つ}
+ \quad\Longleftrightarrow\quad H\text{ が }\operatorname{Gal}(\bar k/K)\text{ 不変}
+ \quad\Longleftrightarrow\quad k_H\subset K.
+\end{equation}
+従って $k_H/k$ は有限拡大であり、$A$ の唯一の最小相対定義体である。
+この体は、同じ $A$ を与えるisogeny $B_{\bar k}\to A$ の選択によらない。
+\item $K\supset k_H$ では商 $A_H=B_K/H$ が定義され、
+その全ての幾何学的自己準同型は $K$ 上で定義される。
+$A$ の $K$ 模型の $K$ 同型類は $A_H$ の二次twistで尽くされ、
+その集合は $K^\times/K^{\times2}$ と一対一に対応する。
+\item これらのどの $K$ 模型でも、全ての幾何学的偏極準同型が $K$ 上で定義される。
+従って一つの偏極を指定しても、指定しなくても、相対定義体の集合は変わらない。
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+まず $A_0/K$ が $A$ の模型なら、商写像と幾何学的同型を合成して
+kernelが $H$ のisogeny $f:B_{\bar k}\to(A_0)_{\bar k}$ を得る。
+$\operatorname{Hom}^0(B_{\bar k},(A_0)_{\bar k})$ は $F_{\mathrm{RM}}$ 上一次元である。
+始域の全自己準同型が $K$ 上で定義されているのでGalois作用はこの体上線型であり、
+$f$ 自身の定義に有限拡大しか要しないことから、その像は有限である。
+全実数体のunit根は $\pm1$ だけなので $\sigma f=\pm f$ となり、$H$ は不変である。
+逆に $H$ が不変なら有限部分群schemeとして $K$ 上に降下し、商 $B_K/H$ が存在する。
+$H$ の有限個の点は共通の有限拡大上で定義されるので、その安定化群は開部分群である。
+Galois対応から式\eqref{eq:c9d12-field-equivalence}と $k_H/k$ の有限性を得る。
+同じ幾何学的同型類を持つ二つの商は定義体の集合が等しいため、最小体も等しい。
+
+$\pi:B_K\to A_H$ は $K$ 上のisogenyなので、
+\[
+ \operatorname{End}^0_{\bar k}(A_H)
+       =\pi F_{\mathrm{RM}}\pi^{-1}
+\]
+へのGalois作用は自明である。整数的な自己準同型もGalois不変であるから、全て $K$ 上の射となる。
+$\mathcal O_H=\operatorname{End}_{\bar k}(A_H)$ とすると、
+$\operatorname{Aut}_{\bar k}(A_H)=\mathcal O_H^\times$ へのGalois作用は自明である。
+模型を分類する通常の連続Galois cocycleは従って準同型であり、
+その像は有限なので $\{\pm1\}$ に含まれる。
+また自己同型群は可換なのでcoboundaryは自明であり、
+\begin{equation}\label{eq:c9d12-forms}
+ H^1(K,\operatorname{Aut}_{\bar k}(A_H))
+ =\operatorname{Hom}_{\mathrm{cont}}(\operatorname{Gal}(\bar k/K),\{\pm1\})
+ \cong K^\times/K^{\times2}.
+\end{equation}
+これらのcocycleによるtwistは実在する。
+この二次twistの構成自体は既知であり、例えば
+\cite[Definition~1.1 and Example~1.5(ii)]{MazurRubinSilverberg2007}を参照できる。
+
+最後に $A_H/K$ 上の一つの偏極 $\lambda_0$ を取る。
+任意の幾何学的偏極 $\lambda$ に対し
+$\lambda_0^{-1}\lambda\in\operatorname{End}^0_{\bar k}(A_H)$ は $K$ 上で定義されるので、
+$\lambda$ も $K$ 上の準同型である。
+二次twistのcocycle $[-1]$ は、各偏極に
+$[-1]^\vee\lambda[-1]=\lambda$ と作用するため、この結論は全てのtwist上で保たれる。
+ここでは偏極を表す具体的な線束や有効因子が同時に降下するとは主張していない。
+\end{proof}
+
+この定理の「最小」は、指定した $k$ を含む体を、指定した $\bar k$ 内で比較する意味である。
+基礎体の実乗法を忘れた別の降下問題へ無条件に移すことはできない。
+証明が用いる数体の性質はunit根が $\pm1$ のみという点なので、
+全実数体という仮定は、この性質を持つ任意の自己準同型体へ弱められる。
+
+\begin{corollary}[偏極を忘れても最小定義体は下がらない]
+\label{cor:c9d12-eight-minimal}
+Bruin--Flynn--Shnidmanの明示族の一般点を考え、その関数体を $k$ とする。
+式\eqref{eq:c8d12-polarization-cover}の一根 $(t_e,w_e)$ に対し
+\[
+       F_e=k(t_e),\qquad L_e=k(t_e,w_e)
+\]
+と置く。$A_e=B/H_e$ の非偏極field of moduliは $F_e$ であり、
+唯一の最小相対定義体は $L_e$ である。
+特に $[F_e:k]=4$、$[L_e:F_e]=2$ であり、
+$A_e$ の任意の相対定義体は $L_e$ を含む。
+反対二核 $H_e,H_{-e}$ は同じ最小体を持ち、
+その上で同じ面の二つの主偏極準同型が共に定義される。
+全 $L_e$ 模型はこの面の二次twistである。
+\end{corollary}
+\begin{proof}
+八核と $(t_e,w_e)$ の対応はGalois同変かつ一対一なので、
+その核の固定体はちょうど $L_e$ である。
+命題\ref{prop:c8d12-actual-monodromy}が次数を与え、
+定理\ref{thm:c9d12-minimal-field}が全定義体を決める。
+$\varepsilon$ は $k$ 上で定義されるため、$H_e$ と $\varepsilon H_e$ の安定化群は等しい。
+二主偏極は既存の分類で得た二つの偏極準同型であり、定理の最後の主張が適用される。
+\end{proof}
+
+\subsection{次数8の数体上の八商と実模型を持たない二つの面}
+\label{sec:c9d12-number-field}
+
+上の現象は関数体だけのものではない。
+Bruin--Flynn--Shnidmanが研究した具体的な曲線
+\begin{equation}\label{eq:c9d12-bfs-example}
+ C:\quad y^2=(x+1)(8x^4-11x^3+9x^2-16x+20)
+\end{equation}
+を用いる。この曲線は同論文の $C_{1,2,-1}$ である
+\cite[Theorems~1.4--1.5 and \S7]{BruinFlynnShnidman2023}。
+同論文のTheorem~1.1により、そのJacobianには $\Q$ 上の $\Z[\sqrt3]$ 作用がある。
+さらに、同論文はTheorem~1.5直後に $\bar\Q$ 上の楕円曲線への写像がないことを述べ、
+\S7冒頭で2におけるsplit toric reductionを確認している。
+これらから必要な幾何学的自己準同型環も確定する。
+
+\begin{lemma}[この特殊化の自己準同型環]\label{lem:c9d12-example-end}
+$B=\operatorname{Jac}(C)$ は幾何学的に単純であり、その全自己準同型環は次で与えられる。
+\[
+ \operatorname{End}_{\bar\Q}(B)=\operatorname{End}_{\Q}(B)=\Z[\sqrt3].
+\]
+\end{lemma}
+\begin{proof}
+種数2曲線が幾何学的に楕円曲線へ写らないことは、Jacobianの幾何学的単純性を与える。
+全自己準同型を定義する2進体の有限拡大へ移り、N\'eron模型の恒等成分のtorusへ制限すると、
+split toric reductionの階数が2であることから単位的準同型
+\[
+          \operatorname{End}^0_{\bar\Q}(B)\longrightarrow M_2(\Q)
+\]
+を得る。始域は単純性により斜体なので、これは単射である。
+任意の非零ベクトル $v\in\Q^2$ に対する評価写像 $d\mapsto dv$ は単射である。
+実際、非零の $d$ は斜体の元なので可逆であり、$dv=0$ とはなり得ない。
+従ってこの斜体の $\Q$ 次元は高々2であるが、既に $\Q(\sqrt3)$ を含む。
+従って有理自己準同型環は $\Q(\sqrt3)$ であり、
+既に含まれている最大整環 $\Z[\sqrt3]$ が全整数自己準同型環となる。
+その生成元は $\Q$ 上で定義されている。
+\end{proof}
+
+$z=1/x$ とし、$s=\sqrt{-31}$ と置くと、
+式\eqref{eq:c9d12-bfs-example}は
+\begin{align}
+ Y^2&=20A_1(z)A_2(z)A_3(z),\label{eq:c9d12-pair-factors}\\
+ A_1(z)&=z(z+1),\notag\\
+ A_2(z)&=z^2+\frac{s-2}{5}z-\frac{19+3s}{40},\qquad
+ A_3(z)=z^2+\frac{-s-2}{5}z-\frac{19-3s}{40}\notag
+\end{align}
+となる。この三分割は分岐核 $K=B[1+\rho]$ のものであることを、以下の証明中で確認する。
+二乗した半差は
+\begin{equation}\label{eq:c9d12-half-differences}
+        a_1=\frac14,\qquad a_2=\frac{41+7s}{200},\qquad
+        a_3=\frac{41-7s}{200}.
+\end{equation}
+従って
+\begin{equation}\label{eq:c9d12-explicit-resolvent}
+ \begin{gathered}
+ s_1=\frac{33}{50},\qquad s_2=\frac{73}{400},\qquad s_3=\frac1{50},
+       \qquad D=-\frac{1519}{6250000},\\
+ R(T)=T^4-\frac{73}{200}T^2-\frac4{25}T-\frac{3119}{160000},\\
+ W^2=-\frac{1519}{6250000}\left(\frac{33}{50}+2T\right).
+ \end{gathered}
+\end{equation}
+
+\begin{proposition}[共通の最小体と二つの実field of moduli]
+\label{prop:c9d12-real-obstruction}
+$r=\sqrt2>0$、$b=\sqrt{41+40r}>0$、$b'=7s/b$ と置き、
+\begin{equation}\label{eq:c9d12-fields}
+      F=\Q(r,b)\subset\R,\qquad F'=\Q(r,b'),\qquad L=F(s)
+\end{equation}
+とする。このとき $[F:\Q]=[F':\Q]=4$、$[L:\Q]=8$ であり、
+$L/\Q$ は二面体群 $D_4$ をGalois群とする拡大である。
+四次式 $R$ の根は
+\begin{equation}\label{eq:c9d12-four-special-roots}
+       t_\pm=\frac r5\pm\frac b{20},\qquad
+       t'_\pm=-\frac r5\pm\frac {b'}{20}.
+\end{equation}
+四つの非偏極判別式48商のfield of moduliは、それぞれ
+$F,F,F',F'$ である。
+これに対し八つの主偏極商、従って四つの非偏極面の唯一の最小相対定義体は、全て同じ $L$ である。
+
+さらに $t_+,t_-$ に対応する二つの非偏極複素アーベル面は、
+複素共役と同型であるにもかかわらず、$\R$ 上の模型を持たない。
+\end{proposition}
+
+\begin{proof}
+まず $b^2=41+40r$ の $\Q(r)/\Q$ に関するnormは
+$41^2-40^2\cdot2=-1519$ である。
+これは $\Q$ の平方ではないので $b\notin\Q(r)$、従って $[F:\Q]=4$。
+$F\subset\R$ だから $s\notin F$ であり、$[L:F]=2$ となる。
+$b'^2=41-40r$、$bb'=7s$ なので $L=\Q(r,b,b')$ は
+$U^4-82U^2-1519$ の分解体である。
+$\Q(r)$ 上では二つの平方根の符号を独立に変えられ、
+$r\mapsto-r$ は $b,b'$ を交換する。
+従ってその群は $(C_2)^2\rtimes C_2=D_4$ である。
+
+式\eqref{eq:c9d12-pair-factors}の残る四根は、この $L$ 上で
+\[
+ u_2\pm d_2,\quad u_3\pm d_3,\qquad
+ u_2=\frac{2-s}{10},\quad u_3=\frac{2+s}{10},\quad
+ d_2=\frac{b+b'}{20},\quad d_3=\frac{b-b'}{20}
+\]
+と表される。$d_2^2=a_2,d_3^2=a_3,d_2d_3=r/5$ は直接確認できる。
+これらの四根が定める分解体も $L$ であり、群は四根に推移的に作用する。
+実際、$b,b'$ の同時反転は各二次因子の二根を交換し、
+一方だけの反転は $s$ を反転して二つの二次因子を交換する。
+六分岐点のうち0と $-1$ は個別に有理である。
+Galois不変なmatchingでは0の相手も有理でなければならず、従って $-1$ に限られる。
+残る四点への $D_4$ の推移的作用が保つ二対分割は一つだけである。
+これが $A_2,A_3$ であり、$K$ は $\Q$ 上で定義されるので、表示した三分割が $K$ に一致する。
+
+四次式の因数分解は
+\[
+ R(T)=\left\{\left(T-\frac r5\right)^2-\frac{41+40r}{400}\right\}
+       \left\{\left(T+\frac r5\right)^2-\frac{41-40r}{400}\right\}
+\]
+である。$t=t_\pm$ なら
+\[
+       r=\frac{400t^2-9}{40(4t+1)},\qquad
+       b=\pm(20t-4r)
+\]
+だから $\Q(t)=F$ であり、同様に $\Q(t'_\pm)=F'$ である。
+従って $R$ は $\Q$ 上既約で、四根の同型類の固定体は主張の通りとなる。
+
+八核の安定化群も明示できる。
+六点へのGalois群は、基準の三対を保つ位数48の群の中で、0と $-1$ を個別に固定する全ての元からなる。
+この部分群は位数8である。
+式\eqref{eq:c8d12-orientation-sign}で第一対を固定し、$\eta_1=1$ とすれば、
+第二・第三対の交換が $e_1$ を反転し、$\eta_2,\eta_3$ は残る二符号を自由に変える。
+従って八符号列への作用は単純推移的であり、各核の定義体は $L$ 全体である。
+定理\ref{thm:c9d12-minimal-field}により全八商の最小相対定義体も $L$ となる。
+
+最後に $t_\pm$ は実数、$b'$ は純虚数であり、
+\begin{equation}\label{eq:c9d12-negative-polarization-square}
+ \frac{33}{50}+2t_\pm
+       =\left(\frac12\pm\frac b{10}\right)^2>0.
+\end{equation}
+$b^2\ne25$ なので右辺は零にならない。
+$D<0$ より、その上の二つの $W$ は純虚数である。
+複素共役は各 $t_\pm$ を固定して、反対の二核を交換する。
+補題\ref{lem:c8d12-kernel-descent}を $B_\R$ に適用すると、対応する面に実模型がないことが分かる。
+この場合の偏極二重体が $F(s)$ であることは、
+$\delta=7s/2500$ と式\eqref{eq:c9d12-negative-polarization-square}からも直接確認できる。
+\end{proof}
+
+ここでは $F\subset\R$ は指定した一つの実埋込みについての主張であり、$F$ は全実数体ではない。
+その共役 $b'$ が純虚数になるため、$F$ のsignatureは $(2,1)$ である。
+自己準同型体 $F_{\mathrm{RM}}=\Q(\sqrt3)$ と、field of moduli $F$ を混同しない。
+上の二つの面には複素共役で交換される非同型な種数2曲線が各二つ付随し、
+Jacobianの偏極を忘れると同型になるが、実アーベル面にはならない。
+
+\subsection{unit根が増える場合の明示的な反例}
+\label{sec:c9d12-cm-limit}
+
+定理\ref{thm:c9d12-minimal-field}のunit根に関する条件は本質的である。
+$k=\Q(\sqrt{-3})$、$E:y^2=x^3+1$ とし、$u^3=-4$ を取る。
+点 $P=(u,\sqrt{-3})$ は位数3であり、$H=\{O,P,-P\}$ の定義体は
+$k(u)/k$、次数3である。$\zeta_3$ による自己同型
+$(x,y)\mapsto(\zeta_3x,y)$ がこの三つの共役核を交換する。
+全自己準同型は $k$ 上で定義されるが、その体のunit根は $\pm1$ に限られない。
+
+商は具体的に
+\begin{equation}\label{eq:c9d12-cm-velu}
+ \begin{gathered}
+ E/H:\quad Y^2=X^3-30u^2X+253,\\
+ X=x+\frac{6u^2}{x-u}-\frac{12}{(x-u)^2},\qquad Y=y\frac{dX}{dx}
+ \end{gathered}
+\end{equation}
+で与えられる。$u^3=-4$ と $y^2=x^3+1$ を代入すると恒等的に成り立ち、
+写像の次数は3、kernelは $H$ である。
+その $j$ 不変量は
+\[
+                 j(E/H)=-12288000
+\]
+であり、有理数体上の曲線
+\begin{equation}\label{eq:c9d12-cm-rational-model}
+                    E_0:\quad Y^2=X^3-120X+506
+\end{equation}
+も同じ $j$ 不変量を持つ。
+従って $E/H$ の幾何学的同型類は既に $k$ 上で定義されるが、$H$ は $k$ 上で定義されない。
+この例は、全自己準同型が基礎体上にあるという条件だけでは、
+kernelの体と商の最小定義体を同一視できないことを示す。
+
+\paragraph{先行結果・検証・適用範囲。}
+二次twistとGalois cocycleによる模型の分類は既知の降下理論を用いる。
+本節ではそれを全実自己準同型体の有限Galois像へ適用し、全定義体の必要十分条件を得た。
+この定理自体および具体的なBFS商のfield of moduliの記述について、先行性は未確認である。
+BFS曲線の実乗法、幾何学的単純性、toric reductionは上記の一次文献を入力とし、
+自己準同型環を確定する追加の議論、数体と群の計算、降下不能は本節で証明した。
+付属コードは三つの二次因子、四次式、根のradical表示、22群の厳密な等式・有限作用・実根検査、
+最後の次数3写像を確認する。N\'eron模型、Galois降下、幾何学的単純性を計算で証明したとは扱わない。
+元の $(q_1,q_2)$ 族から入力曲線と分岐核を求める課題は、この具体的なBFS特殊化とは別に残る。
 
 \subsection{判別式48からの唯一の戻り辺と次のconductor}
 \label{sec:c7d12-return}
@@ -12774,6 +13535,329 @@ $c$ は $w$ のスカラー倍で除ける。これで式\eqref{eq:c8d21-determi
 新しい到達点は、正しい同符号成分・安定群に対する逆周期の次数を1に決め、
 全直交群へ移る際の残る二重性を係数交換として完全に分離したことである。
 
+\subsection{二重平面を判別式21の有理quadricへ変換する}
+\label{sec:c9d21-quadric}
+
+命題\ref{prop:c8d21-determinant-cover}の二重被覆は、
+特異点を持つ二重平面という表示にとどまらず、二つのinvolutionを保ったまま
+滑らかなquadricへ双有理に変換できる。
+この変換では、実二次体 $\Q(\sqrt{21})$ がquadricの二つのrulingの分裂体として現れる。
+以下で
+\[
+ \Delta(x,y)=(1-4x-4y)^3+54xy(4x+4y-5)-27x^2y^2
+\]
+を次数4で斉次化した式を $\Delta_4(X,Y,Z)$ とし、
+\begin{equation}\label{eq:c9d21-double-plane}
+ \mathscr V=\{W^2=\Delta_4(X,Y,Z)\}
+      \subset\PP(1,1,1,2)_{X,Y,Z,W}
+\end{equation}
+と置く。$Z=1$ では $x=X/Z,y=Y/Z,w=W/Z^2$ である。
+
+\begin{lemma}[分岐四次曲線の全特異点]\label{lem:c9d21-branch}
+分岐曲線 $\Delta_4=0$ は既約な有理四次曲線である。
+その特異点は
+\begin{equation}\label{eq:c9d21-singular-points}
+ c=(-1,-1),\qquad
+ n_\pm=\left(\frac{13\pm7\sqrt{-7}}8,
+                 \frac{13\mp7\sqrt{-7}}8\right)
+\end{equation}
+だけであり、$c$ は通常cusp、$n_\pm$ は通常nodeである。
+$\mathscr V$ の特異点もこれらの上の三点だけで、その型は $A_2+2A_1$ である。
+\end{lemma}
+
+\begin{proof}
+既約性と有理パラメータ表示は命題\ref{prop:c3d21-torus-discriminant}で与えた。
+特異点の完全性は次の消去で確認できる。
+\[
+ \Delta_x-\Delta_y=54(x-y)(xy-4x-4y+5).
+\]
+$x=y=z$ 上では $\Delta(z,z)=(1+z)^3(1-27z)$ なので、特異点は $z=-1$ だけである。
+他方 $s=x+y,p=xy$ として $p=4s-5$ を代入すると、
+両偏微分の消滅条件は
+\[
+ -12(4s-13)(4s-7)=0
+\]
+となる。$s=7/4$ では $\Delta=-108\ne0$、$s=13/4$ では $p=8$ となり、
+式\eqref{eq:c9d21-singular-points}の二点を得る。
+無限遠では $\Delta_4(X,Y,0)=-27X^2Y^2$ である。
+その二点 $[1:0:0],[0:1:0]$ では $\partial_Z\Delta_4=-64\ne0$ なので滑らかである。
+
+$x=-1+m+n,y=-1+m-n$ とすると
+\begin{equation}\label{eq:c9d21-cusp-local}
+ \Delta=m^3(28-27m)+n^2(756-540m+54m^2-27n^2).
+\end{equation}
+右辺は解析座標の変更により $M^3+N^2$ となる。
+従って分岐曲線は通常cusp、二重被覆は
+$(w-N)(w+N)=M^3$ という $A_2$ 特異点である。
+二つの $n_\pm$ では
+\[
+ \det\operatorname{Hess}_{x,y}(\Delta)=-4\cdot3^5\cdot7^3\ne0
+\]
+なので分岐曲線はnode、二重被覆は $A_1$ である。
+重み付き射影空間の特異点 $[0:0:0:1]$ は $\mathscr V$ に属さない。
+従ってこれ以外の特異点は生じない。
+\end{proof}
+
+\begin{theorem}[有理quadricと二つの線形involution]
+\label{thm:c9d21-quadric}
+二重平面 $\mathscr V$ は、滑らかなquadric
+\begin{equation}\label{eq:c9d21-quadric}
+ \mathscr Q_{21}:
+ U^2+3V^2=16K^2-31KL+16L^2\subset\PP^3
+\end{equation}
+と $\Q$ 上双有理である。この対応の下で
+\begin{equation}\label{eq:c9d21-linear-involutions}
+ \begin{array}{c|c}
+ \mathscr V\text{ 上の作用}&\mathscr Q_{21}\text{ 上の作用}\\\hline
+ (x,y,w)\mapsto(x,y,-w)&[U:V:K:L]\mapsto[U:-V:K:L]\\
+ (x,y,w)\mapsto(y,x,w)&[U:V:K:L]\mapsto[U:V:L:K]
+ \end{array}
+\end{equation}
+となる。$\mathscr Q_{21}$、従って $\mathscr V$ は $\Q$ 上有理であり、
+quadricの二つのrulingが個別に定義される最小体は $\Q(\sqrt{21})$ である。
+\end{theorem}
+
+\begin{proof}
+cusp $c$ を通る直線のpencilを使い、
+\[
+ t=x+1,\qquad k=\frac{y+1}{x+1},\qquad \omega=\frac{w}{x+1}
+\]
+と置く。さらに
+\begin{equation}\label{eq:c9d21-conic-polynomials}
+ \begin{split}
+ q(k)&=4k^2-k+4,\qquad r(k)=16k^2-31k+16,\\
+ b(k)&=-2(k+1)(32k^2-71k+32),\qquad c(k)=189(k-1)^2
+ \end{split}
+\end{equation}
+と定める。直接の恒等式
+\begin{align}
+ \Delta(t-1,kt-1)&=t^2\{c(k)+b(k)t-27k^2t^2\},
+       \label{eq:c9d21-conic}\\
+ b(k)^2+108k^2c(k)&=16q(k)^2r(k)
+       \label{eq:c9d21-conic-disc}
+\end{align}
+により、もとの二重被覆は $\omega^2=c+bt-27k^2t^2$ となる。
+平方完成に従って
+\begin{equation}\label{eq:c9d21-forward}
+ U=\frac{b(k)-54k^2t}{4q(k)},\qquad
+ V=\frac{3k\omega}{2q(k)},\qquad [K:L]=[k:1]
+\end{equation}
+と置くと $U^2+3V^2=r(k)$ を得る。
+逆変換は
+\begin{equation}\label{eq:c9d21-inverse}
+ t=\frac{b(k)-4q(k)U}{54k^2},\quad
+ \omega=\frac{2q(k)V}{3k},\quad
+ x=t-1,\quad y=kt-1,\quad w=t\omega.
+\end{equation}
+従って $tkq(k)\ne0$ の適切な稠密開集合上で互いに逆である。
+quadricのGram行列の行列式は $189/4\ne0$ であるから滑らかである。
+
+deck変換は $\omega$ の符号だけを変えるため $V\mapsto-V$ となる。
+係数交換では
+\[
+ (k,t,\omega)\longmapsto(k^{-1},kt,\omega/k),
+ \qquad q(k^{-1})=q(k)/k^2,\quad b(k^{-1})=b(k)/k^3.
+\]
+従って $(U,V,k)\mapsto(U/k,V/k,1/k)$ であり、射影座標では $K,L$ の交換になる。
+
+有理性も具体的に示せる。$\mathscr Q_{21}$ の $L=1$ 上には
+$(k,U,V)=(0,4,0)$ という $\Q$ 点がある。
+その点を通る直線 $U=4+ak,V=bk$ による射影は
+\begin{equation}\label{eq:c9d21-rational-param}
+ k=\frac{8a+31}{16-a^2-3b^2},\qquad
+ U=4+ak,\qquad V=bk
+\end{equation}
+を与える。逆は $a=(U-4)/k,b=V/k$ である。
+式\eqref{eq:c9d21-inverse}と合成すれば、展開した高次数の多項式を使わずに
+$x,y,w$ の $\Q(a,b)$ 内での有理表示が得られる。
+自然な有理二形式の変換則も、$k$ を固定した微分から
+\begin{equation}\label{eq:c9d21-two-form}
+ \eta:=\frac{dx\wedge dy}{2w}
+       =\frac{dk\wedge dU}{18kV}
+\end{equation}
+と求まる。これは底曲面上の有理二形式であり、族のK3 fiber上のresidue形式とは区別する。
+
+rulingの定義体には、次の $\Q$ 線形座標が有用である。
+\begin{equation}\label{eq:c9d21-witt}
+ p=8U-32L+31K,\quad q_0=\frac{8U+32L-31K}{3},\quad
+ r_0=8V,\quad s_0=K.
+\end{equation}
+quadricは
+\[
+ pq_0=21s_0^2-r_0^2
+\]
+となる。$[p:q_0:r_0:s_0]=[1:0:0:0]$ における接平面 $q_0=0$ は、
+$r_0=\pm\sqrt{21}\,s_0$ という二直線に分かれる。
+これらはその点を通る各rulingの唯一の直線であり、
+$\Q(\sqrt{21})$ の非自明自己同型で交換される。
+従って二rulingの分裂体は正確にこの実二次体である。
+\end{proof}
+
+\begin{corollary}[二重性の固定曲線]\label{cor:c9d21-fixed-conics}
+二つのinvolutionの固定曲線は、それぞれ
+\[
+ \{V=0\}\cap\mathscr Q_{21},\qquad
+ \{K=L\}\cap\mathscr Q_{21}
+\]
+という滑らかなconicである。
+後者は $L=1$ 上で $U^2+3V^2=1$ となり、係数対角の行列式被覆を表す。
+その上では $x=y=z$、$v=w/(1+z)$ として
+\begin{equation}\label{eq:c9d21-diagonal-conic}
+ U=-\frac{27z+13}{14},\qquad V=\frac{3v}{14},
+ \qquad v^2=(1+z)(1-27z).
+\end{equation}
+両involutionの積の固定点は
+\[
+ [\pm1:0:1:1],\qquad[0:\pm\sqrt{21}:1:-1]
+\]
+の四点である。
+\end{corollary}
+\begin{proof}
+各線形変換の正負の固有空間とquadricとの交わりを取ればよい。
+単独の各変換の負の固有点はquadricに属さず、正の固有平面が表示したconicを与える。
+積については二つの固有直線が、それぞれ二点ずつでquadricと交わる。
+対角上では $k=1,t=1+z,q(1)=7,b(1)=28$ を
+式\eqref{eq:c9d21-forward}へ代入する。
+\end{proof}
+
+\subsection{弱del Pezzo解消と九つの境界成分}
+\label{sec:c9d21-boundary}
+
+この有理表示は、係数函数の零極を計算するためにも使える。
+ただし、ここで扱う境界は二重平面の最小解消における係数chartの補集合であり、
+Baily--Borel境界との同一視は行わない。
+$\nu:\widetilde{\mathscr V}\to\mathscr V$ を最小解消とし、
+平面直線の引戻しを $h$ とする。
+cusp上の二例外曲線を $E_1,E_2$、二つのnode上の例外曲線を $N_+,N_-$ と書く。
+
+\begin{proposition}[次数2の弱del Pezzoと境界divisor]
+\label{prop:c9d21-boundary}
+$\widetilde{\mathscr V}$ は次数2の弱del Pezzo曲面であり、
+\[
+ -K_{\widetilde{\mathscr V}}=h,\qquad h^2=2,\qquad
+ \rho(\widetilde{\mathscr V}_{\C})=8.
+\]
+$X=0,Y=0$ の逆像を $D_X,D_Y$、分岐曲線のramification曲線の狭義変換を $R$ とする。
+$Z=0$ の逆像は
+\begin{equation}\label{eq:c9d21-infinity}
+ C_\pm:\quad Z=0,\qquad W=\pm3\sqrt{-3}\,XY
+\end{equation}
+に分かれる。係数chart $\mathcal S^{\det}$ の補集合の幾何的既約成分は
+\begin{equation}\label{eq:c9d21-nine-components}
+ D_X,D_Y,C_+,C_-,R,E_1,E_2,N_+,N_-
+\end{equation}
+の九つだけである。
+
+$D_X,D_Y$ はそれぞれ一つの通常cuspを持つ既約な有理反標準曲線であり、
+$C_\pm$ は $(-1)$ 曲線、$R$ は滑らかな有理曲線である。
+数値類と平方は
+\begin{equation}\label{eq:c9d21-boundary-classes}
+ \begin{gathered}
+ D_X\sim D_Y\sim C_++C_-\sim h,\qquad D_X^2=D_Y^2=2,\\
+ C_+^2=C_-^2=-1,\qquad C_+C_-=2,\\
+ R\sim2h-E_1-E_2-N_+-N_-,\qquad R^2=2,\\
+ RE_1=RE_2=1,\qquad RN_+=RN_-=2
+ \end{gathered}
+\end{equation}
+を満たす。特に係数函数の主因子は完全に
+\begin{equation}\label{eq:c9d21-coordinate-divisors}
+ \begin{aligned}
+ \operatorname{div}(x)&=D_X-C_+-C_-,\\
+ \operatorname{div}(y)&=D_Y-C_+-C_-,\\
+ \operatorname{div}(w)&=R+E_1+E_2+N_++N_--2C_+-2C_-
+ \end{aligned}
+\end{equation}
+と書ける。
+さらに $C_++C_-$ は反標準cycleであり、式\eqref{eq:c9d21-two-form}の二形式は
+\begin{equation}\label{eq:c9d21-log-form}
+ \operatorname{div}(\eta)=-C_+-C_-
+\end{equation}
+を満たす。従って $(\widetilde{\mathscr V},C_++C_-)$ は対数標準束が自明な対である。
+\end{proposition}
+
+\begin{proof}
+分岐四次曲線の二重被覆の標準類公式から $K_{\mathscr V}=-\pi^*\mathcal O_{\PP^2}(1)$ である。
+$A_1,A_2$ はDu Val特異点なので解消はcrepantであり、
+$-K_{\widetilde{\mathscr V}}=h$ はnefかつbig、$h^2=2$ となる。
+この一般的な次数2の弱del Pezzoと分岐四次曲線の関係については
+\cite[著者公開稿, \S8.7.1]{Dolgachev2012CAG}を参照。
+定理\ref{thm:c9d21-quadric}の有理性とNoether公式から
+$\rho=10-K^2=8$ である。
+
+座標直線は三つの特異点を通らないので、$D_X,D_Y$ と $C_++C_-$ はいずれも $h$ を表す。
+$X=0$ 上の方程式は $W^2=Z(Z-4Y)^3$ である。
+アフィンchartでは
+\[
+ y=\frac{1-a^2}{4},\qquad w=a^3
+\]
+がその正規化を与え、$(x,y,w)=(0,1/4,0)$ が唯一のcuspである。
+$D_Y$ も対称的である。
+無限遠の二成分は式\eqref{eq:c9d21-infinity}から各々 $\PP^1$ であり、
+$[1:0:0:0]$ と $[0:1:0:0]$ で横断的に交わる。
+$hC_\pm=1$ と $C_+C_-=2$ から $C_\pm^2=-1$ が従う。
+
+$W=0$ の主たる成分 $R$ は分岐曲線の正規化に一致し、従って滑らかな有理曲線である。
+例外因子の重複度も明記する。
+nodeの $A_1$ の解消では一次座標 $W$ の付値は1である。
+cuspの $A_2$ の解析模型 $ab=M^3$ では $W=(a+b)/2$ と書ける。
+二例外曲線上の $(a,b)$ の付値は $(1,2),(2,1)$ であるため、
+$W$ の付値はいずれも1である。
+従って $W$ の零因子は
+$R+E_1+E_2+N_++N_-$ であり、$R$ の表示を得る。
+例外曲線の交点行列は $A_2(-1)\oplus2A_1(-1)$ だから、残る交点数も従う。
+$x=X/Z,y=Y/Z,w=W/Z^2$ を用いれば主因子の三式を得る。
+元の開集合では $XYZW\ne0$ であり、全ての例外曲線は $W=0$ の逆像にあるので、
+式\eqref{eq:c9d21-nine-components}が補集合の全成分を尽くす。
+二形式は二重被覆のアフィン滑らかな部分で消えず、Du Val解消を越えて零極なしに延びる。
+無限遠の $X=1$ のchartで $y_\infty=Y/X,z_\infty=Z/X,W_\infty=W/X^2$ とすると
+\[
+ \eta=-\frac{dz_\infty}{z_\infty}\wedge\frac{dy_\infty}{2W_\infty}.
+\]
+従って $C_\pm$ 上の留数は
+\[
+ \operatorname{Res}_{C_\pm}(\eta)
+    =\mp\frac{1}{6\sqrt{-3}}\,d\log y_\infty
+\]
+であり、他のdivisor上に零極はない。これが式\eqref{eq:c9d21-log-form}を与える。
+\end{proof}
+
+\begin{corollary}[三つの二次体と境界のGalois作用]
+\label{cor:c9d21-boundary-fields}
+九成分のうち $D_X,D_Y,R$ は $\Q$ 上で定義される。
+残る三対の個別の定義体は
+\begin{equation}\label{eq:c9d21-boundary-fields}
+ \{C_+,C_-\}:\Q(\sqrt{-3}),\qquad
+ \{N_+,N_-\}:\Q(\sqrt{-7}),\qquad
+ \{E_1,E_2\}:\Q(\sqrt{21})
+\end{equation}
+である。従って境界成分全体の分裂体は
+$\Q(\sqrt{-3},\sqrt{-7})$ であり、cusp上の二曲線を交換するcharacterは、
+他の二対の交換characterの積となる。
+\end{corollary}
+\begin{proof}
+無限遠の対は式\eqref{eq:c9d21-infinity}、nodeの対はその二つの座標から従う。
+cuspを一度blow upした平面上で、式\eqref{eq:c9d21-conic}の $t=0$ を取ると
+\[
+ \omega^2=189(k-1)^2
+\]
+である。その逆像は
+$\omega=\pm3\sqrt{21}(k-1)$ という二曲線となり、
+これらが $A_2$ の二例外曲線である。
+このchartの $k=1$ の点でも全二重被覆は滑らかである。
+実際、式\eqref{eq:c9d21-conic}で $b(1)=28\ne0$ だから、$t$ に関する偏微分が非零である。
+従って追加の解消を要さず、二曲線の定義体が正確に $\Q(\sqrt{21})$ と分かる。
+三つの平方類が $(-3)(-7)=21$ を満たすことから最後の主張を得る。
+\end{proof}
+
+この境界はそのまま単純正規交差ではない。特に $D_X,D_Y$ 自体がcuspを持ち、
+$R,E_1,E_2$ はcuspの解消上の一点で三枝として交わる。
+式\eqref{eq:c9d21-coordinate-divisors}はこの滑らかな曲面上でのCartier主因子の等式であり、
+境界を追加blowupして正規交差化した結果や、保型コンパクト化上の零極を先取りしていない。
+また、ここで $\Q$ 有理性を証明したのは明示的な二重平面の $\Q$ 模型である。
+既存の複素函数体同定により同符号Hilbert商の有理模型を与えるが、
+特定のcanonical modelの算術的同定や、異符号のElkies--Kumar K3模型との双有理性は主張しない。
+この具体変換・二involution・境界divisorの組合せについての新規性は未確認である。
+
 \subsection{Elkies--Kumar模型との符号の相違と四枝の対応}
 \label{sec:c3d21-sign-components}
 
@@ -12907,7 +13991,8 @@ Elkies--Kumarの $Y_-(21)$ へdominantな有理写像は存在しない。
 第\ref{sec:c7d21-residue-normalization}節で決定した。
 定理\ref{thm:c8d21-global-period}と命題\ref{prop:c8d21-determinant-cover}により、
 同符号成分の安定商とHilbert被覆は係数から大域的に復元できる。
-残る中心課題は、特定のHilbert形式による係数表示、補集合の全成分とcuspの零極、
+二重平面解消上の補集合と座標の主因子は第\ref{sec:c9d21-boundary}節で求めた。
+残る中心課題は、特定のHilbert形式による係数表示とBaily--Borel境界との比較、
 および異符号成分との四枝対応を実際の方程式で記述することである。
 
 
@@ -12934,7 +14019,8 @@ $A_4$ への射影の多重度5・10、導手・判別式の制限と法線因�
 $A_3$ の判別式と二つの境界、根の射影多重度16・10と法線係数、
 Segre制限群のglue、導手の交換作用、全環のHilbert恒等式、有理型chart、$I_6/I_3^*$ の例、
 重み付きblowupの二chart・格子指数・discrepancy、二乗根Hodge座標、中心fiberの正規化と楕円導手、全cuspの判別形式・二元簡約・glue、
-射影正規化・反標準次数・対数留数の符号。
+射影正規化・反標準次数・対数留数の符号、導手制限のSmith因子、
+双対根格子・指数6、pinch局所式と節点導手。
 \item \texttt{verify\_fermat.py}：$F^{(6)}$ とInose商、逆周期写像、二次Hecke曲線、
 交換分岐、CM $-15$ の二核・類体座標・Hodge格子、
 四本の切断の作用と交点、整 $\Phi_6$ 部分の飽和に使う判別形式、
@@ -12943,7 +14029,8 @@ Segre制限群のglue、導手の交換作用、全環のHilbert恒等式、有�
 幾何群144・幾何算術群1152の全列挙、3-modularity、五軌道、全直交群の正確な位数、
 全MWの指数9のglue・三進平面・NS延長障害、729元の判別作用、位数995328の全群と判別核、
 126六角形・2835辺・567frame、指数64のcodeと重み分布、三frameの幾何・算術置換、1404個のpencil類、中心quarticとJacobian、
-十二fiberの成分と新MW高さ、算術的不変部分。
+十二fiberの成分と新MW高さ、算術的不変部分、二つのNikulin商・固定点、
+中間の2-descentと全MW・格子指数、SD16のinvolutionと実fiber。
 \item \texttt{verify\_d12.py}：切断・倍点・2-isogeny、ファイバーの局所データ、
 高さの分母、torsion glue、判別形式、三つの主偏極商の整数 $H_1,H^1$ 基底、
 実乗法、NSのparity条件、$T$ の指数4とHumbert平面、
@@ -12953,7 +14040,8 @@ NSのSmith標準形と位数2の非Kummer証明書、全35候補の整数超越�
 Jacobianの整数格子、七個の指数2偶拡大、十五個のBrauer kernelと整数pullback/pushforward、
 九個のHomイデアル、六偏極・九Richelot核、四Kummerのスカラー包含と次数条件、
 全十五核のorder・主偏極・同型、立方体と48元の群、判別式48からの全十五商、八matchingとRichelot式、
-四次・八次resolventと判別式twist、普遍level群のmod 2像。
+四次・八次resolventと判別式twist、普遍level群のmod 2像、BFS特殊化の全係数、
+次数4/8の数体・八核の正則作用・実根、CM反例の次数3写像。
 \item \texttt{verify\_d21.py}：有限二次形式の全2187元、四つの最大等方部分群、
 局所商の六つのchart、三つの可除因子類、基底集合の49strata、
 係数の指標とKoszul cohomologyの入力、Hermitian模型、
@@ -12965,7 +14053,8 @@ $\SL_2(\mathcal O/(3))$ の全648元の持ち上げとlevel指数、
 四次元Fricke反射・Hermitian表示・不変形式、256閉矩形を覆うnorm-Euclid証明書、
 整数環の明示的な行列単位、四不変格子の双対・Gram・判別核、整数cycleの平方と可除性、
 正実potentialのHessian、トーラスの原始整数座標とtransport、消滅周期の先頭係数、三次商のresidue倍率、ample交点、係数トーラスのSmith因子、
-全直交商の判別作用・対称座標、行列式二重被覆の対角式。
+全直交商の判別作用・対称座標、行列式二重被覆の対角式、二次曲面への順逆変換、
+有理パラメータ、Witt形、全特異点、九境界の局所付値・交点・主因子・留数。
 \end{itemize}
 いずれも \texttt{scripts/} に置く。実行環境と統合版の実行・組版確認状況はREADMEに記す。
 
@@ -13022,7 +14111,9 @@ $Z_{11}/Q_{10}$ の係数と保型形式の対応には、2026年のプレプリ
 六つの種数2曲線の係数を取り出す。
 第\ref{sec:c7d12-neighbors}節の判別式48の四非偏極面と立方体を用い、
 第\ref{sec:c8d12-weierstrass}節の八Richelot曲線と四次resolventへ具体的な入力を与える。
-普遍族で決定した実monodromyを元の $q$ 族へ比較し、field of moduliと実際の降下を区別する。
+普遍族で決定した実monodromyを元の $q$ 族へ比較する。
+第\ref{sec:c9d12-minimal-field}節の相対最小体の定理と
+第\ref{sec:c9d12-number-field}節の実模型不存在の例を、元の係数族へ移すための入力を求める。
 直接の二次底変換と新Jacobianはともに非Kummerであり、
 第\ref{sec:c5d12-jacobian}節の内在的Brauer類は元のKummer torsorを選ぶ。
 この区別を使い、別のfibration、二次曲線配置のinvolution、Prym表示から
@@ -13034,7 +14125,8 @@ JacobianのNS/T、全次数集合、六偏極の分類を再び未解決扱い�
 第\ref{sec:c6f-extension-group}節により、追加involution $\alpha$ は同じ $N$ を保つNS等長へ延びない。
 第\ref{sec:c7f-hexagon-graph}節で2835個のglue平面を最短切断の直交グラフの辺と同定した。
 第\ref{sec:c8f-neighbor-pencils}節で三frameから1404個の異なるpencilを構成した。
-中心pencilの十二本の $I_2$、全MW格子、算術的2-torsorを入力に、
+中心pencilの十二本の $I_2$、全MW格子、次数16の最小定数体と
+第\ref{sec:c9f-nikulin}節の二つのNikulin商を入力に、
 残るpencilのfiber型・自己同型軌道、異なる $K_{12}$ 埋込み、高次数の代数対応を調べる。
 グラフの辺を相異なるK3曲面やfibrationの個数とは解釈しない。
 全K3自己同型群を分類したとは扱わない。
@@ -13048,7 +14140,8 @@ JacobianのNS/T、全次数集合、六偏極の分類を再び未解決扱い�
 整数環、residueの絶対正規化、transportによる整数cycle基底は決定した。
 消滅根と対角類の座標を使い、候補保型形式のdivisorを幾何学的な曲線標識と比較する。
 式\eqref{eq:c3d21-inverse-series}の局所級数を用いて候補保型関数を絞り、
-境界・分岐・曲線標識からその零極と、係数chartの補集合を調べる。
+第\ref{sec:c9d21-boundary}節の九成分と座標の主因子を使い、
+二次曲面への双有理変換を境界のblowup・収縮として記述し、保型的な零極と比較する。
 Elkies--KumarのK3模型への直接のdominant有理写像は存在しないので、
 第\ref{sec:c3d21-sign-components}節の符号変更の四枝対応と標識忘却を追跡する。
 \item \textbf{Segre正規化と保型境界を結ぶ。}
@@ -13060,7 +14153,9 @@ Segre正規化と判別核の全形式環、導手と二つの $A_1$ の交換�
 最小二乗根stack、境界中心fiberの楕円導手を明示した。
 第\ref{sec:c8e-all-cusps}節で等方直線・平面の軌道は各一つと決定し、
 第\ref{sec:c8e-log-del-pezzo}節で反標準導手を持つ次数6の弱del Pezzo正規化と対数留数を得た。
-次は半安定化と極限混合Hodge構造を構成し、Type IIの二重曲線と境界の保型座標を比較する。
+第\ref{sec:c9e-conductor-hodge}節では中心fiberと補空間の整数混合Hodge構造を計算した。
+次は一般fiberのDu Val解消も含む半安定化と特殊化写像を構成し、
+平滑化の極限混合Hodge構造・Type IIの二重曲線と境界の保型座標を比較する。
 係数表示での唯一の0次元cuspの位置も、この比較から特定する。
 導手の分岐 $D_{20}=0$ とtrialityの三重衝突でHodge線束・中心の慣性を追い、
 粗空間、係数商stack、保型stackのどこまで一致するかを区別してe14へ接続する。
