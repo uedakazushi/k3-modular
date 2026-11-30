@@ -1,4 +1,4 @@
-% K3曲面族と保型形式：統合研究ノート。2026-11-30 / v1.13
+% K3曲面族と保型形式：統合研究ノート。2026-11-30 / v1.14
 % LuaLaTeXはrepoの.latexmkrcで指定する。
 \RequirePackage{fix-cm}
 \documentclass[a4paper,11pt]{ltjsarticle}
@@ -52,7 +52,7 @@
 \setlength{\emergencystretch}{2em}
 \title{K3曲面族と保型形式\\\large 特異点・楕円構造・周期写像の統合研究ノート}
 \author{}
-\date{2026年11月30日\quad v1.13}
+\date{2026年11月30日\quad v1.14}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -96,6 +96,11 @@ $m=-((t-\sqrt{-3})/(t+\sqrt{-3}))^3$ と表され、
 三次体上の逆商は元曲線の明示twistとなる。
 自然な商を種数3曲線のPrymとして実現し、その楕円商が
 $\lambda=(t+1)/2$ のLegendre族の明示twistであることを示す。
+さらにcanonicalなPrymのKummer面を $\Q(m)$ 上の $12I_2$ 型楕円式で与え、
+元JacobianのKummerからの次数2写像と二形式を明示する。
+元のK3側にも $I_0^*+2I_4+5I_2$ 型の別pencilを構成し、
+周期商の $S_3$ を符号まで正確な曲面写像で実現する。
+元の係数模型とJacobianのKummer模型の直接同定はなお未完成である。
 例外型では隣接、導手、準引戻しを保型形式環と結び、重み付きblowupとHodge二乗根を求める。
 唯一の境界曲線に沿う中心fiberの正規化は次数6の弱del Pezzo曲面を与える。
 楕円導手から中心fiberの $H^3=\Z/2$ と混合Hodge構造、補空間の整数分裂を計算する。
@@ -201,13 +206,23 @@ $\Q(i)(t)$ と $\Q(\sqrt3)(t)$ 上の具体的な模型と、三つの内部CM�
 第\ref{sec:c12d12-original-curve}節で元の曲線の六次式、三つの自己Richelot対応、
 全自己準同型の最小定義体を明示する。
 第\ref{sec:c12d12-original-arithmetic}節では元の曲線の障害が定数 $(-1,-1)$ であることを示し、
-$\Q(i)(t)$ 上の五次模型を与える。幾何学的曲線の同定と、元のK3係数模型が指定するtwistの復元を区別する。
+$\Q(i)(t)$ 上の五次模型を与える。幾何学的曲線の同定と、Kummer模型の係数体上の同定を区別する。
+曲線の中央二次twistはKummer商で消えることを補題\ref{lem:c14d12-Kummer-twist}で確認する。
 第\ref{sec:c13d12-correspondence}節では次数2対応を双二次式とその導函数で書き、
 微分・転置・核とtwistを指定する。
 第\ref{sec:c13d12-canonical-quotient}節では自然な算術商のNSのGalois作用を求め、
 主偏極を持つ拡大を三つの最小六次体で完全に特徴付ける。
 第\ref{sec:c13d12-prym-legendre}節のPrym表示は同じ商を基礎体上で与え、
 楕円商の式とLegendre twist、偏極核の三次体を結ぶ。
+第\ref{sec:c14d12-six-lines}節では六接線模型と粗 $j$ 上の降下、
+算術的に切断を持たない交点pencilを与える。
+第\ref{sec:c14d12-canonical-Kummer}節では指定した $P_m$ のKummerを
+$\Q(m)$ 上へ降下し、次数2写像・有理切断・MWのrankと行列式を明示する。
+第\ref{sec:c14d12-dual-Prym-Kummer}節の逆向きの次数2被覆は
+$P_m^\vee$ に由来することを区別する。
+第\ref{sec:c14d12-original-alternate}節では元の係数曲面を直接変換して別pencilと
+忠実な $S_3$ 作用を得る。平面deckの固定曲線数5と6の相違が、
+そのdeckを保持する六接線比較への具体的障害である。
 BendingとBaba--Granathの既知の族・一般isogeny公式、MumfordのPrym理論を入力とし、
 ここでの $t$ 係数との照合と簡約式の新規性は未確認である。
 別に明示したNikulin被覆は、十二本の $I_2$ と全MW格子を持つがKummerではない。
@@ -12158,6 +12173,8 @@ $t=0,3,-3$ では $\rho(X_t)=20$ であり、
 
 ここで同定した $S_3$ は周期標識を忘れる作用である。
 各M\"obius変換を元の指定楕円pencilの同型として実現したという主張ではない。
+元のKummer曲面のpencilを変更すると、定理\ref{thm:c14d12-coefficient-S3}で
+同じ $S_3$ を係数体上の曲面写像として実現できる。
 この周期一様化は本判別曲線の結果であり、元の二パラメータ族の全monodromyの決定とは区別する。
 
 \paragraph{既知のQM族との比較。}
@@ -13582,7 +13599,8 @@ $X^3-N$, $X^6-N$ の既約性が次数を与える。
 Bendingの一般公式、転置対応と随伴、Jacobianと偏極の一般論は既知の入力である。
 本節のtwist、合同式、座標変換、微分行列、核の追跡は明示した式から検証した。
 これにより二つの種数2模型を共通体で結ぶ最小双次数対応とcanonical商の主偏極模型は具体化した。
-元のK3係数模型からこのJacobianへの有理対応、およびそのK3模型が選ぶ算術的twistの同定は別の未解決問題である。
+元のK3係数模型からこのJacobianのKummer模型への有理写像と、その係数体上の下降形の比較は別の未解決問題である。
+曲線の中央二次twistはKummer模型からは一意に復元できない。
 各具体表示の新規性は未確認である。
 
 \subsubsection{元の主偏極曲線の定義体と定数Brauer障害}
@@ -14071,7 +14089,8 @@ transvectant、coprimeな二次数、cocycle、residueの代表、
 函数体の議論・Galois降下・Brauer群の論証を
 その係数検算だけで形式証明したとは扱わない。
 各curve模型の幾何的moduliと、前節で構成した指定twist間の次数2対応を区別する。
-元のK3係数模型からの有理対応と、その模型が選ぶtwistの復元は残る。
+元のK3係数模型から対応するKummer模型への有理写像と、係数体上の下降形の比較は残る。
+中央二次twistによる曲線の違いはKummer商で消える。
 
 \subsubsection{指定された算術商のGalois作用と主偏極の最小体}
 \label{sec:c13d12-canonical-quotient}
@@ -14656,7 +14675,1184 @@ Legendre族の $t=\infty,\pm1$ は退化点であるのに対し、
 元のK3族はそこで有限慣性を持ち、有限底変換後の良い極限へ至る。
 従って両者のvariation of Hodge structureや周期orbifoldを同一視しない。
 得られたPrymは既に定めたJacobianの次数2商の具体化であり、
-元のK3係数模型からこのPrymへの有理対応は引き続き構成すべき対象である。
+元のK3係数模型からこのPrymのKummer模型への有理写像は引き続き構成すべき対象である。
+
+\subsubsection{元Jacobianの六接線模型と切断を持たないpencil}
+\label{sec:c14d12-six-lines}
+
+$k=\Q(m)$、$A=\operatorname{Jac}(C_m)$ とし、
+$G_0=x^2-2x-2$、$G_4=x^4-4x^3-8mx-4m$ と書く。
+以下のKummer模型は、$A$ の主偏極付きの算術形から直接構成する。
+六接線構成そのものは古典的であり、例えば
+\cite[\S4.3]{VanGeemenTop2006}に対称積の函数体による説明がある。
+
+\begin{proposition}[六接線二重平面]
+\label{prop:c14d12-six-lines}
+$\operatorname{Km}(A)$ は $k$ 上で
+\begin{equation}\label{eq:c14d12-six-lines}
+ Z^2=Q_0(U,V)Q_4(U,V)
+\end{equation}
+と双有理である。ここで
+\begin{align*}
+ Q_0={}&V^2-2UV-2U^2+8V+4U+4,\\
+ Q_4={}&V^4-4UV^3+16V^3\\
+ &+m(-4U^4-8U^3V+16U^3+48U^2V+24UV^2-48UV-72V^2)\\
+ &+16m^2(2U+4V+1).
+\end{align*}
+$Q_0,Q_4$ を次数2,4に斉次化した平面 $[U:V:W]$ では、
+分岐曲線は $G_0G_4$ の六根 $b$ に対応する直線
+\[
+ \ell_b:\quad V-bU+b^2W=0
+\]
+の和である。六直線は全て滑らかなconic
+$U^2-4VW=0$ に接する。
+正則二形式の規約を
+\begin{equation}\label{eq:c14d12-six-line-form}
+ \Omega_m=\frac{dU\wedge dV}{Z}
+\end{equation}
+とすると、$\omega_1=dx/y$、$\omega_2=x\,dx/y$ の標準的Abel座標に関して
+$A\to A/\{\pm1\}$ へのpullbackは $-\omega_1\wedge\omega_2$ である。
+\end{proposition}
+
+\begin{proof}
+$C_m$ 上の二点 $(x_i,y_i)$ から
+$U=x_1+x_2$、$V=x_1x_2$、$Z=y_1y_2$ と取る。
+canonical類 $K_C$ は $k$ 上にあり、
+\[
+ \operatorname{Sym}^2C_m\dashrightarrow A,
+ \qquad P_1+P_2\longmapsto[P_1+P_2-K_C]
+\]
+はRiemann--Rochによって双有理である。
+同時hyperelliptic involutionはこの写像の下で $[-1]$ になる。
+その不変函数体は $k(U,V,Z)$ で、
+\[
+ Z^2=\operatorname{Res}_x(x^2-Ux+V,G_0G_4)=Q_0Q_4.
+\]
+従って有理Weierstrass点を選ぶことなく $k$ 上の同定が得られる。
+直線の表示はresultantの根による分解であり、
+conicを $[U:V:W]=[2b:b^2:1]$ で微分すれば接線の式となる。
+六根が相異なるので三直線の共点はなく、交点は15個のordinary nodeである。
+最小解消を取れば所望のKummer曲面となる。
+また
+$dU\wedge dV=(x_1-x_2)dx_1\wedge dx_2$ であり、
+Abel写像による $\omega_1\wedge\omega_2$ のpullbackは
+$(x_2-x_1)dx_1\wedge dx_2/(y_1y_2)$ なので、二形式の符号も得る。
+\end{proof}
+
+\begin{lemma}[二次twistはKummer曲面を変えない]
+\label{lem:c14d12-Kummer-twist}
+標数0の体 $K$ 上のアーベル面 $A$ と二次指標 $\chi$ に対し、
+$[-1]$ によるtwist $A^\chi$ はcanonicalな $K$ 同型
+\[
+ \operatorname{Km}(A^\chi)\cong\operatorname{Km}(A)
+\]
+を持つ。特に $C^{(d)}:y_d^2=dF(x)$ のJacobianについて、
+六直線模型でこの同型は
+\[
+ (U,V,Z_d)\longmapsto(U,V,Z_d/d),\qquad
+ \Omega_C\longmapsto d\,\Omega_{C^{(d)}}
+\]
+と書ける。
+\end{lemma}
+\begin{proof}
+二次拡大上でのtwistの同定を変える自己同型は $[-1]$ である。
+これは $A/\{\pm1\}$ 上で恒等なので、商への同定は選択に依存せず
+$K$ 上へ降下する。ordinary double pointの最小解消にも一意に延びる。
+具体式では $Z_d=y_{d,1}y_{d,2}$、$Z_d^2=d^2Q_0Q_4$ だから主張は直ちに従う。
+二形式の倍率も分母 $Z_d/d$ から得られる。
+従ってKummer曲面との対応だけでは、元の種数2曲線の二次twistを一意に復元できない。
+指定されたisogenyや二形式の正規化などの追加データは、この結論とは区別する。
+\end{proof}
+
+\begin{proposition}[粗moduli上のKummer降下と非分裂接線conic]
+\label{prop:c14d12-coarse-Kummer-descent}
+$h=(27j+16)/(27j)$ とし、$h\ne0,1$ とする。
+次の二重平面は、$\Q(m)$ への底変換が
+$\operatorname{Km}(A_m)$ となる $\Q(j)$ 上の降下模型を与える：
+\begin{align}
+ \mathscr K_h:\quad \mathcal Z^2={}&2h(3T^2-hL^2)\mathcal B_h(T,L,Q),
+ \label{eq:c14d12-coarse-Kummer}\\
+ \mathcal B_h={}&9T^4+(4L-24Q)T^3
+ +(6(1-h)L^2-12LQ+18Q^2)T^2\notag\\
+ &+12hLQ^2T+h(h-1)L^4-4hLQ^3-3hQ^4.\notag
+\end{align}
+六接線の接するconicは
+\begin{equation}\label{eq:c14d12-nonsplit-tangent-conic}
+ h(L-Q)^2+2hQ^2-2T^2=0.
+\end{equation}
+そのBrauer類は $(h,-2)$、すなわち元曲線のMestre障害である。
+従ってgenericな $\Q(j)$ 上でこのconicは非分裂だが、
+二重平面とそのKummer解消自体は $\Q(j)$ 上にある。
+\end{proposition}
+
+\begin{proof}
+$r^2=h$、$m=(1+r)/(1-r)$ とする。
+$m\mapsto1/m$ の共役を同定するKummer写像は
+\[
+ (U,V,Z)\longmapsto
+ \left(-\frac{2U}{V},\frac4V,\frac{8Z}{mV^3}\right).
+\]
+これは $x\mapsto-2/x$ の二点への作用であり、曲線の同型で必要だった
+平方根は $y_1y_2$ の積では消える。
+斉次座標を $[-U:2W:V/2]$ と正規化すると、重み3の座標は $Z/m$ に移る。
+従って次の座標はGalois不変である：
+\[
+ T=V+2W,\qquad Q=(V-2W)/r,\qquad
+ L=(2U+V-2W)/r,\qquad \mathcal Z=8Z/(m+1).
+\]
+逆変換は
+\begin{equation}\label{eq:c14d12-coarse-inverse}
+ U=r(L-Q)/2,\qquad V=(T+rQ)/2,\qquad W=(T-rQ)/4,
+ \qquad Z=(m+1)\mathcal Z/8.
+\end{equation}
+斉次化した多項式への代入により
+\[
+ Q_0^{\mathrm{h}}=(3T^2-hL^2)/2,\qquad
+ \frac{Q_4^{\mathrm{h}}}{(m+1)^2}=\frac h{16}\mathcal B_h
+\]
+を得るので、式\eqref{eq:c14d12-coarse-Kummer}が成り立つ。
+接線conicも $4(U^2-4VW)$ の代入から得られる。
+さらに $[hQ:T:h(L-Q)/2]$ を座標とすれば、
+その式は $u^2-hv^2+2w^2=0$ と同値となる。
+これは定理\ref{thm:c13d12-original-coarse-Brauer}のMestre conicである。
+$T=1$ のchartで二形式は
+\begin{equation}\label{eq:c14d12-coarse-form}
+ \Omega_m=\frac{h}{m+1}\frac{dL\wedge dQ}{\mathcal Z}
+\end{equation}
+と変換する。これらは函数体上の恒等式であり、$h=0$ の滑らかな特殊Kummerを
+退化したこの表示から直接読んだとは主張しない。
+\end{proof}
+
+\begin{theorem}[有理な交点pencilとその非自明torsor]
+\label{thm:c14d12-node-pencil}
+二つの $G_0$-直線の交点 $(U,V)=(2,-2)$ を通る直線束に対し、
+\[
+ U=2+u,\qquad V=(\ell+1)u-2,\qquad Z=uY
+\]
+と置く。$n=m+1$、$g=\ell^2-3$、$A_\ell=\ell(\ell+2)$、
+$B_\ell=2\ell+3$、$S_6=A_\ell^3+mB_\ell^3$ と書けば、そのgeneric fiberは
+\begin{align}
+ Y^2={}&gR_{m,\ell}(u),\label{eq:c14d12-node-pencil}\\
+ R_{m,\ell}={}&(g^2-4nB_\ell)u^4+24n(\ell+1)^2u^3
+ -24n(\ell+1)(\ell+3)u^2\notag\\
+ &+32n^2B_\ell u-48n^2.\notag
+\end{align}
+二形式は $\Omega_m=du\wedge d\ell/Y$ となる。
+そのJacobianは $d=ng$ として
+\begin{equation}\label{eq:c14d12-node-Jacobian}
+ y^2=x^3+3mA_\ell B_\ell d^2x
+       +m(A_\ell^3-mB_\ell^3)d^3
+\end{equation}
+である。
+
+$m\ne0,-1$ の幾何的fiber配置は正確に $2I_0^*+6I_2$。
+$I_0^*$ は $g=0$、$I_2$ は $S_6=0$ にあり、無限遠fiberは滑らかである。
+very generalな $m$ において幾何的MW群は階数3、torsionは
+$(\Z/2)^2$、自由高さ格子の行列式は3である。
+
+一方、$\Q(m)(\ell)$ 上の式\eqref{eq:c14d12-node-pencil}は
+periodもindexも2であり、切断を持たない。
+$m=-((t-\rho)/(t+\rho))^3$、$\rho^2=-3$ を代入した後も
+$\Q(\rho)(t)(\ell)$ 上で同じ結論が成り立つ。
+この非存在は定数を $\C$ まで拡大しても、$t$ を不定元に保つ限り成立する。
+\end{theorem}
+
+\begin{proof}
+$Q_0=g u^2$、$Q_4=R_{m,\ell}$ を代入して最初の式と二形式を得る。
+四次式の不変量を $I=12a_4a_0-3a_3a_1+a_2^2$、
+$J=72a_4a_2a_0+9a_3a_2a_1-27a_4a_1^2-27a_3^2a_0-2a_2^3$ とすると
+\begin{align}
+ I(R)&=-2^8 3^2mn^2A_\ell B_\ell,\notag\\
+ J(R)&=-2^{12}3^3mn^3(A_\ell^3-mB_\ell^3),\notag\\
+ \operatorname{disc}_uR&=-2^{24}3^3m^2n^6S_6^2,
+ \qquad\operatorname{disc}_\ell S_6=2^6 3^{12}m^4n^2.
+ \label{eq:c14d12-node-invariants}
+\end{align}
+binary quarticのJacobian公式
+\cite[Theorem~4.4(iii), Section~7.1]{Fisher2008GenusOne}を使い、
+$I(gR)=g^2I(R)$、$J(gR)=g^3J(R)$ とする。
+同文献の規約 $c_4=16I$、$c_6=32J$ から定数倍で座標を調整した式
+$y_0^2=x_0^3-27I(gR)x_0-27J(gR)$ に
+$x_0=144x$、$y_0=1728y$ を入れると
+式\eqref{eq:c14d12-node-Jacobian}となる。
+
+Jacobianの $c_4$ と判別式は
+\[
+ c_4=-2^4 3^2mA_\ell B_\ell d^2,\qquad
+ \Delta=-2^4 3^3m^2d^6S_6^2.
+\]
+$S_6$ は単純な六根を持ち、$g$ と共通根を持たない。
+実際、$g=0$ 上では $A_\ell=B_\ell$ なので
+$S_6=nB_\ell^3\ne0$ である。
+各 $g=0$ では $(\operatorname{ord}c_4,\operatorname{ord}\Delta)=(2,6)$、
+各 $S_6=0$ では $(0,2)$ であり、所定のfiber型を得る。
+Weierstrass係数の次数は高々8,12で、$\Delta$ の次数は24かつ最高次係数は非零だから、
+無限遠は滑らかである。
+
+幾何的には任意の $G_4$ の根 $b$ の分岐直線が零切断を与える。
+従って元のpencilもJacobianと同型で、同じfiber型を持つ。
+$b^3=m$ の三根を使うと、式\eqref{eq:c14d12-node-Jacobian}の三つの非零2-torsionは
+\[
+ x=d(b^2B_\ell-bA_\ell),\qquad y=0
+\]
+である。全fiber成分群は指数2なので、それ以外のtorsionがあれば
+その非零な倍点は全ての単位成分を通り、高さ $4+2(P\cdot O)>0$ となって矛盾する。
+既出の整数格子 $T(A)=\langle2,2,-6\rangle$ より
+$\rho(\operatorname{Km}A)=19$、$|\det\NS|=192$ である。
+自明格子は $U\perp D_4(-1)^2\perp A_1(-1)^6$、階数16、行列式の絶対値1024。
+Shioda--Tateと判別式公式から階数3と
+$\det\operatorname{MW}_{\mathrm{free}}=192\cdot16/1024=3$ を得る。
+高さ格子の同型型を行列式だけから決めてはいない。
+
+最後に算術的な切断非存在を証明する。
+$n=m+1$ の付値を使い、剰余体を $\Q(\ell)$ とする。
+仮にgeneric fiberに有理点があり、有限の $u$ 座標を持つとする。
+$v_n(u)\le0$ なら、$Y^2/u^4$ の先頭係数は $g^3$ であるから
+$g$ が $\Q(\ell)$ で平方でなければならない。
+$v_n(u)\ge1$ なら、$Y^2/n^2$ の先頭係数は $-48g$ なので
+$-3g$ が平方でなければならない。
+どちらも $\ell^2-3$ の単純零点を持つため不可能である。
+$u=\infty$ の点も、その先頭係数の同じ議論で排除される。
+他方 $u=0$ には $Y^2=-48n^2g$ で与えられる次数2の点がある。
+ゆえにperiodとindexはともに2となる。
+
+$t$ への代入では
+\[
+ m(t)+1=\frac{6\rho(t^2-1)}{(t+\rho)^3}
+\]
+が $t=1$ に単純零点を持つので、同じ付値論が適用できる。
+定数体を $\C$ に替えても $g$ と $-3g$ の単純零点は残るため非平方である。
+固定した複素数 $t$ 上での幾何的切断の存在と、
+$\C(t)$ 上で一様に切断を選べないことは区別される。
+\end{proof}
+
+\paragraph{元のK3方程式との比較で保つべき区別。}
+以上は $\operatorname{Km}(\operatorname{Jac}C_m)$ の函数体を保持した構成である。
+元の $Y_q$ の切断付きWeierstrass fibrationと比較するとき、
+式\eqref{eq:c14d12-node-pencil}をそのJacobianへ無条件に置き換えてはならない。
+一般の函数体上では非自明torsorであり、同じpencilを保つ双有理同定には障害がある。
+これは全K3曲面の同型を否定するものではなく、別pencilまたは追加の被覆を選ぶ必要を示す。
+六接線、twist不変性、Jacobian公式は古典的入力に基づき、
+ここでの簡約式・粗moduli降下・付値による非存在との組合せの新規性は未確認である。
+
+\subsubsection{自然なPrymのKummer曲面と基礎体上の次数2写像}
+\label{sec:c14d12-canonical-Kummer}
+
+$A_m=\operatorname{Jac}(C_m)$、$P_m=A_m/H_*$ を、
+定理\ref{thm:c13d12-canonical-Prym}の指定した $\Q(m)$ 上のアーベル面とする。
+この節では主偏極を追加せずに、そのKummer曲面を方程式で与える。
+以下の曲面方程式は滑らかな射影極小模型を意味し、写像は表示した分母が
+消えない稠密開集合上で与える。曲面のKummer同定は曲線の対称積と
+$H_*$ 平行移動を直接追跡して証明する。楕円曲面の判別式や格子の一致だけを
+同定の根拠にはしない。
+
+\begin{theorem}[canonical商の $\Q(m)$ 上の模型]
+\label{thm:c14d12-canonical-Kummer}
+$k=\Q(m)$、$d=(m-1)/(m+1)$ とし、$h$ の多項式
+\begin{align}
+ D&=1-2h-2h^2,& U&=2(1+4h-2h^2),& V&=2(1+2h^2),\notag\\
+ \mathcal F&=3\{(U-8D)V-12dD^2\},&
+ \mathcal G&=16(U+D)^2+36dUV
+ \label{eq:c14d12-FG}
+\end{align}
+を定める。$\mathcal K_m=\operatorname{Km}(A_m)$ と
+$\mathcal P_m=\operatorname{Km}(P_m)$ は、それぞれ次の $k$ 模型を持つ：
+\begin{align}
+ \mathcal K_m:\quad
+ Z^2&=(1-3z^2)\{\mathcal G(1-3z^2)+8\mathcal Fz\},
+ \label{eq:c14d12-source-quartic}\\
+ \mathcal P_m:\quad
+ \eta^2&=(3\xi^2+16)(\mathcal F\xi+\mathcal G).
+ \label{eq:c14d12-Prym-Kummer}
+\end{align}
+商 $f:A_m\to P_m$ による次数2のKummer写像は
+\begin{equation}\label{eq:c14d12-Kummer-map}
+ \xi=\frac{8z}{1-3z^2},\qquad
+ \eta=\frac{4(1+3z^2)Z}{(1-3z^2)^2}
+\end{equation}
+であり、そのdeck変換は
+\begin{equation}\label{eq:c14d12-Kummer-involution}
+ (h,z,Z)\longmapsto\left(h,-\frac1{3z},\frac{Z}{3z^2}\right).
+\end{equation}
+$A_m$ の不変1形式 $dx/y,x\,dx/y$ の外積を $\Omega_{A_m}$ とし、
+$f^*\Omega_{P_m}=\Omega_{A_m}$ により $\Omega_{P_m}$ を定めると、
+Kummer上へ降下した形式は
+\begin{equation}\label{eq:c14d12-Kummer-forms}
+ \Omega_{A_m}=\frac{12}{m+1}\frac{dh\wedge dz}{Z},\qquad
+ \Omega_{P_m}=\frac6{m+1}\frac{dh\wedge d\xi}{\eta}
+\end{equation}
+となる。特に写像はこれらの正規化された2形式を正確に保つ。
+\end{theorem}
+
+証明のため、まずWeierstrass対が $0,\infty$ にある一般の五次式を扱う。
+一般のJacobian Kummerにおける $4I_4+8I_1$ と $12I_2$ のpencilおよびその2-isogenyは
+\cite[\S4.3.4, 式(4.48)--(4.50), Proposition~4.15, Table~2]{ClingherMalmendier2017}
+で既に扱われている。ここでは2-torsion平行移動と楕円2-isogenyの
+既知の構成\cite[Section~4.1]{VanGeemenSarti2007}を、対称積の座標から具体化するものである。
+
+\begin{lemma}[五次式のKummer pencilと2-torsion商]
+\label{lem:c14d12-quintic-pencil}
+標数0の体上で $c_0\ne0$、$f_4$ は重根を持たないとし、
+\[
+ C:\quad y^2=xf_4(x),\qquad
+ f_4=x^4+c_3x^3+c_2x^2+c_1x+c_0
+\]
+と置く。$T=[(0,0)-\infty]$ とする。次の多項式を定める：
+\begin{align}
+ F(q)&=q^4-c_3q^3+c_2q^2-c_1q+c_0,\notag\\
+ G(q)&=-c_0c_2+2c_0c_3q-4c_0q^2+\frac{c_1^2}4
+       -\frac{c_1c_3}2q^2+2c_1q^3-c_2q^4+\frac{c_3^2}4q^4.
+ \label{eq:c14d12-general-FG}
+\end{align}
+$\operatorname{Km}(\operatorname{Jac}C)$ は
+\begin{equation}\label{eq:c14d12-quintic-Kummer}
+ R^2=p\{F(q)p^2+G(q)p+c_0F(q)\}
+\end{equation}
+と双有理であり、$T$ 平行移動は
+$(q,p,R)\mapsto(q,c_0/p,-c_0R/p^2)$ となる。その商は
+\begin{equation}\label{eq:c14d12-quintic-quotient}
+ W^2=(k^2-4c_0)\{F(q)k+G(q)\},\qquad
+ k=p+c_0/p,\quad W=R(1-c_0/p^2).
+\end{equation}
+これらは $\operatorname{Km}(\operatorname{Jac}C/\langle T\rangle)$ の指定した算術形を与える。
+曲線の標準微分からの2形式は $dq\wedge dp/R$ であり、
+商側の $dq\wedge dk/W$ の引戻しに等しい。
+\end{lemma}
+
+\begin{proof}
+$C^{(2)}$ の一般の点を $(x_1,y_1)+(x_2,y_2)$ とし、
+\[
+ s=x_1+x_2,\quad p=x_1x_2,\quad \zeta=y_1y_2
+\]
+と置く。Abel写像でcanonicalな次数2の類を引くと、同時hyperelliptic involutionは
+Jacobianの $[-1]$ に対応する。従ってこれらはKummerの函数体を生成し、
+$\zeta^2=x_1x_2f_4(x_1)f_4(x_2)$ だけを関係とする。
+$y=x(ax+b)$ を $(0,0),(x_1,y_1),(x_2,y_2)$ を通る二次式とし、
+$q=b/a$、$v=a^2$ と置く。残る二交点の横座標を $x'_1,x'_2$ とすれば
+\begin{equation}\label{eq:c14d12-factor-exchange}
+ f_4(x)-vx(x+q)^2
+ =(x^2-sx+p)(x^2-s'x+p'),\qquad pp'=c_0.
+\end{equation}
+二次式との交点のdivisorから、残る二点の符号を変える操作が $T$ の平行移動である。
+係数比較は
+\begin{equation}\label{eq:c14d12-four-coefficients}
+ v=s+s'+c_3,\quad 2vq=c_2-p-p'-ss',\quad
+ vq^2=c_1+sp'+s'p,\quad pp'=c_0
+\end{equation}
+を与える。
+
+これらの座標変換は有理的である。例えば $\Delta=s^2-4p$ として
+\begin{align*}
+ s'&=\frac{s(p^2+c_2p+c_0)+2c_3p^2+2c_1p-2\zeta}{p\Delta},\\
+ q&=\frac{c_2-p-c_0/p-ss'}{2(s+s'+c_3)}.
+\end{align*}
+逆変換を含む簡明な平方根座標は
+\begin{equation}\label{eq:c14d12-R-coordinate}
+ R=(pq^2-c_0)s+q(p^2-c_0)+\frac p2(c_3q^2-c_1).
+\end{equation}
+実際、$p'=c_0/p$ とし、式\eqref{eq:c14d12-four-coefficients}から $v,s'$ を消去すると
+\begin{align*}
+ 0={}&L s^2+M s+N,\\
+ L={}&q^2-c_0/p,\qquad M=2q(p-c_0/p)+c_3q^2-c_1,\\
+ N={}&2q(c_3p-c_1)-(p-q^2)(c_2-p-c_0/p).
+\end{align*}
+この二次式の判別式は
+\[
+ M^2-4LN=4\{F(q)(p+c_0/p)+G(q)\}
+\]
+である。$R=p(Ls+M/2)$ と取れば式\eqref{eq:c14d12-quintic-Kummer}を得る。
+逆に式\eqref{eq:c14d12-R-coordinate}を $s$ について解き、
+\[
+ v=\frac{(p-c_0/p)s+c_3p-c_1}{p-q^2},\qquad
+ \zeta=pv(p+qs+q^2)
+\]
+とすれば、元の対称積の函数体を復元できる。
+従ってこれは有限次数が未確認の写像ではなく双有理変換である。
+
+平行移動は式\eqref{eq:c14d12-factor-exchange}の二つの因子を交換するので $q$ を保つ。
+$R$ の変換も係数式から $-c_0R/p^2$ と分かり、
+式\eqref{eq:c14d12-quintic-quotient}の二つの函数は不変である。
+逆に $p^2-kp+c_0=0$ だから、これらの生成する不変函数体の指数は2である。
+また $X=Fp,Y=FR$ と置くと楕円式は
+$Y^2=X(X^2+GX+c_0F^2)$ となり、商はその $2$-torsion $(0,0)$ による通常の2-isogenyでもある。
+
+微分は対称積上で直接追える。標準の二つのAbel微分の外積は
+$-ds\wedge dp/\zeta$ である。上の二次式を $\mathcal R(s,q,p)=0$ と書くと
+$\mathcal R_s=2R/p$、関係式上で $p\mathcal R_q=2\zeta$ なので
+$dq\wedge dp/R=-ds\wedge dp/\zeta$ である。
+最後に $dk=(1-c_0/p^2)dp$ を用いると商の形式の主張を得る。
+\end{proof}
+
+\begin{proof}[定理\ref{thm:c14d12-canonical-Kummer}の証明]
+$\sigma^2=3$、$\alpha=1+\sigma$、$\beta=1-\sigma$ と置き、
+まず $k(\sigma)$ へ拡大する。$C_m$ の座標を $x,y$ とすると
+\begin{equation}\label{eq:c14d12-m-quintic-transform}
+ X=\frac{2(x-\alpha)}{\alpha(x-\beta)},\qquad
+ Y=\frac{48y}{\alpha^2(x-\beta)^3}
+\end{equation}
+は
+\begin{equation}\label{eq:c14d12-m-quintic-twist}
+ Y^2=\chi X(X^4+8X^3+\kappa X^2+16X-4),\qquad
+ \kappa=-12\sigma d,\quad \chi=2(3-\sigma)(m+1)
+\end{equation}
+を与える。逆変換は $a=\alpha/2$ として
+$x=(\alpha-a\beta X)/(1-aX)$ と表示式からの $y$ である。
+二つの $G_0$-Weierstrass点は $0,\infty$ へ移る。
+二次twistは同時符号商で消えるので、対称積の積座標を $\chi$ で割れば
+$\chi$ の平方根を選ばずに、補題のmonicな五次式のKummerへ移れる。
+この操作は $H_*$ による商とも可換である。
+
+この五次式について式\eqref{eq:c14d12-general-FG}は
+\begin{align}
+ F_\kappa(q)&=q^4-8q^3+\kappa q^2-16q-4,\notag\\
+ G_\kappa(q)&=(16-\kappa)q^4+32q^3-48q^2-64q+4\kappa+64
+ \label{eq:c14d12-kappa-FG}
+\end{align}
+となる。$\sigma\mapsto-\sigma$ は $\kappa\mapsto-\kappa$ と
+$X\mapsto-2/X$ を引き起こす。対称積から計算すると、補題の座標には
+\begin{align*}
+ q&\longmapsto-2/q,&p&\longmapsto4/p,&R&\longmapsto-8R/(p^2q^2),\\
+ k&\longmapsto-k,&W&\longmapsto-2W/q^2
+\end{align*}
+として作用する。符号はtwistの選択ではなく、式\eqref{eq:c14d12-R-coordinate}から決まる。
+
+これに対する不変座標を
+\begin{equation}\label{eq:c14d12-descent-coordinates}
+ q=\frac{1+\sigma+2h}{1-(1+\sigma)h},\qquad
+ p=\frac{2(1+\sigma z)}{1-\sigma z},\qquad
+ \xi=k/\sigma,\quad \eta=DW/q,\quad
+ Z=D(1-3z^2)R/(pq)
+\end{equation}
+で取る。$h,z$ の逆は
+\[
+ h=\frac{q-\alpha}{\alpha(q-\beta)},\qquad
+ z=\frac{p-2}{\sigma(p+2)}
+\]
+である。$q-2/q=U/D$、$(q+2/q)/\sigma=V/D$ と計算でき、
+\begin{equation}\label{eq:c14d12-descent-FG}
+ \sigma D^2F_\kappa(q)/q^2=\mathcal F,\qquad
+ D^2G_\kappa(q)/q^2=\mathcal G
+\end{equation}
+が従う。補題の二式へ代入すれば
+式\eqref{eq:c14d12-source-quartic}--\eqref{eq:c14d12-Kummer-involution}を得る。
+全ての座標と逆変換は二次Galois作用に関して不変なので、
+模型の同定自体が $k$ 上に降下している。
+
+最後に形式を正規化する。$Y/\sqrt\chi$ をmonic五次式の縦座標とすると、
+その標準1形式の $dx/y,x\,dx/y$ に関する変換行列は
+\[
+ \sqrt\chi\begin{pmatrix}\sigma/6&\sigma\alpha/12\\
+                  -\sigma\alpha/6&\sigma/6\end{pmatrix}
+\]
+で、行列式は $m+1$ である。一方
+\[
+ \frac{dq}{q}=\frac{2\sigma\,dh}{D},\qquad
+ \frac{dp}{p}=\frac{2\sigma\,dz}{1-3z^2}
+\]
+だから、補題の形式は $12\,dh\wedge dz/Z$ となる。
+商側では $dq\wedge dk/W=6\,dh\wedge d\xi/\eta$ であり、
+これが式\eqref{eq:c14d12-Kummer-forms}を与える。
+$\sqrt\chi$ はこの形式の計算にだけ用いられ、Kummer模型の定義体には追加されていない。
+\end{proof}
+
+\begin{corollary}[楕円fiber、MWのrank・判別式、飽和指数]
+\label{cor:c14d12-Kummer-fibrations}
+$\mathcal K_m$ の四次模型にも、$k(h)$ 上の点
+\begin{equation}\label{eq:c14d12-source-section}
+ z_0=-V/U,\qquad Z_0=8D(U-2D)^2/U^2
+\end{equation}
+があり、これを零切断に選んで楕円pencilとできる。その商での像は
+\[
+ \xi_0=UV/D^2,\qquad
+ \eta_0=(U^2+3V^2)(U-2D)^2/(2D^3).
+\]
+商側でこの像を原点に取るか、その像を引く平行移動を合成すれば、
+式\eqref{eq:c14d12-Kummer-map}は $k(h)$ 上の楕円2-isogenyとなる。
+また $\mathcal P_m$ の $h$ によるfibrationは無限遠の零切断も持ち、
+\begin{equation}\label{eq:c14d12-Prym-Weierstrass}
+ Y_1^2=(X_1^2+48\mathcal F^2)(X_1+3\mathcal G),\qquad
+ X_1=3\mathcal F\xi,\quad Y_1=3\mathcal F\eta
+\end{equation}
+と書ける。幾何学的な一般fiberのtorsionは $(\mathbb Z/2)^2$ であり、
+$k(h)$ 上ではそのうち一つの非零点 $(-3\mathcal G,0)$ のみが有理である。
+全2-torsionの定義には定数拡大 $\Q(\sqrt{-3})$ が必要十分である。
+
+$m$ をvery generalな複素数とすると、二つのfibrationのデータは次の通りである。
+左の行では $\mathcal K_m$ の四次模型を $k(\sqrt3)$ 上で楕円式に移したものを使う。
+\[
+\begin{array}{c|c|c|c|c}
+ &\text{singular fibers}&\operatorname{MW}_{\mathrm{tors}}&
+ \rank\operatorname{MW}&\det\operatorname{MW}_{\mathrm{free}}\\\hline
+ \mathcal K_m&4I_4+8I_1&\mathbb Z/2&5&3\\
+ \mathcal P_m&12I_2&(\mathbb Z/2)^2&5&3/8
+\end{array}
+\]
+次数2写像の自由MW群上の像の指数は16、双対2-isogenyの像の指数は2である。
+ここでMWは幾何学的な底 $\mathbb P^1_{\mathbb C}$ に対する群であり、
+$\Q(m)(h)$ 上の自由rankはまだ決定していない。
+このpencilの有理切断は、前節の六接線の交点pencilの非自明torsorとは別である。
+\end{corollary}
+
+\begin{proof}
+まず $U^2-3V^2=-8D^2$ を用いると、
+式\eqref{eq:c14d12-source-section}で四次式の $d$ を含む項が消え、残りが $Z_0^2$ に等しい。
+像の式も次数2写像への代入から得られる。零切断の変更は、
+MW群と高さ格子の同型型を変えない。
+五次式の座標ではsourceの楕円式は
+$Y^2=X(X^2+G_\kappa X-4F_\kappa^2)$、targetは
+$Y^2=(X^2+16F_\kappa^2)(X+G_\kappa)$ である。
+直接計算により
+\begin{align*}
+ \operatorname{Disc}_qF_\kappa&=-64(\kappa^2-432)^2,\\
+ \operatorname{Disc}_q(G_\kappa\pm4iF_\kappa)&=2^{24}(\kappa^2-432)^2,\\
+ \operatorname{Res}_q(F_\kappa,G_\kappa)&=16(\kappa^2-432)^4.
+\end{align*}
+従って一般の $\kappa$ では三つの四次式は互いに交わらない単根を持つ。
+楕円判別式はsourceで $256F_\kappa^4(G_\kappa^2+16F_\kappa^2)$、
+targetで $-1024F_\kappa^2(G_\kappa^2+16F_\kappa^2)^2$ となり、
+各点で $c_4\ne0$ だから表のfiber型を得る。無限遠では極小座標を使い、一般係数で良いfiberとなる。
+
+$G_\kappa^2+16F_\kappa^2$ が八つの単純零点を持つので平方でなく、
+sourceの2-torsionは $(0,0)$ のみである。torsionは可約fiberの全成分群に単射である：
+非零torsionが全て単位成分を通れば、その高さ $4+2P\cdot O$ が正になるからである。
+従ってsourceのtorsionの指数は4を割る。位数4の点があれば、その倍点は唯一の2-torsionであり、
+四つの $I_4$ で奇数成分を通る。その高さ補正の和は $4(3/4)=3<4$ となり矛盾する。
+targetでは同じ議論によりtorsionの指数は2を割り、表示した三つの根から全群が分かる。
+
+$\det\operatorname{NS}(A_m)=24$ と
+$\det\operatorname{NS}(P_m)=12$ の絶対値、および超越rank 3から、
+両KummerのNS行列式の絶対値は192と96である。
+Shioda--Tateと判別式公式\cite[Theorem~8.7]{Shioda1990}により
+rankはともに5、MW行列式は
+$192\cdot2^2/4^4=3$ と $96\cdot4^2/2^{12}=3/8$ となる。
+2-isogenyはcanonical heightを2倍するので、像の指数の平方は
+$2^5\cdot3/(3/8)=256$、双対では $2^5(3/8)/3=4$ である。
+\end{proof}
+
+\paragraph{証明の範囲と残る比較。}
+ここで得たのは、指定された $\Q(m)$ 上のJacobianとPrymのKummer模型、
+その間の写像、及び幾何学的な一般MW群のrank・判別式である。
+$P_m$ に $\Q(m)$ 上の主偏極が存在しないことと矛盾しない。
+また、Kummer曲面の二次twistや係数体上の別の下降形を任意に同一視してはいない。
+中心 $[-1]$ による\emph{アーベル面の}二次twistがKummer商で消えることと、
+K3曲面自体の二重平面のtwistを区別する。
+元の $q$ 係数K3から $\mathcal K_m$ への写像はなお別に構成する必要がある。
+この節の公式は、その比較先と、そこから $\mathcal P_m$ への写像を基礎体上で固定する。
+既知のKummer pencil・2-isogeny理論に対する本族の算術的具体化の新規性は未確認である。
+
+\subsubsection{双対PrymのKummer面と十二個の二重fiber}
+\label{sec:c14d12-dual-Prym-Kummer}
+
+自然な次数2商とその双対を区別すると、種数3の曲線から別方向のKummer対応が得られる。
+以下の模型は、Clingher--Malmendierの双対な型 $(1,2)$ のKummer面の構成
+\cite[\S4.3, 式(4.30), (4.34), (4.46)--(4.47)]{ClingherMalmendier2017}
+と同じ幾何を、被覆の向きと係数体を指定して書いたものである。
+一般構成そのものの新規性は主張しない。本族での係数、特異fiberと
+前節の指定された商への適用についても先行性は未確認である。
+
+\begin{theorem}[双対商のresultant模型]
+\label{thm:c14d12-dual-Prym-resultant}
+$k$ を標数0の体とし、
+\[
+ g(x)=x^4+c_3x^3+c_2x^2+c_1x+c_0,\qquad
+ c_0\operatorname{disc}(g)\ne0
+\]
+とする。$C:y^2=xg(x)$、$A=\operatorname{Jac}(C)$、
+$h=[(0,0)-\infty]\in A[2]$ と置き、
+$f:A\to P=A/\langle h\rangle$ を指定された商とする。
+$A\cong A^\vee$ は $C$ の主偏極で固定し、
+\[
+ B=P^\vee,\qquad b=f^\vee:B\longrightarrow A
+\]
+と置く。このとき $\operatorname{Km}(B)$ は $k$ 上で
+\begin{equation}\label{eq:c14d12-dual-Prym-surface}
+ \mathcal S_g:\quad V^2=H(R,s^2),\qquad
+ H(R,T)=\operatorname{Res}_x\bigl(g(x),x^2-Rx+T\bigr)
+\end{equation}
+の滑らかな最小模型と双有理である。具体的には
+\begin{align*}
+ A_1(R,T)&=R^3+c_3R^2+(c_2-2T)R+c_1-c_3T,\\
+ B_1(R,T)&=T^2-TR^2-c_3TR-c_2T+c_0,\\
+ H(R,T)&=B_1(R,T)^2+R A_1(R,T)B_1(R,T)+T A_1(R,T)^2.
+\end{align*}
+一方、$\operatorname{Km}(A)$ の模型と $b$ が誘導する次数2写像は
+\begin{equation}\label{eq:c14d12-dual-cover}
+ \mathcal K_A:\quad Z^2=T H(R,T),\qquad
+ \mathcal S_g\dashrightarrow\mathcal K_A,\quad
+ (R,s,V)\longmapsto(R,s^2,sV)
+\end{equation}
+である。二形式を
+\[
+ \Omega_A=\frac{dR\wedge dT}{Z},\qquad
+ \Omega_B=\frac{dR\wedge ds}{V}
+\]
+で規格化すると、$b_{\mathrm{Km}}^*\Omega_A=2\Omega_B$ となる。
+\end{theorem}
+
+\begin{proof}
+まず種数3の曲線と二つの被覆を
+\[
+ D:\ w^2=g(z^2),\qquad
+ \pi:D\to C,\ (z,w)\mapsto(z^2,zw),\qquad
+ q:D\to E:\ v^2=g(x),\ (z,w)\mapsto(z^2,w)
+\]
+とする。$\pi$ は不分岐、$q$ は四点分岐である。
+前節と同じpullbackの核の計算により
+$P=\operatorname{Prym}(D/E)$ であり、$f$ は $\pi^*$ をその像へ制限した写像である。
+ここで $D$ を埋め込むアーベル面は、normの核としての $P$ 自身ではなく、
+その双対 $B=\operatorname{Jac}(D)/q^*E$ である。
+$q$ が分岐するのでnormの核は連結であり、
+完全列 $0\to P\to\operatorname{Jac}(D)\to E\to0$ を双対にするとこの商を得る。
+$\pi_*$ がこの商へ降下した写像が $f^\vee=b$ である。
+
+この埋込みとその算術形は、$b=f^\vee$ によるtheta曲線の逆像としても確認できる。
+$C\hookrightarrow A$ は基点 $\infty$ によるAbel埋込みとする。
+双対isogeny $b$ を定める二次torsion線束をこの $C$ に制限すると、
+Jacobianの自己双対性により $h$ になる。
+従って $b^{-1}(C)\to C$ は $\sqrt{x}$ を添加する被覆と、定数の二次twistの違いだけで一致する。
+しかし $b^{-1}(\infty)=\ker(b)$ の二点は $k$ 有理であり、
+$g$ がmonicなので $D$ の無限遠二点も $k$ 有理である。
+双方の被覆は $\infty$ 上で分裂し、その定数twistは自明である。
+よって $D\cong b^{-1}(C)$ を $k$ 上で得る。
+無限遠の $w/z^4=1$ の点を $B$ の原点に対応させてこの同型を固定する。
+
+$D\subset B$ の自己交点は $D^2=(\deg b)\,C^2=4$ である。
+$D$ 上の三つのinvolutionを
+\[
+ \tau(z,w)=(-z,w),\qquad
+ \delta(z,w)=(-z,-w),\qquad
+ \iota(z,w)=(z,-w)
+\]
+と書く。$\delta$ は $\ker(b)$ の非零点による平行移動である。
+$\tau$ は $C$ のhyperelliptic involutionを持ち上げ、指定した無限遠点を固定するので、
+$B$ 上の $[-1]$ の制限に等しい。
+従って $\iota=\delta\tau$ である。
+
+加法写像 $D^{(2)}\dashrightarrow B$ は一般点の上で次数2を持つ。
+実際、和が一般点 $a\in B$ になる順序付きの対は $D\cap(a-D)$ に対応し、
+その個数は $D^2=4$、交換による商では2となる。
+二点の両方に同時に $\delta$ を施す変換はこの和を変えず、一般点で自明ではない。
+従ってこれが次数2写像のdeck変換である。
+さらに同時に $\tau$ を施す変換は和を反転するから
+\begin{equation}\label{eq:c14d12-double-involution-quotient}
+ \operatorname{Km}(B)\sim_k
+ D^{(2)}/\langle\delta^{(2)},\tau^{(2)}\rangle
+ =D^{(2)}/\langle\iota^{(2)},\tau^{(2)}\rangle.
+\end{equation}
+上付き $(2)$ は二点への同時作用を意味する。
+一つの同時involutionだけによる商と、このKlein四元群による商を混同しない。
+
+$D\times D$ 上で
+\[
+ R=z_1^2+z_2^2,\qquad s=z_1z_2,\qquad V=w_1w_2
+\]
+を取る。これらは交換と、上の二つの同時involutionで不変である。
+一般の $(R,s,V)$ から順序付き $(z_1,z_2,w_1,w_2)$ を復元する選択は8個なので、
+この三函数が位数8の全不変体を生成する。
+$g$ の四根を $\lambda_i$ とすると、その関係式は
+\[
+ V^2=\prod_{i=1}^4(s^2-\lambda_i R+\lambda_i^2)=H(R,s^2)
+\]
+であり、根の選択に依存しないresultant表示を得る。
+$g$ を $x^2-Rx+T$ で割った余りが $A_1x+B_1$ なので、
+二次代数におけるそのnormが $B_1^2+RA_1B_1+TA_1^2$ となる。
+
+$C^{(2)}\dashrightarrow A$ は双有理である。
+同時hyperelliptic involutionによる商の不変函数は
+$R=x_1+x_2$、$T=x_1x_2$、$Z=y_1y_2$ で、その関係式が $Z^2=TH(R,T)$ である。
+$\pi\times\pi$ の代入から式\eqref{eq:c14d12-dual-cover}を得る。
+加法写像との可換性によりこれは $b$ によるKummer写像である。
+最後に $dT=2s\,ds$、$Z=sV$ から二形式の式を得る。
+これらのresidue二形式はKummer面の滑らかな最小模型で正則かつ非零である。
+\end{proof}
+
+\begin{proposition}[楕円fibrationとNikulin involution]
+\label{prop:c14d12-dual-Prym-fibers}
+式\eqref{eq:c14d12-dual-Prym-surface}を $s$ 上のfibrationとみなすと、
+\[
+ (R,V)=(2s,\pm g(s)),\qquad (R,V)=(-2s,\pm g(-s))
+\]
+は $k(s)$ 有理なsectionである。例えば $(2s,g(s))$ を原点に選べる。
+六つの積 $\lambda_i\lambda_j$ $(i<j)$ が相異なるなら、
+幾何学的な特異fiberは $s^2=\lambda_i\lambda_j$ における十二個の $I_2$ である。
+写像\eqref{eq:c14d12-dual-cover}のdeck変換は
+\[
+ \nu:(R,s,V)\longmapsto(R,-s,-V)
+\]
+で、二形式を固定する。
+その固定点は $s=0,\infty$ の滑らかなfiberの上に各4点あり、合計8点である。
+\end{proposition}
+
+\begin{proof}
+$H(2s,s^2)=g(s)^2$、$H(-2s,s^2)=g(-s)^2$ がsectionの式を与える。
+四次式の $R$ に関する四根は
+$R_i=\lambda_i+s^2/\lambda_i$ であり、
+\[
+ R_i-R_j=(\lambda_i-\lambda_j)
+ \left(1-\frac{s^2}{\lambda_i\lambda_j}\right).
+\]
+仮定のもとで各退化点ではちょうど二根が単純に衝突する。
+二重被覆の全空間には通常の二重点が一つ生じ、その最小解消のfiberは $I_2$ となる。
+$s=0$ のfiberは $V^2=c_0g(R)$ で滑らかである。
+$u=1/s$、$R_\infty=u^2R$、$V_\infty=u^4V$ を使うと無限遠のfiberは
+\[
+ V_\infty^2=1+c_3R_\infty+c_2R_\infty^2+c_1R_\infty^3+c_0R_\infty^4
+\]
+で、これも滑らかである。他のfiberでは四根は相異なる。
+$\nu$ は二つの基底固定点 $0,\infty$ の上でそれぞれ $V$、$V_\infty$ の符号を反転する。
+固定点は各四次式の四根であり、他にはない。
+二形式では $ds$ と $V$ の二つの符号が消し合う。
+\end{proof}
+
+\begin{corollary}[四元数族への適用]
+\label{cor:c14d12-QM-dual-Prym}
+$g_\kappa(x)=x^4+8x^3+\kappa x^2+16x-4$ とし、$\kappa^2\ne432$ とする。
+$C_\kappa:y^2=xg_\kappa(x)$ の指定された次数2商の双対に対して、
+式\eqref{eq:c14d12-dual-Prym-surface}は十二個の $I_2$ を持つ楕円Kummer面を与える。
+その十二点は $R_6(s^2)=0$ で指定でき、
+\begin{align}
+ R_6(T)&=(T^2-4)(T^4+136T^2+16)-\kappa T(T^2+4)^2,
+ \label{eq:c14d12-product-resolvent}\\
+ \operatorname{disc}_T(R_6)&=2^{42}(\kappa^2-432)^4,\qquad
+ \operatorname{disc}_R H(R,T)=-64(\kappa^2-432)^2R_6(T)^2.
+ \label{eq:c14d12-QM-discriminants}
+\end{align}
+特にこれは $\kappa=\kappa(t)$ の既存の五次模型に、同じ $\Q(i)(t)$ 上で適用できる。
+\end{corollary}
+
+\begin{proof}
+一般の四次式に対する二根の積のresolventは
+\begin{align*}
+ R_6(T)={}&T^6-c_2T^5+(c_1c_3-c_0)T^4
+ -(c_3^2c_0+c_1^2-2c_0c_2)T^3\\
+ &+c_0(c_1c_3-c_0)T^2-c_0^2c_2T+c_0^3.
+\end{align*}
+また根の差の積から
+$\operatorname{disc}_R H=\operatorname{disc}(g)R_6(T)^2$ が従う。
+$c_3=8,c_2=\kappa,c_1=16,c_0=-4$ を代入すると上の各恒等式を得る。
+$R_6(0)=-64$ とその非零判別式により十二個の $s$ は相異なるので、前命題を適用できる。
+\end{proof}
+
+\paragraph{双対性、twistと残る比較。}
+本節の次数2写像は $\operatorname{Km}(P^\vee)\dashrightarrow\operatorname{Km}(A)$ である。
+前節の自然な偏極を $\ell$ とすると、$f^*\ell=2\Theta_C$ から
+\[
+ (f f^\vee)\lambda_\ell=[2]_P,\qquad
+ \lambda_\ell(f f^\vee)=[2]_{P^\vee}
+\]
+となる。従って、その後に $f$ が誘導する写像を合成した
+$\operatorname{Km}(P^\vee)\dashrightarrow\operatorname{Km}(P)$ は、
+次数4の正規化された双対偏極 $f f^\vee$ に由来する。
+主偏極を選んで $P\cong P^\vee$ とするには、前節の最小六次体などの追加の指定が必要であり、
+ここで暗黙に同一視しない。
+なお、アーベル面の中央の $[-1]$ による二次twistはKummer商で同じ算術模型を与える。
+これはtwistのGalois cocycleが $A/\{\pm1\}$ 上では恒等的に作用するためである。
+従って曲線のtwistを比較するときも、この中央twistと他の商・偏極の降下を区別する。
+この構成だけで元のK3係数模型との有理対応を得たわけではない。
+
+\paragraph{検算の範囲。}
+\texttt{scripts/verify\_d12.py} の双対Prym部分 は一般係数のresultant、section、二形式の倍率、
+無限遠fiber、判別式と本族のresolventを厳密に計算する。
+双対isogenyの同定、不変体の次数、最小解消や偏極の証明は上記の幾何学的議論に依存し、
+有限個の恒等式の検算をそれらの形式証明とはみなさない。
+
+\subsubsection{元のKummer曲面上の全二次torsionを持つ別の楕円構造}
+\label{sec:c14d12-original-alternate}
+
+種数2模型からのKummer方程式を元の係数模型へ結ぶため、
+まず後者の函数体を保ったまま楕円構造を取り替える。
+以下は $k=\Q(t)$ 上の恒等式であり、種数1 torsorをJacobianに置き換える操作を含まない。
+\[
+ p=\frac{(1+t)^3}{32},\qquad q=\frac{(1-t)^3}{32},\qquad
+ P=4(1+u)(pu+q)-u,\qquad Q=P^2-64pq\,u(1+u)^2
+\]
+とし、元の商曲面を
+\begin{equation}\label{eq:c14d12-original-Y}
+ Y_t:\quad \mathsf Y^2=\mathsf X^3+12uP\mathsf X^2+36u^2Q\mathsf X,
+ \qquad \Omega_Y=\frac{du\wedge d\mathsf X}{\mathsf Y}
+\end{equation}
+と書く。記号の衝突を避けるため
+\begin{equation}\label{eq:c14d12-alternate-parameters}
+ a=\frac{1-t}{1+t},\qquad b=\frac{1+t}{2}=\frac1{a+1},\qquad
+ h=-ab^3,\qquad c=4a^2b^3,\qquad d=6ab=3(1-t)
+\end{equation}
+と置く。この小節の $a,b$ は四元数自己準同型でも $a^6=m$ の根でもない。
+
+\begin{proposition}[二つの二次曲線の接点を使う有理変換]
+\label{prop:c14d12-original-Cremona}
+式\eqref{eq:c14d12-original-Y}は $k$ 上で
+\begin{equation}\label{eq:c14d12-four-lines-conic}
+ W^2=6z(az+s)(z/b+s-b^2)\bigl((s+h)^2-cz\bigr)
+\end{equation}
+と双有理である。変換を段階ごとに書くと
+\begin{align*}
+ \xi&=\frac{\mathsf X}{6u},&
+ \eta_0&=\frac{\mathsf Y}{6u},&
+ v&=\frac{\xi+1}{u+1},& z_0&=\frac{\eta_0}{u+1},\\
+ x&=u-a,& y&=v-b+b^2x,&
+ s&=\frac yx,&z&=\frac y{x^2},&
+ W&=\frac{z_0z^3}{s^2}.
+\end{align*}
+最後の段階の逆変換は
+\begin{equation}\label{eq:c14d12-Cremona-inverse}
+ u=a+\frac sz,\qquad
+ v=b-\frac{b^2s}{z}+\frac{s^2}{z},\qquad
+ z_0=\frac{Ws^2}{z^3}.
+\end{equation}
+二形式は正確に
+\begin{equation}\label{eq:c14d12-Cremona-form}
+ \Omega_Y=\frac{du\wedge dv}{z_0}=\frac{ds\wedge dz}{W}
+\end{equation}
+となる。式\eqref{eq:c14d12-four-lines-conic}の射影分岐曲線は四直線と一つの二次曲線であり、
+$z=0$、$az+s=0$、無限遠直線の三本が二次曲線に接する。
+\end{proposition}
+
+\begin{proof}
+平方根を導入しない最初の座標変換では
+\[
+ \eta_0^2=6u\xi\bigl((\xi+P)^2-64pq\,u(1+u)^2\bigr)
+\]
+となる。従って
+\[
+ z_0^2=6uC_1C_2,\qquad
+ C_1=(u+1)v-1,\quad C_2=(v+4pu+4q-1)^2-64pq\,u.
+\]
+既出の $\eta=\mathsf Y/(6\sqrt6u)$ という幾何的な規格化と異なり、
+ここでは係数6を残すため、全変換が $\Q(t)$ 上にある。
+
+$Q$ は $u=a$ を重根に持ち、二つの二次曲線は $(u,v)=(a,b)$ で接する。
+接線に合わせた $x,y$ 座標では
+\[
+ C_1=\frac yb+xy-b^2x^2,\qquad C_2=(y+hx)^2-cy.
+\]
+$x=s/z$, $y=s^2/z$ を代入すると
+\[
+ C_1=\frac{s^2}{z^2}(z/b+s-b^2),\qquad
+ C_2=\frac{s^2}{z^2}\bigl((s+h)^2-cz\bigr),
+\]
+従って式\eqref{eq:c14d12-four-lines-conic}を得る。
+逆変換が表示されているので函数体の拡大はない。
+また
+\[
+ \det\frac{\partial(u,v)}{\partial(s,z)}=\frac{s^2}{z^3}
+\]
+が式\eqref{eq:c14d12-Cremona-form}を与える。
+分母が零となる曲線は除去した開集合の境界であり、滑らかな極小K3曲面の間では
+得られた双有理写像が同型へ延長する。
+\end{proof}
+
+\begin{theorem}[全2-torsionを持つ元曲面のWeierstrass式]
+\label{thm:c14d12-original-split-fibration}
+式\eqref{eq:c14d12-four-lines-conic}で
+\begin{equation}\label{eq:c14d12-split-coordinates}
+ K=\frac{az}{s+h},\qquad
+ U=\frac{s+h}{ab^3},\qquad
+ V=\frac{W}{b^4(s+h)}
+\end{equation}
+と置くと、元の $Y_t$ は
+\begin{equation}\label{eq:c14d12-original-split-cubic}
+ V^2=dK(U-4K)\bigl((K+1)U+1\bigr)
+                   \bigl(((a+1)K+a)U-1\bigr)
+\end{equation}
+と $k$ 上双有理になる。
+$A=K+1$, $B=(a+1)K+a$ と略記すれば、
+\[
+ X=dKABU,\qquad Y=dKABV
+\]
+によって全2-torsionが $k(K)$ 上にあるWeierstrass式
+\begin{equation}\label{eq:c14d12-original-split-Weierstrass}
+ \mathcal E_t:\quad
+ Y^2=(X-4dK^2AB)(X+dKB)(X-dKA)
+\end{equation}
+を得る。順逆変換の残りは
+\[
+ s=ab^3(U+1),\qquad z=b^3KU,\qquad W=ab^7UV
+\]
+であり、二形式の倍率は
+\begin{equation}\label{eq:c14d12-original-split-form}
+ \frac{dK\wedge dX}{Y}
+ =\frac{dK\wedge dU}{V}=-b\,\Omega_Y
+\end{equation}
+である。
+
+very generalな $t$ に対し、この楕円構造の幾何学的fiberとMW群は
+\begin{equation}\label{eq:c14d12-original-split-fibers}
+ I_0^*+2I_4+5I_2,\qquad
+ \operatorname{MW}_{\mathrm{tors}}\cong(\Z/2)^2,\qquad
+ \operatorname{rank}\operatorname{MW}=2,
+ \qquad\det\operatorname{MW}_{\mathrm{free}}=\frac32.
+\end{equation}
+最後の行列式は高さpairingに関するもので、まだ自由部分の基底を指定していない。
+\end{theorem}
+
+\begin{proof}
+式\eqref{eq:c14d12-split-coordinates}を代入して平方因子を除けば
+式\eqref{eq:c14d12-original-split-cubic}となり、逆変換も直接確認できる。
+さらに $dKAB$ を使った表示された座標変換が
+式\eqref{eq:c14d12-original-split-Weierstrass}を与える。
+\[
+ \frac{ds\wedge dz}{W}=-\frac1b\frac{dK\wedge dU}{V}
+\]
+だから二形式の主張も従う。
+
+三つの根を $r_1=4dK^2AB$, $r_2=-dKB$, $r_3=dKA$ と書き、
+\[
+ H=4(a+1)K^2+4aK-1,\qquad L=(a+2)K+a+1
+\]
+と置くと、根の差は
+\begin{equation}\label{eq:c14d12-original-root-differences}
+ r_1-r_2=dKB(2K+1)^2,\qquad
+ r_1-r_3=dKAH,\qquad r_2-r_3=-dKL.
+\end{equation}
+従って判別式は
+\begin{equation}\label{eq:c14d12-original-split-discriminant}
+ \Delta=16d^6K^6A^2B^2(2K+1)^4H^2L^2.
+\end{equation}
+各因子は一般点で互いに素であり、$H$ の判別式は $16(a^2+a+1)$。
+また $K=0$ では $v(c_4)=2$, $v(\Delta)=6$ で、twist前の剰余三次式の根
+$0,-da,d$ は相異なる。よってfiberは $I_0^*$ である。
+無限遠の極小座標 $X_\infty=K^{-4}X$, $Y_\infty=K^{-6}Y$ では
+$c_4$ は単数、判別式の位数は $24-20=4$ なので $I_4$ となる。
+残る零点でも $c_4$ は単数であり、配置は
+\[
+\begin{array}{c|c}
+ K&\text{fiber}\\\hline
+ 0&I_0^*\\
+ \infty,-\tfrac12&I_4\\
+ -1,-\dfrac a{a+1},-\dfrac{a+1}{a+2},\ H=0\text{ の二点}&I_2
+\end{array}
+\]
+となる。これは極小Weierstrass式の通常の判別式判定
+\cite[Sections~4.3--4.5]{SchuettShioda2010}の直接適用である。
+
+$K=0$ の加法還元では、標数0のtorsionは成分群 $(\Z/2)^2$ へ単射となる
+\cite[Lemmas~7.3 and~7.8]{SchuettShioda2010}。
+既に四つの2-torsion点があるので、これが全torsionである。
+自明格子は
+\[
+ U\perp D_4(-1)\perp A_3(-1)^{\oplus2}\perp A_1(-1)^{\oplus5}
+\]
+でrank 17、行列式の絶対値 $4\cdot4^2\cdot2^5=2048$。
+元の曲面に既に証明された $\rho(Y_t)=19$, $|\det\NS(Y_t)|=192$ を使えば、
+Shioda--Tateと判別式公式\cite[Theorem~8.7]{Shioda1990}から
+\[
+ \operatorname{rank}\operatorname{MW}=19-17=2,\qquad
+ \det\operatorname{MW}_{\mathrm{free}}
+ =\frac{192\cdot4^2}{2048}=\frac32
+\]
+となる。異なる曲面の格子を入力してはいない。
+\end{proof}
+
+\paragraph{一つの非torsion切断。}
+式\eqref{eq:c14d12-original-split-cubic}には
+\[
+ U=0,\qquad V=2\sqrt d\,K
+\]
+という切断がある。Weierstrass座標では
+$X=0$, $Y=2d\sqrt d\,K^2AB$ となり、三つの非零2-torsion切断のいずれでもない。
+全torsionを上で確定したので、この切断は非torsionである。
+この\emph{指定した切断}の最小定義体は $k(\sqrt d)$ であるが、
+MW群全体の最小定義体を決めた結果ではない。
+
+\begin{theorem}[元の係数族上の正確な $S_3$ 作用]
+\label{thm:c14d12-coefficient-S3}
+判別曲線の二つのinvolution
+\[
+ \sigma(t)=-t,\qquad \tau(t)=\frac{3-t}{1+t}
+\]
+は、元のKummer曲面族 $Y_t$ の間の $\Q(t)$ 上の双有理写像へ持ち上がる。
+式\eqref{eq:c14d12-original-split-cubic}の座標で、その持上げは正確に
+\begin{align}
+ \sigma:(a,K,U,V)&\longmapsto
+ \left(\frac1a,
+       -\frac{KU+U+1}{U+2},\ -U-2,
+       -\frac{UV}{a(U+2)}\right),
+       \label{eq:c14d12-S3-sigma}\\
+ \tau:(a,K,U,V)&\longmapsto
+ \left(-\frac a{a+1},\ \frac1U,\ \frac1K,
+                       \frac{V}{K^2U^2}\right).
+       \label{eq:c14d12-S3-tau}
+\end{align}
+これらは
+\begin{equation}\label{eq:c14d12-S3-relations}
+ \sigma^2=\tau^2=(\sigma\circ\tau)^3=1
+\end{equation}
+を全ての曲面座標で満たし、忠実な $S_3$ 作用を与える。
+特に中央のdeck involutionによる誤差も、追加の定数二次twistもない。
+
+元の二形式の規格化では
+\begin{equation}\label{eq:c14d12-S3-form}
+ \sigma^*\Omega_{Y_{-t}}=-\Omega_{Y_t},\qquad
+ \tau^*\Omega_{Y_{(3-t)/(1+t)}}=-\frac{(1+t)^2}{4}\Omega_{Y_t}.
+\end{equation}
+従って全空間の有理三形式 $dt\wedge\Omega_{Y_t}$ は二つの写像で不変である。
+底の不変函数体は
+\begin{equation}\label{eq:c14d12-S3-invariant-field}
+ \Q(t)^{S_3}=\Q(J_\triangle),\qquad
+ J_\triangle=\frac{(t^2+3)^3}{27(t^2-1)^2}.
+\end{equation}
+これは既存の周期商の粗座標に、元の係数方程式から直接得られた作用を与える。
+\end{theorem}
+
+\begin{proof}
+係数交換 $p\leftrightarrow q$ は元の式では
+\[
+ (t,u,\mathsf X,\mathsf Y)\longmapsto
+ \left(-t,\frac1u,\frac{\mathsf X}{u^4},\frac{\mathsf Y}{u^6}\right)
+\]
+で実現する。$\xi,\eta_0,v,z_0$ 座標では
+\[
+ u\longmapsto\frac1u,\quad
+ v\longmapsto\frac{v+u-1}{u},\quad
+ z_0\longmapsto\frac{z_0}{u^3}
+\]
+となるので、前定理の順逆変換に代入すると
+式\eqref{eq:c14d12-S3-sigma}を得る。
+
+式\eqref{eq:c14d12-original-split-cubic}の右辺を $F_a(K,U)$ と書く。
+$a'=-a/(a+1)$ のとき、直接の恒等式
+\[
+ F_{a'}(1/U,1/K)=\frac{F_a(K,U)}{K^4U^4}
+\]
+が成り立つので、式\eqref{eq:c14d12-S3-tau}も係数まで正確な有理写像である。
+$a=(1-t)/(1+t)$ との関係から底の変換は主張の $\tau(t)$ となる。
+表示式を二回施せばそれぞれ恒等写像になるため、双方は双有理写像である。
+
+群関係では $V$ の符号も確認する必要がある。
+$D=KU+U+1$ とすると、$\rho=\sigma\circ\tau$ を二回合成した式は
+\[
+ \rho^2(a,K,U,V)=
+ \left(-\frac1{a+1},\ -\frac1{U+2},\
+       -\frac{U+2}{D},\ -\frac{UV}{a(U+2)D^2}\right).
+\]
+これにもう一度 $\rho$ を施すと $(a,K,U,V)$ へ戻る。
+従って式\eqref{eq:c14d12-S3-relations}は単なる係数の関係ではなく、
+函数体全体の恒等式である。底への作用が既に位数6なので忠実性も従う。
+
+$\Omega_{\mathrm{alt}}=dK\wedge dU/V$ とすると、二つのJacobian行列の行列式から
+\[
+ \sigma^*\Omega_{\mathrm{alt}}'=-a\Omega_{\mathrm{alt}},\qquad
+ \tau^*\Omega_{\mathrm{alt}}'=-\Omega_{\mathrm{alt}}
+\]
+となる。$\Omega_{\mathrm{alt}}=-b\Omega_Y$ と、
+$\sigma(b)=ab$, $\tau(b)=1/b$ を用いれば
+式\eqref{eq:c14d12-S3-form}を得る。
+また $\sigma'(t)=-1$, $\tau'(t)=-4/(1+t)^2$ なので三形式は不変である。
+
+$J_\triangle$ は双方の底の変換で不変であり、分子と分母は互いに素で、
+有理函数としての次数は6である。従って
+$[\Q(t):\Q(J_\triangle)]=6$ であり、既に得た忠実な六元群の固定体に等しい。
+\end{proof}
+
+\paragraph{三接線の置換としての幾何。}
+この作用には短い射影表示もある。
+\[
+ [\mathsf A:\mathsf B:\mathsf C]=[KU:U:1],\qquad \mathcal W=UV
+\]
+を使うと、元の $Y_t$ は重み付き射影空間 $\mathbb P(1,1,1,3)$ 内の
+\begin{equation}\label{eq:c14d12-S3-plane}
+ \mathcal W^2=d\mathsf A\mathsf C
+ (\mathsf B^2-4\mathsf A\mathsf C)(\mathsf A+\mathsf B+\mathsf C)
+ \bigl((a+1)\mathsf A+a\mathsf B-\mathsf C\bigr)
+\end{equation}
+で表される。ここでも順逆変換は有理であり、$U=\mathsf B/\mathsf C$、
+$K=\mathsf A/\mathsf B$ で復元できる。
+二つの作用は
+\begin{align*}
+ \sigma:[\mathsf A:\mathsf B:\mathsf C:\mathcal W]
+ &\longmapsto
+ [\mathsf A+\mathsf B+\mathsf C:-\mathsf B-2\mathsf C:
+                  \mathsf C:\mathcal W/a],\\
+ \tau:[\mathsf A:\mathsf B:\mathsf C:\mathcal W]
+ &\longmapsto[\mathsf C:\mathsf B:\mathsf A:\mathcal W]
+\end{align*}
+である。ただし同時にそれぞれ $a\mapsto1/a$、$a\mapsto-a/(a+1)$ とする。
+これらは二次曲線 $\mathsf B^2-4\mathsf A\mathsf C=0$ と、三接線
+$\mathsf A=0$, $\mathsf C=0$, $\mathsf A+\mathsf B+\mathsf C=0$ の集合を保つ。
+第四直線は全て共通固定点 $[1:-1:1]$ を通り、この点は二次曲線上にはない。
+従って底の $S_3$ は、この三接線を置換する作用としても見える。
+
+\begin{corollary}[元のKummer面と二形式の函数体上の降下]
+\label{cor:c14d12-original-Kummer-descent}
+\[
+ j=-\frac{16(t^2-1)^2}{(t^2+3)^3}=-\frac{16}{27J_\triangle}
+\]
+と置く。$\Q(t)$ 上の元の滑らかな極小Kummer面 $Y_t$ は、
+$\Q(j)$ 上の滑らかな射影K3面へ降下する。
+その上へ降下する非零二形式は
+\begin{equation}\label{eq:c14d12-original-descended-form}
+ \frac{\Omega_{Y_t}}{j'(t)},\qquad
+ j'(t)=\frac{32t(t^2-1)(t^2-9)}{(t^2+3)^4}
+\end{equation}
+である。これは函数体上の降下であり、分岐値を含む $j$ 直線全体上で
+滑らかな族が既に構成されたという主張ではない。
+\end{corollary}
+
+\begin{proof}
+$\Q(t)/\Q(j)$ は前定理のGalois群 $S_3$ を持つ。
+式\eqref{eq:c14d12-S3-relations}は、そのGalois降下datumのcocycle条件そのものである。
+双有理写像は滑らかな極小K3面上の同型へ延長する。
+このdatumの有効性は射影性から直接確認できる。
+一つのample線束を取り、その六つの共役のtensor積を取れば、
+因子を置換する自然なGalois線形化を持つample線束となる。
+十分高い冪で得られる射影埋込みの切断空間に線型Galois降下を適用すれば、
+不変な斉次方程式を持つ $\Q(j)$ 上の射影模型を得る。
+滑らかさとK3の性質はこの有限可分拡大に沿って降下する。
+
+任意の群要素 $g$ について前定理から
+$g^*\Omega_{Y_{g(t)}}=\Omega_{Y_t}/g'(t)$。
+また $j(g(t))=j(t)$ を微分すると $j'(g(t))g'(t)=j'(t)$ である。
+従って式\eqref{eq:c14d12-original-descended-form}はGalois不変であり、
+降下したK3面の正則二形式を与える。
+この降下と、別途構成した $\operatorname{Km}(\operatorname{Jac}C_m)$ の
+粗moduli体上の模型との明示同型は、なお別の比較問題である。
+\end{proof}
+
+\begin{proposition}[平面deckを保つCremona比較への障害]
+\label{prop:c14d12-plane-deck-obstruction}
+very generalな $t$ で、元の $Y_t$ 上のinvolution
+$(u,\mathsf X,\mathsf Y)\mapsto(u,\mathsf X,-\mathsf Y)$ は、
+滑らかな極小曲面上で五本の有理曲線を固定する。
+種数2曲線の六接線二重平面における通常のdeck involutionは六本の有理曲線を固定する。
+従って両involutionを共役にする双有理写像は存在せず、
+平面のCremona変換を持ち上げる方法だけではこの二重平面同士を同定できない。
+\end{proposition}
+
+\begin{proof}
+元の二直線・二次曲線二本の模型の分岐成分は、全て有理曲線である。
+二直線の交点 $[u:v:w]=[0:1:0]$ には第一の二次曲線も通り、
+三つの接方向は異なる。そのordinary triple点を一回blow-upすると、
+分岐因子の重複度が奇数なので例外曲線も分岐成分となる。
+生じる三つの通常二重点の解消では、追加の分岐成分を作らない。
+
+他の特異点は、三つの通常接点と四つの通常二重点である。
+接点は第二の二次曲線と二直線の接点二つ、および二つの二次曲線の接点一つである。
+接点と通常二重点の解消でblow-upする重複度はいずれも偶数なので、
+分岐成分を追加しない。従って固定曲線は四本の狭義変換と、
+ordinary triple点からの一本、計五本である。
+
+一方、六接線は滑らかな二次曲線への相異なる接線であるため三本が一点に会せず、
+分岐特異点は通常二重点だけである。その解消でも追加の分岐成分は生じず、
+固定曲線は六本の狭義変換となる。
+滑らかな極小K3曲面間の双有理写像は同型なので、共役なら固定曲線の本数は一致するはずである。
+これが矛盾を与える。
+\end{proof}
+
+四直線とconicから六接線へ移る具体的Cremona構成は
+\cite[\S4.1]{VanGeemenTop2006}にあるが、そこでの分岐配置には三重点があり、
+この固定曲線数の条件が異なる。従ってその構成を本模型へ条件を確かめずに適用しない。
+
+\paragraph{得られた接続と残る同定。}
+本節は元の $X_t$ から既存の明示2-isogenyで得た $Y_t$ を、
+式\eqref{eq:c14d12-original-split-Weierstrass}へ直接移す。
+別の二次被覆 $\widetilde Y_t$ や、種数1構造のJacobian $J_t$ を経由しない。
+得られた三つの有理2-torsion点は、種数2側の明示Kummer曲面と比較するための新しい入力である。
+ただし、本節の式だけで $\operatorname{Km}(\operatorname{Jac}C_m)$ との具体的写像を得たとはしない。
+その同定には、平面deckと異なるinvolution、または対応する別の楕円構造を選ぶ必要がある。
+また曲線の中央二次twistはKummer商に移ると消えるため、
+Kummer曲面の同定だけから曲線側の指定twistを一意に復元することもできない。
+本節の恒等式、判別式、二形式は有理数上の厳密計算で再現できる。
+局所解消と格子からのMW決定は本文の証明によるものであり、有限検算と区別する。
 
 \paragraph{比較の範囲と残る係数問題。}
 二パラメータ族の一般点での「主偏極を持たない」という結論と、
@@ -14669,9 +15865,15 @@ Mestre障害、定数二次体上の模型、整数Hom加群と全isogeny次数�
 Bending模型との最小双次数対応とその最小定義体も上で明示した。
 従って、これらを一括して「曲線の定義体が未決定」とは扱わない。
 
-次の核心は、元のK3係数模型から上記JacobianまたはPrymへの有理対応を構成し、
-そのK3模型が選ぶ算術的twistを指定することである。
-Prymの楕円商とLegendre族の関係はこの構成への具体的な入力となるが、
+次の核心は、元の $Y_t$ の別pencilと上記JacobianのKummer模型を結ぶ有理写像を構成し、
+幾何学的同定を係数体上のKummer模型の同定へ精密化することである。
+アーベル面の中央二次twistはKummer商で消えるので、曲線の二次twistを
+この対応だけから一意に復元することは目標としない。
+既に得た $\mathcal K_m\dashrightarrow\mathcal P_m$、双対被覆、
+元の係数曲面の全2-torsion pencilと $S_3$ 作用が比較の入力となる。
+平面deckを保つ比較は固定曲線数により排除され、
+六接線交点pencilのJacobian化は算術的torsorを失うので使えない。
+Prymの楕円商とLegendre族の関係も入力となるが、
 粗 $j$ の一致からK3対応やHodge構造の同一性を推論しない。
 元の二パラメータ族の全monodromyも別の課題である。
 特殊値で追加自己準同型が現れる場合にはgenericな定義体・次数分類を再適用しない。

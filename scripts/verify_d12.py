@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Exact certificates for D12 isogenies and quaternionic periods, 2026-11-30 / v1.13.
+"""Exact certificates for D12 isogenies and quaternionic periods, 2026-11-30 / v1.14.
 
 Run: python scripts/verify_d12.py
 Requires SymPy 1.14.0. The geometric arguments about the period-map dimension,
@@ -3553,7 +3553,7 @@ if __name__ == "__main__":
 
 """Exact checks for the normalized discriminant-12 degree-two correspondence.
 
-2026-11-30 / v1.13.  All calculations use rational function fields.
+2026-11-30 / v1.14.  All calculations use rational function fields.
 The script checks polynomial identities and differential matrices; it does
 not replace the geometric proof about Jacobians, adjoints or polarizations.
 """
@@ -4167,3 +4167,406 @@ def verify_d12_v13_coarse_moduli():
 
 if __name__ == "__main__":
     verify_d12_v13_coarse_moduli()
+
+
+
+def verify_d14_six_lines():
+    """Exact identities for papers/k3-modular.tex, section c14d12-six-lines, 2026-11-30.
+    Run with Python/SymPy.  The no-section valuation argument is in the proof.
+    """
+    import sympy as s
+
+    x,U,V,W,m,u,l,r,h,L,Q,T,Z,b,t,rho = s.symbols(
+        'x U V W m u l r h L Q T Z b t rho')
+    checks=[]
+    def ck(name,f):
+        assert s.cancel(s.expand(f)) == 0, (name,s.factor(f))
+        checks.append(name)
+    def red(f,z,rel):
+        nn,dd=s.fraction(s.cancel(f))
+        return s.rem(s.expand(nn),rel,z)
+    G0=x*x-2*x-2
+    G4=x**4-4*x**3-8*m*x-4*m
+    Q0=V*V-2*U*V-2*U*U+8*V+4*U+4
+    Q4=(V**4-4*U*V**3+16*V**3
+        +m*(-4*U**4-8*U**3*V+16*U**3+48*U*U*V+24*U*V*V-48*U*V-72*V*V)
+        +16*m*m*(2*U+4*V+1))
+    ck('quadratic resultant',s.resultant(x*x-U*x+V,G0,x)-Q0)
+    ck('quartic resultant',s.resultant(x*x-U*x+V,G4,x)-Q4)
+    ck('special shape G4',G4-G0**2+4*(m+1)*(2*x+1))
+    Q0h=s.Poly(Q0,U,V).homogenize(W).as_expr()
+    Q4h=s.Poly(Q4,U,V).homogenize(W).as_expr()
+    ck('quadratic branch covariance',Q0h.subs({U:-U,V:2*W,W:V/2},simultaneous=True)-Q0h)
+    ck('quartic branch covariance',Q4h.subs(m,1/m).subs(
+        {U:-U,V:2*W,W:V/2},simultaneous=True)-Q4h/m**2)
+    ck('plane involution Jacobian',s.det(s.Matrix([
+        [s.diff(-2*U/V,U),s.diff(-2*U/V,V)],
+        [s.diff(4/V,U),s.diff(4/V,V)]]))-8/V**3)
+    ck('descent scalar',((1/(1/m+1))/m)-1/(m+1))
+
+    mr=(1+r)/(1-r)
+    sub={U:r*(L-Q)/2,V:(T+r*Q)/2,W:(T-r*Q)/4}
+    B=(9*T**4+(4*L-24*Q)*T**3
+       +(6*(1-h)*L*L-12*L*Q+18*Q*Q)*T*T
+       +12*h*L*Q*Q*T+h*(h-1)*L**4-4*h*L*Q**3-3*h*Q**4)
+    ck('descended quadratic',red(Q0h.subs(sub)-(3*T*T-h*L*L)/2,r,r*r-h))
+    ck('descended quartic',red(Q4h.subs(sub).subs(m,mr)/(mr+1)**2-h*B/16,r,r*r-h))
+    ck('descended sextic factor',64*(s.Rational(1,2))*h/16-2*h)
+    conic=h*(L-Q)**2+2*h*Q*Q-2*T*T
+    ck('tangency conic descent',red(4*(U*U-4*V*W).subs(sub)-conic,r,r*r-h))
+    ck('Mestre conic identification',(h*Q)**2-h*T*T+2*(h*(L-Q)/2)**2-h*conic/2)
+    ua=2*r*(L-Q)/(1-r*Q);va=2*(1+r*Q)/(1-r*Q)
+    jac=s.det(s.Matrix([[s.diff(ua,L),s.diff(ua,Q)],[s.diff(va,L),s.diff(va,Q)]]))
+    ck('descended 2-form Jacobian',jac-8*r*r/(1-r*Q)**3)
+
+    n=m+1;g=l*l-3;A=l*(l+2);B0=2*l+3;S6=A**3+m*B0**3
+    R=(g*g-4*n*B0)*u**4+24*n*(l+1)**2*u**3-24*n*(l+1)*(l+3)*u*u+32*n*n*B0*u-48*n*n
+    ck('node-pencil quadratic factor',Q0.subs({U:u+2,V:(l+1)*u-2})-g*u*u)
+    ck('node-pencil quartic',Q4.subs({U:u+2,V:(l+1)*u-2})-R)
+    pc=s.Poly(R,u);a4,a3,a2,a1,a0=[pc.nth(j) for j in range(4,-1,-1)]
+    I=12*a4*a0-3*a3*a1+a2*a2
+    J=72*a4*a2*a0+9*a3*a2*a1-27*a4*a1*a1-27*a3*a3*a0-2*a2**3
+    ck('quartic I',I+2304*m*n*n*A*B0)
+    ck('quartic J',J+110592*m*n**3*(A**3-m*B0**3))
+    ck('quartic discriminant',s.discriminant(R,u)+2**24*3**3*m*m*n**6*S6*S6)
+    ck('six singular values discriminant',s.discriminant(S6,l)-2**6*3**12*m**4*n*n)
+    ck('I,J discriminant identity',4*I**3-J*J-27*s.discriminant(R,u))
+    ck('no collision with I0star',s.rem(S6-n*B0**3,g,l))
+    ck('cubic splitting',red((b*b*B0-b*A)**3+3*m*A*B0*(b*b*B0-b*A)+m*(A**3-m*B0**3),b,b**3-m))
+    ck('Jacobian discriminant',-16*(4*(3*m*A*B0)**3+27*(m*(A**3-m*B0**3))**2)+2**4*3**3*m*m*S6*S6)
+    ck('quartic/Jacobian normalization a4',(-27*g*g*I)/144**2-3*m*A*B0*(n*g)**2)
+    ck('quartic/Jacobian normalization a6',(-27*g**3*J)/144**3-m*(A**3-m*B0**3)*(n*g)**3)
+    ck('rational bisection',g*R.subs(u,0)+48*n*n*g)
+    ck('valuation m=-1 leading',R.subs(m,-1)-g*g*u**4)
+    ck('valuation u=n v leading',s.limit((g*R.subs(u,n*V))/n**2,m,-1)+48*g)
+    mt=-((t-rho)/(t+rho))**3
+    ck('simple-zero t pullback',red(mt+1-6*rho*(t*t-1)/(t+rho)**3,rho,rho*rho+3))
+    print(f'PASS: {len(checks)} named exact identities.')
+
+
+if __name__ == "__main__":
+    verify_d14_six_lines()
+
+
+"""Exact rational identities for canonical D12 Kummer quotient models."""
+import sympy as sp
+
+
+def verify_d12_v14_canonical_kummer():
+    checks = []
+    def check(label, value):
+        value = sp.cancel(value, extension=sp.sqrt(3)) if value.has(sp.sqrt(3)) else sp.cancel(value)
+        assert value == 0, (label, sp.factor(value))
+        checks.append(label)
+        print('PASS: canonical Kummer:', label)
+
+    x,s,p,q,k,v,c0,c1,c2,c3 = sp.symbols('x s p q k v c0 c1 c2 c3')
+    F = q**4-c3*q**3+c2*q*q-c1*q+c0
+    G = -c0*c2+2*c0*c3*q-4*c0*q*q+c1*c1/4-c1*c3*q*q/2+2*c1*q**3-c2*q**4+c3*c3*q**4/4
+    L=q*q-c0/p
+    M=2*q*(p-c0/p)+c3*q*q-c1
+    N=2*q*(c3*p-c1)-(p-q*q)*(c2-p-c0/p)
+    rel=L*s*s+M*s+N
+    check('general quadratic discriminant', M*M-4*L*N-4*(F*(p+c0/p)+G))
+    v0=((p-c0/p)*s+c3*p-c1)/(p-q*q)
+    spr=v0-c3-s
+    ff=x**4+c3*x**3+c2*x*x+c1*x+c0
+    residue=sp.Poly(sp.expand(ff-v0*x*(x+q)**2-(x*x-s*x+p)*(x*x-spr*x+c0/p)),x)
+    check('factor exchange x coefficient', residue.nth(1))
+    check('factor exchange x2 coefficient', residue.nth(2)+rel/(p-q*q))
+    check('factor exchange leading coefficients', residue.nth(4)+residue.nth(3)+residue.nth(0))
+    zeta=p*v0*(p+q*s+q*q)
+    # The quotient of this error by the relation gives a short exact certificate.
+    check('Abel two-form Jacobian', p*sp.diff(rel,q)-2*zeta + 2*p*q*rel/(p-q*q))
+    R=p*(L*s+M/2)
+    check('square-root coordinate', R**2-p*(F*p*p+G*p+c0*F)-p*p*L*rel)
+    qdef=(c2-p-c0/p-s*spr)/(2*v0)
+    check('inverse q', 2*v0*(qdef-q)+rel/(p-q*q))
+    # Explicit source product coordinate recovers the second symmetric divisor.
+    spr_from_zeta=(s*(p*p+c2*p+c0)+2*c3*p*p+2*c1*p-2*zeta)/(p*(s*s-4*p))
+    nerr=sp.cancel(spr_from_zeta-spr).as_numer_denom()[0]
+    rem=sp.rem(nerr, sp.cancel(rel).as_numer_denom()[0],s)
+    check('inverse symmetric coordinate modulo relation', rem)
+    K=p+c0/p
+    B=2*q*k*k-(c3*q*q+c1)*k+2*c3*c0+2*c1*q*q-8*c0*q
+    A=q*q*k-c0-q**4
+    check('quotient radical from cubic resolvent', (A*v0+B/2).subs(k,K)-(p-c0/p)*R/p)
+    check('quotient equation', (1-c0/p**2)**2*p*(F*p*p+G*p+c0*F)-(K*K-4*c0)*(F*K+G))
+    check('quotient differential', sp.diff(K,p)-(1-c0/p**2))
+
+    kap=sp.symbols('kap')
+    fk=F.subs({c0:-4,c1:16,c2:kap,c3:8})
+    gk=G.subs({c0:-4,c1:16,c2:kap,c3:8})
+    Rk=R.subs({c0:-4,c1:16,c3:8})
+    check('Galois q,F', q**4*fk.subs({q:-2/q,kap:-kap},simultaneous=True)+4*fk)
+    check('Galois q,G', q**4*gk.subs({q:-2/q,kap:-kap},simultaneous=True)-4*gk)
+    check('Galois R sign', Rk.subs({s:-2*s/p,p:4/p,q:-2/q},simultaneous=True)+8*Rk/(p*p*q*q))
+    check('F quartic discriminant', sp.discriminant(fk,q)+64*(kap*kap-432)**2)
+    check('plus quartic discriminant', sp.discriminant(gk+4*sp.I*fk,q)-2**24*(kap*kap-432)**2)
+    check('minus quartic discriminant', sp.discriminant(gk-4*sp.I*fk,q)-2**24*(kap*kap-432)**2)
+    check('quartic resultant', sp.resultant(fk,gk,q)-16*(kap*kap-432)**4)
+
+    m,h,z,xi=sp.symbols('m h z xi')
+    rho=sp.sqrt(3);alpha=1+rho;beta=1-rho;aa=alpha/2
+    d=(m-1)/(m+1);kappa=-12*rho*d;chi=2*(3-rho)*(m+1)
+    xm=(alpha-aa*beta*x)/(1-aa*x)
+    original=(xm*xm-2*xm-2)*(xm**4-4*xm**3-8*m*xm-4*m)
+    yscale=48/(alpha*alpha*(xm-beta)**3)
+    check('Cm to specified quintic twist', yscale*yscale*original-chi*x*(x**4+8*x**3+kappa*x*x+16*x-4))
+    mat=sp.Matrix([[rho/6,rho*alpha/12],[-rho*alpha/6,rho/6]])
+    check('Abel determinant m+1', chi*mat.det()-(m+1))
+    D=1-2*h-2*h*h;U=2*(1+4*h-2*h*h);V=2*(1+2*h*h)
+    FF=3*((U-8*D)*V-12*d*D*D)
+    GG=16*(U+D)**2+36*d*U*V
+    qh=(alpha+2*h)/(1-alpha*h)
+    pz=2*(1+rho*z)/(1-rho*z)
+    check('conic relation', 3*V*V-U*U-8*D*D)
+    check('invariant base coordinate U', qh-2/qh-U/D)
+    check('invariant base coordinate V', (qh+2/qh)/rho-V/D)
+    check('invariant coordinate h inverse', (qh-alpha)/(alpha*(qh-beta))-h)
+    check('invariant coordinate z inverse', (pz-2)/(rho*(pz+2))-z)
+    check('F descent', rho*D*D*fk.subs({q:qh,kap:kappa})/qh**2-FF)
+    check('G descent', D*D*gk.subs({q:qh,kap:kappa})/qh**2-GG)
+    check('q logarithmic differential', sp.diff(qh,h)/qh-2*rho/D)
+    check('p logarithmic differential', sp.diff(pz,z)/pz-2*rho/(1-3*z*z))
+    kmap=8*z/(1-3*z*z)
+    wscale=4*(1+3*z*z)/(1-3*z*z)**2
+    source=(1-3*z*z)*(GG*(1-3*z*z)+8*FF*z)
+    target=(3*xi*xi+16)*(FF*xi+GG)
+    check('source descent', D*D*(1-3*z*z)**2*(fk.subs({q:qh,kap:kappa})*(pz-4/pz)+gk.subs({q:qh,kap:kappa}))/qh**2-source)
+    check('map xi descent', (pz-4/pz)/rho-kmap)
+    check('map eta descent', (pz+4/pz)/(1-3*z*z)-wscale)
+    z0=-V/U; zz0=8*D*(U-2*D)**2/U**2
+    check('source rational section', source.subs(z,z0)-zz0*zz0)
+    check('source section target x', kmap.subs(z,z0)-U*V/D**2)
+    check('source section target y', wscale.subs(z,z0)*zz0-(U*U+3*V*V)*(U-2*D)**2/(2*D**3))
+    check('canonical degree2 equation', wscale*wscale*source-target.subs(xi,kmap))
+    check('canonical degree2 differential', sp.diff(kmap,z)/wscale-2)
+    check('deck x invariance', kmap.subs(z,-1/(3*z))-kmap)
+    check('deck y invariance', wscale.subs(z,-1/(3*z))/(3*z*z)-wscale)
+    check('deck curve identity', source.subs(z,-1/(3*z))-source/(9*z**4))
+    check('deck two-form', sp.diff(-1/(3*z),z)*3*z*z-1)
+    check('target Weierstrass', (3*FF)**2*target-((3*FF*xi)**2+48*FF*FF)*(3*FF*xi+3*GG))
+    check('source isogeny discriminant', 16*sp.discriminant(x*(x*x+gk*x-4*fk*fk),x)-256*fk**4*(gk*gk+16*fk*fk))
+    check('target isogeny discriminant', 16*sp.discriminant((x*x+16*fk*fk)*(x+gk),x)+1024*fk*fk*(gk*gk+16*fk*fk)**2)
+    check('source MW determinant', sp.Rational(192*4,4**4)-3)
+    check('target MW determinant', sp.Rational(96*16,2**12)-sp.Rational(3,8))
+    check('forward MW index squared', sp.Rational(2**5*3,1)/sp.Rational(3,8)-16**2)
+    check('reverse MW index squared', sp.Rational(2**5,1)*sp.Rational(3,8)/3-2**2)
+    print(f'PASS: {len(checks)} canonical Kummer named exact checks.')
+
+
+if __name__=='__main__':
+    verify_d12_v14_canonical_kummer()
+
+
+"""Exact identities for the dual Prym Kummer fibration (2026-11-30).
+
+The geometric identification with the canonical dual quotient is proved in
+papers/k3-modular.tex, not inferred from these identities.
+"""
+
+
+def verify_d14_dual_prym():
+    import sympy as s
+
+    x, R, T, z, w, kap = s.symbols("x R T z w kappa")
+    c0, c1, c2, c3 = s.symbols("c0 c1 c2 c3")
+    count = 0
+
+    def check(name, expression):
+        nonlocal count
+        assert s.cancel(expression) == 0, (name, s.factor(expression))
+        count += 1
+        print("PASS", name, flush=True)
+
+    g = x**4+c3*x**3+c2*x**2+c1*x+c0
+    A = R**3+c3*R**2+(c2-2*T)*R+c1-c3*T
+    B = T**2-T*R**2-c3*T*R-c2*T+c0
+    H = s.expand(B**2+R*A*B+T*A**2)
+    check("quartic remainder",s.rem(g,x**2-R*x+T,x)-(A*x+B))
+    check("resultant from two linear remainders",s.resultant(g,x**2-R*x+T,x)-H)
+    check("coefficient degree in R",s.Poly(H,R).nth(4)-c0)
+    check("symmetric-square invariant equation",H.subs({R:z*z+w*w,T:z*z*w*w})-g.subs(x,z*z)*g.subs(x,w*w))
+    check("positive rational section",H.subs({R:2*z,T:z*z})-g.subs(x,z)**2)
+    check("negative rational section",H.subs({R:-2*z,T:z*z})-g.subs(x,-z)**2)
+    # Pullback of dR wedge dT / Z under T=z^2, Z=z V.
+    check("holomorphic two-form multiplier",s.diff(z*z,z)/z-2)
+    check("fiber at zero",H.subs(T,0)-c0*g.subs(x,R))
+    # At infinity use R=z^2*r and V=z^4*v, then z -> 1/z.
+    Hinf=s.expand(z**8*H.subs({R:R/z**2,T:1/z**2}))
+    check("fiber at infinity",Hinf.subs(z,0)-(1+c3*R+c2*R**2+c1*R**3+c0*R**4))
+
+    # Products of two quartic roots have the standard degree-six resolvent.
+    Res6=(T**6-c2*T**5+(c1*c3-c0)*T**4
+          -(c3*c3*c0+c1*c1-2*c0*c2)*T**3
+          +c0*(c1*c3-c0)*T**2-c0*c0*c2*T+c0**3)
+    Delta=s.discriminant(g,x)
+    check("discriminant of elliptic quartic",s.discriminant(H,R)-Delta*Res6**2)
+
+    sub={c3:8,c2:kap,c1:16,c0:-4}
+    gk=g.subs(sub)
+    Hk=H.subs(sub)
+    R6=s.factor(Res6.subs(sub))
+    check("QM quartic discriminant",s.discriminant(gk,x)+64*(kap**2-432)**2)
+    check("QM product resolvent",R6-
+          ((T**2-4)*(T**4+136*T**2+16)-kap*T*(T**2+4)**2))
+    check("QM product-resolvent discriminant",s.discriminant(R6,T)-2**42*(kap**2-432)**4)
+    check("QM fiber quartic discriminant",s.discriminant(Hk,R)+64*(kap**2-432)**2*R6**2)
+    check("branch products cannot equal sqrt(-4)",s.rem(R6,T*T+4,T)-4096)
+    # Six roots give twelve singular fibers as long as kappa^2 != 432.
+    print("D14 scalar checks:",count,flush=True)
+
+
+if __name__ == "__main__":
+    verify_d14_dual_prym()
+
+
+
+def verify_d14_original_alternate():
+    #!/usr/bin/env python3
+    """Exact identities for the original D12 Kummer, preserving its function field.
+    No numerical approximation and no Jacobian replacement of a torsor.
+    """
+    import sympy as S
+
+    t,u,v,xi,eta,x,y,s,z,K,U,V,X,Y=S.symbols('t u v xi eta x y s z K U V X Y')
+    a=(1-t)/(1+t); b=(1+t)/2
+    p=(1+t)**3/S.Integer(32); q=(1-t)**3/S.Integer(32)
+    h=-a*b**3; c=4*a*a*b**3; d=6*a*b
+    P=4*(1+u)*(p*u+q)-u
+    Q=P**2-64*p*q*u*(1+u)**2
+    C1=(u+1)*v-1
+    C2=(v+4*p*u+4*q-1)**2-64*p*q*u
+    checks=0
+
+    def eq(lhs,rhs,title):
+        nonlocal checks
+        assert S.cancel(lhs-rhs)==0, title
+        checks+=1
+        print(f'PASS {checks:02d}: {title}')
+
+    def matdet(f,g,xx,yy):
+        return S.det(S.Matrix([[S.diff(f,xx),S.diff(f,yy)],[S.diff(g,xx),S.diff(g,yy)]]))
+
+    eq(S.diff(Q,u).subs(u,a),0,'double root derivative')
+    eq(Q.subs(u,a),0,'double root value')
+    eq(C1.subs({u:a,v:b}),0,'first conic contact')
+    eq(C2.subs({u:a,v:b}),0,'second conic contact')
+    eq(C1.subs({u:a+x,v:b-b*b*x+y}), y/b+x*y-b*b*x*x,'contact-adapted first conic')
+    eq(C2.subs({u:a+x,v:b-b*b*x+y}),(y+h*x)**2-c*y,'contact-adapted second conic')
+
+    # Original quotient coordinates, with no square root of 6.
+    orig=(6*u*xi)**3+12*u*P*(6*u*xi)**2+36*u*u*Q*(6*u*xi)
+    eq(orig/(36*u*u),6*u*xi*((xi+P)**2-64*p*q*u*(1+u)**2),'original rational normalization retains factor 6')
+    eq((6*u*xi*((xi+P)**2-64*p*q*u*(1+u)**2)).subs(xi,(u+1)*v-1)/(u+1)**2,6*u*C1*C2,'two-conic model')
+
+    uu=a+s/z; vv=b-b*b*s/z+s*s/z
+    branch=6*z*(a*z+s)*(z/b+s-b*b)*((s+h)**2-c*z)
+    eq((6*u*C1*C2).subs({u:uu,v:vv}),branch*s**4/z**6,'quadratic Cremona surface identity')
+    eq(matdet(uu,vv,s,z),s*s/z**3,'Cremona two-form multiplier')
+    eq((v-b+b*b*(u-a)).subs({u:uu,v:vv}),s*s/z,'inverse adapted tangent coordinate')
+
+    # The normalized elliptic pencil.
+    ss=a*b**3*(U+1); zz=b**3*K*U
+    norm=d*K*(U-4*K)*((K+1)*U+1)*(((a+1)*K+a)*U-1)
+    eq(branch.subs({s:ss,z:zz}),a*a*b**14*U*U*norm,'normalized elliptic cubic and factor 6')
+    eq(matdet(ss,zz,K,U)/(a*b**7*U),-1/b,'normalized K3 two-form')
+    A=K+1; B=(a+1)*K+a
+    r1=4*d*K*K*A*B; r2=-d*K*B; r3=d*K*A
+    ell=(X-r1)*(X-r2)*(X-r3)
+    eq(ell.subs(X,d*K*A*B*U),d*d*K*K*A*A*B*B*norm,'split Weierstrass conversion')
+    eq(r1-r2,d*K*B*(2*K+1)**2,'first root difference')
+    H=4*(a+1)*K*K+4*a*K-1; L=(a+2)*K+a+1
+    eq(r1-r3,d*K*A*H,'second root difference')
+    eq(r2-r3,-d*K*L,'third root difference')
+    Delta=16*(r1-r2)**2*(r1-r3)**2*(r2-r3)**2
+    DeltaFact=16*d**6*K**6*A*A*B*B*(2*K+1)**4*H*H*L*L
+    eq(Delta,DeltaFact,'complete discriminant factorization')
+    assert S.degree(S.cancel(Delta),K)==20
+    checks+=1; print(f'PASS {checks:02d}: degree 20 gives order 4 at infinity')
+    c4=8*((r1-r2)**2+(r1-r3)**2+(r2-r3)**2)
+    eq(S.cancel(c4/K**2).subs(K,0),16*d*d*(a*a+a+1),'I0-star c4 leading term')
+    eq(S.cancel(c4/K**8).subs(K,1/S.Symbol('j')).limit(S.Symbol('j'),0),256*d*d*(a+1)**2,'multiplicative infinity c4')
+    eq(S.discriminant(H,K),16*(a*a+a+1),'two simple H roots')
+    # Every potential fiber collision is excluded generically by an exact resultant.
+    fs=[K,A,B,2*K+1,H,L]
+    for i in range(len(fs)):
+        for j in range(i+1,len(fs)):
+            assert S.cancel(S.resultant(fs[i],fs[j],K))!=0,(i,j)
+    checks+=1; print(f'PASS {checks:02d}: all six finite discriminant factors are generically coprime')
+    eq(a*a+a+1,(t*t+3)/(t+1)**2,'specialization of c4/residual discriminant')
+    # Constant section U=0 of the cubic; its square class can be useful later.
+    eq(norm.subs(U,0),4*d*K*K,'explicit non-torsion candidate U=0')
+    # Geometric full 2-torsion and height determinant are justified in the text.
+    assert S.Rational(192)*16/(4*4*4*2**5)==S.Rational(3,2)
+    checks+=1; print(f'PASS {checks:02d}: Shioda determinant for rank-two MW')
+
+    # Honest S3 on the original coefficient family, with exact arithmetic lifts.
+    aa,kk,uu=S.symbols('aa kk uu')
+    bb=1/(aa+1)
+    def Fc(aaa,kkk,uuu):
+        dd=6*aaa/(aaa+1)
+        return dd*kkk*(uuu-4*kkk)*((kkk+1)*uuu+1)*(((aaa+1)*kkk+aaa)*uuu-1)
+    D0=kk*uu+uu+1
+    ks=-D0/(uu+2); us=-uu-2; vs=-uu/(aa*(uu+2))
+    eq(Fc(1/aa,ks,us),vs**2*Fc(aa,kk,uu),'coefficient swap on split cubic')
+    eq(Fc(-aa/(aa+1),1/uu,1/kk),Fc(aa,kk,uu)/(kk**4*uu**4),'second involution has no quadratic twist')
+    # Derive sigma from the original surface coordinate inversion.
+    uo=aa+aa*(uu+1)/(kk*uu)
+    vo=bb-aa*bb**2*(uu+1)/(kk*uu)+aa**2*bb**3*(uu+1)**2/(kk*uu)
+    zc=aa**3*bb**4*(uu+1)**2/(kk**3*uu**2)
+    asig=1/aa; bsig=aa*bb; hsig=-asig*bsig**3
+    xs=1/uo-asig
+    ys=(vo+uo-1)/uo-bsig+bsig**2*xs
+    kderived=asig*ys/(xs*(ys+hsig*xs))
+    uderived=(ys+hsig*xs)/(asig*bsig**3*xs)
+    vderived=(zc/uo**3)*ys/(xs**3*(ys+hsig*xs)*bsig**4)
+    eq(kderived,ks,'sigma K from original u inversion')
+    eq(uderived,us,'sigma U from original u inversion')
+    eq(vderived,vs,'sigma V from original Y inversion')
+    def sig(st):
+        aaa,kkk,uuu,vvv=st
+        sub={aa:aaa,kk:kkk,uu:uuu}
+        return (S.factor(1/aaa),S.factor(ks.subs(sub,simultaneous=True)),S.factor(us.subs(sub,simultaneous=True)),S.factor(vvv*vs.subs(sub,simultaneous=True)))
+    def tau(st):
+        aaa,kkk,uuu,vvv=st
+        return (S.factor(-aaa/(aaa+1)),S.factor(1/uuu),S.factor(1/kkk),S.factor(vvv/(kkk**2*uuu**2)))
+    st=(aa,kk,uu,S.Integer(1))
+    for name,end in [('sigma square',sig(sig(st))),('tau square',tau(tau(st)))]:
+        assert all(S.cancel(e-o)==0 for e,o in zip(end,st)),name
+        checks+=1;print(f'PASS {checks:02d}: {name} on all coordinates')
+    r=st
+    for _ in range(3):r=sig(tau(r))
+    assert all(S.cancel(e-o)==0 for e,o in zip(r,st))
+    checks+=1;print(f'PASS {checks:02d}: exact S3 braid relation without central deck cocycle')
+    eq(matdet(ks,us,kk,uu)/vs,-aa,'sigma relative two-form')
+    eq(matdet(1/uu,1/kk,kk,uu)*kk**2*uu**2,-1,'tau relative two-form')
+    tp=(3-t)/(1+t)
+    Jtri=(t*t+3)**3/(27*(t*t-1)**2)
+    eq(Jtri.subs(t,tp),Jtri,'triangle invariant under second involution')
+    eq(Jtri.subs(t,-t),Jtri,'triangle invariant under coefficient swap')
+    eq(S.diff(tp,t)*(-b*b),1,'total three-form under second involution')
+
+
+    # Compact S3 plane and coefficient descent.
+    pa,pb,pc=S.symbols('pa pb pc')
+    def plane(aaa,AA,BB,CC):
+        return 6*aaa/(aaa+1)*AA*CC*(BB**2-4*AA*CC)*(AA+BB+CC)*((aaa+1)*AA+aaa*BB-CC)
+    eq(plane(aa,kk*uu,uu,1),uu*uu*Fc(aa,kk,uu),'compact S3 double plane')
+    eq(plane(1/aa,pa+pb+pc,-pb-2*pc,pc),plane(aa,pa,pb,pc)/aa**2,'homogeneous sigma coefficient and W multiplier')
+    eq(plane(-aa/(aa+1),pc,pb,pa),plane(aa,pa,pb,pc),'homogeneous tau without W twist')
+    Ms=S.Matrix([[1,1,1],[0,-1,-2],[0,0,1]]);Mt=S.Matrix([[0,0,1],[0,1,0],[1,0,0]])
+    assert Ms**2==Mt**2==(Ms*Mt)**3==S.eye(3)
+    assert Ms*S.Matrix([1,-1,1])==Mt*S.Matrix([1,-1,1])==S.Matrix([1,-1,1])
+    checks+=1;print(f'PASS {checks:02d}: projective S3 matrices and common fixed point')
+    jbg=-16*(t*t-1)**2/(t*t+3)**3
+    jp=32*t*(t*t-1)*(t*t-9)/(t*t+3)**4
+    eq(S.diff(jbg,t),jp,'derivative of coarse coordinate for descended form')
+    eq(jp.subs(t,tp)*S.diff(tp,t),jp,'descended two-form cocycle')
+
+    print(f'PASS: {checks} exact algebra groups; local resolutions and lattice input are proved in papers/k3-modular.tex.')
+
+
+if __name__ == "__main__":
+    verify_d14_original_alternate()
