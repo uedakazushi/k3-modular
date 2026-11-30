@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Exact certificates for D12 isogenies and quaternionic periods, 2026-11-30 / v1.11.
+"""Exact certificates for D12 isogenies and quaternionic periods, 2026-11-30 / v1.13.
 
 Run: python scripts/verify_d12.py
 Requires SymPy 1.14.0. The geometric arguments about the period-map dimension,
@@ -3549,3 +3549,621 @@ if __name__ == "__main__":
     verify_d12_v12_original_arithmetic()
     verify_d12_v12_maximal_descent()
     verify_d12_v12_bending_bg_invariants()
+
+
+"""Exact checks for the normalized discriminant-12 degree-two correspondence.
+
+2026-11-30 / v1.13.  All calculations use rational function fields.
+The script checks polynomial identities and differential matrices; it does
+not replace the geometric proof about Jacobians, adjoints or polarizations.
+"""
+
+
+def verify_d13_correspondence():
+    import sympy as s
+
+    a, x, u, X, z, c = s.symbols("a x u X z c")
+    scalar_count = 0
+    matrix_count = 0
+
+    def check(name, expression):
+        nonlocal scalar_count
+        assert s.cancel(expression) == 0, (name, s.factor(expression))
+        scalar_count += 1
+        print("PASS", name, flush=True)
+
+    def matrix_check(name, actual, expected):
+        nonlocal matrix_count
+        assert all(s.cancel(v) == 0 for v in actual-expected), name
+        matrix_count += 1
+        print("PASS matrix group", name, flush=True)
+
+    N = a**3
+    FN = ((N-1)*x**6 - 6*N*x**5 + 3*(N+1)*x**4 - 8*N**2*x**3
+          + 3*(N-1)*x**2 + 6*N*x + N+1)
+    fm = (u**2-2*u-2)*(u**4-4*u**3-8*a**6*u-4*a**6)
+    G = (a-1)*x**2-2*a**2*x+a+1
+
+    p2 = 2*a**2*x**2+2*a**3*x+(a+1)*(x+1)**2
+    p1 = 2*a*((a**3+1)*(x**2-1)+2*a**2*x*(x-1)-2*a*(a**3-1)*x)
+    p0 = 2*a**3*((a+1)*x**2-2*a*x+(a-1)*(2*a**2+1))
+    P = s.expand(p2*u**2+p1*u+p0)
+    L = s.expand(p2*(a*(1-x)+x*u)+p1*x)
+    q2, q1 = [s.Poly(P,x).nth(i) for i in (2,1)]
+    Lt = s.expand(q2*(2*a-u+u*x)+q1*u)
+    Px, Pu = s.diff(P,x), s.diff(P,u)
+    R = -a**2*Px/L
+    quotient_field = s.QQ.frac_field(a,x)
+    Pu_poly = s.Poly(P,u,domain=quotient_field)
+
+    def mod_p(expression):
+        numerator = s.cancel(expression).as_numer_denom()[0]
+        return s.rem(s.Poly(numerator,u,domain=quotient_field),Pu_poly).as_expr()
+
+    check("curve identity with exact N twist", mod_p(N*fm*L**2-a**4*FN*Px**2))
+    check("reverse correspondence identity", mod_p(a*Px*Pu-L*Lt))
+    check("forward and transpose vertical ratios", mod_p(R*(-Pu/(a*Lt))-1))
+    check("Bending kernel factor", s.rem(FN,G,x))
+
+    # The trace formula for a quadratic p2*u^2+p1*u+p0 is
+    # Tr(1/Pu)=0, Tr(u/Pu)=1/p2, Tr(u^2/Pu)=-p1/p2^2.
+    check("first forward differential trace", (p2*x/a**2)/p2-x/a**2)
+    check("second forward differential trace",
+          (p2*x/a**2)*(-p1/p2**2)
+          +(a*(1-x)*p2+p1*x)/(a**2*p2)-(1-x)/a)
+    check("first transpose differential trace", (a*q2*u)/q2-a*u)
+    check("second transpose differential trace",
+          a*q2*u*(-q1/q2**2)+a*(q2*(2*a-u)+q1*u)/q2-(2*a**2-a*u))
+    M = s.Matrix([[0,a**-2],[a**-1,-a**-1]])
+    D = s.Matrix([[0,a],[2*a**2,-a]])
+    eps_b = s.Matrix([[-1,-1],[-1,1]])
+    eps_a = s.Matrix([[0,-1/a],[-2*a,0]])
+    matrix_check("adjoint composition on maximal-order source", D*M,2*s.eye(2)+eps_b)
+    matrix_check("composition on original curve", M*D,2*s.eye(2)+eps_a)
+    check("determinant of adjoint composition", (D*M).det()-2)
+
+    # Check the actual Bending Theorem 5.1 input and correspondence, not just
+    # the resulting curve.  X=x+1 and z=(u+2a)/(u+a).
+    U = -2*(a**2+a-1)/(a-1)
+    V = 2*a*(a+1)/(a-1)
+    W = 4*(a**4-a**3+2*a**2+a+1)/(a**2+a+1)
+
+    def sextic(U,V,W,Delta,v):
+        U,V,W,Delta = [s.factor(q) for q in (U,V,W,Delta)]
+        S = s.factor((W*(U-V)*(U+V)+4*(V**2+4))/(4*U))
+        coeffs = [16/V**2-4*S*U/V**2+W*U**2/V**2,
+                  -4*S/V+2*W*U/V,-8/V+S*U/V+W,S,1]
+        return s.factor(Delta*(v**2+U*v+V)*sum(
+            s.factor(q)*v**i for i,q in enumerate(coeffs)))
+
+    check("Bending input in shifted coordinate",
+          sextic(U,V,W,N-1,X)-FN.subs(x,X-1))
+    den = (U-V)**2*(W*(V-1)-4*V)+4*(V-2)**2
+    Up = s.factor(2*(V-U+2)/(U-2))
+    Vp = s.factor(2*(U-V)/(U-2))
+    Wp = s.factor((W*(U-V)*(V**3+V**2*(U-8)+4*(V*(U+1)-U))
+                  +4*(V**4-8*(V**3-V**2*(U+1)+V*(U**2-2*(U-2))-2)))/den)
+    Dp = s.factor((N-1)*(U-2)*den/(4*U*V*(V-2)))
+    Az = ((a**2+2*a-2)*z**2-2*(a+2)*(2*a-1)*z+2*(2*a**2+2*a-1))
+    Bz = (8*a**4*z**4-40*a**4*z**3+72*a**4*z**2-56*a**4*z+16*a**4
+          -4*a**3*(z-1)**4+a*(z-2)**4+4*(z-1)*(z-2)**3)
+    check("exact output multiplier Delta prime",
+          Dp-(a**2+2*a-2)*(8*a**4-4*a**3+a+4))
+    check("Bending output equals Az Bz",sextic(Up,Vp,Wp,Dp,z)-Az*Bz)
+    mobius = (u+2*a)/(u+a)
+    check("output quadratic kernel transforms to H star",
+          (u+a)**2*Az.subs(z,mobius)-a**2*(u**2-2*u-2))
+    check("output quartic transformation",
+          (u+a)**4*Bz.subs(z,mobius)-a*(u**4-4*u**3-8*a**6*u-4*a**6))
+    check("exact output twist",
+          (u+a)**6*(Az*Bz).subs(z,mobius)-N*fm)
+    check("simultaneous N inverse twist gives original curve",
+          (u+a)**6*(Az*Bz/N).subs(z,mobius)-fm)
+
+    Phi = s.Matrix([
+        [2*V*(U-2),2*V*(4-U),2*(U-2*(V-1))],
+        [2*(U*(U-2)+V*(V-2)),2*(U*(V-U+2)-(V-2)**2),U*(U-V)-2*(V-2)],
+        [V*(U+V-4),2*(2*V-U),U-V]
+    ]).applyfunc(s.factor)
+    old_P = sum(Phi[i,j]*X**i*z**j for i in range(3) for j in range(3))
+    check("Bending bidegree polynomial specializes to P",
+          old_P.subs({X:x+1,z:mobius})-2*P/((a-1)**2*(u+a)**2))
+
+    psi1 = (2*(U**2-V*(V+2))*X**3
+        -(U*V**2+(U+4)*(6*V-U*(U+2)))*X**2
+        -(V**2*(4*V-U**2-16)+(U+2)*(2*V*(U+10)+U**3-4*(2*U**2-U+2)))*X
+        -2*(4*V**3-(U+2)*((U+V**2)*(U+2)-V*(U**2-U+8))))
+    psi2 = ((8*V-U*(U+V)*(V-U+2))*X**3
+        +((U+V)*(U-V)*(U**2-2*V)-4*(3*V**2-8*V+U**2))*X**2
+        +2*(4*V**2*(V-3)-(U+2)*(V**2*U+V*(U-8)-U*(U-1)*(U-2)))*X
+        +2*V*(4*V**2-(U+2)*(V*(U+2)-U**2+2*(U-2))))
+    psi1,psi2 = [s.factor(q.subs(X,x+1)) for q in (psi1,psi2)]
+    old_R = s.factor((u+a)**3*(V-2)*(psi1*mobius+psi2)
+        /(((x+1)**2+U*(x+1)+V)*sum(Phi[i,2]*(x+1)**i for i in range(3))**2))
+    check("Bending vertical formula equals derivative formula",mod_p(old_R-R))
+
+    # Differential normalization and field recovery.
+    T = s.Matrix([[1,0],[1,1]])
+    J = s.Matrix([[-a**2,-a],[-2*a**2,-a]])
+    matrix_check("coordinate changes recover Bending forward differential",J*M,-T)
+    matrix_check("coordinate changes recover Bending reverse differential",
+                 T*D,s.Matrix([[-2,1],[2,-2]])*J)
+    # For the untwisted F_N source put c^2=a, nu=c^3, N=c^6.
+    matrix_check("extra twist differential over Q(c)",
+                 c**3*M.subs(a,c**2),s.Matrix([[0,1/c],[c,-c]]))
+    check("minimal-field recovery for normalized correspondence",1/M[1,0]-a)
+    check("minimal-field recovery after removing target N twist",
+          (c**3*M.subs(a,c**2))[1,0]-c)
+    print(f"All {scalar_count} exact scalar identities and {matrix_count} matrix groups passed.",flush=True)
+
+
+if __name__ == "__main__":
+    verify_d13_correspondence()
+
+
+"""Exact identities for the canonical Prym and its elliptic quotient."""
+
+def verify_d12_v13_prym_legendre():
+    import sympy as sp
+    x, z, m, v, X, YE, t, r, T, b, kap = sp.symbols('x z m v X YE t r T b kap')
+    count = 0
+
+    def check(expr, label):
+        nonlocal count
+        assert sp.cancel(expr) == 0, label
+        count += 1
+
+    def mod_r(expr):
+        num, den = sp.fraction(sp.cancel(expr))
+        return sp.rem(num, r**2+3, r), den
+
+    G0 = x*x-2*x-2
+    G4 = x**4-4*x**3-8*m*x-4*m
+    check(sp.discriminant(G0,x)-12, 'quadratic discriminant')
+    check(sp.discriminant(G4,x)+2**12*3**3*m*m*(m+1)**2, 'quartic discriminant')
+    check(sp.resultant(G0,G4,x)+48*(m+1)**2, 'branch resultant')
+    xz=(z*z+2*z+3)/(2*z)
+    wz=(z*z-3)/(2*z)
+    H=z**8-12*z**6-64*(m+1)*z**5-(192*m+138)*z**4-192*(m+1)*z**3-108*z*z+81
+    check(wz*wz-G0.subs(x,xz),'conic parametrization')
+    check(16*z**4*G4.subs(x,xz)-H,'genus three equation')
+    check(z**8*H.subs(z,3/z)-81*H,'deck involution')
+    check(sp.diff(xz,z)*8*z**3/(z*z-3)-4*z,'first Prym differential')
+    check(xz*sp.diff(xz,z)*8*z**3/(z*z-3)-2*(z*z+2*z+3),'second Prym differential')
+    check(4*z*z*sp.diff(xz,z)-2*(z*z-3),'elliptic differential')
+    XX=(v+x*x-2*x)/2
+    YY=(x-1)*XX-x-m
+    check(sp.rem(sp.expand(YY**2-XX**3-3*m*XX-m*(m-1)),v*v-G4,v),'quartic to cubic')
+    check(((YY+XX+m)/(XX-1))-x,'inverse coordinate')
+    numerator=sp.together((sp.diff(G4,x)/(2*v)+2*x-2)/2 * v-2*YY)
+    check(sp.rem(sp.fraction(numerator)[0],v*v-G4,v),'Weierstrass differential')
+    check(-16*(4*(3*m)**3+27*m*m*(m-1)**2)+432*m*m*(m+1)**2,'Weierstrass discriminant')
+    check((-48*3*m)**3/(-432*m*m*(m+1)**2)-6912*m/(m+1)**2,'elliptic j')
+    check((b-b*b)**3+3*b**3*(b-b*b)+b**3*(b**3-1),'two torsion roots')
+    check((b**3+b-b*b)/(1-b+b*b)-b,'root generates cubic field')
+    mm=-((t-r)/(t+r))**3
+    delta=-6*(t-r)/(t+r)**2
+    lam=(t+1)/2
+    AL=-(t*t+3)/12
+    BL=-t*(t*t-9)/108
+    check((T*(T-1)*(T-lam)).subs(T,z+(1+lam)/3)-(z**3+AL*z+BL),'depressed Legendre cubic')
+    check(mod_r(3*mm-delta**2*AL)[0],'Legendre A coefficient')
+    check(mod_r(mm*(mm-1)-delta**3*BL)[0],'Legendre B coefficient')
+    check(mod_r(6912*mm/(mm+1)**2-64*(t*t+3)**3/(t*t-1)**2)[0],'Legendre j after t pullback')
+    I=kap*kap-432
+    J=-2*kap*I
+    check(6912*I**3/(4*I**3-J**2)-(1728-4*kap*kap),'quintic Prym elliptic j')
+    check((1728-4*kap*kap).subs(kap,-4*sp.I*t*(t*t-9)/(t*t-1))-64*(t*t+3)**3/(t*t-1)**2,'quintic Prym t coordinate')
+    assert sp.Matrix([[0,6,-12],[4,4,0],[0,2,4]]).det()==-192
+    count += 1
+    print(f'PASS: v1.13 Prym/Legendre {count} exact checks; geometry is proved in the manuscript.')
+
+if __name__ == '__main__':
+    verify_d12_v13_prym_legendre()
+
+
+def verify_d12_v13_canonical_quotient():
+    from itertools import product
+    import sympy as S
+
+    GROUPS = []
+
+
+    def checked(name, assertion):
+        assert assertion, name
+        GROUPS.append(name)
+
+
+    def mul(x, y):
+        a, b, c, d = x
+        e, f, g, h = y
+        return S.Matrix([
+            a*e-b*f+3*c*g+3*d*h,
+            a*f+b*e-3*c*h+3*d*g,
+            a*g+c*e-b*h+d*f,
+            a*h+d*e+b*g-c*f,
+        ]).applyfunc(S.expand)
+
+
+    one, i, r, ir = [S.eye(4)[:, j] for j in range(4)]
+    eta, zeta = r+i, -i-ir
+    kappa = mul(eta, zeta)-one
+    beta0 = (one+kappa)/2
+    R = S.Matrix.hstack(one, eta, zeta, kappa)
+    O = S.Matrix.hstack(one, eta, zeta, beta0)
+    checked("integral R basis and maximal overorder",
+            abs(R.det()) == 1 and abs(O.det()) == S.Rational(1,2)
+            and mul(kappa,kappa) == -3*one
+            and mul(beta0,beta0)-beta0+one == S.zeros(4,1))
+
+    T2 = S.Matrix([[0,-1],[1,1]])
+    S2 = S.Matrix([[1,1],[0,-1]])
+    TR = S.diag(S.Matrix([[1]]), T2, S.Matrix([[1]]))
+    SR = S.diag(S.Matrix([[1]]), S2, S.Matrix([[-1]]))
+    TO, SO = O.inv()*R*TR*R.inv()*O, O.inv()*R*SR*R.inv()*O
+
+
+    def galois(q, matrix):
+        return R*matrix*R.inv()*q
+
+
+    checked("both Galois generators preserve quaternion multiplication",
+            all(galois(mul(x,y),M) == mul(galois(x,M),galois(y,M))
+                for M in (TR,SR) for x in R.columnspace() for y in R.columnspace()))
+    checked("maximal overorder action is integral",
+            all(v.q == 1 for M in (TO,SO) for v in M)
+            and galois(beta0,TR) == beta0
+            and galois(beta0,SR) == one-beta0)
+    checked("faithful dihedral order twelve",
+            TR**6 == S.eye(4) and SR**2 == S.eye(4)
+            and SR*TR*SR == TR**-1
+            and len({tuple(TR**j*SR**e) for j in range(6) for e in range(2)}) == 12)
+
+    # Derive the new integral NS bases from the manuscript's (a0,b0,c0).
+    old_gram = S.diag(-2,6,-2)
+    U = S.Matrix([[1,2,1],[1,1,1],[1,1,2]])  # d, d*eta, d*zeta
+    GA = U.T*old_gram*U
+    pullback = S.diag(2,1,1)
+    GP = pullback.T*GA*pullback/2
+    checked("NS(A) basis and norm",
+            abs(U.det()) == 1
+            and GA == S.Matrix([[2,0,0],[0,-4,-2],[0,-2,-4]]))
+    checked("saturated quotient NS and pullback parity",
+            GP == S.Matrix([[4,0,0],[0,-2,-1],[0,-1,-2]])
+            and GP.det() == 12 and abs(pullback.det()) == 2
+            and (S.ones(1,3)*U) == S.Matrix([[3,4,4]]))
+
+    T = S.diag(S.Matrix([[1]]),T2)
+    F = S.diag(S.Matrix([[1]]),S2)
+    checked("Galois isometries of the integral quotient NS",
+            T.T*GP*T == GP and F.T*GP*F == GP
+            and T**6 == S.eye(3) and F*T*F == T**-1)
+
+    G = [T**j for j in range(6)] + [T**j*F for j in range(6)]
+    G4 = [TR**j for j in range(6)] + [TR**j*SR for j in range(6)]
+    index = {tuple(M):j for j,M in enumerate(G)}
+    table = [[index[tuple(x*y)] for y in G] for x in G]
+
+
+    def closure(generators):
+        H = {0, *generators}
+        while True:
+            enlarged = H | {table[x][y] for x in H for y in H}
+            if enlarged == H:
+                return frozenset(H)
+            H = enlarged
+
+
+    subgroups = {frozenset({0})}
+    while True:
+        larger = subgroups | {closure(set(H)|{g}) for H in subgroups for g in range(12)}
+        if larger == subgroups:
+            break
+        subgroups = larger
+
+
+    def fixed_basis(matrices, dimension):
+        equations = S.Matrix.vstack(*(M-S.eye(dimension) for M in matrices))
+        return equations.nullspace()
+
+
+    checked("all sixteen subgroups and fixed NS ranks",
+            len(subgroups) == 16
+            and all(len(fixed_basis([G[g] for g in H],3)) ==
+                    (3 if len(H)==1 else 2 if len(H)==2 and next(iter(H-{0}),0)>=6 else 1)
+                    for H in subgroups))
+
+    vectors = [(1,0),(1,1),(0,1),(-1,2),(1,-1),(2,-1)]
+    for j,(b,c) in enumerate(vectors):
+        v = S.Matrix([0,b,c])
+        Hbasis = S.Matrix.hstack(S.Matrix([1,0,0]),v)
+        checked(f"reflection {j}: primitive fixed lattice",
+                G[6+j]*v == v and S.gcd(b,c) == 1
+                and len(fixed_basis([G[6+j]],3)) == 2
+                and Hbasis.T*GP*Hbasis == S.diag(4,-2 if j%2==0 else -6))
+
+    checked("odd reflection excludes all principal norms modulo three",
+            not any((2*u*u-3*v*v-1)%3 == 0 for u,v in product(range(3),repeat=2)))
+
+    six_principals = {tuple(T**j*S.Matrix([1,1,0])) for j in range(6)}
+    checked("six elementary principal classes and their exact stabilizers",
+            len(six_principals) == 6
+            and all((S.Matrix(v).T*GP*S.Matrix(v))[0] == 2 for v in six_principals)
+            and all(len([g for g in range(12) if G[g]*S.Matrix(v)==S.Matrix(v)]) == 2
+                    for v in six_principals)
+            and {g for v in six_principals for g in range(1,12)
+                 if G[g]*S.Matrix(v)==S.Matrix(v)} == {6,8,10})
+
+    generic_principal = S.Matrix([2,1,2])
+    checked("principal class whose full field is L",
+            (generic_principal.T*GP*generic_principal)[0] == 2
+            and [g for g in range(12) if G[g]*generic_principal==generic_principal] == [0])
+
+    # End invariants in R and O.  The candidate bases are saturated because
+    # the displayed action matrices directly force all other coefficients.
+    checked("full and rotational End invariants",
+            fixed_basis([TR,SR],4) == [S.Matrix([1,0,0,0])]
+            and fixed_basis([TR],4) == [S.Matrix([1,0,0,0]), S.Matrix([0,0,0,1])]
+            and fixed_basis([TO],4) == [S.Matrix([1,0,0,0]), S.Matrix([0,0,0,1])]
+            and fixed_basis([TR**2,SR],4) == [S.Matrix([1,0,0,0])]
+            and fixed_basis([TO**2,SO],4) == [S.Matrix([1,0,0,0])])
+
+    checked("all reflection fixed End rings have no half-integral enlargement",
+            all((G4[6+j]*S.Matrix([0,b,c,0]) == S.Matrix([0,b,c,0]))
+                and len(fixed_basis([G4[6+j]],4)) == 2
+                and (O.inv()*R*G4[6+j]*R.inv()*O)[3,3] == -1
+                for j,(b,c) in enumerate(vectors)))
+
+    # Constants in Q(omega), omega^2+omega+1=0.
+    w = S.symbols("w")
+
+
+    def cw(expr):
+        num,den = S.cancel(expr).as_numer_denom()
+        return S.rem(num,w*w+w+1,w)/den
+
+
+    def constant_action(c,j,reflection):
+        if reflection:
+            c = c.subs(w,w*w)
+        return cw(c*(-w)**j)
+
+
+    good = [w**j for j in range(3)]       # coefficient of a
+    bad = [(1+2*w)*w**j for j in range(3)]
+    checked("three good and three bad sextic fixed fields",
+            all([j+6*e for e in range(2) for j in range(6)
+                 if cw(constant_action(c,j,e)-c)==0] == [0,6+2*n]
+                for n,c in enumerate(good))
+            and all([j+6*e for e in range(2) for j in range(6)
+                     if cw(constant_action(c,j,e)-c)==0] == [0,6+(3+2*n)%6]
+                    for n,c in enumerate(bad))
+            and all(cw(c**6-1)==0 for c in good)
+            and all(cw(c**6+27)==0 for c in bad))
+
+    checked("quadratic and cubic subfield stabilizers",
+            closure({2,6}) == frozenset({0,2,4,6,8,10})  # k(N)
+            and closure({3,6}) == frozenset({0,3,6,9})   # k(b)
+            and closure({3}) == frozenset({0,3}))       # k(omega,b)
+
+    u,v = S.symbols("u v", integer=True)
+    checked("fixed principal Pell form and unit square",
+            S.expand((2*u+v)**2-2*(u+v)**2) == 2*u*u-v*v
+            and mul(one+eta,one+eta) == 3*one+2*eta)
+
+    # Root-free model of each Richelot quotient.
+    x,z,b,m,t,rr,yprime = S.symbols("x z b m t rr yprime")
+    Fm = (x*x-2*x-2)*(x**4-4*x**3-8*m*x-4*m)
+    dual_rhs = x**6*Fm.subs(x,2*b/x)/(4*b**3)
+    after = S.cancel(dual_rhs.subs(x,2*b/z)*z**6/(16*b*b))
+    checked("root-free Richelot target is exactly the b-twist",
+            S.cancel(after-b*Fm.subs(x,z)) == 0)
+
+    bt = -(t-rr)/(t+rr)
+    inverse_t = rr*(1-bt)/(1+bt)
+    checked("t field equals the central-involution fixed field",
+            S.cancel(inverse_t-t)==0
+            and cw((w*w)**2-w)==0
+            and T**3 == S.diag(1,-1,-1)
+            and TR**3 == S.diag(1,-1,-1,1))
+
+    for j,name in enumerate(GROUPS,1):
+        print(f"PASS {j:02d}: {name}")
+    print(f"PASS: {len(GROUPS)} exact algebra groups; all 16 dihedral subgroups were checked.")
+
+
+if __name__ == "__main__":
+    verify_d12_v13_canonical_quotient()
+
+
+def verify_d12_v13_coarse_moduli():
+    import sympy as sp
+
+    X, Z, m, S, j, t, h, r, alpha, q = sp.symbols(
+        "X Z m S j t h r alpha q"
+    )
+    checked = []
+
+
+    def check(name, value):
+        """One named symbolic identity (possibly with several coefficients)."""
+        assert sp.cancel(sp.expand(value)) == 0, (name, sp.factor(value))
+        checked.append(name)
+
+
+    def condition(name, value):
+        assert value, name
+        checked.append(name)
+
+
+    def reduce_poly(value, generator, relation):
+        return sp.rem(sp.expand(value), relation, generator)
+
+
+    def tv(f, g, order):
+        if f == 0 or g == 0:
+            return sp.Integer(0)
+        p = sp.Poly(f, X, Z).total_degree()
+        qq = sp.Poly(g, X, Z).total_degree()
+        return sp.expand(
+            sp.factorial(p - order)
+            * sp.factorial(qq - order)
+            / (sp.factorial(p) * sp.factorial(qq))
+            * sum(
+                (-1) ** k
+                * sp.binomial(order, k)
+                * sp.diff(f, X, order - k, Z, k)
+                * sp.diff(g, X, k, Z, order - k)
+                for k in range(order + 1)
+            )
+        )
+
+
+    F = (X**2 - 2 * X * Z - 2 * Z**2) * (
+        X**4 - 4 * X**3 * Z - 8 * m * X * Z**3 - 4 * m * Z**4
+    )
+    H = tv(F, F, 4)
+    A = tv(F, F, 6)
+    B = tv(H, H, 4)
+    C = tv(H, tv(H, H, 2), 4)
+    D = sp.discriminant(F.subs(Z, 1), X)
+    check("A from transvectants", A + sp.Rational(16, 5) * (m**2 - 25*m + 1))
+    check("B from transvectants", B - sp.Rational(512, 1875) * (
+        4*m**4 - 65*m**3 + 2778*m**2 - 65*m + 4
+    ))
+    check("C from transvectants", C + sp.Rational(4096, 140625) * (
+        m**2 + 110*m + 1
+    ) * (16*m**4 + 1225*m**3 - 498*m**2 + 1225*m + 16))
+    check("discriminant from resultant", D + 2**22 * 3**6 * m**2 * (m+1)**6)
+
+    An = -sp.Rational(16, 5) * (S - 25)
+    Bn = sp.Rational(512, 1875) * (4*S**2 - 65*S + 2770)
+    Cn = -sp.Rational(4096, 140625) * (S + 110) * (
+        16*S**2 + 1225*S - 530
+    )
+    Dn = -2**22 * 3**6 * (S + 2)**3
+    for name, original, normalized, power in [
+        ("normalized A", A, An, 1), ("normalized B", B, Bn, 2),
+        ("normalized C", C, Cn, 3), ("normalized D", D, Dn, 5),
+    ]:
+        check(name, original - m**power * normalized.subs(S, m + 1/m))
+
+    U = (S - 25)**2 / (4*S**2 - 65*S + 2770)
+    V = (S - 25) * (4*S**2 - 65*S + 2770) / (
+        (S + 110) * (16*S**2 + 1225*S - 530)
+    )
+    check("absolute invariant U", sp.Rational(2, 75) * An**2 / Bn - U)
+    check("absolute invariant V", sp.Rational(1, 30) * An * Bn / Cn - V)
+    for name, function, degree in [("U degree 2", U, 2), ("V degree 3", V, 3)]:
+        numerator, denominator = sp.fraction(function)
+        condition(name, sp.gcd(numerator, denominator, S) == 1
+                  and max(sp.degree(numerator, S), sp.degree(denominator, S)) == degree)
+    condition("A and B have no common zero", sp.gcd(An, Bn, S).is_number)
+
+    Delta = 3*j*(27*j+16)
+    Sj = -2-sp.Rational(27, 4)*j
+    check("double-cover discriminant", Sj**2 - 4 - sp.Rational(9, 16)*Delta)
+    jm = -4*(m+1)**2/(27*m)
+    check("j from m", Sj.subs(j, jm) - (m + 1/m))
+    check("m inversion identity", X**6 * F.subs({X: -2/X, Z: 1})
+          - 8*m*F.subs({m: 1/m, Z: 1}))
+    M = sp.Matrix([[0, -2], [1, 0]])
+    condition("projective cocycle square", M*M == -2*sp.eye(2))
+
+    jt = -16*(t*t-1)**2/(t*t+3)**3
+    square = 16*t*(t*t-1)*(t*t-9)/(t*t+3)**3
+    check("pullback discriminant squareclass", Delta.subs(j, jt) + 3*square**2)
+    check("norm giving Brauer comparison", (27*j+16) - (4**2 - (-3*j)*3**2))
+
+    # Tame residues at j=0, j=-16/27, and infinity, modulo squares.
+    # Local variable v gives all three places; unit constants are exact rationals.
+    v = sp.symbols("v")
+    def residue(a, b, substitution):
+        aa = sp.cancel(a.subs(j, substitution))
+        bb = sp.cancel(b.subs(j, substitution))
+        def valuation_unit(f):
+            n, d = sp.fraction(f)
+            pn, pd = sp.Poly(n, v), sp.Poly(d, v)
+            vn = min(exp[0] for exp, coefficient in pn.terms() if coefficient)
+            vd = min(exp[0] for exp, coefficient in pd.terms() if coefficient)
+            val = vn-vd
+            return val, sp.limit(f/v**val, v, 0)
+        va, ua = valuation_unit(aa)
+        vb, ub = valuation_unit(bb)
+        return sp.Rational((-1)**(va*vb)) * ua**vb / ub**va
+
+    for symbol_name, first, second, expected in [
+        ("original", Delta, sp.Integer(-2), [-2, -2, 1]),
+        ("maximal", -6*j, -2*(27*j+16), [-2, 2, -1]),
+        ("difference", sp.Integer(-1), -(27*j+16), [1, -1, -1]),
+    ]:
+        for place, substitution, representative in zip(
+            ["0", "-16/27", "infinity"], [v, v-sp.Rational(16, 27), 1/v], expected
+        ):
+            ratio = sp.factor(residue(first, second, substitution)/representative)
+            condition(f"{symbol_name} residue at {place}", ratio > 0
+                      and sp.sqrt(ratio).is_Rational is True)
+
+    # A model over Q(sqrt(-2))(j), with h=(27j+16)/(27j).
+    Q = (2+alpha)*X**2 + (2-alpha)*h
+    R = ((1+2*alpha)*X**4 - 4*(1+alpha)*X**3 + 6*h*X**2
+         - 4*(1-alpha)*h*X + (1-2*alpha)*h**2)
+    G = sp.expand(Q*R)
+    mr = (1+r)/(1-r)
+    vnum, vden = alpha*(X+r), X-r
+    image = (vnum**2-2*vnum*vden-2*vden**2) * (
+        vnum**4-4*vnum**3*vden-8*mr*vnum*vden**3-4*mr*vden**4
+    )
+    identity = sp.cancel(image - 8*(mr-1)*G.subs(h, r*r))
+    check("constant-field sextic identity", reduce_poly(
+        sp.fraction(identity)[0], alpha, alpha**2+2
+    ))
+    check("h discriminant squareclass", Delta - 81*j*j * (27*j+16)/(27*j))
+    check("h in m", ((m+1/m-2)/(m+1/m+2)) - ((m-1)/(m+1))**2)
+    check("Mobius inverse", sp.cancel(r*(vnum/vden+alpha)/(vnum/vden-alpha)) - X)
+    check("Mobius determinant", sp.det(sp.Matrix([[alpha, alpha*r], [1, -r]]))
+          + 2*alpha*r)
+    epsilon = r/(1-r)
+    check("twist scale", 8*(mr-1) - 16*epsilon)
+    dq = reduce_poly(sp.discriminant(Q, X), alpha, alpha**2+2)
+    dr = reduce_poly(sp.discriminant(R, X), alpha, alpha**2+2)
+    qr = reduce_poly(sp.resultant(Q, R, X), alpha, alpha**2+2)
+    check("quadratic discriminant", dq + 24*h)
+    check("quartic discriminant", dr + 2**14*3**3*h**3*(h-1)**2)
+    check("quadratic/quartic resultant", qr + 768*h**3)
+    check("descended sextic discriminant", reduce_poly(dq*dr*qr**2,
+          alpha, alpha**2+2) - 2**33*3**6*h**10*(h-1)**2)
+
+    # All possible extra automorphisms; existence at both exceptional values.
+    q1 = tv(F, H, 4)
+    q2 = tv(H, q1, 2)
+    q3 = tv(H, q2, 2)
+    covariant_matrix = sp.Matrix([
+        [sp.Poly(qq, X, Z).coeff_monomial(mon) for mon in [X*X, X*Z, Z*Z]]
+        for qq in [q1, q2, q3]
+    ])
+    check("covariant determinant", covariant_matrix.det()
+          - sp.Rational(2**32, 5**10)*m*m*(m-1)**2*(m+1)**7*(125*m*m+8998*m+125))
+    check("second exceptional j", sp.rem(sp.together(
+        jm-sp.Rational(1296, 125)).as_numer_denom()[0], 125*m*m+8998*m+125, m))
+    mq = (-4499+1836*q)/125
+    check("exceptional m equation", reduce_poly(125*mq*mq+8998*mq+125, q, q*q-6))
+    Mextra = sp.Matrix([[10, 8-2*q], [4+q, -10]])
+    for row in range(2):
+        for col in range(2):
+            check(f"extra involution matrix square {row},{col}", reduce_poly(
+                (Mextra*Mextra-120*sp.eye(2))[row, col], q, q*q-6))
+    extra_image = F.subs({X: Mextra[0, 0]*X+Mextra[0, 1]*Z,
+                         Z: Mextra[1, 0]*X+Mextra[1, 1]*Z}, simultaneous=True)
+    check("extra involution sextic identity", reduce_poly(
+        (extra_image-120**3*F).subs(m, mq), q, q*q-6))
+    check("m=1 j value", jm.subs(m, 1)+sp.Rational(16, 27))
+    check("m=1 order-four lift square", sp.Integer(8)/(-2)**3 + 1)
+
+    print(f"PASS: {len(checked)} named exact checks.")
+    print("Includes transvectants, both coprime degrees, residues, descent/twist,")
+    print("the full sextic discriminant, and both extra-automorphism values.")
+
+
+if __name__ == "__main__":
+    verify_d12_v13_coarse_moduli()
