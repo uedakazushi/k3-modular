@@ -1,4 +1,4 @@
-% 判別式21のK3族の整数周期とHilbertモジュラー境界。2026-12-01 / v2.3
+% 判別式21のK3族の整数周期とHilbertモジュラー境界。2026-12-01 / v2.4
 % LuaLaTeXはrepoの.latexmkrcで指定する。
 \RequirePackage{fix-cm}
 \documentclass[a4paper,11pt]{ltjsarticle}
@@ -6,7 +6,7 @@
 \hypersetup{pdftitle={判別式21のK3族の整数周期とHilbertモジュラー境界},pdfauthor={}}
 \title{判別式21のK3族の整数周期とHilbertモジュラー境界}
 \author{}
-\date{2026年12月1日\quad v2.3}
+\date{2026年12月1日\quad v2.4}
 \begin{document}
 \maketitle
 
@@ -157,6 +157,17 @@ $(-2,-3,-3,-2)$ で、交点行列の行列式は21である。
 
 \subsection{先行研究と本稿の位置}
 
+完全交差模型そのものは古典的である。
+Bhargava--Ho--Kumar \cite[\S3.5]{BhargavaHoKumar2016} は、
+$\PP^2\times\PP^2$ 内の一般の $(1,2),(2,1)$ 完全交差について、
+二つの超平面類が一般N\'eron--Severi格子
+$\left(\begin{smallmatrix}2&5\\5&2\end{smallmatrix}\right)$ を生成することを記している。
+そこでの格子偏極モジュライは18次元である。
+本稿が扱うのは、位数3の対称性を備えた二パラメータ部分族とその商の解消であり、
+商の一般Picard数は18となる。
+従って完全交差の形や判別式21という数の一致だけから、
+本稿の階数4の整数周期や二次元の係数空間のmoduli性は従わない。
+
 Hilbertモジュラー曲面の分類と本稿の明示的な周期計算を分ける必要がある。
 Hirzebruch--Zagier \cite[Chapter~I, Theorems~2 and~3]{HirzebruchZagier1977} は、
 同符号の半平面積の商の $D=21$ の模型が有理曲面であることと、
@@ -177,8 +188,13 @@ toroidal compactificationの同型を与える。
 Elkies--Kumar \cite[\S11, Theorem~21]{ElkiesKumar2014} は、
 主偏極アーベル面の実乗法モジュライに対応する異符号の $Y_-(21)$ の方程式を求め、
 その最小模型がPicard数20のK3曲面であることを証明している。
-本稿の同符号模型とは整数超越格子の判別形式が異なり、
-両者をそのまま双有理同定することはできない。
+これは\emph{パラメータ曲面}の記述であり、本稿の同符号の有理quadricとは双有理型が異なる。
+他方、同論文\S11.1の構成に用いる\emph{K3族のfiber}には
+$U\oplus E_8(-1)\oplus A_6(-1)\oplus A_2(-1)$ が含まれる。
+その階数4の直交補格子の判別形式は $\langle2/21\rangle$ であり、
+本稿の $\langle-2/21\rangle$ と異なる。
+このfiberの格子の相違とパラメータ曲面の双有理型の相違を、
+第\ref{sec:d21-pub-signs}節でそれぞれ説明する。
 第\ref{sec:d21-pub-signs}節では、分岐素数3に対応する指数4の群を用いて、
 $(1,3)$ 偏極面の四つの主偏極商として両成分を結ぶ。
 
@@ -211,6 +227,25 @@ Zariskiの主定理 \cite[Tag~02LR]{StacksProject} が、これを代数的開�
 個別の明示式と既存の別表示との網羅的な先行性の照合は、公表用草稿の段階では未了である。
 
 \subsection{証明の構成と規約}
+
+主定理の証明には、複素解空間の比較と整数格子の比較という二つの段階がある。
+まず曲線配置の飽和とKodaira--Spencer写像から、周期微分方程式を用いずに
+$N,T$ と周期写像の局所階数を決める。
+次にBorel代数性とこの局所階数から幾何学的monodromyの有限指数性を得て、
+その絶対既約性により、一つの定数項周期の解析接続が階数4の幾何学的周期全体を張ると示す。
+ここで必要なFrobenius解の独立性は、Gamma級数の先頭log項から直接確認する。
+全monodromyとの等式は、その\emph{後}に明示的な三つのloopと算術群の生成、
+実直交群内のcovolume比較によって得る。
+従って整数Frobenius基底をこの段階で仮定することはない。
+
+整数構造は、全monodromyが生成する整数環と、幾何学的な判別式21の平方free性から回収する。
+共通の絶対定数には、さらに実消滅球面と小トーラスの交点が必要である。
+一方、大域的な単射性は、全fiberでの標識、ample類、巡回被覆と係数の復元から
+強Torelliによって証明する。
+ここでは特殊fiberの超越格子を一般fiberの格子と同一視せず、
+$N\oplus N^\perp$ のunimodularなglueを用いる。
+この単射性の証明は全monodromyとの等式や絶対正規化には依存せず、
+Borel代数性とZariskiの主定理によって開埋込みを与える。
 
 第\ref{sec:tm-d21}節で商曲面の曲線配置から整数格子を確定し、
 第\ref{sec:d21-pub-arithmetic}節でHilbert群と分岐素数3の合同群を記述する。
@@ -1441,8 +1476,8 @@ $R$ の二行を $R_1,R_2$、最後の成分を $\ell,m$ と書く。
 先頭のlog多項式が一次独立なので、
 階数はちょうど4になる。式\eqref{eq:c3d21-flat-connection}の曲率が0であることも、
 有理関数の恒等式として再現スクリプトで直接確認できる。
-$K=0$ はこの基底での消去に現れる分母であり、
-それだけで真のGauss--Manin特異因子とは呼ばない。
+$K=0$ はこの基底での消去に現れる分母である。
+以下のperiod比較から、その $\mathcal S$ 内の部分が見かけの特異因子であることも従う。
 
 最後に、この解空間が一つの周期だけを含む補助系にとどまらないことを示す。
 補題\ref{lem:c5d21-global-marking}の幾何学的な標識により、
@@ -1476,6 +1511,27 @@ $\SL_2(\C)\times\SL_2(\C)$ を含む。対応する表現は二つの標準表�
 非零の射影を持つ。従ってそのmonodromy軌道、すなわち $I$ の解析接続が、
 全ての超越的周期を張る。$\mathcal L_iI=0$ は解析接続に保たれるので、
 四次元のperiod解空間が上の四次元解空間と一致する。
+\end{proof}
+
+\begin{corollary}[消去分母の見かけ特異性]\label{cor:d21-apparent-poles}
+式\eqref{eq:c3d21-pf1}--\eqref{eq:c3d21-pf2}の正則解の層は、
+$\mathcal S$ 全体で階数4の局所系であり、$N^\perp$ の複素周期局所系と一致する。
+特に $\mathcal S\cap\{K=0\}$ の周囲の局所monodromyは恒等である。
+式\eqref{eq:c3d21-flat-connection}の接続は、適切な局所フレームを取れば
+この因子を越えて正則に延長する。
+\end{corollary}
+
+\begin{proof}
+$s\in\mathcal S$ の十分小さい単連結近傍 $B$ を取る。
+滑らかな族のresidue形式と平坦なcycleから、$B$ 上の四つの正則な周期函数を得る。
+これらは $B\setminus\{K=0\}$ で上の定理の解基底をなし、
+元の二作用素の係数は $B$ 上で正則なので、恒等定理により $B$ 全体で二式を満たす。
+任意の正則解芽は $K\ne0$ の小開集合上でこの四周期の定数係数の線形結合であり、
+再び恒等定理により元の解芽も同じ線形結合となる。
+四周期の一次独立性も $K\ne0$ へ制限して確かめられる。
+従って正則解芽の空間は全点で四次元である。
+$B$ 上の周期は一価なので、$B\setminus\{K=0\}$ の全てのloopのmonodromyは恒等であり、
+その平坦束の延長は幾何学的なGauss--Manin束で与えられる。
 \end{proof}
 
 \subsection{収束対数解、二次関係、局所逆周期級数}
@@ -3953,6 +4009,28 @@ Elkies--Kumarの $Y_-(21)$ は第二の商のコンパクト化であり、
 \cite[Introduction, \S11, Theorem~21]{ElkiesKumar2014}において、
 その滑らかな最小模型はPicard数20のK3曲面と証明されている。
 本稿のnorm模型は第一の領域を用いる。
+
+まず、二つのパラメータ曲面の上に現れるK3族の格子を比較する。
+Elkies--Kumar \cite[\S11.1]{ElkiesKumar2014} が出発点とする楕円K3族では、
+sectionとfiber、および $\mathrm{II}^*,\mathrm I_7,\mathrm I_3$ の非単位成分から
+\[
+ N_{\mathrm{EK}}=U\oplus E_8(-1)\oplus A_6(-1)\oplus A_2(-1)
+\]
+が得られる。この格子の絶対判別式は21なのでprimitiveであり、
+Picard数18のfiberではN\'eron--Severi格子全体に等しい。
+根格子の判別形式から
+\[
+ q_{N_{\mathrm{EK}}}=\langle-6/7\rangle\oplus\langle-2/3\rangle,
+ \qquad
+ q_{N_{\mathrm{EK}}^\perp}
+   =\langle6/7\rangle\oplus\langle2/3\rangle
+   \cong\langle2/21\rangle.
+\]
+最後の同型は二つのprimary生成元の和を2倍して得る。
+これは本稿の $q_T=\langle-2/21\rangle$ と同型でない。
+従って両族のPicard数18のfiberは、標識を忘れても互いに同型ではなく、
+K3曲面の最小性により双有理でもない。
+これは下で比較する\emph{パラメータ曲面自体}の双有理型とは別の主張である。
 
 二つの整数格子
 \[

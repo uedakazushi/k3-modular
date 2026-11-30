@@ -1,11 +1,11 @@
-% 実乗法アーベル面のRichelot商と相対最小定義体。2026-12-01 / v2.3
+% 実乗法アーベル面のRichelot商と相対最小定義体。2026-12-01 / v2.4
 \RequirePackage{fix-cm}
 \documentclass[a4paper,11pt]{ltjsarticle}
 \input{common/preamble}
 \hypersetup{pdftitle={実乗法アーベル面のRichelot商と相対最小定義体},pdfauthor={}}
 \title{実乗法アーベル面のRichelot商と相対最小定義体}
 \author{}
-\date{2026年12月1日\quad v2.3}
+\date{2026年12月1日\quad v2.4}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -14,10 +14,11 @@
 商の幾何学的同型類がある体上で定義されるための必要十分条件は、核がその体上で定義されることであり、
 最小体上の全ての模型は二次twistで尽くされる。
 自己準同型体が任意の数体 $F$ の場合にも、商の定義体から核の定義体への合成拡大は巡回であり、
-そのGalois群を $\operatorname{Hom}^0$ の有限指標と商の整数自己準同型環のunit根から決定する。
-特に、商の整数環が $F$ の全unit根を含めば、CMの場合にも核の体が相対最小定義体になる。
-一方、同型類のfield of moduliから核の体への拡大は、最大整環と商の整数環の全unit群の商で測られる。
-模型の存在をこのunit指標のunit根への持上げで判定し、最大整環の場合にはfield of moduliへの降下を得る。
+そのGalois群を $\operatorname{Hom}^0$ の有限指標と商の整数自己準同型環の1の冪根から決定する。
+特に、商の整数環が $F$ に属する1の冪根を全て含めば、CMの場合にも核の体が相対最小定義体になる。
+一方、同型類のfield of moduliから核の体への拡大は、最大整環と商の整数環の全単数群の商で測られる。
+模型の存在をこの単数指標の1の冪根への持上げで判定し、最大整環の場合にはfield of moduliへの降下を得る。
+任意の偏極を指定したfield of moduliも同じ指標から決まり、全実の場合には核の体に一致する。
 これを $\Z[\sqrt3]$ 実乗法を持つアーベル面のRichelot商へ適用する。
 十五の核のうち八つは conductor を2倍し、偏極を忘れると四つの同型類を与える。
 四次resolventと判別式による二次twistを用いて、四つのfield of moduliと八つの最小定義体を明示する。
@@ -44,6 +45,7 @@ isogenyの核が基礎体上で定義されれば、その商も基礎体上で�
 幾何学的同型類の安定化群
 $G_A=\{\sigma\in\operatorname{Gal}(\bar k/k):{}^\sigma A\simeq A\}$ の固定体を意味する。
 これは全ての相対定義体に含まれるが、その共通部分と無条件に同一視しない。
+この二つの定義の区別については\cite[Section~3.1, Definition~3.1]{Laface2020Moduli}も参照されたい。
 
 \begin{theorem}[相対最小定義体]
 \label{thm:rd-main-descent}
@@ -71,9 +73,9 @@ $Kk_H/K$ は巡回Galois拡大となる。
 商の幾何学的自己準同型環を $\mathcal O_A\subset F$ と同定すると、
 その次数は $[\mu(F):\mu(\mathcal O_A)]$ を割る
 （命題\ref{prop:rd-cyclic-kernel-bound}）。
-ここで $\mu$ はunit根の群であり、常にこの上界は $|\mu(F)|/2$ を割る。
+ここで $\mu$ は1の冪根の群であり、常にこの上界は $|\mu(F)|/2$ を割る。
 従って $\mu(F)\subset\mathcal O_A$ ならCMの場合にも核の体は相対最小定義体となる。
-$j=-12288000$ の楕円曲線の例では、商の整数環から三次のunit根が失われ、
+$j=-12288000$ の楕円曲線の例では、商の整数環から1の三乗根が失われ、
 核の定義体に必要な三次拡大がこの上界を実現する。
 
 field of moduli $M$ と核の体 $k_H$ の差は、別の有限指標
@@ -82,14 +84,18 @@ field of moduli $M$ と核の体 $k_H$ の差は、別の有限指標
 \]
 で記述される。ここで $\mathcal O_F$ は $F$ の最大整環であり、
 $c_A$ のkernelは核 $H$ の安定化群に等しい。
-従って $k_H/M$ は有限abelian拡大で、その次数は全unit群の指数
+従って $k_H/M$ は有限abelian拡大で、その次数は全単数群の指数
 $[\mathcal O_F^\times:\mathcal O_A^\times]$ を割る。
 $A$ が $K\supset M$ 上の模型を持つための必要十分条件は、
 $c_A|_{G_K}$ が $\mu(F)$ 値の連続指標へ持ち上がることである
 （命題\ref{prop:rd-moduli-unit-character}、\ref{prop:rd-model-lifts}）。
 特に $\mathcal O_A=\mathcal O_F$ なら $M=k_H$ であり、$A$ は $M$ 上へ降下する。
-この記述は、同型類の安定性を測る全unit群と、
-模型間のGalois作用を測るunit根の役割を区別する。
+この記述は、同型類の安定性を測る全単数群と、
+模型間のGalois作用を測る1の冪根の役割を区別する。
+さらに、任意の偏極を指定したfield of moduliは、
+$c_A$ の値が $\mu(F)$ の像に入る部分群の固定体となり、偏極の選択によらない
+（系\ref{cor:rd-polarized-moduli}）。
+全実の場合、この体は $k_H$ に等しい。
 
 実二次order $\mathcal O=\Z[\rho]$、$\rho^2=3$、$\varepsilon=2+\rho$ を固定する。
 一般の主偏極面 $(B,\theta)$ の全自己準同型環が $\mathcal O$ であるとき、
@@ -111,6 +117,7 @@ $D=\prod_{i<j}(a_i-a_j)^2$ と置く。
 \end{align*}
 で記述される。Bruin--Flynn--Shnidmanのfull $\sqrt3$-level族の関数体 $k$ 上では、
 非偏極field of moduliは $k(T)$、唯一の相対最小定義体は $k(T,W)$ であり、次数はそれぞれ4と8である。
+いずれかの主偏極を指定したfield of moduliは $k(T,W)$ に等しい。
 \end{theorem}
 
 整数格子による核の分類は定理\ref{thm:c7d12-fifteen}、
@@ -172,26 +179,42 @@ Ribetの障害は、指定した幾何学的isogeny類に基礎体上の多様�
 full CM型、すなわち $[F:\Q]=2\dim A$ の場合には、偏極とRosati作用で安定な $F$ 作用を指定した
 field of moduliへの降下をMilneが扱っている
 \cite{Milne1972FieldsModuli,Milne1974Correction}。
-その訂正のp.~146では、CM整数環 $R$ のunit根 $\mu(R)$ が
+その訂正のp.~146では、CM整数環 $R$ の1の冪根 $\mu(R)$ が
 $\prod_\ell(R\otimes\Z_\ell)^\times$ のpureな部分群であるという仮定が追加されている。
 従ってこの定理を全てのCM orderへ条件なしで適用することはできない。
 本稿の命題は、既に $k$ 上にある始域 $B$ と有限核を入力とし、
-全unit群の商とunit根の商から、指定された商の同型類と実際の模型をそれぞれ制御する。
+全単数群の商と1の冪根の商から、指定された商の同型類と実際の模型をそれぞれ制御する。
+CM楕円曲線のisogeny類については、
+Fité--Guitart \cite[Proposition~2.12, Theorem~2.14]{FiteGuitart2018Fields}
+が同じ $H^2$ の降下判定を用いる。
+同定理の証明では、非最大CM orderを持つ曲線を、最大orderを持つisogenousな曲線に取り替える。
+本稿では終域の幾何学的同型類と整数orderを固定するため、
+この取り替えによって消える整数的な条件を保持する必要がある。
 また、非偏極自己同型群 $\mathcal O_A^\times$ は無限になり得る。
 有限自己同型群を伴う構造のfield of moduliと降下の定式化
 \cite[Sections~2--3]{Bresciani2024Structures}を、この仮定を除いてそのまま用いることはしない。
 
-二次twistの存在と通常のGalois降下は既知の一般論
-\cite{MazurRubinSilverberg2007,StacksProject}を用いる。
-有限Galois像がunit根に入るという手法自体も基本的なものであり、例えば
+準同型そのものの定義体については、Silverberg \cite{Silverberg1992Hom}が、
+既に同じ体上にある二つのアーベル多様体の全準同型をdivision fieldから制御している。
+本稿で用いる $\operatorname{Hom}^0$ のGalois像の有限性はこの一般的な状況の基本部分であり、
+さらにその空間が $F$ 上一次元であることから、像が $\mu(F)$ に入る。
+同様の有限像の議論は、例えば
 \cite[Lemma~4.3]{BruinFlynnShnidman2023}では実乗法を持つtorusのtwist分類に用いられている。
-ここでは $\operatorname{Hom}^0$ の一次元性から核の固定体による判定を取り出す。
-さらに商の整数自己準同型環に属するunit根を区別し、
-核の安定化群を有限指標の逆像として正確に記述する。
-同型類の安定化群上では全unit群の商への指標を構成し、
-模型をunit根に値を持つ指標への持上げとして記述する。
-これらの降下命題、六偏極の配置、および具体的なresolventの記述について、
-一致する先行結果の有無の網羅的な確認は未了である。
+
+模型の $H^1$ による分類、有限指標によるtwistの構成、降下データの有効性は既知である
+\cite[Definition~1.1, Remark~1.2, Examples~1.5(ii)]{MazurRubinSilverberg2007}
+\cite[Tag~0CCJ]{StacksProject}。
+命題\ref{prop:rd-model-lifts}の持上げ判定も、
+$1\to\mathcal O_A^\times\to\mathcal O_F^\times
+\to\mathcal O_F^\times/\mathcal O_A^\times\to1$ の
+通常の $H^1$--$H^2$ 完全列による判定である
+（注意\ref{rem:rd-cohomological-obstruction}）。
+一般節では、これらの既知の分類原理を有限商へ適用し、
+商の整数orderを保ちながら核の安定化群を正確に同定する。
+こうして同型類・偏極・実際の模型の三つを同じ単数指標で比較する。
+本稿の中心的な計算は、その判定を判別式12の十五のRichelot核へ適用し、
+六偏極の配置、四つの非偏極同型類、四次resolventとその二次twist、
+全ての相対定義体、および実模型を持たない数体例を一つの整数格子の記述から決定することである。
 
 \subsection{構成と適用範囲}
 
@@ -257,7 +280,7 @@ $\sigma f=f\circ\chi(\sigma)$ によって指標
 $\chi:\operatorname{Gal}(\bar k/K)\to F_{\mathrm{RM}}^\times$ が定まる。
 $f$ の定義に必要な有限拡大上では、$f$ と全ての $f\circ a$ ($a\in F_{\mathrm{RM}}$) が固定される。
 従って $\ker\chi$ は開部分群であり、指標の像は有限である。
-全実数体のunit根は $\pm1$ だけなので $\sigma f=\pm f$ となり、$H$ は不変である。
+全実数体の1の冪根は $\pm1$ だけなので $\sigma f=\pm f$ となり、$H$ は不変である。
 逆に $H$ が不変なら有限部分群schemeとして $K$ 上に降下し、商 $B_K/H$ が存在する。
 $H$ の有限個の点は共通の有限拡大上で定義されるので、その安定化群は開部分群である。
 Galois対応から式\eqref{eq:c9d12-field-equivalence}と $k_H/k$ の有限性を得る。
@@ -294,7 +317,7 @@ $[-1]^\vee\lambda[-1]=\lambda$ と作用するため、この結論は全てのt
 
 この定理の「最小」は、指定した $k$ を含む体を、指定した $\bar k$ 内で比較する意味である。
 基礎体の実乗法を忘れた別の降下問題へ無条件に移すことはできない。
-証明が用いる数体の性質はunit根が $\pm1$ のみという点なので、
+証明が用いる数体の性質は1の冪根が $\pm1$ のみという点なので、
 全実数体という仮定は、この性質を持つ任意の自己準同型体へ弱められる。
 
 \begin{proposition}[商の整数環が決める巡回核拡大]
@@ -329,7 +352,7 @@ $\operatorname{Hom}^0(B_{\bar k},(A_0)_{\bar k})=fF$ の同定から得る
  [Kk_H:K]\mid[\mu(F):\mu(\mathcal O_A)]
                   \mid\frac{|\mu(F)|}{2}
 \end{equation}
-が成り立つ。また $A_0$ の全幾何学的自己準同型は $K$ 上で定義される。
+が成り立つ。また $A_0$ の全幾何学的自己準同型と全ての偏極準同型は $K$ 上で定義される。
 \end{proposition}
 \begin{proof}
 まず二つのisogeny $f,f':B_{\bar k}\to A$ は
@@ -356,6 +379,10 @@ $G_M$ が $fF$ 全体を固定するからである。
  \sigma(faf^{-1})=f\chi(\sigma)a\chi(\sigma)^{-1}f^{-1}=faf^{-1}
 \]
 なので、$A_0$ の全有理自己準同型、従って全整数自己準同型も $K$ 上にある。
+さらに $A_0/K$ 上のample線束から偏極 $\lambda_0$ を一つ選ぶと、
+任意の幾何学的偏極 $\lambda$ について
+$\lambda_0^{-1}\lambda\in\operatorname{End}^0_{\bar k}(A_0)$ は $K$ 上で定義される。
+従って $\lambda$ も $K$ 上の準同型となる。
 
 $\sigma H=H$ なら $f$ と $\sigma f$ は同じ有限部分群schemeをkernelに持つ。
 商の普遍性により唯一の幾何学的自己同型 $v$ があって
@@ -372,10 +399,10 @@ $G_K$ の開正規部分群である。
 その固定体は $Kk_H$ であり、Galois対応が第二式を与える。
 さらにその商群は $\mu(F)/\mu(\mathcal O_A)$ の部分群と同型なので、
 式\eqref{eq:rd-cyclic-kernel-bound}を得る。
-$\pm1$ は常に $\mathcal O_A$ に属するが、他のunit根の整性は仮定していない。
+$\pm1$ は常に $\mathcal O_A$ に属するが、他の1の冪根の整性は仮定していない。
 \end{proof}
 
-\begin{corollary}[unit根を失わない商の相対最小体]
+\begin{corollary}[1の冪根を失わない商の相対最小体]
 \label{cor:rd-unit-preserving-descent}
 前命題の仮定で $\mu(F)\subset\mathcal O_A$ とする。
 このとき任意の代数的中間体 $k\subset K\subset\bar k$ について
@@ -393,16 +420,16 @@ $\pm1$ は常に $\mathcal O_A$ に属するが、他のunit根の整性は仮�
 \end{proof}
 
 この系でCM体を許す場合、模型がすべて二次twistとなるとは限らない。
-例えば整数的自己準同型として三次または四次のunit根があれば、それらによるtwistも生じ得る。
+例えば整数的自己準同型として1の三乗根または四乗根があれば、それらによるtwistも生じ得る。
 二次twistだけで尽くされるという定理\ref{thm:c9d12-minimal-field}の主張と、
 核の体が最小になるという上の系は区別する。
 
-\subsection{同型類のfield of moduliと全unit指標}
+\subsection{同型類のfield of moduliと単数指標}
 
 同型類のGalois安定性は、実際の模型が持つ有限Galois作用よりも弱い条件である。
 その差を、同じ一次元 $\operatorname{Hom}^0$ と整数自己準同型環で記述する。
 
-\begin{proposition}[field of moduli上の全unit指標]
+\begin{proposition}[field of moduli上の単数指標]
 \label{prop:rd-moduli-unit-character}
 $B/k$ を標数0の体上の幾何学的に単純なアーベル多様体とし、
 $\operatorname{End}^0_{\bar k}(B)=F$ は数体、
@@ -472,7 +499,7 @@ $a_\sigma^n$、$a_\sigma^{-n}$ 上整であるから、共に $\mathcal O_F$ に
 これが $a_\sigma\in\mathcal O_F^\times$ を示す。
 また $\mathcal O_A$ の $\mathcal O_F$ 内のconductorを $\mathfrak f$ とすると、
 $\mathcal O_F/\mathfrak f$ は有限である。
-unit $\eta\equiv1\pmod{\mathfrak f}$ なら $\eta,\eta^{-1}\in1+\mathfrak f\subset\mathcal O_A$ なので、
+単数 $\eta\equiv1\pmod{\mathfrak f}$ なら $\eta,\eta^{-1}\in1+\mathfrak f\subset\mathcal O_A$ なので、
 $\mathcal O_F^\times/\mathcal O_A^\times$ も有限である。
 これでGalois対応から式\eqref{eq:rd-moduli-unit-extension}を得る。
 
@@ -481,11 +508,11 @@ $F$ の可換性と $ {}^\sigma b=b$ から
 $\phi_\sigma\,{}^\sigma\pi'=\pi'a_\sigma$ である。
 終域を幾何学的に同型なものに取り替えても同じ計算になるので、
 $c_A$ とそのkernelの固定体 $k_H$ はこの選択によらない。
-最後にunit群の商が自明なら $G_A=G_H$ であり、
+最後に単数群の商が自明なら $G_A=G_H$ であり、
 $H$ は $M$ 上の有限部分群scheme、商 $B_M/H$ は求める模型となる。
 \end{proof}
 
-\begin{proposition}[unit指標の持上げによる模型の分類]
+\begin{proposition}[単数指標の持上げによる模型の分類]
 \label{prop:rd-model-lifts}
 前命題の仮定と記法の下で、代数的中間体 $M\subset K\subset\bar k$ を取る。
 $A$ の $K$ 模型の $K$ 同型類は、次の式を満たす連続準同型 $\chi$ の集合と一対一に対応する。
@@ -543,23 +570,119 @@ $\ker q=\mu(F)\cap\mathcal O_A^\times=\mu(\mathcal O_A)$ に値を持つ連続�
 そのような準同型を掛けると再び持上げを得る。これが最後の主張を示す。
 \end{proof}
 
+\begin{remark}[通常の降下障害との対応]
+\label{rem:rd-cohomological-obstruction}
+$U_A=\mathcal O_F^\times/\mathcal O_A^\times$ と置き、
+各群を自明なGalois作用を持つ離散加群とみなす。前命題より $G_M=G_A$ である。
+短完全列とその連続Galois cohomologyの連結写像
+\[
+ \begin{gathered}
+ 1\longrightarrow\mathcal O_A^\times\longrightarrow\mathcal O_F^\times
+       \longrightarrow U_A\longrightarrow1,\\
+ \delta:H^1(G_M,U_A)\longrightarrow H^2(G_M,\mathcal O_A^\times)
+ \end{gathered}
+\]
+を考えると、商の降下障害は
+\begin{equation}\label{eq:rd-integral-obstruction}
+ \beta_A=\delta[c_A]
+       =\bigl[(\sigma,\tau)\longmapsto
+                    a_\sigma a_\tau a_{\sigma\tau}^{-1}\bigr]
+       \in H^2(G_M,\mathcal O_A^\times)
+\end{equation}
+である。ここでは有限群 $U_A$ の各類の代表を選び、
+$a_\sigma$ を $c_A(\sigma)$ だけに依存するように取れば連続性が保証される。
+同型 $\phi_\sigma=\pi a_\sigma({}^\sigma\pi)^{-1}$ のcocycle欠損
+$\phi_\sigma\,{}^\sigma\phi_\tau\phi_{\sigma\tau}^{-1}$ を
+$\operatorname{Aut}(A)=\mathcal O_A^\times$ に移したものが、表示した2-cocycleに等しい。
+
+任意の $K\supset M$ に対して $\beta_A|_{G_K}=0$ であることは、
+完全列により $c_A|_{G_K}$ が $\mathcal O_F^\times$ 値の連続準同型へ持ち上がることと同値である。
+この準同型は有限像なので $\mu(F)$ に値を持ち、
+命題\ref{prop:rd-model-lifts}の判定と模型の $H^1$ による分類を回復する。
+また式\eqref{eq:rd-integral-obstruction}は $F^\times$ 値では1-cochain $a_\sigma$ のcoboundaryであり、
+$H^2(G_M,F^\times)$ における像は0である。
+従って、isogeny類の降下障害が消えていても、
+整数自己同型群に値を持つ障害 $\beta_A$ は残り得る。
+この意味で本稿の単数指標は、通常の降下障害を指定された商の整数orderで表したものである。
+\end{remark}
+
+\begin{corollary}[偏極を指定したfield of moduli]
+\label{cor:rd-polarized-moduli}
+命題\ref{prop:rd-moduli-unit-character}の仮定の下で、$A$ の任意の幾何学的偏極 $\lambda$ を取る。
+$C_A=\operatorname{im}c_A$、$R_A=q(\mu(F))\subset U_A$ と置くと、
+\begin{equation}\label{eq:rd-polarized-stabilizer}
+ \begin{aligned}
+ G_{(A,\lambda)}
+   &=\{\sigma\in G_k:({}^\sigma A,{}^\sigma\lambda)\simeq(A,\lambda)\}\\
+   &=c_A^{-1}(R_A).
+ \end{aligned}
+\end{equation}
+従って偏極付きfield of moduli $M_{\mathrm{pol}}=\bar k^{G_{(A,\lambda)}}$ は
+$\lambda$ の選択によらず、
+\begin{equation}\label{eq:rd-polarized-moduli-fields}
+ \begin{gathered}
+ M\subset M_{\mathrm{pol}}\subset k_H,\qquad
+ \operatorname{Gal}(k_H/M_{\mathrm{pol}})\cong C_A\cap R_A,\\
+ \operatorname{Gal}(M_{\mathrm{pol}}/M)\cong C_A/(C_A\cap R_A).
+ \end{gathered}
+\end{equation}
+$A$ と $(A,\lambda)$ の相対定義体の集合は等しい。
+特に $\mu(F)\subset\mathcal O_A$、従って全実の場合には、
+$M_{\mathrm{pol}}=k_H$ であり、$(A,\lambda)$ はこの体上へ降下する。
+\end{corollary}
+
+\begin{proof}
+引戻し $\lambda_B=\pi^\vee\lambda\pi$ は $B$ の偏極であり、$k$ 上で定義される。
+実際、$B/k$ 上の一つの偏極に対する比は $F$ に属し、全自己準同型が $k$ 上にある。
+$\lambda_B$ に関するRosati involutionを $\dagger$ とする。
+命題\ref{prop:rd-moduli-unit-character}により $a_\sigma\in\mathcal O_F^\times$ である。
+式\eqref{eq:rd-moduli-unit-character}の同型 $\phi_\sigma$ が偏極を保つ条件は、
+両辺を $ {}^\sigma\pi$ で引き戻して
+\[
+ \phi_\sigma^\vee\lambda\phi_\sigma={}^\sigma\lambda
+ \quad\Longleftrightarrow\quad a_\sigma^\dagger a_\sigma=1
+\]
+となる。
+
+Rosati involutionは正値であり、数体 $F$ の実成分では恒等、複素成分では複素共役として作用する
+\cite[I, Theorem~14.3; II, proof of Lemma~1.3]{Milne2008AV}。
+従って $\mathcal O_F^\times$ の中で $a^\dagger a=1$ を満たす元はちょうど $\mu(F)$ である。
+ここで一方の包含は、正定値形式 $\operatorname{Tr}_{F/\Q}(a^\dagger a)$ の
+一定値の集合と整数格子 $\mathcal O_F$ の交わりが有限であることから従う。
+条件 $a^\dagger a=1$ を満たす単数は群をなすので各元は有限位数であり、
+逆の包含は各複素埋込みで確かめられる。
+
+同型 $\phi_\sigma$ を自己同型で調整することは、
+$a_\sigma$ に $\mathcal O_A^\times$ の元を掛けることに等しい。
+従って偏極を保つ同型が存在する条件は
+$c_A(\sigma)\in q(\mu(F))$ であり、式\eqref{eq:rd-polarized-stabilizer}を得る。
+式\eqref{eq:rd-polarized-moduli-fields}はGalois対応による。
+同じ議論で $\operatorname{Aut}(A,\lambda)=\mu(\mathcal O_A)$ も従う。
+
+$A$ の任意の $K$ 模型上では、命題\ref{prop:rd-cyclic-kernel-bound}により
+全偏極準同型が $K$ 上で定義される。
+従って $A$ と $(A,\lambda)$ の相対定義体の集合は等しい。
+最後に $\mu(F)\subset\mathcal O_A$ なら $R_A=1$ であり、
+$M_{\mathrm{pol}}=k_H$ と、商 $B_{k_H}/H$ 上への $\lambda$ の降下を得る。
+\end{proof}
+
 命題\ref{prop:rd-moduli-unit-character}は $M$ 上の模型の存在を仮定せず、
-全unit群の商で $k_H/M$ を測る。
+全単数群の商で $k_H/M$ を測る。
 これに対して命題\ref{prop:rd-cyclic-kernel-bound}では $K$ 上に模型が存在することを仮定し、
-unit根の商で $Kk_H/K$ を測る。
+1の冪根の商で $Kk_H/K$ を測る。
 例えば $F$ が全実数体なら、$q:\{\pm1\}\to\mathcal O_F^\times/\mathcal O_A^\times$ は自明なので、
 持上げが存在する条件は $c_A|_{G_K}=1$、すなわち $k_H\subset K$ である。
 このとき全ての持上げが二次指標となり、定理\ref{thm:c9d12-minimal-field}の模型の分類も回復する。
 
-\subsection{unit根が増える場合の明示的な反例}
+\subsection{1の冪根が増える場合の明示的な反例}
 \label{sec:c9d12-cm-limit}
 
-定理\ref{thm:c9d12-minimal-field}のunit根に関する条件は本質的である。
+定理\ref{thm:c9d12-minimal-field}の1の冪根に関する条件は本質的である。
 $k=\Q(\sqrt{-3})$、$E:y^2=x^3+1$ とし、$u^3=-4$ を取る。
 点 $P=(u,\sqrt{-3})$ は位数3であり、$H=\{O,P,-P\}$ の定義体は
 $k(u)/k$、次数3である。$\zeta_3$ による自己同型
 $(x,y)\mapsto(\zeta_3x,y)$ がこの三つの共役核を交換する。
-全自己準同型は $k$ 上で定義されるが、その体のunit根は $\pm1$ に限られない。
+全自己準同型は $k$ 上で定義されるが、その体の1の冪根は $\pm1$ に限られない。
 
 商は具体的に
 \begin{equation}\label{eq:c9d12-cm-velu}
@@ -595,7 +718,7 @@ $v^6=2$、$u=-v^4$ と選ぶと、式\eqref{eq:c9d12-cm-velu}に続いて
 実際、$v^4(-30u^2)=-120$、$v^6\cdot253=506$ である。
 $X^2+X+1$ は $\mathbb F_2$ 上既約なので、整環 $\Z[\zeta_3]$ の $(2)$ は素イデアルである。
 その付値で $2$ の位数は1だから、$V^6-2$ にEisensteinの判定を適用して
-$[k(v):k]=6$ を得る。$k$ は六次のunit根を含むため、この拡大は巡回である。
+$[k(v):k]=6$ を得る。$k$ は1の六乗根を含むため、この拡大は巡回である。
 原始六次根 $\zeta\in k$ に対して $\sigma(v)=\zeta v$ と置くと、
 表示した有理式から
 \begin{equation}\label{eq:rd-cm-finite-character}
@@ -609,9 +732,9 @@ $[k(v):k]=6$ を得る。$k$ は六次のunit根を含むため、この拡大�
 \[
  \operatorname{Gal}(k_H/k)\cong\mu_6/\{\pm1\}\cong C_3.
 \]
-ここで必要な三次拡大は、商の整数環から失われたunit根によって正確に測られる。
+ここで必要な三次拡大は、商の整数環から失われた1の冪根によって正確に測られる。
 この虚二次体では $\mathcal O_F^\times=\mu_6$ なので、
-命題\ref{prop:rd-moduli-unit-character}の全unit群の商も $\mu_6/\{\pm1\}$ である。
+命題\ref{prop:rd-moduli-unit-character}の全単数群の商も $\mu_6/\{\pm1\}$ である。
 field of moduliは $M=k$、指標 $c_A$ はこの商への全射となる。
 式\eqref{eq:rd-cm-finite-character}の有限指標は $c_A$ の持上げであり、
 命題\ref{prop:rd-model-lifts}における $k$ 模型の存在を具体的に実現している。
@@ -677,7 +800,7 @@ $\mathbb Q(\sqrt3)$ の最大整環は $\mathbb Z[\sqrt3]$ であり、
 $K(h)=\ker(1+\rho)$ は直ちに従う。
 $(\rho-1)(\rho+1)=2$ なのでその各点は2-torsionであり、
 偏極型 $(1,2)$ より位数は4である。
-また $(1+\sqrt3)^2=2(2+\sqrt3)$ で $2+\sqrt3$ はunitだから
+また $(1+\sqrt3)^2=2(2+\sqrt3)$ で $2+\sqrt3$ は単数だから
 $\mathfrak p^2=(2)$ である。
 $K(h)$ 上では $\rho=-1=1$ となるので、
 そのすべての $\mathbb F_2$ 直線が実乗法で保たれる。
@@ -1051,12 +1174,12 @@ very generalな $(A,h)$ について次が成り立つ。
 $(\theta_i,\beta_i)$ 基底で主偏極は $x\theta_i+y\beta_i$ と書け、
 その自己交点が2である条件は $x^2-3y^2=1$ である。
 ample条件は $x\pm y\sqrt3>0$ である。
-$\mathcal O$ の全正unitは $\varepsilon^n$、$n\in\mathbb Z$ であり、
-全unitは $\pm\varepsilon^n$ である。
+$\mathcal O$ の全正単数は $\varepsilon^n$、$n\in\mathbb Z$ であり、
+全単数は $\pm\varepsilon^n$ である。
 後者ではnorm $-1$ の可能性が $x^2\equiv-1\pmod3$ によって排除される。
-また $1<u<2+\sqrt3$ の全正unitは存在しないので、
-基本unitを使った通常の区間への還元でこれらの記述が従う。
-unitによる引戻しは $\varepsilon^n$ をunitの平方倍にする。
+また $1<u<2+\sqrt3$ の全正単数は存在しないので、
+基本単数を使った通常の区間への還元でこれらの記述が従う。
+単数による引戻しは $\varepsilon^n$ を単数の平方倍にする。
 従って偏極の同型類は指数 $n$ の偶奇でちょうど二つに分かれ、
 式\eqref{eq:c6d12-two-polarizations}が代表となる。
 各 $B_i$ は単純なので二つとも滑らかな種数2曲線のJacobianである。
@@ -1093,7 +1216,7 @@ $q_{ij}^*\theta_j'=2\theta_i$ が従う。
 $\alpha\in\mathbb Q(\sqrt3)$ は $\alpha^2=2$ を満たす必要があるが、これは不可能である。
 非prime側からprime側への向きでは $\alpha^2=2\varepsilon$ だから
 $\alpha=\pm(1+\rho)$ に限られる。
-代表偏極を変えても両端のunit自己同型を合成するだけである。
+代表偏極を変えても両端の単数自己同型を合成するだけである。
 従って各組にちょうど一辺があり、$K_{3,3}$ を得る。
 \end{proof}
 
@@ -1255,9 +1378,9 @@ modulo 2で $\varepsilon=\rho$、$\varepsilon^2=1$ なので、
 これに対し偏極を保つ同型では、共通有理空間上の両方の偏極が $2E$ なので
 $\alpha^2=1$ が必要である。従って $\alpha=\pm1$、$H=H'$ となり、
 十五の主偏極同型類はすべて相異なる。
-$\mathcal O_2$ の全unitは $\pm\varepsilon^{2n}$ である。
+$\mathcal O_2$ の全単数は $\pm\varepsilon^{2n}$ である。
 実際、$\varepsilon^n$ の $\rho$ 係数が偶数となるのは $n$ が偶数の場合に限る。
-全正unitをunitの平方で割ると二類となるので、
+全正単数を単数の平方で割ると二類となるので、
 各判別式48の面の主偏極はちょうど二つである。
 対の同型 $\varepsilon$ による引戻しは偏極を $\varepsilon^2$ 倍するため、
 八つの商がこの二類を尽くす。
@@ -1399,8 +1522,8 @@ $\Sigma'=\tfrac12\Lambda$、さらに $\Sigma=\tfrac12\Lambda$ となる。
 主偏極の降下とNSのGram行列、八頂点の立方体、
 位数48の整数標識群の像、四対への $S_4$、
 各判別式48商の全十五隣接と唯一の戻り辺を有理数・有限体上で検証する。
-同型の完全分類は上のnorm方程式とunitの議論による数学的証明であり、
-unitの有限範囲探索を証明の代わりには用いない。
+同型の完全分類は上のnorm方程式と単数の議論による数学的証明であり、
+単数の有限範囲探索を証明の代わりには用いない。
 局所計数そのものを新規結果とはしない。
 本節の整数判定により、六偏極配置との位置関係と偏極を忘れた同型の重複を保ったまま、
 最大整環を保つ七核と判別式48へ降りる八核を区別できる。
@@ -1698,7 +1821,7 @@ full $\sqrt3$-levelを固定する場合、標識変更群は
  \Gamma(\rho)=\ker\bigl(\operatorname{SL}_2(\mathcal O)
                       \longrightarrow\operatorname{SL}_2(\mathcal O/\rho\mathcal O)\bigr)
 \]
-である。$\rho$ は $\mathcal O/2\mathcal O$ のunitなので、
+である。$\rho$ は $\mathcal O/2\mathcal O$ の単数なので、
 $\rho\mathcal O\to\mathcal O/2\mathcal O$ は全射である。
 従って任意のmodulo 2の基本行列は
 $E_{12}(\rho a)$ または $E_{21}(\rho a)$ ($a\in\mathcal O$) に持ち上がり、
@@ -1739,7 +1862,7 @@ $U=W/\delta$ と置けば二重被覆の式を得る。
 
 四つの非偏極同型類が代数的な四重被覆をなすことと、
 その被覆上に四つのアーベル面そのものが存在することには差がある。
-この場合、その差は $\varepsilon$ の奇数乗という具体的なunitで測られる。
+この場合、その差は $\varepsilon$ の奇数乗という具体的な単数で測られる。
 
 \begin{lemma}[全実乗法が定義された始域からのkernel]
 \label{lem:c8d12-kernel-descent}
@@ -1786,10 +1909,10 @@ $A_{\varepsilon H}\to A_H$ の幾何学的同型は共通有理空間上で
                     \alpha=\pm\varepsilon^{2n+1},\qquad n\in\Z
 \]
 に限られる。全自己準同型環は $\mathcal O_2=\Z[2\rho]$ であり、
-そのunitは $\pm\varepsilon^{2n}$ である。
+その単数は $\pm\varepsilon^{2n}$ である。
 これらの射は全て $L$ 上で定義される。
 実際、始域の $\rho$ は $k_0$ 上で定義され、
-商写像により誘導される $2\rho$ と上のunitは $L$ 上の射となる。
+商写像により誘導される $2\rho$ と上の単数は $L$ 上の射となる。
 同様に、二つの商を結ぶ奇数乗も $\mathcal O$ 上の射から誘導される。
 $\sigma$ は $\rho$ を固定するので、
 共通有理空間上で $\sigma(\alpha)$ は同じスカラー $\pm\varepsilon^{2n+1}$ である。
@@ -1841,7 +1964,7 @@ $\varepsilon$ は $k$ 上で定義されるため、$H_e$ と $\varepsilon H_e$ 
 二主偏極は既存の分類で得た二つの偏極準同型であり、定理の最後の主張が適用される。
 \end{proof}
 
-この二次拡大は命題\ref{prop:rd-moduli-unit-character}のunit群の商を全て実現する。
+この二次拡大は命題\ref{prop:rd-moduli-unit-character}の単数群の商を全て実現する。
 実際、
 \[
  \mathcal O_F^\times=\{\pm\varepsilon^n:n\in\Z\},\qquad
@@ -1849,12 +1972,15 @@ $\varepsilon$ は $k$ 上で定義されるため、$H_e$ と $\varepsilon H_e$ 
 \]
 なので、その商は $C_2$ であり、反対二核を交換する元の $c_{A_e}$ は
 非自明な類 $[\varepsilon]$ である。
-しかし $\mu(F)=\{\pm1\}$ の像は自明であるから、この指標はunit根へ持ち上がらない。
-従って $F_e$ 上に模型がないという結論は、全unit指標と有限指標の相違としても理解できる。
+しかし $\mu(F)=\{\pm1\}$ の像は自明であるから、この指標は1の冪根へ持ち上がらない。
+従って $F_e$ 上に模型がないという結論は、単数指標と有限指標の相違としても理解できる。
 また、全ての相対定義体の共通部分は唯一の最小体 $L_e$ に等しく、
 同型類の安定化群の固定体 $F_e$ より真に大きい。
-本稿で扱う非偏極自己同型群は無限であり、
-field of moduliを定義体の共通部分と同一視しない理由がこの例に現れている。
+一方、系\ref{cor:rd-polarized-moduli}により、
+いずれかの主偏極を指定したfield of moduliは $L_e$ そのものである。
+非偏極自己同型群は $\{\pm\varepsilon^{2n}\}$ と無限であるが、
+偏極を保つ自己同型群は $\{\pm1\}$ であり、
+同型類の安定化群もこの二つのモジュライ問題で異なる。
 
 
 \section{次数8の数体上の八商と実模型を持たない二つの面}
@@ -2009,15 +2135,17 @@ Jacobianの偏極を忘れると同型になるが、実アーベル面にはな
 
 全自己準同型が基礎体上にあるという仮定の下では、
 商の模型の存在と核の定義体の差は命題\ref{prop:rd-cyclic-kernel-bound}の巡回拡大で制約される。
-そのGalois群は有限指標と商の整数環のunit根によって正確に決まる。
-unit根が $\pm1$ だけならこの差は消え、相対最小定義体と全ての模型を決定できる。
-CMの場合にも、商の整数環が自己準同型体のunit根を全て含めば、核の体が相対最小定義体になる。
+そのGalois群は有限指標と商の整数環の1の冪根によって正確に決まる。
+1の冪根が $\pm1$ だけならこの差は消え、相対最小定義体と全ての模型を決定できる。
+CMの場合にも、商の整数環が自己準同型体の1の冪根を全て含めば、核の体が相対最小定義体になる。
 一方、field of moduliは幾何学的同型類の安定化群の固定体であり、
 模型の存在を伴うとは限らない。
 命題\ref{prop:rd-moduli-unit-character}はfield of moduliから核の体への拡大を
-全unit群の商で決定し、命題\ref{prop:rd-model-lifts}は模型をそのunit根への持上げとして分類する。
+全単数群の商で決定し、命題\ref{prop:rd-model-lifts}は模型をその1の冪根への持上げとして分類する。
+通常の $H^2$ の障害との関係は注意\ref{rem:rd-cohomological-obstruction}に、
+偏極を指定したfield of moduliとの関係は系\ref{cor:rd-polarized-moduli}に与えた。
 最大整環の場合にはfield of moduliへの降下が従う一方、
-本稿の非最大実二次orderでは全unit指標が非自明で、有限指標へ持ち上がらない。
+本稿の非最大実二次orderでは単数指標が非自明で、有限指標へ持ち上がらない。
 実乗法面の数体例はこの相違を具体化している。
 
 本稿の被覆は実乗法と分岐核を指定したモジュライ問題についてのものである。

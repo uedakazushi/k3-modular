@@ -1,11 +1,11 @@
-% 現行研究ノート。公表用五稿に含めない比較模型と未解決入力。2026-12-01 / v2.3
+% 現行研究ノート。公表用五稿に含めない比較模型と未解決入力。2026-12-01 / v2.4
 \RequirePackage{fix-cm}
 \documentclass[a4paper,11pt]{ltjsarticle}
 \input{common/preamble}
 \hypersetup{pdftitle={K3曲面族と保型形式：現行研究ノート},pdfauthor={}}
 \title{K3曲面族と保型形式：現行研究ノート\\\large 比較模型・未解決入力・研究間の接続}
 \author{}
-\date{2026年12月1日\quad v2.3}
+\date{2026年12月1日\quad v2.4}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -30,7 +30,7 @@
 原稿 & 証明を置く内容\\\midrule
 判別式21稿\cite{K3D212026} & 整数周期、全monodromy、代数的開埋込み、明示quadricと九成分境界、Hilbert cuspとの比較。\\
 Fermat稿\cite{K3Fermat2026} & 全MWとGalois作用、1404fiber類、三つのNikulin商、最小定数体、公開96次多項式の体と48次体への降下。\\
-Richelot稿\cite{K3Richelot2026} & 実乗法の整数偏極、六偏極、十五核、resolvent、相対最小定義体、単数指数によるfield of moduliの差と有限指標による降下判定。\\
+Richelot稿\cite{K3Richelot2026} & 実乗法の整数偏極、六偏極、十五核、resolvent、相対最小定義体、単数指標による非偏極・偏極のfield of moduliと有限指標による降下判定。\\
 四元数稿\cite{K3Quaternionic2026} & 判別式12族の整数格子・order・周期orbifold、種数2曲線・Prym・Kummer模型と算術、別pencilの非Kummer商と十四曲線上限。\\
 例外型稿\cite{K3Exceptional2026} & 隣接正規形、Segre正規化・導手、保型境界、中心fiberの整数MHS・Chow群・低次ホモトピー、係数退化と局所半安定化。\\
 \bottomrule
@@ -45,6 +45,8 @@ Richelot稿\cite{K3Richelot2026} & 実乗法の整数偏極、六偏極、十五
 判別式21稿の補題「平方free判別式による整数比較の判定」は、
 monodromyの整数環と交点形式の判別式から整数格子を選ぶ条件を一般形で切り出す。
 PF系の同定に必要な有限指数性と、後の全monodromy・大域単射性との論理的な依存も同稿で分ける。
+系「消去分母の見かけ特異性」は、係数開集合全体で正則解層が階数4となり、
+消去分母 $K=0$ の内部での局所monodromyが恒等となることを幾何学的周期から示す。
 補題「Picard跳躍点での原始閉包とHodge等長写像」では、
 追加代数格子 $K_s\subset T$ に対し $\NS(Y_s)$ を $N\oplus K_s$ の原始閉包として記述する。
 階数1の $K_s=\Z v$、$v^2=-2m$、$d=\operatorname{div}_T(v)$ なら
@@ -57,6 +59,7 @@ Fermat稿の系「各切断の定義体と二つの短い切断軌道」は、
 補題「全階数部分群による定数体の判定」と、位数12の自己同型・十六独立切断による階数16の証明により、
 上界を整数基底の飽和や超越格子の判別式から独立にした。
 下界は三切断 $R_0^+,T_+,T_-$ の係数から体の三生成元を回収して得る。
+この証明の有限入力は、付属コードの \texttt{--splitting-field} 指定による14件の厳密計算で再現する。
 これらの証明全文は本ノートに重複させない。
 
 三稿の完成を優先した上で保持する後続課題は次の通りである。
@@ -91,7 +94,7 @@ $[Kk_H:K]\mid[\mu(F):\mu(\mathcal O_A)]\mid|\mu(F)|/2$ で制限する。
 ここで $\mathcal O_A$ は商の整数自己準同型環を $F$ 内へ移したorderであり、
 正確なGalois群は $\operatorname{Hom}^0$ の有限指標の像を
 $\mu(\mathcal O_A)$ との共通部分で割って得られる。
-従って商のorderが全unit根を含めばCMの場合にも核の体が相対最小体になる。
+従って商のorderが全1の冪根を含めばCMの場合にも核の体が相対最小体になる。
 CM楕円曲線の具体例では $\mu_6/\{\pm1\}$ が三次拡大を測る。
 全自己準同型が基礎体上で定義され、$\operatorname{End}^0(B)=F$ が数体であることが必要であり、
 非可換な四元数乗法へこの命題を転用しない。
@@ -106,7 +109,15 @@ CM楕円曲線の具体例では $\mu_6/\{\pm1\}$ が三次拡大を測る。
 模型が存在すれば、その集合は $\operatorname{Hom}_{\mathrm{cont}}(G_K,\mu(\mathcal O_A))$ の主等質空間となる。
 実乗法例の $\mathcal O_F=\Z[\sqrt3]$、$\mathcal O_A=\Z[2\sqrt3]$ では単数指数が2で、
 四次field of moduliと八次最小定義体の差を説明する。
-無限単数群の商と有限なunit根の商を区別することがこの例の要点であり、証明はRichelot稿に置く。
+無限単数群の商と有限な1の冪根の商を区別することがこの例の要点であり、証明はRichelot稿に置く。
+さらに系「偏極を指定したfield of moduli」は、任意の偏極準同型について
+$G_{(A,\lambda)}=c_A^{-1}(q(\mu(F)))$ を与える。
+従って偏極付きfield of moduliは偏極の選択によらず、全実の場合には $k_H$ に等しい。
+商の各模型では全幾何学的偏極準同型が定義されるため、偏極付き・非偏極の相対定義体の集合は等しい。
+四次体と八次体の差はfield of moduliに現れる。
+持上げの障害 $\delta[c_A]\in H^2(G_{M_A},\mathcal O_A^\times)$ は、
+通常のGalois cohomology完全列による降下障害であり、$F^\times$ 係数では消える。
+この一般論は既知であり、本稿で行う整数核の同定とD12の具体的計算に対する整理として用いる。
 
 \begingroup\small\tableofcontents\endgroup
 

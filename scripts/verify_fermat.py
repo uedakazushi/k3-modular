@@ -3,9 +3,240 @@
 
 These checks do not prove the Shioda--Inose or transcendental-lattice theorems;
 those are invoked with their hypotheses in papers/fermat-torsors.tex.
+
+Use --splitting-field for just the finite witnesses in the degree-48 proof.
+The geometric rank bound and torsion-freeness are proved in the manuscript.
 """
 from itertools import product
 import sympy as s
+
+
+def verify_fermat_full_mw(*, splitting_field_only=False):
+    import sympy as sp
+    from itertools import product
+    from sympy.matrices.normalforms import smith_normal_form
+    from sympy.polys.rings import ring
+
+    checks = 0
+
+
+    def check(condition, title):
+        nonlocal checks
+        assert condition, title
+        checks += 1
+        print("PASS", title, flush=True)
+
+
+    def scale_var(f, q):
+        return f.ring.from_dict({mon: c*q**mon[0] for mon, c in f.items()})
+
+
+    def height(P, Q):
+        """Height for these polynomial sections, all disjoint from O."""
+        if P == Q:
+            return 4
+        polynomial_ring = P[1].ring
+        dx = polynomial_ring(P[0])-polynomial_ring(Q[0])
+        dy = polynomial_ring(P[1])-polynomial_ring(Q[1])
+        finite = dx.gcd(dy).degree()
+        infinity = min(4-dx.degree() if dx else 100,
+                       6-dy.degree() if dy else 100)
+        return 2-finite-infinity
+
+
+    def gram(points):
+        result = sp.zeros(len(points))
+        for j in range(len(points)):
+            for k in range(j, len(points)):
+                result[j, k] = result[k, j] = height(points[j], points[k])
+        return result
+
+
+    def on_surface(P, variable):
+        return P[1]**2-P[0]**3-variable**12-1 == 0
+
+
+    # K=Q(theta,i), theta>0; theta^8-6 theta^4-3 is 3-Eisenstein.
+    v = sp.Symbol("v")
+    theta = sp.CRootOf(v**8-6*v**4-3, 1)
+    K = sp.QQ.algebraic_field(theta, sp.I)
+    R, s = ring("s", K)
+    tt = K.from_sympy(theta)
+    ii = K.from_sympy(sp.I)
+    one = K.one
+    rr = (tt**4-3)/2
+    zz = (-one+ii*rr)/2
+    check(K.mod.degree() == 16 and rr**2 == 3*one and zz**2+zz+1 == K.zero,
+          "exact coefficient field K of degree 16")
+
+
+    def rho(P):
+        return P[0]*zz, P[1]
+
+
+    def sigma(P):
+        # Graph pushforward of (X,Y,s)->(zeta X,-Y,zeta_6 s).
+        return scale_var(P[0], -zz)*zz, -scale_var(P[1], -zz)
+
+
+    def iota(P):
+        return (R.from_dict({(4-mon[0],): c for mon, c in P[0].items()}),
+                R.from_dict({(6-mon[0],): c for mon, c in P[1].items()}))
+
+
+    Tplus = (-s**4+tt**2*s**2-1, rr*tt*s**5-tt**3*s**3+rr*tt*s)
+    Tminus = (-s**4-tt**2*s**2-1,
+              ii*rr*tt*s**5+ii*tt**3*s**3+ii*rr*tt*s)
+    first = [Tplus, Tminus, rho(Tplus), rho(Tminus)]
+    M3points = first+[sigma(P) for P in first]
+    check(all(on_surface(P, s) for P in M3points), "eight Phi3 sections")
+    check(all((scale_var(P[0], -one), scale_var(P[1], -one)) == (P[0], -P[1])
+              for P in M3points), "delta=-1 on the eight Phi3 sections")
+    for P in first:
+        Q, V = sigma(P), sigma(sigma(P))
+        check(sigma(V) == P and (Q[0]-P[0])*(V[1]-P[1]) ==
+              (V[0]-P[0])*(Q[1]-P[1]), "Phi3 order and collinearity relation")
+    G3 = gram(M3points)
+    C = sp.Matrix([[2, 0, -1, -1], [0, 2, 1, -1],
+                   [-1, 1, 2, 0], [-1, -1, 0, 2]])
+    A2 = sp.Matrix([[2, -1], [-1, 2]])
+    check(G3 == sp.kronecker_product(A2, C) and G3.det() == 1296,
+          "Phi3 height matrix A2 tensor D4, determinant 1296")
+    D4basis = sp.Matrix([[1, 1, 0, 0], [1, -1, 0, 0],
+                         [0, -1, 1, 0], [-1, 0, 0, -1]]).T
+    check(D4basis.T*D4basis == C and abs(D4basis.det()) == 2,
+          "explicit Euclidean D4 realization")
+
+    # Q(cuberoot(2),sqrt(-3)) suffices for the E8(2) summand.
+    lam = sp.real_root(2, 3)
+    K2 = sp.QQ.algebraic_field(lam, sp.sqrt(-3))
+    R2, t = ring("s", K2)
+    ll = K2.from_sympy(lam)
+    hh = K2.from_sympy(sp.sqrt(-3))
+    z2 = (-K2.one+hh)/2
+    P0 = (-t**4, R2.one)
+    P1 = (P0[0]*z2, P0[1])
+    Q0 = (-R2.one, t**6)
+    Q1 = (Q0[0]*z2, Q0[1])
+    Rplus = (ll*t**2, t**6+1)
+    Rplus1 = (Rplus[0]*z2, Rplus[1])
+    Rminus = (-ll*t**2, t**6-1)
+    Rminus1 = (Rminus[0]*z2, Rminus[1])
+    frame = [P0, P1, Q0, Q1, Rplus, Rplus1, Rminus, Rminus1]
+    G0 = gram(frame)
+    check(all(on_surface(P, t) for P in frame), "A2(2)^4 frame sections")
+    check(G0 == sp.kronecker_product(sp.eye(4), 2*A2),
+          "orthogonal A2(2)^4 height matrix")
+    check(all((scale_var(P[0], -K2.one), scale_var(P[1], -K2.one)) == P
+              for P in frame), "delta=+1 on the eight elementary frame sections")
+    # Together with the Phi_12 eigenvalue on H^(2,0), these two nondegenerate
+    # opposite-delta blocks prove rank 16 without determinant/saturation input.
+    # Torsion-freeness then makes this full-rank subgroup suffice for descent.
+    check(G0.det()*G3.det() == 12**4*1296 != 0,
+          "sixteen independent witnesses for the constant-field upper bound")
+    recovered_r = (Tplus[0][(2,)]**2-3)/2
+    recovered_theta = Tplus[1][(5,)]/recovered_r
+    recovered_i = Tminus[1][(5,)]/Tplus[1][(5,)]
+    check(Rplus[0][(2,)] == ll and recovered_theta == tt and recovered_i == ii,
+          "lambda, theta and i recovered from three explicit sections")
+    if splitting_field_only:
+        print(f"All {checks} exact splitting-field witness checks passed.")
+        print("Geometric inputs proved in the paper: the Phi_12 rank bound, "
+              "the Shioda--Tate formula, torsion-freeness, and Galois descent.")
+        print("This mode does not verify the integral saturation or the "
+              "published degree-96 polynomial certificate.")
+        return
+
+    A = (-t**4-ll**2, hh*(ll*t**4+1))
+    B = (-ll**2*t**4-1, hh*(t**6+ll*t**2))
+    mu = ll*z2**2
+    W = (-(mu**2+2*mu+2)*(t**2-1)**2-mu*t**2,
+         hh*(1-t**2)*((2*mu**2+2*mu+3)*(t**2-1)**2+(mu**2+1)*t**2))
+    check(all(on_surface(P, t) for P in [A, B, W]), "ternary glue and W sections")
+    fraction_field = R2.to_field()
+
+
+    def add(P, Q):
+        x, y = map(fraction_field, P)
+        X, Y = map(fraction_field, Q)
+        slope = (Y-y)/(X-x)
+        xsum = slope**2-x-X
+        return xsum, -y+slope*(x-xsum)
+
+
+    Rminus2 = (-ll*z2**2*t**2, t**6-1)
+    Wsum = add(add(B, (A[0], -A[1])), Rminus2)
+    check(all(not (f-fraction_field(w)).numer for f, w in zip(Wsum, W)),
+          "W=iota(A)-A+Rminus_2 by group law")
+    ca = G0.inv()*sp.Matrix([height(P, A) for P in frame])
+    cb = G0.inv()*sp.Matrix([height(P, B) for P in frame])
+    check(3*ca == sp.Matrix([-1, -2, 0, 0, 1, 2, -1, -2]) and
+          3*cb == sp.Matrix([0, 0, -1, -2, 1, 2, 1, 2]),
+          "two ternary glue vectors")
+    code = {tuple((x*a+y*b) % 3 for a, b in zip((1, 0, -1, 1), (0, 1, -1, -1)))
+            for x, y in product(range(3), repeat=2)}
+    check(len(code) == 9 and {sum(c != 0 for c in w) for w in code} == {0, 3},
+          "length-four ternary tetracode")
+    standard = sp.eye(8)
+    cw = cb-ca-standard[:, 6]-standard[:, 7]
+    Ecoords = sp.Matrix.hstack(standard[:, 0:4], ca, standard[:, 5], cw, standard[:, 7])
+    E8points = frame[:4]+[A, Rplus1, W, Rminus1]
+    GE = gram(E8points)
+    check(GE == Ecoords.T*G0*Ecoords and abs(Ecoords.det()) == sp.Rational(1, 9)
+          and GE.det() == 256, "explicit E8(2) basis and index-nine ternary glue")
+
+    # Four actual binary glue sections; delta-traces -P0,-P1,-Q0,-Q1.
+    kap = (one+ii)*tt
+    D = -one-rr
+    eta = -ii*rr*tt**2
+    S = (kap*s**3+D, s**6+(ii-one)*tt**3*s**3+eta)
+    mixed = [iota(S), rho(iota(S)), S, rho(S)]
+    check(all(on_surface(P, s) for P in mixed), "four binary glue sections")
+    check(kap**4/4-2*D == -one and kap**2*(D+one)/2 == eta,
+          "addition-law identities for S+delta(S)=-Q0")
+    H = sp.Matrix(8, 4, lambda j, k: height(M3points[j], mixed[k]))
+    Q = 2*G3.inv()*H
+    Qexpected = sp.Matrix([[0, -1, 1, -1], [0, 1, -1, 1],
+                          [1, -1, 1, 0], [-1, 1, -1, 0],
+                          [-1, 0, 1, 0], [1, 0, -1, 0],
+                          [0, -1, 0, 1], [0, 1, 0, -1]])
+    check(Q == Qexpected, "integer binary glue matrix Q")
+    GS = gram(mixed)
+    check(GS == (GE[:4, :4]+Q.T*G3*Q)/4 == sp.diag(2*A2, 2*A2),
+          "binary glue norms and pairings")
+
+    # Full basis (T1,...,T8,A,Rplus_1,W,Rminus_1,S1,...,S4).
+    # E8/Phi3 cross terms vanish by delta. E8/S pairings follow from trace.
+    Gfull = sp.BlockMatrix([
+        [G3, sp.zeros(8, 4), H],
+        [sp.zeros(4, 8), GE[4:8, 4:8], -GE[4:8, 0:4]/2],
+        [H.T, -GE[0:4, 4:8]/2, GS]
+    ]).as_explicit()
+    check(Gfull.det() == 1296 and all(x.q == 1 for x in Gfull)
+          and all(Gfull[j, j] == 4 for j in range(16)),
+          "full rank-sixteen integral height matrix, determinant 6^4")
+    smith = smith_normal_form(Gfull, domain=sp.ZZ)
+    check([abs(smith[j, j]) for j in range(16)] == [1]*12+[6]*4,
+          "full discriminant group (Z/6)^4")
+    check(GE.det()*G3.det() == 16**2*Gfull.det() and
+          G0.det()*G3.det() == 144**2*Gfull.det(),
+          "indices 16 and 144")
+    print(f"All {checks} exact certificates passed.")
+
+
+# A short, independently executable witness uses the same section and height
+# routines as the full verification.  No second implementation is maintained.
+if __name__ == "__main__":
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--splitting-field", action="store_true",
+                        help="check only the sixteen sections and coefficient "
+                             "recovery used for the degree-48 constant field")
+    arguments = parser.parse_args()
+    if arguments.splitting_field:
+        verify_fermat_full_mw(splitting_field_only=True)
+        raise SystemExit(0)
+
 
 a, b, c, t, z, U, V = s.symbols("a b c t z U V")
 A, B, d, xq, yq, zq = s.symbols("A B d xq yq zq")
@@ -492,204 +723,6 @@ def _verify_cm_and_sixth():
 _verify_cm_and_sixth()
 
 
-def verify_fermat_full_mw():
-    import sympy as sp
-    from itertools import product
-    from sympy.matrices.normalforms import smith_normal_form
-    from sympy.polys.rings import ring
-
-    checks = 0
-
-
-    def check(condition, title):
-        nonlocal checks
-        assert condition, title
-        checks += 1
-        print("PASS", title, flush=True)
-
-
-    def scale_var(f, q):
-        return f.ring.from_dict({mon: c*q**mon[0] for mon, c in f.items()})
-
-
-    def height(P, Q):
-        """Height for these polynomial sections, all disjoint from O."""
-        if P == Q:
-            return 4
-        polynomial_ring = P[1].ring
-        dx = polynomial_ring(P[0])-polynomial_ring(Q[0])
-        dy = polynomial_ring(P[1])-polynomial_ring(Q[1])
-        finite = dx.gcd(dy).degree()
-        infinity = min(4-dx.degree() if dx else 100,
-                       6-dy.degree() if dy else 100)
-        return 2-finite-infinity
-
-
-    def gram(points):
-        result = sp.zeros(len(points))
-        for j in range(len(points)):
-            for k in range(j, len(points)):
-                result[j, k] = result[k, j] = height(points[j], points[k])
-        return result
-
-
-    def on_surface(P, variable):
-        return P[1]**2-P[0]**3-variable**12-1 == 0
-
-
-    # K=Q(theta,i), theta>0; theta^8-6 theta^4-3 is 3-Eisenstein.
-    v = sp.Symbol("v")
-    theta = sp.CRootOf(v**8-6*v**4-3, 1)
-    K = sp.QQ.algebraic_field(theta, sp.I)
-    R, s = ring("s", K)
-    tt = K.from_sympy(theta)
-    ii = K.from_sympy(sp.I)
-    one = K.one
-    rr = (tt**4-3)/2
-    zz = (-one+ii*rr)/2
-    check(K.mod.degree() == 16 and rr**2 == 3*one and zz**2+zz+1 == K.zero,
-          "exact coefficient field K of degree 16")
-
-
-    def rho(P):
-        return P[0]*zz, P[1]
-
-
-    def sigma(P):
-        # Graph pushforward of (X,Y,s)->(zeta X,-Y,zeta_6 s).
-        return scale_var(P[0], -zz)*zz, -scale_var(P[1], -zz)
-
-
-    def iota(P):
-        return (R.from_dict({(4-mon[0],): c for mon, c in P[0].items()}),
-                R.from_dict({(6-mon[0],): c for mon, c in P[1].items()}))
-
-
-    Tplus = (-s**4+tt**2*s**2-1, rr*tt*s**5-tt**3*s**3+rr*tt*s)
-    Tminus = (-s**4-tt**2*s**2-1,
-              ii*rr*tt*s**5+ii*tt**3*s**3+ii*rr*tt*s)
-    first = [Tplus, Tminus, rho(Tplus), rho(Tminus)]
-    M3points = first+[sigma(P) for P in first]
-    check(all(on_surface(P, s) for P in M3points), "eight Phi3 sections")
-    check(all((scale_var(P[0], -one), scale_var(P[1], -one)) == (P[0], -P[1])
-              for P in M3points), "delta=-1 on the eight Phi3 sections")
-    for P in first:
-        Q, V = sigma(P), sigma(sigma(P))
-        check(sigma(V) == P and (Q[0]-P[0])*(V[1]-P[1]) ==
-              (V[0]-P[0])*(Q[1]-P[1]), "Phi3 order and collinearity relation")
-    G3 = gram(M3points)
-    C = sp.Matrix([[2, 0, -1, -1], [0, 2, 1, -1],
-                   [-1, 1, 2, 0], [-1, -1, 0, 2]])
-    A2 = sp.Matrix([[2, -1], [-1, 2]])
-    check(G3 == sp.kronecker_product(A2, C) and G3.det() == 1296,
-          "Phi3 height matrix A2 tensor D4, determinant 1296")
-    D4basis = sp.Matrix([[1, 1, 0, 0], [1, -1, 0, 0],
-                         [0, -1, 1, 0], [-1, 0, 0, -1]]).T
-    check(D4basis.T*D4basis == C and abs(D4basis.det()) == 2,
-          "explicit Euclidean D4 realization")
-
-    # Q(cuberoot(2),sqrt(-3)) suffices for the E8(2) summand.
-    lam = sp.real_root(2, 3)
-    K2 = sp.QQ.algebraic_field(lam, sp.sqrt(-3))
-    R2, t = ring("s", K2)
-    ll = K2.from_sympy(lam)
-    hh = K2.from_sympy(sp.sqrt(-3))
-    z2 = (-K2.one+hh)/2
-    P0 = (-t**4, R2.one)
-    P1 = (P0[0]*z2, P0[1])
-    Q0 = (-R2.one, t**6)
-    Q1 = (Q0[0]*z2, Q0[1])
-    Rplus = (ll*t**2, t**6+1)
-    Rplus1 = (Rplus[0]*z2, Rplus[1])
-    Rminus = (-ll*t**2, t**6-1)
-    Rminus1 = (Rminus[0]*z2, Rminus[1])
-    frame = [P0, P1, Q0, Q1, Rplus, Rplus1, Rminus, Rminus1]
-    G0 = gram(frame)
-    check(all(on_surface(P, t) for P in frame), "A2(2)^4 frame sections")
-    check(G0 == sp.kronecker_product(sp.eye(4), 2*A2),
-          "orthogonal A2(2)^4 height matrix")
-    check(all((scale_var(P[0], -K2.one), scale_var(P[1], -K2.one)) == P
-              for P in frame), "delta=+1 on the eight elementary frame sections")
-    # Together with the Phi_12 eigenvalue on H^(2,0), these two nondegenerate
-    # opposite-delta blocks prove rank 16 without determinant/saturation input.
-    # Torsion-freeness then makes this full-rank subgroup suffice for descent.
-    check(G0.det()*G3.det() == 12**4*1296 != 0,
-          "sixteen independent witnesses for the constant-field upper bound")
-    A = (-t**4-ll**2, hh*(ll*t**4+1))
-    B = (-ll**2*t**4-1, hh*(t**6+ll*t**2))
-    mu = ll*z2**2
-    W = (-(mu**2+2*mu+2)*(t**2-1)**2-mu*t**2,
-         hh*(1-t**2)*((2*mu**2+2*mu+3)*(t**2-1)**2+(mu**2+1)*t**2))
-    check(all(on_surface(P, t) for P in [A, B, W]), "ternary glue and W sections")
-    fraction_field = R2.to_field()
-
-
-    def add(P, Q):
-        x, y = map(fraction_field, P)
-        X, Y = map(fraction_field, Q)
-        slope = (Y-y)/(X-x)
-        xsum = slope**2-x-X
-        return xsum, -y+slope*(x-xsum)
-
-
-    Rminus2 = (-ll*z2**2*t**2, t**6-1)
-    Wsum = add(add(B, (A[0], -A[1])), Rminus2)
-    check(all(not (f-fraction_field(w)).numer for f, w in zip(Wsum, W)),
-          "W=iota(A)-A+Rminus_2 by group law")
-    ca = G0.inv()*sp.Matrix([height(P, A) for P in frame])
-    cb = G0.inv()*sp.Matrix([height(P, B) for P in frame])
-    check(3*ca == sp.Matrix([-1, -2, 0, 0, 1, 2, -1, -2]) and
-          3*cb == sp.Matrix([0, 0, -1, -2, 1, 2, 1, 2]),
-          "two ternary glue vectors")
-    code = {tuple((x*a+y*b) % 3 for a, b in zip((1, 0, -1, 1), (0, 1, -1, -1)))
-            for x, y in product(range(3), repeat=2)}
-    check(len(code) == 9 and {sum(c != 0 for c in w) for w in code} == {0, 3},
-          "length-four ternary tetracode")
-    standard = sp.eye(8)
-    cw = cb-ca-standard[:, 6]-standard[:, 7]
-    Ecoords = sp.Matrix.hstack(standard[:, 0:4], ca, standard[:, 5], cw, standard[:, 7])
-    E8points = frame[:4]+[A, Rplus1, W, Rminus1]
-    GE = gram(E8points)
-    check(GE == Ecoords.T*G0*Ecoords and abs(Ecoords.det()) == sp.Rational(1, 9)
-          and GE.det() == 256, "explicit E8(2) basis and index-nine ternary glue")
-
-    # Four actual binary glue sections; delta-traces -P0,-P1,-Q0,-Q1.
-    kap = (one+ii)*tt
-    D = -one-rr
-    eta = -ii*rr*tt**2
-    S = (kap*s**3+D, s**6+(ii-one)*tt**3*s**3+eta)
-    mixed = [iota(S), rho(iota(S)), S, rho(S)]
-    check(all(on_surface(P, s) for P in mixed), "four binary glue sections")
-    check(kap**4/4-2*D == -one and kap**2*(D+one)/2 == eta,
-          "addition-law identities for S+delta(S)=-Q0")
-    H = sp.Matrix(8, 4, lambda j, k: height(M3points[j], mixed[k]))
-    Q = 2*G3.inv()*H
-    Qexpected = sp.Matrix([[0, -1, 1, -1], [0, 1, -1, 1],
-                          [1, -1, 1, 0], [-1, 1, -1, 0],
-                          [-1, 0, 1, 0], [1, 0, -1, 0],
-                          [0, -1, 0, 1], [0, 1, 0, -1]])
-    check(Q == Qexpected, "integer binary glue matrix Q")
-    GS = gram(mixed)
-    check(GS == (GE[:4, :4]+Q.T*G3*Q)/4 == sp.diag(2*A2, 2*A2),
-          "binary glue norms and pairings")
-
-    # Full basis (T1,...,T8,A,Rplus_1,W,Rminus_1,S1,...,S4).
-    # E8/Phi3 cross terms vanish by delta. E8/S pairings follow from trace.
-    Gfull = sp.BlockMatrix([
-        [G3, sp.zeros(8, 4), H],
-        [sp.zeros(4, 8), GE[4:8, 4:8], -GE[4:8, 0:4]/2],
-        [H.T, -GE[0:4, 4:8]/2, GS]
-    ]).as_explicit()
-    check(Gfull.det() == 1296 and all(x.q == 1 for x in Gfull)
-          and all(Gfull[j, j] == 4 for j in range(16)),
-          "full rank-sixteen integral height matrix, determinant 6^4")
-    smith = smith_normal_form(Gfull, domain=sp.ZZ)
-    check([abs(smith[j, j]) for j in range(16)] == [1]*12+[6]*4,
-          "full discriminant group (Z/6)^4")
-    check(GE.det()*G3.det() == 16**2*Gfull.det() and
-          G0.det()*G3.det() == 144**2*Gfull.det(),
-          "indices 16 and 144")
-    print(f"All {checks} exact certificates passed.")
 
 
 verify_fermat_full_mw()

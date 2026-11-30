@@ -1,4 +1,4 @@
-% Fermat型K3曲面の楕円構造と算術的torsor。2026-12-01 / v2.3
+% Fermat型K3曲面の楕円構造と算術的torsor。2026-12-01 / v2.4
 % LuaLaTeXはrepoの.latexmkrcで指定する。
 \RequirePackage{fix-cm}
 \documentclass[a4paper,11pt]{ltjsarticle}
@@ -7,7 +7,7 @@
 \title{Fermat型K3曲面の楕円構造と算術的torsor\\
 \large 整数Mordell--Weil格子、Nikulin商、最小定数体}
 \author{}
-\date{2026年12月1日\quad v2.3}
+\date{2026年12月1日\quad v2.4}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -202,6 +202,12 @@ Crnković--Mikulić--Rodrigues \cite[Remark 5.4(i), Section 5.2]{CrnkovicMikulic
 第\ref{sec:ft-inose}節でFermat型族をInose模型へ移し、
 必要なPicard数と整数超越格子を定める。
 第\ref{sec:ft-mw}節は切断の交点を用いて全整数MW基底を構成する。
+48次最小切断体だけを確認する場合は、
+式\eqref{eq:c2f-six-sections}、\eqref{eq:c3f-phi2-sections}、
+\eqref{eq:c3f-phi3-sections}の切断と高さ計算から
+系\ref{cor:c3f-field-of-definition}へ進める。
+この検証経路に必要な有限計算を、付属コードの
+\texttt{--splitting-field} 指定で独立に実行できる。
 第\ref{sec:ft-galois}節と第\ref{sec:ft-symmetry}節では
 Galois作用、固定格子、判別形式を保つ等長群を求める。
 第\ref{sec:ft-pencils}節で最短切断の直交対からpencilを構成し、
@@ -209,7 +215,7 @@ Galois作用、固定格子、判別形式を保つ等長群を求める。
 第\ref{sec:ft-nikulin}節では切断体の2群作用と実点のないfiberを組み合わせて
 最小定数体の必要性を証明し、整数超越対応を求める。
 第\ref{sec:ft-three-quotients}節で残る二商と共役型を比較する。
-付録\ref{sec:ft-hecke}には、周囲のInose族の二次Hecke曲線、
+\ref{sec:ft-hecke}には、周囲のInose族の二次Hecke曲線、
 その節点と判別式 $-15$ の整数格子計算を収める。
 これは固定曲面の算術とは独立に読める関連計算である。
 
@@ -978,6 +984,21 @@ K3格子のunimodularityと既知の超越格子から、判別形式も
 
 \subsubsection{全切断の最小定義体}
 
+この小節の48次判定に必要な有限入力は、十六本の切断
+$\mathcal A,\mathcal T$ の方程式、$\delta$ 固有値、
+式\eqref{eq:c3f-exact-intersections}による二つの高さ行列である。
+\[
+\begin{array}{c|c|c|c}
+\text{切断}&\text{本数}&\delta&\text{高さ行列式}\\\hline
+\mathcal A&8&+1&12^4\\
+\mathcal T&8&-1&1296
+\end{array}
+\]
+二つの部分群の直交性は $\delta$ が高さを保つことによる。
+ここで1296は表示した八切断の高さ行列の直接計算値であり、
+全MW格子の行列式を仮定してはいない。
+まず全階数の部分群から定数体を判定する一般的な事実を示す。
+
 \begin{lemma}[全階数部分群による定数体の判定]
 \label{lem:ft-full-rank-constant-descent}
 $k$ を標数0の体、$E/k(t)$ を楕円曲線とし、
@@ -1197,8 +1218,11 @@ $K(\sqrt2)=L(2^{1/6})\subset D$ である。
 \begin{remark}[既存の切断体の記述との比較]\label{rem:ft-splitting-field-comparison}
 Salami--Shamsi Zargar の掲載版 \cite[p.~317]{SalamiZargar2026Published} は、
 切断体を全切断が定義される最小の有限拡大として定義する。
-同論文のTheorem 1.5（p.~320）は $F^{(6)}$ の切断体の次数を96と記載し、
+同論文のTheorem 1.5（p.~320）は
+$E_6:y^2=x^3+s^6+s^{-6}$ の切断体の次数を96と記載し、
 \cite[Theorem 1.8]{SalamiZargar2025Shioda} も本稿と同じ方程式について96を記載する。
+$E_6$ と本稿の $\mathcal F$ は $X=s^2x$, $Y=s^3y$ により
+$\mathbb Q(s)$ 上で零切断を保って同型であるため、切断体の比較は同じ算術模型上の問題である。
 掲載版のSection 7（pp.~333--336）で用いる補助方程式(7.1)は
 式\eqref{eq:ft-shifted-rational-model}であり、Theorem 7.1はその体を96次とする。
 さらにp.~335の体は
@@ -1206,6 +1230,17 @@ $\mathbb Q(i,\beta_0,\beta_1)$ を含むと記載され、
 同論文のTable 1.1では $\beta_0=2^{1/6}$, $\beta_1=\theta$ である。
 補題\ref{lem:ft-shifted-splitting-field}は、この補助模型について96を与える一方、
 元の $\mathbb Q$ 模型 $E'_6$ と $F^{(6)}$ の最小切断体は48次であることを示す。
+基礎体を含めて整理すると、比較する三模型は次の通りである。
+\[
+\begin{array}{c|c|c|c}
+\text{模型}&\text{基礎関数体}&\text{全切断の最小定数体}&[\text{定数体}:\mathbb Q]\\\hline
+\mathcal F&\mathbb Q(s)&K_{\mathrm{MW}}&48\\
+E'_6&\mathbb Q(u)&K_{\mathrm{MW}}&48\\
+\widetilde E'_6&\mathbb Q(\sqrt2)(v)&K_{\mathrm{MW}}(\sqrt2)&96
+\end{array}
+\]
+最終行の最小体は基礎定数体 $\mathbb Q(\sqrt2)$ を含むものとして取り、
+この基礎定数体上での拡大次数は48である。
 従って補助模型の96という次数を元模型の最小体の次数へ移すには、
 平行移動で加えた $\sqrt2$ に関する降下を区別する必要がある。
 命題\ref{prop:ft-published-field-certificate}は、公開96次多項式がこの補助体を
@@ -1246,6 +1281,12 @@ Shiodaの超越格子の判別式スケーリングを必要としない。
 公開96次多項式の三つの根の証明書も同じスクリプトで検算する。
 全MW群の階数・行列式、Galois降下、固定部分群の原始性の証明は本文に置き、
 有限計算による確認や形式証明とは区別する。
+48次最小体の有限入力だけを再確認する場合は、repo直下で
+\texttt{python scripts/verify\_fermat.py --splitting-field} を実行する。
+この指定は同じ切断・交点計算の関数を用い、三切断からの係数回収までで停止する。
+位数12自己同型による階数上界、Shioda--Tate公式、torsionの不在、
+補題\ref{lem:ft-full-rank-constant-descent}は本文の証明を読む必要がある。
+公開96次多項式の証明書と整数飽和に関する有限入力は、通常の全実行で検証する。
 
 
 \section{Galois作用とCoxeter--Todd固定格子}\label{sec:ft-galois}
