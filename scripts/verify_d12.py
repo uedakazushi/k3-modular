@@ -5183,9 +5183,155 @@ def verify_c15d12_fourteen_curve_bound():
 
 
 
+def verify_d15_rank_one_return():
+    import sympy as sy
+
+    count=0
+    def eq(label,value):
+        nonlocal count
+        assert sy.cancel(value)==0,label
+        count+=1;print(f'PASS return {count}: {label}')
+    def ok(label,value):
+        nonlocal count
+        assert value,label
+        count+=1;print(f'PASS return {count}: {label}')
+    a,d,K,U,w,x,y,A,B,t=sy.symbols('ra rd rK rU rw rx ry rA rB rt')
+    c=a+1;F=c*w*w-3*a*w-1;H=(c*w-1)**2-4*a*a*w
+    aa=-2*d*w*F;bb=d*d*w*w*(w-1)**2*H
+    FF=d*K*(U-4*K)*((K+1)*U+1)*((c*K+a)*U-1)
+    wm=K*U;D=U+wm+1
+    xm=d*wm*(wm-1)**2*(c*wm+a*U-1)/D
+    ym=d*wm*U*(wm-1)**2*(wm-c)/D**2 # y=ym*V
+    eq('direct defining identity',ym*ym*FF-xm*(xm*xm+aa.subs(w,wm)*xm+bb.subs(w,wm)))
+    fm=xm/(d*wm*(wm-1)**2)
+    um=((c-fm)*wm-fm-1)/(fm-a)
+    eq('inverse U',um-U)
+    eq('inverse K',wm/um-K)
+    jac=sy.Matrix([wm,xm]).jacobian([K,U]).det()
+    eq('relative two-form multiplier',jac/ym+1)
+    disc=16*bb**2*(aa*aa-4*bb)
+    eq('pencil discriminant',disc-256*d**6*w**7*(w-1)**4*(w-c)**2*H**2)
+    c4=16*(aa*aa-3*bb)
+    ok('I1 star vanishing at zero',sy.Poly(c4,w).nth(0)==0 and sy.Poly(c4,w).nth(1)==0 and sy.Poly(c4,w).nth(2)!=0)
+    ok('I1 star vanishing at infinity',sy.degree(c4,w)==6 and sy.degree(disc,w)==17)
+    eq('H discriminant',sy.discriminant(H,w)-16*a*a*(a*a+a+1))
+    eq('H avoids w=1',H.subs(w,1)+3*a*a)
+    eq('H avoids w=c',H.subs(w,c)-a**4)
+    # Generator: actual arithmetic normalization d=6a/c.
+    dg=6*a/c
+    xg=d*a**3/c*w*w
+    yg=d*a*a*w*w*(w-c)*(w-c**-2) # ordinate is sqrt(6)*yg
+    eq('rank-one generator',(6*yg**2-xg*(xg*xg+aa*xg+bb)).subs(d,dg))
+    # General standard two-isogeny with differential multiplier 1.
+    xp=x+A+B/x;ymult=1-B/x**2
+    eq('standard isogeny identity',ymult**2*x*(x*x+A*x+B)-xp*(xp*xp-2*A*xp+A*A-4*B))
+    eq('standard isogeny one-form',sy.diff(xp,x)/ymult-1)
+    eq('rank-one coefficient identity',F*F-(w-1)**2*H-4*w*(w-c)**2)
+    aout=4*d*w*F;bout=16*d*d*w**3*(w-c)**2
+    eq('quotient coefficients',aa*aa-4*bb-bout)
+    outdisc=16*bout*bout*(aout*aout-4*bout)
+    eq('quotient discriminant',outdisc-65536*d**6*w**8*(w-c)**4*(w-1)**2*H)
+    ok('I2 star discriminant orders',sy.degree(outdisc,w)==16 and sy.Poly(outdisc,w).nth(8)!=0 and all(sy.Poly(outdisc,w).nth(i)==0 for i in range(8)))
+    # Exact original-family identifications.
+    apr=-1/c;cpr=a/c;up=-w/c
+    pp=1/(4*cpr**3);qq=apr**3/(4*cpr**3)
+    P=4*(1+up)*(pp*up+qq)-up
+    Q=P*P-64*pp*qq*up*(1+up)**2
+    eq('original P coefficient',P-F/a**3)
+    eq('original Q coefficient',Q-(w-1)**2*H/a**6)
+    AY=12*up*P;BY=36*up**2*Q
+    eq('S3-translated Y quadratic coefficient',aa.subs(d,dg)-a**4*AY)
+    eq('S3-translated Y linear coefficient',bb.subs(d,dg)-a**8*BY)
+    AX=-6*up*P;BX=576*pp*qq*up**3*(1+up)**2
+    eq('quotient is original X quadratic coefficient',aout.subs(d,dg)-4*a**4*AX)
+    eq('quotient is original X linear coefficient',bout.subs(d,dg)-16*a**8*BX)
+    # Image of the original known section.
+    GX=6*up*up;GY=24*up*up*(1+up)*(qq-pp*up)
+    eq('original generator x',xg.subs(d,dg)-a**4*GX)
+    eq('original generator y coefficient',yg.subs(d,dg)+a**6*GY)
+    eq('t parameter action',(1-apr)/(1+apr)-((1-a)/c+3)/(1-(1-a)/c))
+    kp=-1/(U+2);uup=-(U+2)/D
+    oldbase=apr*(kp*uup+uup+1)/(kp*uup)
+    eq('S3 action on original elliptic base',oldbase+wm/c)
+    eq('Y two-form normalization',(-1/c)*(1/a**4)/(-1/a**6)*(1/c)-a*a/(c*c))
+    eq('X-return two-form normalization',(-1/c)*(1/(4*a**4))/(1/(8*a**6))*(1/c)+2*a*a/(c*c))
+    eq('t form multiplier',(-2*a*a/c**2).subs(a,(1-t)/(1+t))+(1-t)**2/2)
+    D0=-d*a**3
+    eq('old rational surface twist quadratic coefficient',D0*2*P+2*d*F)
+    eq('old rational surface twist linear coefficient',D0**2*Q-d*d*(w-1)**2*H)
+    eq('arithmetic twist square class',(D0/(-6/c)).subs(d,dg)-a**4)
+    print(f'PASS: {count} rank-one-return checks; full MW, minimal fields and geometry are proved in the manuscript.')
+
+
+
+def verify_c15d12_multisection_candidates():
+    import sympy as s
+    from sympy.matrices.normalforms import hermite_normal_form,smith_normal_form
+    from math import lcm,prod
+    checks=0
+    def check(name,value):
+        nonlocal checks
+        assert value,name
+        checks+=1
+        print(f'PASS {checks}: {name}')
+    def negative_A(n):
+        m=-2*s.eye(n)
+        for j in range(n-1):m[j,j+1]=m[j+1,j]=1
+        return m
+    D=-2*s.eye(4)
+    for j in (1,2,3):D[0,j]=D[j,0]=1
+    blocks=[D,negative_A(3),negative_A(3)]+[negative_A(1)]*5
+    root=s.diag(*blocks)
+    G=s.diag(s.Matrix([[0,1],[1,0]]),root,-1,-s.Rational(3,2))
+    columns=[s.eye(19)[:,j] for j in range(17)]
+    profiles=[[1,2,0,1,1,0,0,0],[1,2,0,0,0,1,0,0],[1,0,2,1,1,0,1,1],[2,2,2,0,1,1,0,0]]
+    for j,profile in enumerate(profiles):
+        vec=s.zeros(15,1);offset=0
+        for h,c in enumerate(profile):
+            if c:vec[offset+(c if h==0 else c-1)]=1
+            offset+=blocks[h].rows
+        out=s.Matrix.vstack(s.zeros(2,1),root.inv()*vec,s.zeros(2,1))
+        if j<2:out[17+j]=1
+        columns.append(out)
+    gen=s.Matrix.hstack(*columns)
+    denominator=lcm(*[int(x.q) for x in gen])
+    basis=hermite_normal_form((gen*denominator).applyfunc(s.Integer))/denominator
+    NS=basis.T*G*basis
+    check('source NS determinant and integrality',NS.det()==192 and all(x.q==1 for x in NS))
+    O=s.eye(19)[:,0]-s.eye(19)[:,1]
+    P2=s.eye(19)[:,0]+s.eye(19)[:,1]+2*s.eye(19)[:,17]
+    selected=[3,4,5,6,8,9,11,12,13,14,15,16]
+    curves=s.Matrix.hstack(O,P2,*[s.eye(19)[:,j] for j in selected])
+    check('fourteen-curve Gram matrix',curves.T*G*curves==-2*s.eye(14))
+    integral=basis.inv()*curves
+    check('fourteen classes are integral',all(x.q==1 for x in integral))
+    smith=smith_normal_form(integral.applyfunc(s.Integer),domain=s.ZZ)
+    diagonal=[abs(int(smith[j,j])) for j in range(14)]
+    check('primitive closure index eight',diagonal==[1]*11+[2]*3 and prod(diagonal)==8)
+    lam0=s.Matrix.vstack(s.zeros(2,1),root.inv()[:,0],s.zeros(2,1))
+    laminf=s.Matrix.vstack(s.zeros(2,1),root.inv()[:,5],s.zeros(2,1))
+    lamc=s.Matrix.vstack(s.zeros(2,1),root.inv()[:,8],s.zeros(2,1))
+    def candidate(d,alpha,beta,gamma,v):
+        return d*(s.eye(19)[:,0]+s.eye(19)[:,1]+s.eye(19)[:,17])+alpha*lam0+beta*laminf+gamma*lamc+v*s.eye(19)[:,18]
+    fixed=[(4,2,0,2,-2),(4,2,0,2,2),(4,2,2,0,-2),(4,2,2,0,2),(8,1,2,6,-4),(10,2,2,6,-6)]
+    vectors=[]
+    for row in fixed:
+        v=candidate(*row);vectors.append(v)
+        check(f'candidate {row} is integral with stated degree, norm and fourteen orthogonalities',all(x.q==1 for x in basis.inv()*v) and v[0]==row[0] and (v.T*G*v)[0]==-2 and v.T*G*curves==s.zeros(1,14))
+    four=s.Matrix.hstack(*vectors[:4])
+    expected=s.Matrix([[-2,10,2,14],[10,-2,14,2],[2,14,-2,10],[14,2,10,-2]])
+    check('degree-four intersection matrix',four.T*G*four==expected)
+    check('degree-eight and degree-ten classes are orthogonal',(vectors[4].T*G*vectors[5])[0]==0)
+    print(f'PASS: {checks} fixed lattice-certificate groups; irreducibility and curve equations are not asserted.')
+    return checks
+
+
+
 if __name__ == "__main__":
     verify_d15_coarse_plane()
     verify_d15_split_isogenies()
     verify_c15d12_three_quotient_lattices()
     verify_d15_tangent_ratio_cover()
     verify_c15d12_fourteen_curve_bound()
+    verify_d15_rank_one_return()
+    verify_c15d12_multisection_candidates()

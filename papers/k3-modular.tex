@@ -230,7 +230,10 @@ $P_m^\vee$ に由来することを区別する。
 命題\ref{prop:c15d12-coarse-norm}では粗体上の模型を三次ノルムで明示する。
 第\ref{sec:c15d12-split-isogenies}節で元pencilと三つの二次商の全MW基底・最小係数体を求め、
 第\ref{sec:c15d12-three-quotient-lattices}節で三商が全て非Kummerであることを証明する。
-第\ref{sec:c15d12-tangent-ratio-cover}節の接線比による別被覆も非Kummerとなる。
+第\ref{sec:c15d12-tangent-ratio-cover}節では、既存非Kummer被覆の判別曲線特殊化を
+接線比から表示し、全MW・整数 $T$・最小切断体を決定する。
+第\ref{sec:c15d12-rank-one-return}節では $S_3$ による元pencilの移動と
+Shioda--Inose側への帰還写像を、座標・生成元・二形式まで同定する。
 第\ref{sec:c15d12-fourteen-curves}節では全切断とfiber成分による配置の上限十四本を証明する。
 従って直接比較の次段階では、多重切断または別の楕円構造を用いる。
 BendingとBaba--Granathの既知の族・一般isogeny公式、MumfordのPrym理論を入力とし、
@@ -16549,7 +16552,10 @@ fiberwise translationとは異なるNikulin involution、または異なる楕�
 元の $Y_t$ からKummer表示を取り出す別の候補として、
 式\eqref{eq:c14d12-S3-plane}の二接線の比 $\mathsf A/\mathsf C$ を平方根化する。
 この操作は元の $Y_t$ への別の次数2被覆を与えるが、その被覆もKummer面ではない。
-以下ではその全MW群と整数超越格子まで決定し、単なる式の不一致より強い障害を記録する。
+以下ではその全MW群と整数超越格子まで決定する。
+この曲面は幾何的には既存の非Kummer被覆族の判別曲線特殊化であり、
+係数 $S_3$ と定数twistを含む正確な関係を第\ref{sec:c15d12-rank-one-return}節で示す。
+ここでの成果は、その特殊化の全切断・整数格子・算術係数体の決定である。
 $a=(1-t)/(1+t)$、$d=6a/(a+1)$ とし、$a$ は不定元とする。
 
 \begin{theorem}[接線比からの別の次数2被覆]
@@ -16801,6 +16807,147 @@ $\operatorname{Km}(P_m^\vee)\to\operatorname{Km}(A_m)$ の式を構成する目�
 二接線比の平方根という自然な候補も非Kummer性で除外された。
 全MW・最小切断体・整数 $T$ とともに、この明示Nikulin対応を保持する。
 
+\subsubsection{$S_3$ で移した階数1pencilと元の $X$ 族への帰還}
+\label{sec:c15d12-rank-one-return}
+
+前節の被覆の $z\mapsto-z$ 対称性から、元の $Y_t$ の階数1pencilを短く回収できる。
+これは係数 $S_3$ による元のpencilの移動であり、新しい自己同型軌道を主張するものではない。
+以下では $a=(1-t)/(1+t)$、$c=a+1$、$d=6a/c$ を保つ。
+
+\begin{proposition}[$S_3$ で移したpencilの式と全切断]
+\label{prop:c15d12-rank-one-return}
+式\eqref{eq:c14d12-original-split-cubic}上で $w=KU$、$D=U+w+1$ と置く。
+次の変換は $\Q(a)$ 上の函数体を保つ。
+\begin{equation}\label{eq:c15d12-rank-one-coordinates}
+ x=dw(w-1)^2\frac{cw+aU-1}{D},\qquad
+ y=dwUV\frac{(w-1)^2(w-c)}{D^2}.
+\end{equation}
+得られるWeierstrass式は
+\begin{equation}\label{eq:c15d12-rank-one-equation}
+ y^2=x\bigl(x^2-2dwF(w)x+d^2w^2(w-1)^2H(w)\bigr),
+\end{equation}
+ただし
+\[
+ F(w)=cw^2-3aw-1,\qquad H(w)=(cw-1)^2-4a^2w.
+\]
+$f=x/[dw(w-1)^2]$ とすると逆変換は
+\[
+ U=\frac{(c-f)w-f-1}{f-a},\qquad K=\frac wU,\qquad
+ V=\frac{yD^2}{dwU(w-1)^2(w-c)}.
+\]
+二形式は
+\begin{equation}\label{eq:c15d12-rank-one-form}
+ \frac{dw\wedge dx}{y}
+ =-\frac{dK\wedge dU}{V}=\frac1c\Omega_Y.
+\end{equation}
+very generalなパラメータでfiberは $2I_1^*+I_4+3I_2$、全torsionは $\Z/2$、
+自由MW群は高さ $3/2$ の一つの切断
+\begin{equation}\label{eq:c15d12-rank-one-generator}
+ x_G=\frac{da^3}{c}w^2,\qquad
+ y_G=da^2\sqrt6\,w^2(w-c)(w-c^{-2})
+\end{equation}
+で生成される。全幾何MW切断の最小係数体は $\Q(a,\sqrt6)$ である。
+\end{proposition}
+
+\begin{proof}
+座標式と逆式は直接代入で確認できる。
+$\partial x/\partial U=-dw(w-1)^2(w-c)/D^2$ を用いれば二形式も従う。
+判別式は
+\[
+ \Delta=256d^6w^7(w-1)^4(w-c)^2H(w)^2.
+\]
+$0,\infty$ で $v(\Delta)=7$, $v(c_4)=2$ なので $I_1^*$、
+$w=1$ が $I_4$、$w=c$ と $H=0$ の二点が $I_2$ である。
+追加2-torsionには $\sqrt w$ が必要であり、$B=d^2w^2(w-1)^2H$ が平方でないので
+位数4の切断もない。加法fiberでのtorsionの成分群への単射から、全torsionは $\Z/2$。
+自明格子は $U\perp D_5(-1)^2\perp A_3(-1)\perp A_1(-1)^3$、
+rank 18、行列式の絶対値512である。
+既存の $\rho(Y_t)=19$, $|\det\NS(Y_t)|=192$ から、全自由MW格子はrank 1、行列式 $3/2$。
+
+式\eqref{eq:c15d12-rank-one-generator}は前節の $Q$ の降下であり、
+$w=z^2$ の底変換で高さ3になるので、高さは $3/2$ である。
+従って全自由群の生成元である。式の係数から $\sqrt6$ が十分かつ必要なので、
+全切断の最小係数体の主張も従う。
+\end{proof}
+
+\paragraph{元のpencilと生成元の正確な回収。}
+$c'=1+a'$ とし、元の $X,Y$ の係数を
+$p'=1/(4c'^3)$、$q'=a'^3/(4c'^3)$ で表示する。
+\begin{equation}\label{eq:c15d12-rank-one-S3-parameters}
+ a'=-\frac1c,\qquad c'=\frac ac,\qquad
+ u'=-\frac wc,
+ \qquad t'=\frac{t+3}{1-t}
+\end{equation}
+と置けば、元の $Y_{t'}$ のWeierstrass座標を $\mathsf X,\mathsf Y$ として
+\begin{equation}\label{eq:c15d12-rank-one-S3-scaling}
+ x=a^4\mathsf X,\qquad y=-a^6\mathsf Y
+\end{equation}
+が式\eqref{eq:c15d12-rank-one-equation}を与える。
+実際、元の $P,Q$ をこのパラメータで評価すると
+\[
+ P'(u')=\frac{F(w)}{a^3},\qquad
+ Q'(u')=\frac{(w-1)^2H(w)}{a^6}.
+\]
+式\eqref{eq:c14d12-S3-relations}の $\rho^2=(\sigma\tau)^2=\tau\sigma$ を使えば、
+元の楕円底 $u=a((K+1)U+1)/(KU)$ は正確に $u'=-w/c$ へ移る。
+縦座標の負号は式\eqref{eq:c15d12-rank-one-form}と既存の $S_3$ の二形式を整合させる。
+
+元の $X$ の既知切断 $R$ を標準2-isogenyで $Y$ へ送ると
+\[
+ \mathsf X_G=6u'^2,\qquad
+ \mathsf Y_G=24\sqrt6\,u'^2(1+u')(q'-p'u')
+\]
+となる。これに式\eqref{eq:c15d12-rank-one-S3-scaling}を適用すると、
+式\eqref{eq:c15d12-rank-one-generator}を回収する。
+従ってこの生成元も既存の対応と独立な新しいMW方向ではない。
+
+\paragraph{唯一の2-torsion商は元の $X$ 族へ戻る。}
+式\eqref{eq:c15d12-rank-one-equation}を $y^2=x(x^2+Ax+B)$ と書く。
+標準の商写像
+\[
+ x_1=x+A+B/x,\qquad y_1=y(1-B/x^2)
+\]
+の像は
+\begin{equation}\label{eq:c15d12-rank-one-isogeny-target}
+ y_1^2=x_1\bigl(x_1^2+4dwF(w)x_1+16d^2w^3(w-c)^2\bigr).
+\end{equation}
+恒等式 $F(w)^2-(w-1)^2H(w)=4w(w-c)^2$ が係数を与える。
+この式は、式\eqref{eq:c15d12-rank-one-S3-parameters}の $a',u'$ における元の
+$X_{t'}$ の方程式\eqref{eq:tm-d12-weierstrass}と
+\begin{equation}\label{eq:c15d12-rank-one-X-scaling}
+ x_1=4a^4\mathsf x,\qquad y_1=8a^6\mathsf y
+\end{equation}
+で正確に同型である。従ってfiberは $2I_2^*+I_4+I_2+2I_1$、
+全自由MW高さは $3/4$、$T=\langle2,2,-6\rangle$ を既存定理から回収する。
+特にこの商もPrymのKummerへ移る写像ではない。
+$\Omega_{X_{t'}}=du'\wedge d\mathsf x/\mathsf y$ と定めれば、合成写像は
+\[
+ \Omega_{X_{t'}}\longmapsto-\frac{2a^2}{c^2}\Omega_{Y_t}
+ =-\frac{(1-t)^2}{2}\Omega_{Y_t}
+\]
+を満たす。
+
+\paragraph{既存の非Kummer被覆との関係。}
+$w=z^2$ の前の有理楕円面は
+\[
+ v^2=x\bigl(x^2-2dF(w)x+d^2(w-1)^2H(w)\bigr)
+\]
+であり、fiberは $I_4+3I_2+2I_1$。
+式\eqref{eq:c15d12-rank-one-equation}はその $w$-twist、
+$\mathcal Z_a$ はその二次底変換である。
+既存の有理楕円面\eqref{eq:c3d12-rational}を $a',u'$ で評価し、
+$u'=-w/c$ に沿って引き戻した上で
+\[
+ D_0=-da^3=-\frac{6a^4}{c}
+\]
+という定数twistを施すと、上の有理楕円面になる。
+さらに旧被覆の $u'=v_0^2$ と今回の $w=z^2$ は $v_0=z\sqrt{-1/c}$ で比較できる。
+従って $\mathcal Z_a$ は幾何的には既存の非Kummer被覆 $\widetilde Y_q$ の
+$S_3$ 移動後の判別曲線特殊化である。
+本節と前節で確定したのは、その特殊化の全MW階数3・高さ格子・整数 $T$ と、
+表示された算術模型の全切断の最小係数体である。
+幾何的な特殊化の一致から、二つの $\Q(a)$ 模型の無条件の同型を結論しない。
+
 \subsubsection{既知fiber成分と全切断からのdisjoint配置の上限}
 \label{sec:c15d12-fourteen-curves}
 
@@ -16922,6 +17069,69 @@ $O$ を含めて高々14本となる。
 式\eqref{eq:c15d12-thirteen-intersecting-groups}が上限の有限証明書となる。
 次に十六曲線配置を探す際には、多重切断または別のpencilを明示的に取り入れる。
 
+\paragraph{多重切断を探すための整数類。}
+以下は現在の比較問題に使う研究メモであり、十六本の曲線配置の構成ではない。
+上で表示した十四本の $A_1(-1)^{14}$ の $\NS(Y_t)$ 内のprimitive closureの指数は8である。
+これは完全MW基底とtorsionを含むNS基底内のSmith形の非単位部分
+$(2,2,2)$ から確認できる。
+
+直交する有効因子の候補を短い座標で記す。
+$e=O+F$、$\varphi(P),\varphi(Q)$ をShioda射影とし、
+その平方をそれぞれ $-1,-3/2$ とする。
+$D_4$ の中央成分、$K=\infty$ と $C=0$ の $I_4$ の中央成分に対応する
+負の基本weightを $\lambda_0,\lambda_\infty,\lambda_C$ と置く。
+明示的には
+\[
+ \lambda_0=-2D_*-D_1-D_2-D_3,\qquad
+ \lambda_v=-\tfrac12\Theta_{v,1}-\Theta_{v,2}-\tfrac12\Theta_{v,3}
+ \quad(v=\infty,C).
+\]
+それらの平方は $-2,-1,-1$ で、相互に直交する。
+\begin{equation}\label{eq:c15d12-multisection-class}
+ \mathcal D(d;\alpha,\beta,\gamma,v)
+ =d\bigl(e+F+\varphi(P)\bigr)
+     +\alpha\lambda_0+\beta\lambda_\infty+\gamma\lambda_C
+     +v\varphi(Q)
+\end{equation}
+は先の十四本全てに直交し、
+\[
+ \mathcal D\cdot F=d,\qquad
+ \mathcal D^2=d^2-2\alpha^2-\beta^2-\gamma^2-\frac32v^2
+\]
+となる。以下に挙げる候補は全て整数NSに属することを別途確認している。
+次数4の四候補は
+\begin{equation}\label{eq:c15d12-degree-four-candidates}
+ \mathcal D(4;2,0,2,\pm2),\qquad
+ \mathcal D(4;2,2,0,\pm2).
+\end{equation}
+いずれも平方 $-2$ である。
+順を最初の組の $-2,+2$、次の組の $-2,+2$ とすれば、交点行列は
+\[
+ \begin{pmatrix}
+ -2&10&2&14\\10&-2&14&2\\2&14&-2&10\\14&2&10&-2
+ \end{pmatrix}.
+\]
+従って、この四候補から二本を選ぶだけでは十四本を十六本へ延長できない。
+既に得た別の手掛かりとして
+\begin{equation}\label{eq:c15d12-degree-eight-ten-candidates}
+ \mathcal D(8;1,2,6,-4),\qquad \mathcal D(10;2,2,6,-6)
+\end{equation}
+も整数NS内の平方 $-2$ の類であり、互いの交点は0である。
+
+探索では $2\le d\le12$、$0\le\alpha\le d/2$、$0\le\beta,\gamma\le d$、
+$|v|\le d+1$ の整数を取り、整数NSへの所属、平方 $-2$、既知切断との非負交点を調べた。
+最後の検査に用いた切断は $n\in\{0,1,2\}$、$-2\le m\le2$ と全torsionである。
+ここでは探索範囲外の分類を主張せず、保存する再現計算は表示した固定候補と
+十四本のprimitive closure指数に限定する。
+
+これらの候補の有効性自体はRiemann--Rochから従う。
+平方 $-2$ なら $\mathcal D$ または $-\mathcal D$ が有効であり、
+nefなfiber類との正の交点 $d>0$ が後者を排除するためである。
+しかし、有効因子が既約な有理曲線であること、表示した次数が一本の曲線の
+多重切断次数となること、座標方程式、十六本の互いに素な曲線への延長は未証明である。
+式\eqref{eq:c15d12-degree-eight-ten-candidates}の交点0も、
+有効因子が共通成分を持たないことを単独では保証しない。
+
 \paragraph{比較の範囲と残る係数問題。}
 二パラメータ族の一般点での「主偏極を持たない」という結論と、
 判別曲線上での「主偏極が現れる」という結論は両立する。
@@ -16942,6 +17152,7 @@ Bending模型との最小双次数対応とその最小定義体も上で明示�
 三つのfiberwise二次商と接線比からの別被覆は全て非Kummerであり、
 このpencilの全切断とfiber成分だけでは十六本のKummer配置を作れない。
 次は少なくとも二本の多重切断を含む配置、または別の楕円構造を構成する。
+表示した次数8・10の直交する有効類について、線形系の固定成分と既約性を確認するのが具体的な着手点となる。
 平面deckを保つ比較は固定曲線数により排除され、
 六接線交点pencilのJacobian化は算術的torsorを失うので使えない。
 Prymの楕円商とLegendre族の関係も入力となるが、
@@ -21152,10 +21363,17 @@ $Z_{11}/Q_{10}$ の係数と保型形式の対応には、2026年のプレプリ
 定数二次体上の模型、全isogeny次数と三つの自己Richelot対応を決定した。
 第\ref{sec:c13d12-correspondence}--\ref{sec:c13d12-prym-legendre}節で、
 最小双次数 $(2,2)$ 対応、自然な商の主偏極の最小体、PrymとLegendre twistを明示した。
-次には種数3模型の二つのinvolutionと楕円商を入力に、
-元のK3係数族の別のfibrationまたはinvolutionからPrymのKummer模型を構成する。
-その有理対応が選ぶtwist、偏極、二形式を追跡し、
-$\Q(\sqrt{-3})(t)$ 上に既にある型 $(1,2)$ の模型と、主偏極に必要な二次拡大を区別する。
+第\ref{sec:c14d12-canonical-Kummer}--\ref{sec:c14d12-dual-Prym-Kummer}節で、
+canonicalなPrym Kummerと双対被覆を係数体上で明示した。
+元の $Y_t$ の粗体ノルム模型、全MWと切断体、係数 $S_3$ の作用も確定した。
+三つのfiberwise二次商と接線比被覆は全て非Kummerであり、
+$S_3$ で移した階数1pencilの二次商は元の $X$ 族へ戻る。
+従って次は第\ref{sec:c15d12-fourteen-curves}節の上限十四本を踏まえ、
+多重切断を含む十六曲線配置または別のpencilを構成し、二つのKummer模型を直接結ぶ。
+式\eqref{eq:c15d12-degree-eight-ten-candidates}の有効 $(-2)$ 類は互いに直交するが、
+既約性と実際の曲線方程式は未証明なので、まずその線形系と固定成分を調べる。
+有理対応が選ぶK3のtwist、偏極、二形式を追跡し、
+アーベル面の中央twistがKummerで消えることとは区別する。
 全実自己準同型体を仮定する最小体定理は、この四元数乗法曲線へそのまま適用しない。
 JacobianのNS/T、全次数集合、六偏極の分類を再び未解決扱いにしない。
 \item \textbf{格子の追加対称性を曲面で実現する。}
