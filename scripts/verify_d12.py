@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Exact certificates for D12 isogenies and quaternionic periods, 2026-11-30 / v1.15.
+"""Exact certificates for D12 isogenies and quaternionic periods, 2026-11-30 / v2.0.
 
 Run: python scripts/verify_d12.py
 Requires SymPy 1.14.0. The geometric arguments about the period-map dimension,
-component groups, and Kummer criterion are written in papers/k3-modular.tex; this
+component groups, and Kummer criterion are written in papers/quaternionic-k3.tex;
+Richelot kernels and relative descent are in papers/richelot-descent.tex. This
 script verifies their explicit algebra and finite lattice certificates.
 """
 import sympy as S
@@ -945,7 +946,7 @@ def verify_d12_quartic_torsor():
     """D12 quartic: exact birational normalization and Jacobian twist.
 
     Python 3.10+, SymPy 1.13+.  The period/index argument uses the proved NS
-    lattice of Y and is a mathematical proof in papers/k3-modular.tex;
+    lattice of Y and is a mathematical proof in papers/quaternionic-k3.tex;
     the assertions below check its polynomial and finite numerical inputs.
     """
     import sympy as sp
@@ -1082,7 +1083,7 @@ def verify_d12_jacobian():
     Requires Python 3 and SymPy.  Run this file directly; it has no repository imports.
     These are finite exact checks, not formal proofs of the geometric input:
     Meinsma--Shinder Lemma 4.4, the K3 period argument, or the rational-map degree bound.
-    Date: 2026-11-30.  See papers/k3-modular.tex for the geometric proof.
+    Date: 2026-11-30.  See papers/quaternionic-k3.tex for the geometric proof.
     """
 
     from itertools import product
@@ -1694,7 +1695,7 @@ if __name__ == "__main__":
 #!/usr/bin/env python3
 """Exact arithmetic certificates for the D12 relative definition-field theorem.
 
-2026-11-30. Geometry and descent are proved in papers/k3-modular.tex; this script
+2026-11-30. Geometry and descent are proved in papers/richelot-descent.tex; this script
 checks the explicit BFS specialization and the CM counterexample, not those
 geometric theorems. Requires Python 3 and SymPy.
 """
@@ -3553,7 +3554,7 @@ if __name__ == "__main__":
 
 """Exact checks for the normalized discriminant-12 degree-two correspondence.
 
-2026-11-30 / v1.15.  All calculations use rational function fields.
+2026-11-30 / v2.0.  All calculations use rational function fields.
 The script checks polynomial identities and differential matrices; it does
 not replace the geometric proof about Jacobians, adjoints or polarizations.
 """
@@ -4171,7 +4172,7 @@ if __name__ == "__main__":
 
 
 def verify_d14_six_lines():
-    """Exact identities for papers/k3-modular.tex, section c14d12-six-lines, 2026-11-30.
+    """Exact identities for papers/quaternionic-k3.tex, section c14d12-six-lines, 2026-11-30.
     Run with Python/SymPy.  The no-section valuation argument is in the proof.
     """
     import sympy as s
@@ -4363,7 +4364,7 @@ if __name__=='__main__':
 """Exact identities for the dual Prym Kummer fibration (2026-11-30).
 
 The geometric identification with the canonical dual quotient is proved in
-papers/k3-modular.tex, not inferred from these identities.
+papers/quaternionic-k3.tex, not inferred from these identities.
 """
 
 
@@ -4565,7 +4566,7 @@ def verify_d14_original_alternate():
     eq(S.diff(jbg,t),jp,'derivative of coarse coordinate for descended form')
     eq(jp.subs(t,tp)*S.diff(tp,t),jp,'descended two-form cocycle')
 
-    print(f'PASS: {checks} exact algebra groups; local resolutions and lattice input are proved in papers/k3-modular.tex.')
+    print(f'PASS: {checks} exact algebra groups; local resolutions and lattice input are proved in papers/quaternionic-k3.tex.')
 
 
 if __name__ == "__main__":
@@ -4660,7 +4661,7 @@ def verify_d15_coarse_plane():
     parametrization = {x0:4*c*(3*s-1),x1:4*c*s*(3*s-1),x2:3-4*c*s*s}
     eq(quad.subs(parametrization, simultaneous=True),0,
        "rational parametrization of the descended conic")
-    print(f"PASS: {checks} exact coarse-plane checks; smooth minimal descent is proved in papers/k3-modular.tex.")
+    print(f"PASS: {checks} exact coarse-plane checks; smooth minimal descent is proved in papers/quaternionic-k3.tex.")
 
 
 

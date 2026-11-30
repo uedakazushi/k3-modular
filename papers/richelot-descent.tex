@@ -1,0 +1,1661 @@
+% 実乗法アーベル面のRichelot商と相対最小定義体。2026-11-30 / v2.0
+\RequirePackage{fix-cm}
+\documentclass[a4paper,11pt]{ltjsarticle}
+\input{common/preamble}
+\hypersetup{pdftitle={実乗法アーベル面のRichelot商と相対最小定義体},pdfauthor={}}
+\title{実乗法アーベル面のRichelot商と相対最小定義体}
+\author{}
+\date{2026年11月30日\quad v2.0}
+\begin{document}
+\maketitle
+\begin{abstract}
+全ての幾何学的自己準同型が基礎体上で定義され、自己準同型代数が全実数体である
+幾何学的に単純なアーベル多様体について、有限核による商の相対最小定義体を決定する。
+商の幾何学的同型類がある体上で定義されるための必要十分条件は、核がその体上で定義されることであり、
+最小体上の全ての模型は二次twistで尽くされる。
+これを $\Z[\sqrt3]$ 実乗法を持つアーベル面のRichelot商へ適用する。
+十五の核のうち八つは conductor を2倍し、偏極を忘れると四つの同型類を与える。
+四次resolventと判別式による二次twistを用いて、四つのfield of moduliと八つの最小定義体を明示する。
+Bruin--Flynn--Shnidmanの有理曲線の一例から、実埋込みを持つ四次のfield of moduliを持ちながら
+実数上の模型を持たない二つのアーベル面を構成する。
+同じ整数格子の記述により、三つの主偏極商、六偏極の完全二部配置、隣接する実乗法orderも求める。
+\end{abstract}
+
+\section{Introduction}
+\label{sec:rd-introduction}
+
+isogenyの核が基礎体上で定義されれば、その商も基礎体上で定義される。
+逆向きの問題では、終域だけを固定し、商写像を忘れることが本質的である。
+同じ幾何学的アーベル多様体が別の模型を持つ可能性を排除しなければ、
+特定の商写像の定義体から終域の最小定義体を決めることはできない。
+本稿では始域の全自己準同型が定義されるという条件の下で、この逆向きを扱う。
+
+\subsection{主結果}
+
+以下では標数を0とする。アーベル多様体の模型と同型は原点を保つものを意味する。
+偏極の降下は準同型 $A\to A^\vee$ の降下を意味し、
+具体的な線束やtheta因子の降下と区別する。
+
+\begin{theorem}[相対最小定義体]
+\label{thm:rd-main-descent}
+$B/k$ を幾何学的に単純なアーベル多様体とし、
+$\operatorname{End}^0_{\bar k}(B)$ は全実数体、
+$\operatorname{End}_{\bar k}(B)=\operatorname{End}_k(B)$ と仮定する。
+有限部分群 $H\subset B(\bar k)$ と代数的中間体 $k\subset K\subset\bar k$ に対して
+\[
+ B_{\bar k}/H\text{ が }K\text{ 模型を持つ}
+ \quad\Longleftrightarrow\quad
+ H\text{ が }\operatorname{Gal}(\bar k/K)\text{ 不変}
+\]
+が成り立つ。従って核の固定体 $k_H$ は唯一の相対最小定義体である。
+$K\supset k_H$ 上の全ての模型は商 $B_K/H$ の二次twistであり、
+各模型上で全ての幾何学的偏極準同型が定義される。
+\end{theorem}
+
+完全な主張と証明は定理\ref{thm:c9d12-minimal-field}に与える。
+鍵は、二つの模型間の $\operatorname{Hom}^0$ が自己準同型体上一次元となり、
+その有限Galois像が $\{\pm1\}$ に限られることである。
+この議論は、field of moduli上の特定の降下cocycleだけを調べる場合と異なり、
+全ての相対定義体を一度に制御する。
+unit根の仮定が必要なことは、$j=-12288000$ の楕円曲線を用いて示す。
+
+実二次order $\mathcal O=\Z[\rho]$、$\rho^2=3$、$\varepsilon=2+\rho$ を固定する。
+一般の主偏極面 $(B,\theta)$ の全自己準同型環が $\mathcal O$ であるとき、
+Richelot核とは $B[2]$ のWeil pairingに関する極大等方部分群をいう。
+その数は十五であり、核 $B[1+\rho]$ は六つのWeierstrass点の三対分割を定める。
+
+\begin{theorem}[八商と四次resolvent]
+\label{thm:rd-main-resolvent}
+一般の $(B,\theta)$ について、十五のRichelot核は
+$\mathcal O$ を保つ七核と、終域のorderが $\mathcal O_2=\Z[2\rho]$ となる八核に分かれる。
+後者の核 $H$ と $\varepsilon H$ は同じ非偏極面の二つの主偏極を与え、四つの非偏極同型類は相異なる。
+分岐点の三対を $r_i^\pm=u_i\pm d_i$ と書き、$a_i=d_i^2$、
+$s_1,s_2,s_3$ を $a_1,a_2,a_3$ の基本対称式、
+$D=\prod_{i<j}(a_i-a_j)^2$ と置く。
+対応する被覆が非分岐となる一般点では、四つの同型類とその二主偏極は
+\begin{align*}
+ R(T)&=T^4-2s_2T^2-8s_3T+s_2^2-4s_1s_3=0,\\
+ W^2&=D(s_1+2T)
+\end{align*}
+で記述される。Bruin--Flynn--Shnidmanのfull $\sqrt3$-level族の関数体 $k$ 上では、
+非偏極field of moduliは $k(T)$、唯一の相対最小定義体は $k(T,W)$ であり、次数はそれぞれ4と8である。
+\end{theorem}
+
+整数格子による核の分類は定理\ref{thm:c7d12-fifteen}、
+式とGalois作用は第\ref{sec:c8d12-weierstrass}--\ref{sec:c8d12-descent-obstruction}節、
+最小体の結論は系\ref{cor:c9d12-eight-minimal}で証明する。
+二次式の $D$ は三対の奇置換による向きの反転を補うために必要である。
+$D=0$ はこのresolvent座標の衝突であり、元の曲線の退化と同一視しない。
+
+数体上の例には、既知の曲線
+\[
+ C:\ y^2=(x+1)(8x^4-11x^3+9x^2-16x+20)
+\]
+を用いる。その八つの非安定Richelot核と商の最小定義体は共通で、
+\[
+ L=\Q\bigl(\sqrt2,\sqrt{41+40\sqrt2},\sqrt{-31}\bigr),
+ \qquad [L:\Q]=8
+\]
+となる。四つの非偏極商のうち二つのfield of moduliは
+$F=\Q(\sqrt2,\sqrt{41+40\sqrt2})$ である。
+この $F$ は実埋込みを持つが、対応する二面は $\R$ 模型を持たない
+（命題\ref{prop:c9d12-real-obstruction}）。
+
+\subsection{先行研究との関係}
+
+Bruin--Flynn--Shnidman \cite[Theorem~1.1, Proposition~3.4]{BruinFlynnShnidman2023}
+はfull $\sqrt3$-level構造を持つ種数2曲線の有理パラメータ表示と、
+$1+\sqrt3$ による自己Richelot対応を与えている。
+本稿はその曲線や自己対応の存在を新しい結果とはしない。
+この入力から出発し、conductorが増す八核を同時に追跡し、
+偏極を忘れた同型類、そのfield of moduli、実際の最小定義体の差を具体化する。
+数体例に必要な実乗法・幾何学的単純性・2でのsplit toric reductionも同論文から入力する。
+
+Bruin--Doerksen \cite[Section~4, Proposition~4.3]{BruinDoerksen2011}
+は非代数閉体上のRichelot公式を、核の三つの非零点が個別に有理でない場合も含めて記述する。
+本稿の曲線公式はこの算術的twistを保持する。
+四次resolventと偏極を選ぶ二次被覆は、さらに三対分割の置換作用を追跡して得る。
+Brooks--Jetchev--Wesolowski \cite{BrooksJetchevWesolowski2017} の局所orderの隣接理論は
+有限体上のordinaryな単純アーベル多様体を扱う。
+本稿では複素実乗法面の整数格子を直接計算し、$7+8$ および $1+6+8$ の計数、
+偏極と非偏極同型類を同じ基底で照合する。
+
+全実乗法を持つアーベル多様体の定義体はRibet\cite{Ribet1994}が研究し、
+Guitart--Quer \cite[Section~3, Proposition~3.5]{GuitartQuer2014}
+などでisogeny類の降下がGalois cohomologyを用いて扱われている。
+本稿は基礎体上の始域を固定し、その有限商の幾何学的同型類を指定する。
+二次twistの存在と通常のGalois降下は既知の一般論
+\cite{MazurRubinSilverberg2007}を用いる。
+ここでは有限Galois像を調べ、核の固定体による判定を取り出す。
+相対最小体定理、六偏極の配置、および具体的なresolventの記述について、
+一致する先行結果の有無の網羅的な確認は未了である。
+
+\subsection{構成と適用範囲}
+
+第\ref{sec:c9d12-minimal-field}節で一般降下定理を証明する。
+第\ref{sec:rd-polarizations}節で $(1,2)$ 偏極から三つの主偏極商を構成し、
+整数周期基底と六偏極を求める。
+続いて十五の核、resolvent、monodromyと降下障害を扱い、最後に数体例を計算する。
+幾何学的分類では複素数上のvery generalな面を扱い、
+算術的降下では全自己準同型が基礎体上にあることを個別に仮定する。
+非可換な四元数乗法を持つ特殊曲線へ、定理\ref{thm:rd-main-descent}をそのまま適用することはできない。
+この場合の具体的なK3族と対応は別稿\cite{K3Quaternionic2026}で扱う。
+
+\begingroup\small\tableofcontents\endgroup
+
+\section{全実自己準同型体と相対的な最小定義体}
+\label{sec:c9d12-minimal-field}
+
+固定した始域からの商について、核の定義体が商の全ての相対定義体を支配する。
+以下の「模型」は原点を持つアーベル多様体の模型を意味し、平行移動を同型群に加えない。
+また偏極の定義体とは偏極準同型 $A\to A^\vee$ の定義体であり、
+個別のample線束やtheta因子の降下とは区別する。
+
+\begin{theorem}[kernelが決める唯一の相対最小体]
+\label{thm:c9d12-minimal-field}
+$k$ を標数0の体、$\bar k$ を固定した代数閉包とする。
+$B/k$ は幾何学的に単純で、
+\[
+ \operatorname{End}^0_{\bar k}(B)=F_{\mathrm{RM}}
+ \quad\text{は全実数体},\qquad
+ \operatorname{End}_{\bar k}(B)=\operatorname{End}_k(B)
+\]
+と仮定する。有限部分群 $H\subset B(\bar k)$ に対し
+$A=B_{\bar k}/H$ と置き、
+\begin{equation}\label{eq:c9d12-kernel-field}
+ k_H=\bar k^{\{\sigma\in\operatorname{Gal}(\bar k/k):\sigma H=H\}}
+\end{equation}
+をkernelの定義体とする。このとき次が成り立つ。
+\begin{enumerate}
+\item 任意の代数的中間体 $k\subset K\subset\bar k$ について
+\begin{equation}\label{eq:c9d12-field-equivalence}
+ A\text{ が }K\text{ 模型を持つ}
+ \quad\Longleftrightarrow\quad H\text{ が }\operatorname{Gal}(\bar k/K)\text{ 不変}
+ \quad\Longleftrightarrow\quad k_H\subset K.
+\end{equation}
+従って $k_H/k$ は有限拡大であり、$A$ の唯一の最小相対定義体である。
+この体は、同じ $A$ を与えるisogeny $B_{\bar k}\to A$ の選択によらない。
+\item $K\supset k_H$ では商 $A_H=B_K/H$ が定義され、
+その全ての幾何学的自己準同型は $K$ 上で定義される。
+$A$ の $K$ 模型の $K$ 同型類は $A_H$ の二次twistで尽くされ、
+その集合は $K^\times/K^{\times2}$ と一対一に対応する。
+\item これらのどの $K$ 模型でも、全ての幾何学的偏極準同型が $K$ 上で定義される。
+従って一つの偏極を指定しても、指定しなくても、相対定義体の集合は変わらない。
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+まず $A_0/K$ が $A$ の模型なら、商写像と幾何学的同型を合成して
+kernelが $H$ のisogeny $f:B_{\bar k}\to(A_0)_{\bar k}$ を得る。
+$\operatorname{Hom}^0(B_{\bar k},(A_0)_{\bar k})$ は $F_{\mathrm{RM}}$ 上一次元である。
+始域の全自己準同型が $K$ 上で定義されているのでGalois作用はこの体上線型であり、
+$f$ 自身の定義に有限拡大しか要しないことから、その像は有限である。
+全実数体のunit根は $\pm1$ だけなので $\sigma f=\pm f$ となり、$H$ は不変である。
+逆に $H$ が不変なら有限部分群schemeとして $K$ 上に降下し、商 $B_K/H$ が存在する。
+$H$ の有限個の点は共通の有限拡大上で定義されるので、その安定化群は開部分群である。
+Galois対応から式\eqref{eq:c9d12-field-equivalence}と $k_H/k$ の有限性を得る。
+同じ幾何学的同型類を持つ二つの商は定義体の集合が等しいため、最小体も等しい。
+
+$\pi:B_K\to A_H$ は $K$ 上のisogenyなので、
+\[
+ \operatorname{End}^0_{\bar k}(A_H)
+       =\pi F_{\mathrm{RM}}\pi^{-1}
+\]
+へのGalois作用は自明である。整数的な自己準同型もGalois不変であるから、全て $K$ 上の射となる。
+$\mathcal O_H=\operatorname{End}_{\bar k}(A_H)$ とすると、
+$\operatorname{Aut}_{\bar k}(A_H)=\mathcal O_H^\times$ へのGalois作用は自明である。
+模型を分類する通常の連続Galois cocycleは従って準同型であり、
+その像は有限なので $\{\pm1\}$ に含まれる。
+また自己同型群は可換なのでcoboundaryは自明であり、
+\begin{equation}\label{eq:c9d12-forms}
+ H^1(K,\operatorname{Aut}_{\bar k}(A_H))
+ =\operatorname{Hom}_{\mathrm{cont}}(\operatorname{Gal}(\bar k/K),\{\pm1\})
+ \cong K^\times/K^{\times2}.
+\end{equation}
+これらのcocycleによるtwistは実在する。
+この二次twistの構成自体は既知であり、例えば
+\cite[Definition~1.1 and Example~1.5(ii)]{MazurRubinSilverberg2007}を参照できる。
+
+最後に $A_H/K$ 上の一つの偏極 $\lambda_0$ を取る。
+任意の幾何学的偏極 $\lambda$ に対し
+$\lambda_0^{-1}\lambda\in\operatorname{End}^0_{\bar k}(A_H)$ は $K$ 上で定義されるので、
+$\lambda$ も $K$ 上の準同型である。
+二次twistのcocycle $[-1]$ は、各偏極に
+$[-1]^\vee\lambda[-1]=\lambda$ と作用するため、この結論は全てのtwist上で保たれる。
+ここでは偏極を表す具体的な線束や有効因子が同時に降下するとは主張していない。
+\end{proof}
+
+この定理の「最小」は、指定した $k$ を含む体を、指定した $\bar k$ 内で比較する意味である。
+基礎体の実乗法を忘れた別の降下問題へ無条件に移すことはできない。
+証明が用いる数体の性質はunit根が $\pm1$ のみという点なので、
+全実数体という仮定は、この性質を持つ任意の自己準同型体へ弱められる。
+
+\subsection{unit根が増える場合の明示的な反例}
+\label{sec:c9d12-cm-limit}
+
+定理\ref{thm:c9d12-minimal-field}のunit根に関する条件は本質的である。
+$k=\Q(\sqrt{-3})$、$E:y^2=x^3+1$ とし、$u^3=-4$ を取る。
+点 $P=(u,\sqrt{-3})$ は位数3であり、$H=\{O,P,-P\}$ の定義体は
+$k(u)/k$、次数3である。$\zeta_3$ による自己同型
+$(x,y)\mapsto(\zeta_3x,y)$ がこの三つの共役核を交換する。
+全自己準同型は $k$ 上で定義されるが、その体のunit根は $\pm1$ に限られない。
+
+商は具体的に
+\begin{equation}\label{eq:c9d12-cm-velu}
+ \begin{gathered}
+ E/H:\quad Y^2=X^3-30u^2X+253,\\
+ X=x+\frac{6u^2}{x-u}-\frac{12}{(x-u)^2},\qquad Y=y\frac{dX}{dx}
+ \end{gathered}
+\end{equation}
+で与えられる。$u^3=-4$ と $y^2=x^3+1$ を代入すると恒等的に成り立ち、
+写像の次数は3、kernelは $H$ である。
+その $j$ 不変量は
+\[
+                 j(E/H)=-12288000
+\]
+であり、有理数体上の曲線
+\begin{equation}\label{eq:c9d12-cm-rational-model}
+                    E_0:\quad Y^2=X^3-120X+506
+\end{equation}
+も同じ $j$ 不変量を持つ。
+従って $E/H$ の幾何学的同型類は既に $k$ 上で定義されるが、$H$ は $k$ 上で定義されない。
+この例は、全自己準同型が基礎体上にあるという条件だけでは、
+kernelの体と商の最小定義体を同一視できないことを示す。
+
+
+\section{実乗法と主偏極商の整数幾何}
+\label{sec:rd-polarizations}
+\subsection{判別式12の偏極を変える三つの2-isogeny}
+\label{sec:c2d12-isogenies}
+
+複素アーベル面 $A$ と、次の原始的な Néron--Severi 標識を固定する。
+以後、very general とはこの標識を持つアーベル面の周期領域での一般性を意味する。
+\begin{equation}\label{eq:c2d12-nsa}
+ \operatorname{NS}(A)=\mathbb Za\oplus\mathbb Zb,\qquad
+ a^2=-2,\quad a\cdot b=0,\quad b^2=6,\qquad h=a+b
+\end{equation}
+とする。必要なら $a,b$ の符号を同時に反転して $h$ をampleに選ぶ。
+線束の類 $d$ に対応する対称準同型を
+$\lambda_d:A\longrightarrow A^\vee$ と書く。
+
+\begin{proposition}[整数実乗法と偏極のkernel]\label{prop:c2d12-rm}
+$\lambda_a$ はアーベル多様体の同型であり、
+\[
+ \rho=\lambda_a^{-1}\lambda_b\in\operatorname{End}(A),\qquad \rho^2=3.
+\]
+この作用による実乗法の整環は最大整環
+$\mathcal O=\mathbb Z[\sqrt3]$ である。すなわち
+$\operatorname{End}(A)\cap\mathbb Q[\rho]=\mathbb Z[\rho]$ であり、
+全自己準同型環については、補題\ref{lem:c6d12-end}でvery generalな場合を決定する。
+$\mathfrak p=(1+\sqrt3)$ と置くと
+\begin{equation}\label{eq:c2d12-kernel}
+ \lambda_h=\lambda_a(1+\rho),\qquad
+ K(h):=\ker\lambda_h=A[\mathfrak p]\cong(\mathcal O/\mathfrak p)^2,
+ \qquad \mathcal O/\mathfrak p=\mathbb F_2.
+\end{equation}
+特に $K(h)$ の三つの位数2部分群はすべて $\mathcal O$ 安定である。
+\end{proposition}
+
+\begin{proof}
+アーベル面上の線束について
+$\deg\lambda_d=\chi(d)^2=(d^2/2)^2$ なので $\deg\lambda_a=1$ である。
+$a$ がampleでないことは、この対称準同型が同型となることを妨げない。
+任意の整数 $m$ について
+\[
+ \deg(m-\rho)=\deg\lambda_{ma-b}=(m^2-3)^2
+\]
+だから、$H_1(A,\mathbb Q)$ 上の $\rho$ の特性多項式は
+$(t^2-3)^2$ である。
+
+この特性多項式だけでは $\rho^2=3$ は結論できないので、
+ampleな $h$ のRosati随伴を用いる。
+$\lambda_a\rho=\lambda_b=\rho^\vee\lambda_a$ より
+$\rho^\vee\lambda_b=\lambda_b\rho$ でもあり、
+\[
+ \rho^\vee\lambda_h=\lambda_h\rho
+\]
+が従う。従って $\rho$ の解析表現は $h$ の正定値Hermite形式に関して自己共役である。
+よって対角化可能で、最小多項式には重根がない。
+上の特性多項式と合わせると $\rho^2=3$ となる。
+$\mathbb Q(\sqrt3)$ の最大整環は $\mathbb Z[\sqrt3]$ であり、
+自己準同型の整数性から、同じ二次体内にこれを真に含むorderは生じない。
+
+$K(h)=\ker(1+\rho)$ は直ちに従う。
+$(\rho-1)(\rho+1)=2$ なのでその各点は2-torsionであり、
+偏極型 $(1,2)$ より位数は4である。
+また $(1+\sqrt3)^2=2(2+\sqrt3)$ で $2+\sqrt3$ はunitだから
+$\mathfrak p^2=(2)$ である。
+$K(h)$ 上では $\rho=-1=1$ となるので、
+そのすべての $\mathbb F_2$ 直線が実乗法で保たれる。
+\end{proof}
+
+\begin{theorem}[三つの主偏極商]\label{thm:c2d12-principal}
+$H\subset K(h)$ を三つの位数2部分群の一つとし、
+$f_H:A\longrightarrow B_H=A/H$ と置く。
+主偏極 $\theta_H$ が存在して
+\[
+ f_H^*\theta_H=h
+\]
+となる。さらに次が成り立つ。
+\begin{align}
+ f_H^*\operatorname{NS}(B_H)
+  &=\{ra+sb:r,s\in\mathbb Z,\ r\equiv s\pmod2\}
+    =\mathbb Zh\oplus\mathbb Z(3a+b),                         \label{eq:c2d12-ns-image}\\
+ \operatorname{NS}(B_H)&\cong\langle2\rangle\perp\langle-6\rangle.
+                                                               \label{eq:c2d12-nsb}
+\end{align}
+三つの商すべてに $\mathbb Z[\sqrt3]$ の作用が降りる。
+$f_H^*\beta_H=3a+b$ と置けば
+\[
+ \rho_H=\lambda_{\theta_H}^{-1}\lambda_{\beta_H},
+ \qquad \rho_H f_H=f_H\rho,\qquad \rho_H^2=3.
+\]
+各 $(B_H,\theta_H)$ は滑らかな種数2曲線のJacobianである。
+\end{theorem}
+
+\begin{proof}
+まず偏極の降下を整数Riemann形式で確認する。
+$A=V/\Lambda$ と書き、$H$ の非零点を $w/2\bmod\Lambda$ で表すと、
+$B_H=V/\Lambda_H$、$\Lambda_H=\Lambda+\mathbb Z(w/2)$ である。
+$H\subset K(h)$ は $E_h(w,\Lambda)\subset2\mathbb Z$ と同値なので、
+$E_h$ は $\Lambda_H$ 上でも整数値を取る。
+Hodge型 $(1,1)$ と正値性は変わらず、行列式は
+$\det E_h/[\Lambda_H:\Lambda]^2=4/4=1$ となるから、これは主偏極である。
+線束で述べれば、cyclicな $H$ 上ではtheta群の交代commutatorが自明で、
+$\mathbb C^\times$ の元の平方根を選んで持ち上げた生成元の平方を1にできる。
+従って線束は $H$ 線形化を持ち、商へ降りる。
+ここでは線束の同型を調整する $\operatorname{Pic}^0$ の自由度も許している。
+
+同じ格子表示から、任意の整数Riemann形式 $E_d$ に対して
+$2E_d$ は $\Lambda_H$ 上で整数値を取る。
+従って $f_H^*\operatorname{NS}(B_H)$ は $h,2a,2b$ を含み、
+右辺のparity部分格子を含む。その指数は高々2である。
+もし全 $\operatorname{NS}(A)$ に等しければ、$a=f_H^*c$ なる類があり、
+$c^2=a^2/\deg f_H=-1$ となる。
+これはアーベル面の整数交点格子が偶であることに反する。
+よって\eqref{eq:c2d12-ns-image}が成り立つ。
+isogenyは有理Néron--Severi群の同型を与えるので余分な階数も生じない。
+$k=3a+b$ と置けば
+\[
+ h^2=4,\quad h\cdot k=0,\quad k^2=-12.
+\]
+pullbackは交点を2倍するので、$(\theta_H,\beta_H)$ は
+\eqref{eq:c2d12-nsb}の基底となる。
+
+$H$ の $\mathcal O$ 安定性から $\rho$ は $\rho_H$ に降りる。
+そのRosati自己共役性に加え、
+\[
+ (1+\rho)\rho=3+\rho,\qquad
+ \lambda_h\rho=\lambda_{3a+b}
+\]
+より $\lambda_{\theta_H}\rho_H=\lambda_{\beta_H}$ が得られる。
+これはorderの整性を商のNéron--Severi基底からも確認する式である。
+
+$\langle2\rangle\perp\langle-6\rangle$ に非零の平方0の整数類はない。
+従って $B_H$ に楕円曲線は存在せず、$B_H$ は単純である。
+主偏極アーベル面は滑らかな種数2曲線のJacobianか、
+二つの楕円曲線の積に積偏極を入れたもののいずれかであり、
+後者はここでは排除される
+\cite[Section 2.1]{ClingherMalmendier2017}。
+\end{proof}
+
+\paragraph{三分岐とorderに関する範囲。}
+定理は固定した $(A,h)$ の偏極kernelにある三つの部分群についての主張である。
+一般のアーベル面から出るすべての2-isogenyを分類しているのではない。
+この三商には最大整環がそのまま作用するので、
+実乗法がconductor 2、判別式48のorderだけに縮む分岐はない。
+三つという数はkernelの選択の数であり、特殊点で商同士が同型になる可能性まで
+ここで排除する必要はない。
+
+
+\begin{lemma}[一般周期の有理Hodge自己準同型]
+\label{lem:rd-generic-hodge}
+上のNéron--Severi標識を持つ複素アーベル面のvery generalな点において
+\[
+ \operatorname{End}_{\mathrm{Hdg}}(T(A)_{\Q})=\Q
+\]
+が成り立つ。
+\end{lemma}
+\begin{proof}
+標識を $H^2(A,\Z)=3U$ の原始部分格子として固定すると、直交補は
+$T=U\perp\langle2\rangle\perp\langle-6\rangle$ である。
+トーラスの周期の全射性\cite[Theorem~1.6, Corollary~1.9]{Morrison1984}により、
+この標識と $h$ の正値性を保つ周期は、符号 $(2,2)$ のtype IV領域の開集合を動く。
+後述の整数Riemann形式とHumbert平面も、この領域の非空性を直接示す。
+非スカラー $u\in\operatorname{End}_{\Q}(T_{\Q})$ がHodge自己準同型なら、
+$H^{2,0}$ の直線は $u$ の固有直線である。
+従ってその周期は、真の固有空間の射影化の有限和に含まれる。
+非退化な滑らかな周期quadricは射影空間を張るので、その有限和は周期領域の開集合を含まない。
+有理行列 $u$ は可算個であり、有限levelで得るアーベル族の
+$\operatorname{End}(T)$ のHodge locusに代数性定理
+\cite[Theorem~1.1, Corollary~1.3]{CattaniDeligneKaplan1995}を適用すれば、
+除外すべき集合は可算個の真の閉代数的部分集合に含まれる。
+その外ではHodge自己準同型は有理スカラーだけである。
+\end{proof}
+
+
+\subsection{三つの整数超越格子とHumbert周期平面}
+\label{sec:c2d12-lattices}
+
+三商の超越格子への写像を、行列式だけでなく整数基底で記す。
+上の標識の $3U$ への原始埋め込みを
+$H^2(A,\mathbb Z)=\bigwedge^2H^1(A,\mathbb Z)$ で表示する。
+$v_1,\ldots,v_4$ を $\Lambda=H_1(A,\mathbb Z)$ の基底、
+$z_1,\ldots,z_4$ をその双対とし、$z_{ij}=z_i\wedge z_j$ と置く。
+向きを $z_1z_2z_3z_4$ によって固定すると
+\begin{equation}\label{eq:c2d12-wedge}
+ a=z_{13}+z_{24},\qquad b=z_{14}+3z_{23},\qquad
+ T(A)=\langle t_1,t_2,t_3,t_4\rangle
+       \cong U\perp\langle2\rangle\perp\langle-6\rangle,
+\end{equation}
+ただし
+\[
+ (t_1,t_2,t_3,t_4)=(z_{12},z_{34},z_{13}-z_{24},z_{14}-3z_{23}).
+\]
+これは三つの $U$ の基底を
+$(e_1,f_1)=(z_{12},z_{34})$、
+$(e_2,f_2)=(z_{13},-z_{24})$、
+$(e_3,f_3)=(z_{14},z_{23})$ とした標識である。
+
+この標識の整数 $H_1$ 基底としての存在も説明できる。
+$\mathcal O=\mathbb Z[\sqrt3]$ はnorm-Euclideanである。
+実際、二つの有理係数を最も近い整数で近似すれば剰余のnormの絶対値は
+$3/4$ 以下になる。従って $\Lambda$ は自由 $\mathcal O$ 加群rank 2である。
+$E_a(\rho x,y)=E_a(x,\rho y)$ とtrace pairingの非退化性から、
+$E_a$ はある $c\in\mathbb Q(\sqrt3)$ による
+$\operatorname{Tr}(c\det(x,y))$ と書ける。
+その $\mathbb Z$-双対格子は
+$(c^{-1}\mathfrak d^{-1})^2$、ただし $\mathfrak d=(2\sqrt3)$ である。
+$E_a$ のunimodular性より $c=u/(2\sqrt3)$、$u\in\mathcal O^\times$ となるので、
+$\mathcal O$ 基底を行列式 $u^{-1}$ の変換で選び直せば $u=1$ にできる。
+この基底を $(v_1,v_4)$ として $v_2=\rho v_1$、$v_3=\rho v_4$ と置くと、
+以下の二つの交代行列を得る。
+
+この $H_1$ 基底でRiemann形式と実乗法は
+\[
+ E_a=\begin{pmatrix}0&0&1&0\\0&0&0&1\\-1&0&0&0\\0&-1&0&0\end{pmatrix},
+ \quad
+ E_b=\begin{pmatrix}0&0&0&1\\0&0&3&0\\0&-3&0&0\\-1&0&0&0\end{pmatrix},
+ \quad
+ J=E_a^{-1}E_b=
+ \begin{pmatrix}0&3&0&0\\1&0&0&0\\0&0&0&1\\0&0&3&0\end{pmatrix}.
+\]
+従って三つのkernelの生成元を
+\begin{equation}\label{eq:c2d12-three-kernels}
+ \frac{v_1+v_2}{2},\qquad
+ \frac{v_3+v_4}{2},\qquad
+ \frac{v_1+v_2+v_3+v_4}{2}
+ \quad\bmod\Lambda
+\end{equation}
+と取れる。それぞれの商を $f_i:A\to B_i$ と書く。
+$H_1(B_i,\mathbb Z)=P_i\mathbb Z^4\supset\Lambda$ の基底行列は
+\begin{equation}\label{eq:c2d12-period-bases}
+ P_1=\begin{pmatrix}\frac12&0&0&0\\\frac12&1&0&0\\0&0&1&0\\0&0&0&1\end{pmatrix},
+ \quad
+ P_2=\begin{pmatrix}1&0&0&0\\0&1&0&0\\0&0&\frac12&0\\0&0&\frac12&1\end{pmatrix},
+ \quad
+ P_3=\begin{pmatrix}\frac12&0&0&0\\\frac12&1&0&0\\\frac12&0&1&0\\\frac12&0&0&1\end{pmatrix}.
+\end{equation}
+ここで拡大しているのは $H_1$ の格子であり、
+$H^1$ のpullbackは逆に指数2の部分格子へ入る。
+その行列は $P_i^{-T}$、$H^2$ のpullbackの行列は
+$\bigwedge^2P_i^{-T}$ で指数8である。
+$P_i^T(E_a+E_b)P_i$ は整数unimodular交代行列であり、
+$P_i^{-1}JP_i$ は三つとも整数行列である。
+
+\begin{proposition}[超越格子の三つの隣接]\label{prop:c2d12-tneighbors}
+$z=\sum_{\nu=1}^4c_\nu t_\nu\in T(A)$ とすると、
+$L_i=f_i^*T(B_i)$ は次の合同条件で与えられる。
+\begin{equation}\label{eq:c2d12-tcongruences}
+ \begin{array}{c|l}
+ i&z\in L_i\text{ の必要十分条件}\\ \hline
+ 1&c_1\equiv0,\quad c_3\equiv c_4\pmod2\\
+ 2&c_2\equiv0,\quad c_3\equiv c_4\pmod2\\
+ 3&c_1\equiv c_2\equiv c_3+c_4\pmod2 .
+ \end{array}
+\end{equation}
+各 $L_i$ の指数は4で、
+\begin{equation}\label{eq:c2d12-tb}
+ T(B_i)\cong U\perp\langle-2\rangle\perp\langle6\rangle .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+整数2形式 $z$ が $B_i$ から引き戻される条件は、その交代行列 $E_z$ について
+$P_i^TE_zP_i$ が整数であることに尽きる。
+これを\eqref{eq:c2d12-wedge}へ適用すると
+\eqref{eq:c2d12-tcongruences}を得る。
+isogenyは有理Hodge構造と有理Néron--Severi部分空間を同定するから、
+この条件を満たす $T(A)$ の元はちょうど $T(B_i)$ のpullbackである。
+各条件は独立な二本のmodulo 2条件なので指数は4である。
+
+それぞれの整数基底は次の通りである。
+\begin{align*}
+ L_1&:\ (2t_1,\ t_2,\ t_3+t_4,\ 3t_3+t_4),\\
+ L_2&:\ (t_1,\ 2t_2,\ t_3+t_4,\ 3t_3+t_4),\\
+ L_3&:\ (2t_1,\ -t_1+t_2+t_3,\
+              -2t_1+t_3+t_4,\ 6t_1-3t_3-t_4).
+\end{align*}
+これらの基底行列を $V_i$、$T(A)$ のGram行列を $G_A$ とすれば
+\[
+ |\det V_i|=4,\qquad
+ \frac12 V_i^TG_AV_i=
+ \begin{pmatrix}0&1&0&0\\1&0&0&0\\0&0&-2&0\\0&0&0&6\end{pmatrix}.
+\]
+交点を2で割るのは $\deg f_i=2$ だからであり、
+この明示計算が\eqref{eq:c2d12-tb}を与える。
+\end{proof}
+
+\paragraph{主偏極周期の具体的な一つのchart。}
+$B_1$ について
+\[
+ N=\begin{pmatrix}2&1\\3&1\end{pmatrix},\qquad
+ R=\operatorname{diag}(I_2,N^{-1})
+\]
+と置くと、$P_1R$ は主偏極のsymplecticな $H_1$ 基底であり、
+この基底での実乗法は
+\[
+ \operatorname{diag}(C,C^T),\qquad
+ C=\begin{pmatrix}3&6\\-1&-3\end{pmatrix}.
+\]
+周期行列を $(I_2\ \tau)$、$\tau\in\mathfrak H_2$ とすると、
+実乗法の複素線型性は $C\tau=\tau C^T$ と同値である。従って
+\begin{equation}\label{eq:c2d12-humbert-plane}
+ \tau_{11}+6\tau_{12}+6\tau_{22}=0 .
+\end{equation}
+そのHumbert判別式は $6^2-4\cdot1\cdot6=12$ である。
+例えば $\tau=\sqrt{-1}\left(\begin{smallmatrix}6&-2\\-2&1\end{smallmatrix}\right)$
+はこの平面の $\mathfrak H_2$ 内の点であり、正値領域は非空である。
+これは整数周期基底での明示式であり、
+具体的な係数族の逆周期写像を計算したものではない。
+
+\paragraph{Elkies--Kumar模型とlevel。}
+\eqref{eq:c2d12-nsb}はElkies--Kumarの主偏極判別式12の格子と一致する
+\cite[Proposition 7, Section 8, Theorem 18]{ElkiesKumar2014}。
+同論文Proposition 7は全自己準同型環を $\mathcal O$ とする仮定の下の一般公式であり、
+本節の格子決定はその仮定を借りずに証明した。
+本節の $\mathcal O$ 作用と主偏極は、その判別式12のモジュライ問題への点を与える。
+これはモジュライ問題への対応であり、特定の K3 係数族との代数的な係数比較を含まない。
+
+kernelの選択は、2上の分岐素イデアル $\mathfrak p$ に対する
+$\mathbb P^1(\mathcal O/\mathfrak p)=\mathbb P^1(\mathbb F_2)$ の点の選択である。
+実際、上の $H_1$ 基底では $\Lambda=\mathcal Ov_1\oplus\mathcal Ov_4$ であり、
+$A[\mathfrak p]=(1+\rho)^{-1}\Lambda/\Lambda\cong\Lambda/\mathfrak p\Lambda$ である。
+$r=\sqrt3$ とし、$x=x_1v_1+x_2v_4$、$y=y_1v_1+y_2v_4$ と書くと
+\[
+ E_a(x,y)=\operatorname{Tr}_{\mathbb Q(r)/\mathbb Q}
+             \frac{x_1y_2-x_2y_1}{2r},\qquad
+ E_h(x,y)=\operatorname{Tr}_{\mathbb Q(r)/\mathbb Q}
+             \frac{(1+r)(x_1y_2-x_2y_1)}{2r}.
+\]
+この $\mathcal O$ 標識と二形式を保つ整数変換群は
+$\operatorname{SL}_2(\mathcal O)$ であり、
+一つの直線を保つ条件は
+\[
+ \Gamma_0(\mathfrak p)=
+ \left\{\begin{pmatrix}\alpha&\beta\\\gamma&\delta\end{pmatrix}
+ \in\operatorname{SL}_2(\mathcal O):\gamma\in\mathfrak p\right\},
+ \qquad
+ [\operatorname{SL}_2(\mathcal O):\Gamma_0(\mathfrak p)]=3.
+\]
+指数はmodulo $\mathfrak p$ の基本行列が
+$\operatorname{SL}_2(\mathbb F_2)$ を生成し、三本の直線に推移的に作用することから従う。
+これは $\mathfrak p$ に関する三分岐のisogeny対応のlevelデータである。
+この標識群の記述だけから、任意の係数族の monodromy が同じ群となるとは結論しない。
+
+\subsection{六つの主偏極とRichelotの完全二部配置}
+\label{sec:c6d12-richelot}
+
+三つの商 $B_i$ は、偏極を変えると六つの種数2曲線を与える。
+以下の分類はvery generalな $(A,h)$ に対するものであり、
+追加自己準同型のある特殊点では同型類が合流し得る。
+$\mathcal O=\mathbb Z[\sqrt3]$、$\pi=1+\rho$、
+$\varepsilon=2+\rho$、$\mathfrak p=(1+\sqrt3)$ と置く。
+
+\begin{lemma}[一般点での全自己準同型環]\label{lem:c6d12-end}
+very generalな $(A,h)$ において
+\[
+ \operatorname{End}(A)=\operatorname{End}(B_i)=\mathcal O.
+\]
+\end{lemma}
+\begin{proof}
+補題\ref{lem:rd-generic-hodge}と isogeny の有理 Hodge 対応から、
+very generalには
+\[
+ \operatorname{End}_{\mathrm{Hdg}}(T(A)_{\mathbb Q})=\mathbb Q
+\]
+である。この既に得た性質を用いる。
+$\operatorname{NS}(A)\cong\langle-2\rangle\oplus\langle6\rangle$ は
+有理数上平方0の非零元を持たない。
+楕円部分群があればその因子類の平方は0となるため、$A$ は単純である。
+従って任意の非零 $f\in\operatorname{End}(A)$ はisogenyである。
+
+$V=H^1(A,\mathbb R)=V_+\oplus V_-$ を $\rho^*$ の
+$\sqrt3,-\sqrt3$ 固有空間への分解とし、各次元は2である。
+既存の二つのNS生成元に対して $\rho^*$ は3倍として作用するので、
+\[
+ \operatorname{NS}(A)_{\mathbb R}
+       =\bigwedge^2V_+\oplus\bigwedge^2V_-,\qquad
+ T(A)_{\mathbb R}=V_+\wedge V_-\cong V_+\otimes V_-
+\]
+となる。NSの二つの等方直線は、表示した二つの外積直線そのものである。
+$f^*$ は交点形式を $\deg f$ 倍し、NSを保つので、この二直線を保つか交換する。
+外積直線からその因子の二平面が復元できる
+（2形式としてはそのkernelのannihilatorを取ればよい）ので、
+$f^*|_V$ も $V_+,V_-$ をそれぞれ保つか交換する。
+
+それぞれ保つ場合、その二つのブロックを $a,d$ とすると、
+$T(A)_{\mathbb R}$ 上の作用は $a\otimes d$ である。
+上のHodge自己準同型環の等式からこれは非零のスカラーなので、
+$a,d$ はそれぞれ実スカラー行列に限られる。
+従って $f^*\in\mathbb R I+\mathbb R\rho^*$ であり、
+$f^*$ と $\rho^*$ が有理行列であることから
+$f^*\in\mathbb Q[\rho^*]$ となる。
+
+交換する場合、可逆な二つのブロックを $b:V_-\to V_+$、
+$c:V_+\to V_-$ とすると、混合部分の作用は
+\[
+ u\otimes v\longmapsto-bv\otimes cu
+\]
+である。非零の $u$ を固定して $v$ を独立に動かすと第一因子が二次元を動くため、
+これは恒等写像の非零スカラー倍にはなれない。よって交換の場合は起こらない。
+これで $\operatorname{End}^0(A)=\mathbb Q[\rho]$ を得る。
+$B_i$ は $A$ とisogenousなので有理自己準同型環は同じである。
+いずれも既に最大整環 $\mathcal O$ の整数作用を持つため、
+その全自己準同型環も $\mathcal O$ に等しい。
+\end{proof}
+
+\begin{theorem}[六つの主偏極と九つのRichelot対応]
+\label{thm:c6d12-six}
+very generalな $(A,h)$ について次が成り立つ。
+\begin{enumerate}
+\item 各 $B_i$ は自己同型による引戻しを除いてちょうど二つの主偏極を持つ。
+代表は
+\begin{equation}\label{eq:c6d12-two-polarizations}
+ \theta_i,\qquad \theta_i'=2\theta_i-\beta_i,
+ \qquad \lambda_{\theta_i'}=\lambda_{\theta_i}\varepsilon^{-1}.
+\end{equation}
+これらは六つの互いに非同型な滑らかな種数2曲線のJacobianである。
+\item 共通の有理 $H_1$ 空間で準同型を $x+y\rho$ と同定すると
+\begin{equation}\label{eq:c6d12-hom-ideals}
+ \operatorname{Hom}(B_i,B_j)=
+ \begin{cases}\mathcal O&i=j,\\ \mathfrak p&i\ne j.\end{cases}
+\end{equation}
+特に三つの $B_i$ は偏極を忘れても互いに非同型である。
+\item $h_i:B_i\to A$ を $h_i f_i=\pi_A$ で定めると $\deg h_i=2$ であり、
+\begin{equation}\label{eq:c6d12-nine}
+ q_{ij}=f_jh_i:(B_i,\theta_i)\longrightarrow(B_j,\theta_j'),
+ \qquad q_{ij}^*\theta_j'=2\theta_i \quad(1\le i,j\le3)
+\end{equation}
+はRichelot isogenyである。逆向きの偏極双対は $\rho-1$ で与えられる。
+六つの主偏極同型類の間にあるRichelot isogenyのグラフは、
+辺を同型と符号で割ると完全二部グラフ $K_{3,3}$ になる。
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+$(\theta_i,\beta_i)$ 基底で主偏極は $x\theta_i+y\beta_i$ と書け、
+その自己交点が2である条件は $x^2-3y^2=1$ である。
+ample条件は $x\pm y\sqrt3>0$ である。
+$\mathcal O$ の全正unitは $\varepsilon^n$、$n\in\mathbb Z$ であり、
+全unitは $\pm\varepsilon^n$ である。
+後者ではnorm $-1$ の可能性が $x^2\equiv-1\pmod3$ によって排除される。
+また $1<u<2+\sqrt3$ の全正unitは存在しないので、
+基本unitを使った通常の区間への還元でこれらの記述が従う。
+unitによる引戻しは $\varepsilon^n$ をunitの平方倍にする。
+従って偏極の同型類は指数 $n$ の偶奇でちょうど二つに分かれ、
+式\eqref{eq:c6d12-two-polarizations}が代表となる。
+各 $B_i$ は単純なので二つとも滑らかな種数2曲線のJacobianである。
+
+式\eqref{eq:c2d12-period-bases}の $P_i$ を用いると、準同型の整数条件は
+\[
+ P_j^{-1}(xI_4+yJ)P_i\in M_4(\mathbb Z).
+\]
+この16個の線型条件を整理すると、$i=j$ では $x,y\in\mathbb Z$、
+$i\ne j$ では $x,y\in\mathbb Z$ かつ $x\equiv y\pmod2$ となる。
+後者が $\mathfrak p$ である。
+この同値性は単なる候補の代入ではなく、
+条件行列に $(1,\rho)$ または $(1+\rho,3+\rho)$ の基底変換を施した後の
+Smith不変因子が $(1,1)$ となることでも検証できる。
+同じ共体積の二格子間では $\deg(x+y\rho)=(x^2-3y^2)^2$ であり、
+$\mathfrak p$ の非零元のnormは偶数なので、$i\ne j$ の同型はない。
+種数2のTorelli定理から六つの曲線も互いに非同型である。
+
+$H_i\subset\ker\pi_A$ なので $h_i$ が存在し、
+$\deg\pi_A=4$、$\deg f_i=2$ より $\deg h_i=2$ である。
+共通の有理空間で $q_{ij}$ の行列は
+\begin{equation}\label{eq:c6d12-richelot-matrices}
+ Q_{ij}=P_j^{-1}(I_4+J)P_i,
+ \qquad D_{ji}=P_i^{-1}(J-I_4)P_j,
+ \qquad D_{ji}Q_{ij}=2I_4.
+\end{equation}
+両行列は整数で、$Q_{ij}$ のSmith不変因子は $(1,1,2,2)$ である。
+共通空間で三つの $\theta_i$ は同じ形式 $E_h$ を持つ。
+$\pi^2=2\varepsilon$ とRosati自己共役性より
+$q_{ij}^*\theta_j'=2\theta_i$ が従う。
+従ってkernelは主偏極Weil pairingに関して極大等方な $(\mathbb Z/2)^2$ である。
+
+同じ側の二頂点間のRichelot isogenyなら、その共通空間でのスカラー
+$\alpha\in\mathbb Q(\sqrt3)$ は $\alpha^2=2$ を満たす必要があるが、これは不可能である。
+非prime側からprime側への向きでは $\alpha^2=2\varepsilon$ だから
+$\alpha=\pm(1+\rho)$ に限られる。
+代表偏極を変えても両端のunit自己同型を合成するだけである。
+従って各組にちょうど一辺があり、$K_{3,3}$ を得る。
+\end{proof}
+
+対角の三辺 $q_{ii}$ は、同じ非偏極アーベル面の二つの主偏極を交換する。
+$1+\sqrt3$ によるこの自己Richelot現象は既知であり、
+Bruin--Flynn--Shnidmanは明示的な種数2族において示している
+\cite[Proposition~3.4]{BruinFlynnShnidman2023}。
+本節では三つの $(1,2)$ 偏極商を同じ整数 $H_1$ 空間に置き、
+九つの対応と六つの主偏極の配置を一緒に記述した。
+この六頂点は全Richelot隣接を尽くさず、次節で全十五核とその終域を分類する。
+
+
+
+\section{十五の核と conductor の変化}
+\subsection{十五のRichelot核と判別式48へ降りる立方体}
+\label{sec:c7d12-neighbors}
+
+六頂点の配置を外へ広げると、同じ最大整環を保つ対応と、
+実乗法のorderのconductorを上げる対応が分かれる。
+分岐素数での $7+8$、非最大orderでの $1+6+8$ という局所計数は、
+Brooks--Jetchev--Wesolowskiの一般的な格子解析と一致する
+\cite[Theorems~6.3--6.4, Proposition~7.6]{BrooksJetchevWesolowski2017}。
+同論文の幾何学的設定は有限体上のordinaryな絶対単純アーベル面であるため、
+ここではその仮定を複素数体上へ移したことにはせず、
+現在の整数 $H_1$ 模型で直接証明する。
+とくに主偏極を忘れた際の同型の重複と、八つの核の立方体を明示する。
+
+以下、very generalな $(A,h)$ を固定し、前節の六つの主偏極面の一つを
+$(B,\theta)$ とする。$\rho^2=3$、
+$\mathcal O=\Z[\rho]$、$\varepsilon=2+\rho$ と置く。
+$H\subset B[2]$ を主偏極に関して極大等方な部分群とし、
+\[
+ g_H:B\longrightarrow C_H=B/H,\qquad g_H^*\theta_H=2\theta
+\]
+とする。$B$ は単純なので $C_H$ も単純であり、
+$(C_H,\theta_H)$ は滑らかな種数2曲線のJacobianである。
+
+\begin{theorem}[全Richelot隣接の偏極付き分類]
+\label{thm:c7d12-fifteen}
+十五の核は次のように分類される。
+\begin{enumerate}
+\item 七つの核が $\mathcal O$ 安定であり、その商は
+\[
+ \operatorname{End}(C_H)=\mathcal O,\qquad
+ \operatorname{NS}(C_H)\cong\langle2\rangle\oplus\langle-6\rangle
+\]
+を持つ。内訳は $B[1+\rho]$ と、
+$(\mathcal O/2\mathcal O)^2$ 内の六つの自由階数1直和因子である。
+前節の $K_{3,3}$ の三辺は、この七つのうち三つを占める。
+\item 残る八つの商は
+\begin{equation}\label{eq:c7d12-order48}
+ \operatorname{End}(C_H)=\mathcal O_2:=\Z[2\rho],\qquad
+ \operatorname{NS}(C_H)\cong\langle2\rangle\oplus\langle-24\rangle
+\end{equation}
+を持つ。従って実乗法の判別式は48である。
+\item 十五の主偏極同型類はすべて相異なる。
+偏極を忘れると七つの判別式12の面と四つの判別式48の面になる。
+後者の各面はちょうど二つの主偏極を持ち、八つの商がそれらを尽くす。
+同じ非偏極面を与える核の対は
+\begin{equation}\label{eq:c7d12-unit-pair}
+       \{H,\varepsilon H\}=\{H,\rho H\}\quad\text{in }B[2]
+\end{equation}
+である。七つの最大整環の商の一つは $B$ 自身であり、
+その主偏極は元と異なる方の主偏極に属する。
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+$\Lambda=H_1(B,\Z)$ とし、$B[2]=\Lambda/2\Lambda$ と同定する。
+$H$ の逆像を $\widetilde H\subset\Lambda$ とすれば、
+\begin{equation}\label{eq:c7d12-quotient-lattice}
+ \Lambda_H=H_1(C_H,\Z)=\Lambda+\frac12\widetilde H,
+ \qquad [\Lambda_H:\Lambda]=4.
+\end{equation}
+前節により $\operatorname{End}^0(B)=\Q(\rho)$ である。
+isogenyで同定した共通有理空間上でも
+$\operatorname{End}^0(C_H)=\Q(\rho)$ となる。
+この二次体の整数環は $\mathcal O$ なので
+$\operatorname{End}(C_H)\subset\mathcal O$ である。
+一方、$2\rho\Lambda_H\subset\Lambda\subset\Lambda_H$ より
+\[
+ \mathcal O_2\subset\operatorname{End}(C_H)\subset\mathcal O.
+\]
+中間orderはこの二つだけであり、
+$\rho\Lambda_H\subset\Lambda_H$ は $\rho H=H$ と同値である。
+
+具体的な有限線形代数を記す。$(B_1,\theta_1)$ の
+式\eqref{eq:c2d12-period-bases}の基底では
+\begin{equation}\label{eq:c7d12-source-matrices}
+ E=\begin{pmatrix}0&0&2&1\\0&0&3&1\\-2&-3&0&0\\-1&-1&0&0\end{pmatrix},
+ \qquad
+ R=\begin{pmatrix}3&6&0&0\\-1&-3&0&0\\0&0&0&1\\0&0&3&0\end{pmatrix}
+\end{equation}
+がそれぞれ主偏極と $\rho$ の行列である。
+基底を $e_0,e_1,e_2,e_3$ と書き、modulo 2で
+\[
+ k_1=e_1,\quad k_2=e_2+e_3,\quad f_1=e_2,\quad f_2=e_0
+\]
+と置くと、この順序はsymplectic基底であり、
+\begin{equation}\label{eq:c7d12-nilpotent}
+ \bar E=\begin{pmatrix}0&I_2\\I_2&0\end{pmatrix},\qquad
+ N=\bar\rho+I_4=\begin{pmatrix}0&S\\0&0\end{pmatrix},\qquad
+ S=\begin{pmatrix}0&1\\1&0\end{pmatrix}.
+\end{equation}
+$K=\ker N=\operatorname{im}N=\langle k_1,k_2\rangle$ はLagrangianである。
+同じ形は他の主偏極面でも得られる。
+実際、$N=\bar\rho+I$ と置けば $N^2=0$ である。
+$\rho$ がRosati対称であることから、整数上の $E(\rho+I)$ は交代行列であり、
+従って $\bar EN$ も交代行列となる。
+ゆえに $\operatorname{rank}N$ は偶数であり、$N^2=0$ より高々2である。
+もし $N=0$ なら $(1+\rho)\Lambda\subset2\Lambda$ なので
+$(1+\rho)/2$ が整数的自己準同型となるが、
+これは $\operatorname{End}(B)=\Z[\rho]$ に反する。
+従って $\operatorname{rank}N=2$ であり、
+$\ker N=\operatorname{im}N$ はLagrangianとなる。
+これに適合するsymplectic基底を選ぶと
+$N=\left(\begin{smallmatrix}0&S\\0&0\end{smallmatrix}\right)$ となり、
+$\bar EN$ の交代性から $S$ は非退化な交代 $2\times2$ 行列である。
+$\mathbb F_2$ 上ではこれは式\eqref{eq:c7d12-nilpotent}の $S$ に限られる。
+
+Lagrangian平面で $K$ と一致するものは一つ。
+$K$ と直線 $\ell$ で交わるものは、各 $\ell\in\mathbb P(K)$ に対して二つある。
+その数は $3\cdot2=6$ であり、いずれも $N$ 安定である。
+例えば $\ell=\langle k_1\rangle$ なら、残りの生成元を
+$f_2$ または $f_2+k_2$ と取れる。
+これらは $\mathcal O/2\mathcal O$ 上の自由階数1部分加群である。
+残る平面は $K$ のLagrangian補空間であり、
+対称 $2\times2$ 行列 $X$ による
+\begin{equation}\label{eq:c7d12-graphs}
+ H_X=\{(Xv,v):v\in\mathbb F_2^2\},\qquad X=X^t
+\end{equation}
+の八つである。$N H_X=K$ なので、これらは $N$ 安定ではない。
+以上で全十五核と、その自己準同型環が決まる。
+
+主偏極による $\operatorname{NS}(C_H)$ とRosati対称自己準同型の同定を用いる。
+この実二次体上ではRosatiは恒等作用である。
+従って $\mathcal O_c=\Z[c\rho]$ ($c=1,2$) の場合、
+$\theta_H$ と $\beta_H$、ただし
+$\lambda_{\beta_H}=\lambda_{\theta_H}c\rho$、がNSの全基底になる。
+\[
+ \frac12(x\theta_H+y\beta_H)^2
+      =\operatorname{Norm}(x+yc\rho)=x^2-3c^2y^2
+\]
+より、主張した二つのGram行列を得る。
+
+次に同型の重複を調べる。
+$C_H\simeq C_{H'}$ なら、共通有理空間上の同型は
+$\alpha\in\Q(\rho)^\times$ で与えられる。
+共体積が等しいので $\operatorname{Norm}(\alpha)=\pm1$ であり、
+$2\alpha\Lambda\subset\Lambda$ より $2\alpha\in\mathcal O$ である。
+$2\alpha=x+y\rho$ と書くと $x^2-3y^2=\pm4$。
+負号はmodulo 3で不可能であり、正号ではmodulo 4より $x,y$ は共に偶数となる。
+よって $\alpha\in\mathcal O^\times=\{\pm\varepsilon^n\}$ である。
+modulo 2で $\varepsilon=\rho$、$\varepsilon^2=1$ なので、
+同型類は $H\mapsto\rho H$ の軌道に一致する。
+七つの安定平面は固定され、八つの非安定平面は四対になる。
+
+これに対し偏極を保つ同型では、共通有理空間上の両方の偏極が $2E$ なので
+$\alpha^2=1$ が必要である。従って $\alpha=\pm1$、$H=H'$ となり、
+十五の主偏極同型類はすべて相異なる。
+$\mathcal O_2$ の全unitは $\pm\varepsilon^{2n}$ である。
+実際、$\varepsilon^n$ の $\rho$ 係数が偶数となるのは $n$ が偶数の場合に限る。
+全正unitをunitの平方で割ると二類となるので、
+各判別式48の面の主偏極はちょうど二つである。
+対の同型 $\varepsilon$ による引戻しは偏極を $\varepsilon^2$ 倍するため、
+八つの商がこの二類を尽くす。
+最後に $K=B[1+\rho]$ の商は自己isogeny $1+\rho$ で $B$ と同定され、
+$(1+\rho)^2=2\varepsilon$ から反対側の主偏極を与える。
+前節の三つの核はいずれも $\mathcal O$ 安定で互いに異なるので、七つのうち三つを占める。
+\end{proof}
+
+\begin{proposition}[八つの核の立方体と四つの非偏極商]
+\label{prop:c7d12-cube}
+八つの非安定核を頂点とし、$|H\cap H'|=2$ のとき辺で結ぶと立方体グラフになる。
+$\varepsilon$ の作用は対頂点の交換である。
+整数標識を変える群 $\operatorname{SL}_2(\mathcal O)$ のmodulo 2像は
+\[
+ \operatorname{SL}_2(\mathcal O/2\mathcal O)
+   \cong(\mathbb Z/2)^3\rtimes S_3\cong C_2\times S_4
+\]
+であり、この立方体の全対称群として忠実に作用する。
+四つの非偏極判別式48商への作用は $S_4$、kernelは対頂点交換の $C_2$ である。
+\end{proposition}
+\begin{proof}
+式\eqref{eq:c7d12-graphs}により
+\[
+ \dim(H_X\cap H_Y)=\dim\ker(X-Y).
+\]
+$\operatorname{Sym}_2(\mathbb F_2)$ の非零rank 1行列は
+\begin{equation}\label{eq:c7d12-cube-directions}
+ D_1=\begin{pmatrix}1&0\\0&0\end{pmatrix},\quad
+ D_2=\begin{pmatrix}0&0\\0&1\end{pmatrix},\quad
+ D_3=\begin{pmatrix}1&1\\1&1\end{pmatrix}
+\end{equation}
+の三つであり、これらはこの三次元空間の基底をなす。
+$X=b_1D_1+b_2D_2+b_3D_3$ と書けば、隣接は一つの $b_i$ を反転することとなる。
+また $\bar\varepsilon=I+N$ は $X\mapsto X+S$ と作用し、
+$S=D_1+D_2+D_3$ なので三座標をすべて反転する。
+
+式\eqref{eq:c7d12-nilpotent}の $N$ を中心化するsymplectic群は、
+$X$ に対する全ての変換
+\[
+ X\longmapsto A(X+T)A^t,
+ \qquad A\in\operatorname{GL}_2(\mathbb F_2),\quad
+ T\in\operatorname{Sym}_2(\mathbb F_2)
+\]
+からなる。これは位数 $6\cdot8=48$ の群である。
+$\operatorname{GL}_2(\mathbb F_2)$ は $D_1,D_2,D_3$ を全て置換するので、
+立方体の全対称群となる。
+三座標の同時反転は中心であり、偶数個の座標反転と $S_3$ は $S_4$ をなす。
+これが $C_2\times S_4$ と四対への作用を与える。
+
+この有限群は実際に整数標識群から得られる。
+$\mathcal O/2\mathcal O$ は $\mathbb F_2[\nu]/(\nu^2)$ と同型な局所環であり、
+行基本変形によってその $\operatorname{SL}_2$ は基本行列で生成される。
+それらは $\mathcal O$ 上の基本行列に持ち上がる。
+逆に $\mathcal O$-線型な行列式1変換はtrace交代形式を保つので、
+そのmodulo 2像は上の中心化群に入る。
+両群はともに位数48であるから等号となる。
+\end{proof}
+
+ここで立方体の辺は核の交点の関係であり、八つの終域間のRichelot写像を表すものではない。
+実際、固定した始域から得た十五終域の間にRichelot写像があれば、
+共通空間でそのスカラーは $\alpha^2=2$ を満たす必要があり、
+$\Q(\sqrt3)$ 内では不可能である。
+また上の $S_4$ は整数標識の変更による作用である。
+任意の具体的な係数族のmonodromyがこの群を全て実現するかどうかは、別に証明する必要がある。
+
+\subsection{判別式48からの唯一の戻り辺と次のconductor}
+\label{sec:c7d12-return}
+
+\begin{proposition}[一段降りた面の十五隣接]
+\label{prop:c7d12-return}
+定理\ref{thm:c7d12-fifteen}の判別式48の主偏極商 $(C,\theta_C)$ を取る。
+そこからの十五のRichelot商は、自己準同型環の判別式で分けると
+\begin{equation}\label{eq:c7d12-return-counts}
+ \begin{array}{c|ccc}
+ \text{終域のorder}&\Z[\rho]&\Z[2\rho]&\Z[4\rho]\\\hline
+ \text{判別式}&12&48&192\\
+ \text{核の数}&1&6&8
+ \end{array}
+\end{equation}
+となる。判別式12への唯一の写像は元の $g_H$ の偏極双対であり、
+始域 $(B,\theta)$ へ戻る。
+この十五の終域は、偏極を忘れても互いに非同型である。
+\end{proposition}
+\begin{proof}
+$\Lambda_C=\Lambda_H$ とする。
+$H$ は $K$ の補空間なので $H+\rho H=B[2]$、従って
+\begin{equation}\label{eq:c7d12-maximal-closure}
+       \mathcal O\Lambda_C=\tfrac12\Lambda,
+       \qquad[\mathcal O\Lambda_C:\Lambda_C]=4
+\end{equation}
+である。$\Lambda_C$ の指数4上格子で $\mathcal O$ 安定なものは、この上格子だけである。
+$\tfrac12\Lambda$ を2倍で $\Lambda$ と同定する写像が、偏極双対 $C\to B$ を与える。
+
+残りの数も現在の基底で直接確認できる。
+整数標識群の作用は非安定核に推移的なので、
+式\eqref{eq:c7d12-source-matrices}で
+$H=\langle\bar e_0,\bar e_2\rangle$ としてよい。
+$V=\operatorname{diag}(1/2,1,1/2,1)$、$\tau=2\rho$ とすると
+\begin{equation}\label{eq:c7d12-descended-matrices}
+ E_C=2V^tEV=
+ \begin{pmatrix}0&0&1&1\\0&0&3&2\\-1&-3&0&0\\-1&-2&0&0\end{pmatrix},
+ \quad
+ T=V^{-1}(2R)V=
+ \begin{pmatrix}6&24&0&0\\-1&-6&0&0\\0&0&0&4\\0&0&3&0\end{pmatrix}.
+\end{equation}
+modulo 2で $T^2=0$、$\operatorname{rank}T=2$、
+$\bar E_C(x,Tx)=0$ である。
+従って $T$ も式\eqref{eq:c7d12-nilpotent}と同じsymplectic標準形を持つ。
+このため十五のLagrangianのうち七つが $\tau$ 安定、八つが非安定となる。
+どの終域でも $4\rho$ は整数的に作用するので、可能なorderは
+$\mathcal O,\mathcal O_2,\mathcal O_4$ の三つだけである。
+七つの安定核のうち、上で求めた一つだけが $\mathcal O$ を持ち、
+残る六つは $\mathcal O_2$、八つの非安定核は $\mathcal O_4$ を持つ。
+
+最後に同型を調べる。二つの終域の格子を $\Sigma,\Sigma'$ とすると、
+\[
+ \Lambda_C\subset\Sigma,\Sigma'\subset\tfrac12\Lambda_C,
+ \qquad [\Sigma:\Lambda_C]=[\Sigma':\Lambda_C]=4.
+\]
+同型 $\alpha\Sigma=\Sigma'$ があれば、
+$2\alpha\in\mathcal O_2$、$\operatorname{Norm}(\alpha)=\pm1$ である。
+$\alpha=x/2+y\rho$ と書くと $x^2-12y^2=\pm4$ となり、
+modulo 3と4から再び $\alpha\in\mathcal O^\times=\{\pm\varepsilon^n\}$ を得る。
+ところが $\varepsilon^2=7+4\rho=7+2\tau$ は
+$\Lambda_C/2\Lambda_C$ 上で恒等作用なので、すべての $\Sigma$ を保つ。
+奇数乗だけを調べればよい。
+もし $\varepsilon\Sigma=\Sigma'$ なら
+\[
+ \Lambda_C+\varepsilon\Lambda_C
+   =\mathcal O\Lambda_C=\tfrac12\Lambda\subset\Sigma'.
+\]
+両者は $\Lambda_C$ の同じ指数4上格子なので、
+$\Sigma'=\tfrac12\Lambda$、さらに $\Sigma=\tfrac12\Lambda$ となる。
+従って相異なる二つの終域が非偏極同型となることはない。
+\end{proof}
+
+\paragraph{検証と残る係数比較。}
+付属コードは十五のLagrangianを全列挙し、orderのconductor、
+主偏極の降下とNSのGram行列、八頂点の立方体、
+位数48の整数標識群の像、四対への $S_4$、
+各判別式48商の全十五隣接と唯一の戻り辺を有理数・有限体上で検証する。
+同型の完全分類は上のnorm方程式とunitの議論による数学的証明であり、
+unitの有限範囲探索を証明の代わりには用いない。
+局所計数そのものを新規結果とはしない。
+六偏極配置との位置関係、偏極を忘れた同型の重複、
+
+候補のRichelot変換について、最大整環を保つ七核と
+判別式48へ降りる八核を区別する完全な整数判定が得られた。
+
+
+\section{Richelot曲線と四次・八次被覆}
+\subsection{分岐点の三対から八つのRichelot曲線へ}
+\label{sec:c8d12-weierstrass}
+
+前節の立方体は、種数2曲線の六つの分岐点を用いると具体的な方程式になる。
+さらに四つの非偏極商を記録する四次式と、各商の二つの主偏極を選ぶ二重被覆を分離できる。
+後者には、三対の順序を忘れる際の判別式twistが現れる。
+ここでは種数2方程式と分岐核を入力とする式を与える。
+特定のK3係数族からこの入力を得るには、別の係数比較を要する。
+
+標数0の体 $k$ 上の種数2曲線 $C$ を取り、
+$(B,\theta)=\operatorname{Jac}(C)$ にRosati対称な
+$\rho^2=3$ の実乗法が $k$ 上で定義されているとする。
+幾何学的一般点では $\operatorname{End}(B)=\mathcal O=\Z[\rho]$ と仮定する。
+$K=B[1+\rho]$ に対応する分岐点の三対を、分離閉包上で
+$\{r_i^+,r_i^-\}$ ($i=1,2,3$) と書く。
+無限遠を分岐点から外す座標を選び、
+\begin{equation}\label{eq:c8d12-pair-model}
+ C:\quad y^2=c\prod_{i=1}^3 A_i(x),\qquad
+ A_i(x)=(x-u_i)^2-a_i,\qquad
+ r_i^\pm=u_i\pm d_i,\quad d_i^2=a_i
+\end{equation}
+と置く。$c\in k^\times$ であり、$\{A_1,A_2,A_3\}$ はGalois不変な集合である。
+各 $A_i$ が個別に $k$ 上で定義されることは要求しない。
+種数2曲線の二等分点と三つの二次因子との対応、および以下で用いるRichelot公式は既知である
+\cite[\S4, Lemma~4.1 and Proposition~4.3]{BruinDoerksen2011}。
+
+\begin{proposition}[混合する八分割とその曲線]
+\label{prop:c8d12-eight-curves}
+$e=(e_1,e_2,e_3)\in\{\pm1\}^3$ に対し、添字をmodulo 3で読み、
+\begin{align}
+ \mathfrak m_e
+  &=\bigl\{\{r_i^{e_i},r_{i+1}^{-e_{i+1}}\}:i=1,2,3\bigr\},
+       \label{eq:c8d12-mixed-matching}\\
+ B_i^e(x)&=(x-r_i^{e_i})(x-r_{i+1}^{-e_{i+1}})
+       \label{eq:c8d12-mixed-quadratics}
+\end{align}
+とする。これらは判別式48へ降りる八つの核 $H_e$ をちょうど一度ずつ与える。
+反対の核 $H_{-e}$ は $\varepsilon H_e$ ($\varepsilon=2+\rho$) である。
+二つの符号列がちょうど一箇所で異なるとき、かつそのときに限り
+$|H_e\cap H_f|=2$ となる。
+
+$B_i^e=b_{i0}+b_{i1}x+b_{i2}x^2$ として
+\begin{equation}\label{eq:c8d12-richelot-equation}
+ \Delta_e=\det(b_{ij})_{1\le i\le3,\,0\le j\le2},\qquad
+ L_i^e=(B_j^e)'B_k^e-B_j^e(B_k^e)',\qquad
+ C_e:\quad \Delta_e Y^2=cL_1^eL_2^eL_3^e
+\end{equation}
+と置く。ただし $(i,j,k)$ は $(1,2,3)$ の巡回置換である。
+$B$ が幾何学的に単純なら $\Delta_e\ne0$ であり、右辺の次数は5または6、
+$C_e$ は滑らかな種数2曲線を与える。
+そのJacobianは $B/H_e$ と主偏極付きで同型である。
+式は $\mathfrak m_e$ の定義体へ降下する。
+一般点では八曲線の主偏極Jacobianは相異なり、
+$C_e,C_{-e}$ のJacobianだけが偏極を忘れると同型になる。
+\end{proposition}
+
+\begin{proof}
+六点の偶数部分集合を全体集合による補集合で割る表示
+\[
+ V=\{v\in\mathbb F_2^6:\textstyle\sum v_i=0\}/\langle(1,1,1,1,1,1)\rangle
+\]
+を使う。$V\cong B[2]$ であり、pairingは部分集合の交点の個数modulo 2である。
+各非零元を二点集合で表すと、Lagrangian平面は六点の完全matchingに対応する。
+基準のmatchingを $\mathfrak m_0=\{\{r_i^+,r_i^-\}:i=1,2,3\}$ とする。
+三対を同時交換する置換 $z$ について、$N_z=z+1$ は
+\[
+ \ker N_z=\operatorname{im}N_z=K,\qquad E(v,N_zv)=0
+\]
+を満たす。実際、部分集合が各対を奇数個だけ含むかどうかを記録すれば、
+$N_z$ の像は基準の三対のうち偶数個の和であり、$K$ 全体となる。
+最後の等式は元の部分集合の濃度が偶数であることから従う。
+$K$ に適合するsymplectic基底において、この性質を持つ非零の $N_z$ は
+式\eqref{eq:c7d12-nilpotent}の行列に限られる。
+従って $z=\bar\rho=\bar\varepsilon$ である。
+
+基準の辺を一つ共有するmatchingは、共有する辺の三通りと残る四点の二通りにより六つある。
+これらと基準のmatchingは $z$ 不変である。
+基準の辺を共有しないmatchingでは、三つの対の各々が他の二対へ一本ずつ結ばれる。
+各対から次の対へ向かう点の符号を $e_i$ と定めると
+式\eqref{eq:c8d12-mixed-matching}を得る。
+この八つは $z$ により $e\mapsto-e$ と交換され、$\rho$ 安定ではない。
+従って定理\ref{thm:c7d12-fifteen}の判別式48の八核に一致する。
+一符号の反転は二辺を変更し、残る一辺を保つ。
+二符号または三符号の反転は辺を共有しないので、主張した立方体を得る。
+
+$cB_1^e,B_2^e,B_3^e$ に古典的Richelot公式を適用すると、
+係数行列式は $c\Delta_e$、三つのbracketの積は
+$c^2L_1^eL_2^eL_3^e$ となる。
+これが式\eqref{eq:c8d12-richelot-equation}を与える。
+$\Delta_e=0$ の場合の商は楕円曲線の積であるから、単純性に反する。
+非零行列式の場合のsquarefree性は同じRichelot公式に含まれる。
+三因子の順序を奇置換すると $\Delta_e$ と三bracketの積が共に符号を変えるので、
+比 $cL_1^eL_2^eL_3^e/\Delta_e$ はmatchingの定義体に属する。
+この降下で正しい二次twistになることは
+\cite[Proposition~4.3]{BruinDoerksen2011}からも確認できる。
+実際、同文献の $G_i=L_i^e/\Delta_e$ を使うと、
+三因子の置換代数の判別式の平方類は $\Delta_e^2$ であり、
+同文献のtwist後の右辺と本式の右辺の比は $\Delta_e^4$、
+すなわち定義体内の平方となる。
+最後の非同型性と反対点の同型は定理\ref{thm:c7d12-fifteen}による。
+\end{proof}
+
+\subsection{四商の四次resolventと偏極を選ぶ判別式twist}
+\label{sec:c8d12-resolvent}
+
+\begin{theorem}[四つの非偏極商を記録する方程式]
+\label{thm:c8d12-resolvent}
+式\eqref{eq:c8d12-pair-model}について
+\begin{align*}
+ s_1&=a_1+a_2+a_3,&
+ s_2&=a_1a_2+a_2a_3+a_3a_1,&
+ s_3&=a_1a_2a_3,\\
+ P_3(Z)&=Z^3-s_1Z^2+s_2Z-s_3,&
+ D&=\operatorname{Disc}(P_3)=\prod_{i<j}(a_i-a_j)^2
+\end{align*}
+と置く。これらの量は $k$ に属する。
+$s_3D\ne0$ の開集合上で、四つの反対点対 $\{H_e,H_{-e}\}$ は
+\begin{equation}\label{eq:c8d12-quartic}
+ R(T)=T^4-2s_2T^2-8s_3T+s_2^2-4s_1s_3=0
+\end{equation}
+の四根とGalois同変に対応する。対応は
+\begin{equation}\label{eq:c8d12-four-roots}
+ t_e=e_1e_2d_1d_2+e_2e_3d_2d_3+e_3e_1d_3d_1,
+       \qquad t_e=t_{-e}
+\end{equation}
+で与えられる。特に一般点での四つの非偏極判別式48商の
+幾何学的同型類の固定体、すなわちfield of moduliを記録する。
+商そのものがその体上へ降下するとは主張しない。
+実際、以下で一般点の降下障害を証明する。
+四次式の判別式は
+\begin{equation}\label{eq:c8d12-quartic-disc}
+          \operatorname{Disc}_T R=2^{12}s_3^2D
+\end{equation}
+である。
+また、三つの分割による通常の三次resolventの根を $V$ とすると
+$V=4Z-2s_2$ により
+\begin{equation}\label{eq:c8d12-cubic-resolvent}
+ Z^3-s_2Z^2+s_1s_3Z-s_3^2=0
+\end{equation}
+となり、その三根は $a_1a_2,a_2a_3,a_3a_1$ である。
+
+さらに $s_1^2-4s_2\ne0$ と仮定すると、八つの主偏極商を記録する被覆は
+\begin{equation}\label{eq:c8d12-polarization-cover}
+       R(T)=0,\qquad W^2=D(s_1+2T)
+\end{equation}
+で与えられる。$W\mapsto-W$ が同じ非偏極面の二つの主偏極を交換する。
+\end{theorem}
+
+\begin{proof}
+$p=d_1d_2,q=d_2d_3,r=d_3d_1$ と置くと、四つの値は
+\[
+ p+q+r,\quad -p+q-r,\quad -p-q+r,\quad p-q-r
+\]
+である。その和は0、二次の基本対称式は $-2(p^2+q^2+r^2)=-2s_2$、
+三次の基本対称式は $8pqr=8s_3$、積は
+\[
+ p^4+q^4+r^4-2(p^2q^2+q^2r^2+r^2p^2)=s_2^2-4s_1s_3
+\]
+となるから、式\eqref{eq:c8d12-quartic}を得る。
+六つの根の差を二乗して掛けると式\eqref{eq:c8d12-quartic-disc}になる。
+従って仮定の下で四根は相異なる。
+四根を二対ずつに分け、各対内の積の和を取ると
+$4p^2-2s_2,4q^2-2s_2,4r^2-2s_2$ を得る。
+これが式\eqref{eq:c8d12-cubic-resolvent}を与える。
+
+Galois元が三対を $\sigma\in S_3$ により置換し、
+$d_i\mapsto\eta_i d_{\sigma(i)}$ ($\eta_i=\pm1$) と作用するとする。
+式\eqref{eq:c8d12-mixed-matching}は三角形の巡回方向を選んでいるので、
+matchingの符号列は
+\begin{equation}\label{eq:c8d12-orientation-sign}
+       e'_{\sigma(i)}=\operatorname{sgn}(\sigma)\eta_i e_i
+\end{equation}
+へ移る。偶置換なら巡回方向を保ち、奇置換なら全ての辺の向きが逆になるためである。
+同時符号は $t_e$ に影響しないので、$t_e\mapsto t_{e'}$ となり、四根の対応はGalois同変である。
+
+八つの符号列を区別する際には、この同時符号を落とせない。
+\[
+ \delta=\prod_{i<j}(a_i-a_j),\qquad
+ u_e=e_1d_1+e_2d_2+e_3d_3,\qquad
+ w_e=\delta u_e
+\]
+と置くと、$\delta\mapsto\operatorname{sgn}(\sigma)\delta$ だから
+$w_e\mapsto w_{e'}$ となる。
+また $u_e^2=s_1+2t_e$、$\delta^2=D$ より
+$w_e^2=D(s_1+2t_e)$ である。
+四つの $t_e$ は異なり、各 $t_e$ に対する二つの値は $\pm w_e$ となる。
+これらが零にならない条件は
+\[
+ \prod_{e\in\{\pm1\}^3}(U-u_e)
+    =\bigl((U^2-s_1)^2-4s_2\bigr)^2-64s_3U^2
+\]
+の定数項、すなわち $(s_1^2-4s_2)^2$ が非零であることに等しい。
+従って式\eqref{eq:c8d12-polarization-cover}は八核と同じGalois集合を与える。
+\end{proof}
+
+\begin{remark}[判別式因子を外した式は別の被覆である]
+\label{rem:c8d12-twist}
+三対を順序付きで扱う体上では $\delta$ が定義されるので、
+$W=\delta U$ により $U^2=s_1+2T$ と書ける。
+三対の順序を忘れた体上でこれをそのまま使うと、
+奇置換に対する式\eqref{eq:c8d12-orientation-sign}の符号が失われる。
+例えば第一対と第二対を交換するだけの元は
+$u_{(1,1,1)}$ を固定するが、matchingは
+$\mathfrak m_{(1,1,1)}\mapsto\mathfrak m_{(-1,-1,-1)}$ と交換する。
+この差を $\delta$ の符号が補う。
+従って判別式twistは、四商に付随する二主偏極の降下データそのものである。
+さらに $D$ の平方類は座標によらず、三つの非零点 $K\setminus\{0\}$ の
+三次\'etale代数の判別式平方類に等しい。
+実際、二つの座標から得たVandermonde $\delta,\delta'$ は同じ符号指標で変換されるので、
+$\delta'/\delta\in k^\times$ である。
+式\eqref{eq:c8d12-cubic-resolvent}の三根も
+$a_i\mapsto s_3/a_i$ によりこの同じ三次代数を記録する。
+八次式だけで記録するなら
+\begin{equation}\label{eq:c8d12-twisted-octic}
+ \bigl((W^2-Ds_1)^2-4D^2s_2\bigr)^2-64D^3s_3W^2=0
+\end{equation}
+を得る。
+\end{remark}
+
+\begin{remark}[座標の衝突と曲面の退化を区別する]
+\label{rem:c8d12-coordinate-collision}
+$a_i=a_j$ は、異なる二対の根の差がたまたま等しくなる条件であり、
+六分岐点の衝突を意味しない。$s_1^2-4s_2=0$ も符号付きの差の和の衝突である。
+従って式\eqref{eq:c8d12-quartic-disc}を曲線族の退化判別式とは解釈しない。
+これらの衝突は滑らかな任意の六点配置に対し一般のM\"obius座標で避けられる。
+実際、$x\mapsto(\alpha x+\beta)/(\gamma x+\zeta)$ に対して
+\[
+ d_i\longmapsto
+ \frac{(\alpha\zeta-\beta\gamma)d_i}
+ { (\gamma r_i^++\zeta)(\gamma r_i^-+\zeta)}.
+\]
+特に $x\mapsto1/(x-t)$ の一パラメータを用いると、異なる二つの $a_i(t)$ は
+互いに異なる二点に極を持つため、恒等的に等しくならない。
+また各 $\sum e_i d_i(t)$ は六つの相異なる極に非零の留数を持つので恒等的に零ではない。
+有限個の悪い $t$ を除けば上の全ての非消滅条件を満たす。
+このように $T,W$ は座標依存だが、それらが記録する四商と八偏極商の有限被覆は内在的である。
+\end{remark}
+
+
+\section{被覆のmonodromyと降下障害}
+\subsection{普遍Hilbert族での連結性と実monodromy}
+\label{sec:c8d12-universal-monodromy}
+
+前節の標識群の計算を、実際のmonodromyへ結び付けられる基底を明示する。
+ここでは、現在の $\mathcal O$-加群 $H_1\cong\mathcal O^2$ と主偏極を固定した
+Hilbertモジュライの連結成分、およびそのfull $\sqrt3$-level被覆を扱う。
+後者にはBruin--Flynn--Shnidmanの有理係数族が開集合として入る
+\cite[Theorem~1.1]{BruinFlynnShnidman2023}。
+個別のK3係数族との比較写像は本節の入力に含めない。
+
+\begin{proposition}[普遍族とfull $\sqrt3$-level族の四重被覆]
+\label{prop:c8d12-actual-monodromy}
+上のHilbertモジュライ成分で八つの非安定Richelot核を選ぶ被覆は連結であり、
+その幾何学的monodromy群は
+\[
+ G=\operatorname{SL}_2(\mathcal O/2\mathcal O)
+       \cong (C_2)^3\rtimes S_3\cong C_2\times S_4
+\]
+である。四つの反対点対を選ぶ被覆も連結であり、そのmonodromyは $S_4$ である。
+同じ結論はfull $\sqrt3$-levelを固定しても変わらず、
+従ってBruin--Flynn--Shnidmanの $\PP^2$ の開係数族上でも成立する。
+四次式\eqref{eq:c8d12-quartic}と八次式\eqref{eq:c8d12-twisted-octic}は、
+分岐直線の座標を選んでこれらの式が定義された族の関数体上で既約である。
+特にこの結論は明示的な種数2方程式を持つBruin--Flynn--Shnidman族に適用できる。
+それらの分解体の幾何学的Galois群の位数は、それぞれ24と48である。
+\end{proposition}
+
+\begin{proof}
+主偏極に対応するtrace交代形式を持つ標識付きperiod領域を $\mathcal D$ とする。
+$\mathcal D$ は二つの上半平面の積と同型な連結領域である。
+$\mathcal O$-線型にこの形式を保つ標識変更群は
+$\Gamma=\operatorname{SL}_2(\mathcal O)$ である。
+実際、二次元 $\Q(\rho)$-空間の交代形式は行列式で変換され、
+trace pairingの非退化性により保存条件は行列式1となる。
+Jacobianである開集合と追加の座標非消滅条件を満たす開集合を取り、
+必要なら非自明な有限stabilizerを持つ点も除く。
+その $\mathcal D$ 内の逆像は連結である。
+これは連結複素多様体から局所有限な真の複素解析的部分集合を除いても経路連結であることによる。
+従って任意の $\gamma\in\Gamma$ に対し、標識付きの一般点 $z$ と $\gamma z$ を結ぶ経路を取れ、
+その射影は $\gamma$ による標識変更を実現するloopとなる。
+中心 $-I$ は $B[2]$ に自明に作用するので、粗空間でこの中心を除いても以下の有限像に影響しない。
+
+命題\ref{prop:c7d12-cube}により $\Gamma\to G$ は全射であり、
+$G$ は八核に推移的かつ忠実、四対には $S_4$ として作用する。
+従って八重被覆と四重被覆は連結であり、主張したmonodromy群を持つ。
+
+full $\sqrt3$-levelを固定する場合、標識変更群は
+\[
+ \Gamma(\rho)=\ker\bigl(\operatorname{SL}_2(\mathcal O)
+                      \longrightarrow\operatorname{SL}_2(\mathcal O/\rho\mathcal O)\bigr)
+\]
+である。$\rho$ は $\mathcal O/2\mathcal O$ のunitなので、
+$\rho\mathcal O\to\mathcal O/2\mathcal O$ は全射である。
+従って任意のmodulo 2の基本行列は
+$E_{12}(\rho a)$ または $E_{21}(\rho a)$ ($a\in\mathcal O$) に持ち上がり、
+これらは $\Gamma(\rho)$ に属する。
+$\mathcal O/2\mathcal O\cong\mathbb F_2[\nu]/(\nu^2)$ は局所環で、
+その $\operatorname{SL}_2$ は基本行列で生成されるから、
+$\Gamma(\rho)\to G$ も全射である。
+同じ経路の議論がfull levelの連結成分に適用できる。
+\cite[Theorem~1.1]{BruinFlynnShnidman2023}のモジュライ開埋込みにより、
+同論文の係数族へ制限しても有限monodromy像は変わらない。
+普遍モジュライ上で分岐直線の座標を選ぶ操作が必要な場合は、
+その座標を選ぶ $\operatorname{PGL}_2$-torsorへ移る。
+このfiberは幾何学的に連結であるため、有限被覆の連結性とmonodromy像は変わらない。
+最後に有限被覆の連結性は関数体での既約性に等しく、
+そのGalois閉包の群は各集合への忠実なmonodromy像に等しい。
+\end{proof}
+
+\begin{corollary}[三対の向きを選ぶ二重被覆]
+\label{cor:c8d12-orientation-cover}
+命題\ref{prop:c8d12-actual-monodromy}の基底で三次代数
+$K\setminus\{0\}$ の向き、すなわち $\delta=\sqrt D$ を選ぶと、
+四商のmonodromyは $A_4$、八核のmonodromyは $C_2\times A_4$ になる。
+この二重被覆上では偏極を選ぶ式を $U^2=s_1+2T$ と書ける。
+元の基底の関数体では $R(T)$ に根はなく、
+四商から一つを有理的に選ぶsectionは存在しない。
+\end{corollary}
+\begin{proof}
+三次resolventへの $S_4$ の作用は $S_4/V_4\cong S_3$ であり、
+その符号指標は $S_4$ 自身の符号指標に等しい。
+従って $\sqrt D$ を固定する四頂点の群は $A_4$、
+八頂点の群は $G$ 内のその全逆像 $C_2\times A_4$ である。
+$U=W/\delta$ と置けば二重被覆の式を得る。
+最後の主張は四次式の既約性から従う。
+\end{proof}
+
+\subsection{四商のfield of moduli上に現れる降下障害}
+\label{sec:c8d12-descent-obstruction}
+
+四つの非偏極同型類が代数的な四重被覆をなすことと、
+その被覆上に四つのアーベル面そのものが存在することには差がある。
+この場合、その差は $\varepsilon$ の奇数乗という具体的なunitで測られる。
+
+\begin{lemma}[全実乗法が定義された始域からのkernel]
+\label{lem:c8d12-kernel-descent}
+$k_0$ を標数0の体、$B/k_0$ を幾何学的に単純なアーベル面とし、
+\[
+ \operatorname{End}^0_{\bar k_0}(B)=\Q(\rho),\qquad \rho^2=3,
+ \qquad
+ \operatorname{End}_{\bar k_0}(B)=\operatorname{End}_{k_0}(B)
+\]
+と仮定する。$A_0/k_0$ が幾何学的に $B$ とisogenousなら、
+任意の幾何学的isogeny $f:B_{\bar k_0}\to (A_0)_{\bar k_0}$ のkernelは
+$\operatorname{Gal}(\bar k_0/k_0)$ 不変である。
+\end{lemma}
+\begin{proof}
+定理\ref{thm:c9d12-minimal-field}の証明における
+$\operatorname{Hom}^0$ への有限 Galois 作用の議論を
+$F_{\mathrm{RM}}=\Q(\sqrt3)$ に適用する。
+\end{proof}
+
+\begin{proposition}[反対二核の降下不能とfield of moduli]
+\label{prop:c8d12-descent-obstruction}
+$B/k_0$ が上の補題の仮定を満たし、
+$\operatorname{End}_{\bar k_0}(B)=\mathcal O$ とする。
+$L/k_0$ を二次拡大、$\sigma$ をその非自明元とし、
+$L$ 上の非安定Richelot核 $H$ が
+\[
+             \sigma(H)=\varepsilon H\ne H
+\]
+を満たすとする。
+このとき $A_H=B_L/H$ は $k_0$ 上へ降下しない。
+さらに、$A_H$ と幾何学的に同型なアーベル面は $k_0$ 上に存在しない。
+
+特に、命題\ref{prop:c8d12-actual-monodromy}のBruin--Flynn--Shnidman係数族の
+関数体を $k$ とし、$k_0=k(T)$、$L=k(T,W)$ を
+式\eqref{eq:c8d12-polarization-cover}の四重・八重被覆の関数体とすると、
+$k_0$ は非偏極面のfield of moduliだが、その定義体にはならない。
+$L$ 上では二つの主偏極商の各々が定義される。
+\end{proposition}
+\begin{proof}
+まずこの自然な $L$ モデルの降下障害を直接計算する。
+定理\ref{thm:c7d12-fifteen}の整数格子の同型分類により、
+$A_{\varepsilon H}\to A_H$ の幾何学的同型は共通有理空間上で
+\[
+                    \alpha=\pm\varepsilon^{2n+1},\qquad n\in\Z
+\]
+に限られる。全自己準同型環は $\mathcal O_2=\Z[2\rho]$ であり、
+そのunitは $\pm\varepsilon^{2n}$ である。
+これらの射は全て $L$ 上で定義される。
+実際、始域の $\rho$ は $k_0$ 上で定義され、
+商写像により誘導される $2\rho$ と上のunitは $L$ 上の射となる。
+同様に、二つの商を結ぶ奇数乗も $\mathcal O$ 上の射から誘導される。
+$\sigma$ は $\rho$ を固定するので、
+共通有理空間上で $\sigma(\alpha)$ は同じスカラー $\pm\varepsilon^{2n+1}$ である。
+従って二次降下のcocycle条件は
+\[
+           \alpha\,\sigma(\alpha)=\varepsilon^{4n+2}=1
+\]
+を要求するが、$\varepsilon=2+\sqrt3$ は無限位数なので不可能である。
+標準的な $\alpha=\varepsilon$ のcocycle欠損は $\varepsilon^2$ であり、
+自己同型を変えても $\varepsilon^{4n+2}$ にしか変わらない。
+
+別の $L$-formを介して $k_0$ 上の面が存在する可能性も、前の補題で除ける。
+もし $A_0/k_0$ と幾何学的同型 $\iota:A_H\to(A_0)_{\bar k_0}$ が存在すれば、
+$\iota\circ g_H:B_{\bar k_0}\to(A_0)_{\bar k_0}$ はkernelが $H$ のisogenyである。
+補題\ref{lem:c8d12-kernel-descent}は $H$ のGalois不変性を要求し、
+$\sigma(H)=\varepsilon H\ne H$ と矛盾する。
+
+この係数族の一般点では、四つの非偏極同型類は相異なり、
+各同型類のGalois安定化群は反対二核の対の安定化群である。
+その固定体、すなわち $k$ に相対的なfield of moduliが $k(T)$ であり、各核の固定体は $k(T,W)$ となる。
+従って上の議論がこの二次拡大に適用される。
+これは特定したfield of moduli上の降下不能であり、
+指定した基礎体と代数閉包に相対的な唯一の最小定義体は、
+全自己準同型が基礎体上にあるという仮定を明示した
+定理\ref{thm:c9d12-minimal-field}で決定する。
+\end{proof}
+
+\begin{corollary}[偏極を忘れても最小定義体は下がらない]
+\label{cor:c9d12-eight-minimal}
+Bruin--Flynn--Shnidmanの明示族の一般点を考え、その関数体を $k$ とする。
+式\eqref{eq:c8d12-polarization-cover}の一根 $(t_e,w_e)$ に対し
+\[
+       F_e=k(t_e),\qquad L_e=k(t_e,w_e)
+\]
+と置く。$A_e=B/H_e$ の非偏極field of moduliは $F_e$ であり、
+唯一の最小相対定義体は $L_e$ である。
+特に $[F_e:k]=4$、$[L_e:F_e]=2$ であり、
+$A_e$ の任意の相対定義体は $L_e$ を含む。
+反対二核 $H_e,H_{-e}$ は同じ最小体を持ち、
+その上で同じ面の二つの主偏極準同型が共に定義される。
+全 $L_e$ 模型はこの面の二次twistである。
+\end{corollary}
+\begin{proof}
+八核と $(t_e,w_e)$ の対応はGalois同変かつ一対一なので、
+その核の固定体はちょうど $L_e$ である。
+命題\ref{prop:c8d12-actual-monodromy}が次数を与え、
+定理\ref{thm:c9d12-minimal-field}が全定義体を決める。
+$\varepsilon$ は $k$ 上で定義されるため、$H_e$ と $\varepsilon H_e$ の安定化群は等しい。
+二主偏極は既存の分類で得た二つの偏極準同型であり、定理の最後の主張が適用される。
+\end{proof}
+
+
+\section{次数8の数体上の八商と実模型を持たない二つの面}
+\label{sec:c9d12-number-field}
+
+上の現象は関数体だけのものではない。
+Bruin--Flynn--Shnidmanが研究した具体的な曲線
+\begin{equation}\label{eq:c9d12-bfs-example}
+ C:\quad y^2=(x+1)(8x^4-11x^3+9x^2-16x+20)
+\end{equation}
+を用いる。この曲線は同論文の $C_{1,2,-1}$ である
+\cite[Theorems~1.4--1.5 and \S7]{BruinFlynnShnidman2023}。
+同論文のTheorem~1.1により、そのJacobianには $\Q$ 上の $\Z[\sqrt3]$ 作用がある。
+さらに、同論文はTheorem~1.5直後に $\bar\Q$ 上の楕円曲線への写像がないことを述べ、
+\S7冒頭で2におけるsplit toric reductionを確認している。
+これらから必要な幾何学的自己準同型環も確定する。
+
+\begin{lemma}[この特殊化の自己準同型環]\label{lem:c9d12-example-end}
+$B=\operatorname{Jac}(C)$ は幾何学的に単純であり、その全自己準同型環は次で与えられる。
+\[
+ \operatorname{End}_{\bar\Q}(B)=\operatorname{End}_{\Q}(B)=\Z[\sqrt3].
+\]
+\end{lemma}
+\begin{proof}
+種数2曲線が幾何学的に楕円曲線へ写らないことは、Jacobianの幾何学的単純性を与える。
+全自己準同型を定義する2進体の有限拡大へ移り、N\'eron模型の恒等成分のtorusへ制限すると、
+split toric reductionの階数が2であることから単位的準同型
+\[
+          \operatorname{End}^0_{\bar\Q}(B)\longrightarrow M_2(\Q)
+\]
+を得る。始域は単純性により斜体なので、これは単射である。
+任意の非零ベクトル $v\in\Q^2$ に対する評価写像 $d\mapsto dv$ は単射である。
+実際、非零の $d$ は斜体の元なので可逆であり、$dv=0$ とはなり得ない。
+従ってこの斜体の $\Q$ 次元は高々2であるが、既に $\Q(\sqrt3)$ を含む。
+従って有理自己準同型環は $\Q(\sqrt3)$ であり、
+既に含まれている最大整環 $\Z[\sqrt3]$ が全整数自己準同型環となる。
+その生成元は $\Q$ 上で定義されている。
+\end{proof}
+
+$z=1/x$ とし、$s=\sqrt{-31}$ と置くと、
+式\eqref{eq:c9d12-bfs-example}は
+\begin{align}
+ Y^2&=20A_1(z)A_2(z)A_3(z),\label{eq:c9d12-pair-factors}\\
+ A_1(z)&=z(z+1),\notag\\
+ A_2(z)&=z^2+\frac{s-2}{5}z-\frac{19+3s}{40},\qquad
+ A_3(z)=z^2+\frac{-s-2}{5}z-\frac{19-3s}{40}\notag
+\end{align}
+となる。この三分割は分岐核 $K=B[1+\rho]$ のものであることを、以下の証明中で確認する。
+二乗した半差は
+\begin{equation}\label{eq:c9d12-half-differences}
+        a_1=\frac14,\qquad a_2=\frac{41+7s}{200},\qquad
+        a_3=\frac{41-7s}{200}.
+\end{equation}
+従って
+\begin{equation}\label{eq:c9d12-explicit-resolvent}
+ \begin{gathered}
+ s_1=\frac{33}{50},\qquad s_2=\frac{73}{400},\qquad s_3=\frac1{50},
+       \qquad D=-\frac{1519}{6250000},\\
+ R(T)=T^4-\frac{73}{200}T^2-\frac4{25}T-\frac{3119}{160000},\\
+ W^2=-\frac{1519}{6250000}\left(\frac{33}{50}+2T\right).
+ \end{gathered}
+\end{equation}
+
+\begin{proposition}[共通の最小体と二つの実field of moduli]
+\label{prop:c9d12-real-obstruction}
+$r=\sqrt2>0$、$b=\sqrt{41+40r}>0$、$b'=7s/b$ と置き、
+\begin{equation}\label{eq:c9d12-fields}
+      F=\Q(r,b)\subset\R,\qquad F'=\Q(r,b'),\qquad L=F(s)
+\end{equation}
+とする。このとき $[F:\Q]=[F':\Q]=4$、$[L:\Q]=8$ であり、
+$L/\Q$ は二面体群 $D_4$ をGalois群とする拡大である。
+四次式 $R$ の根は
+\begin{equation}\label{eq:c9d12-four-special-roots}
+       t_\pm=\frac r5\pm\frac b{20},\qquad
+       t'_\pm=-\frac r5\pm\frac {b'}{20}.
+\end{equation}
+四つの非偏極判別式48商のfield of moduliは、それぞれ
+$F,F,F',F'$ である。
+これに対し八つの主偏極商、従って四つの非偏極面の唯一の最小相対定義体は、全て同じ $L$ である。
+
+さらに $t_+,t_-$ に対応する二つの非偏極複素アーベル面は、
+複素共役と同型であるにもかかわらず、$\R$ 上の模型を持たない。
+\end{proposition}
+
+\begin{proof}
+まず $b^2=41+40r$ の $\Q(r)/\Q$ に関するnormは
+$41^2-40^2\cdot2=-1519$ である。
+これは $\Q$ の平方ではないので $b\notin\Q(r)$、従って $[F:\Q]=4$。
+$F\subset\R$ だから $s\notin F$ であり、$[L:F]=2$ となる。
+$b'^2=41-40r$、$bb'=7s$ なので $L=\Q(r,b,b')$ は
+$U^4-82U^2-1519$ の分解体である。
+$\Q(r)$ 上では二つの平方根の符号を独立に変えられ、
+$r\mapsto-r$ は $b,b'$ を交換する。
+従ってその群は $(C_2)^2\rtimes C_2=D_4$ である。
+
+式\eqref{eq:c9d12-pair-factors}の残る四根は、この $L$ 上で
+\[
+ u_2\pm d_2,\quad u_3\pm d_3,\qquad
+ u_2=\frac{2-s}{10},\quad u_3=\frac{2+s}{10},\quad
+ d_2=\frac{b+b'}{20},\quad d_3=\frac{b-b'}{20}
+\]
+と表される。$d_2^2=a_2,d_3^2=a_3,d_2d_3=r/5$ は直接確認できる。
+これらの四根が定める分解体も $L$ であり、群は四根に推移的に作用する。
+実際、$b,b'$ の同時反転は各二次因子の二根を交換し、
+一方だけの反転は $s$ を反転して二つの二次因子を交換する。
+六分岐点のうち0と $-1$ は個別に有理である。
+Galois不変なmatchingでは0の相手も有理でなければならず、従って $-1$ に限られる。
+残る四点への $D_4$ の推移的作用が保つ二対分割は一つだけである。
+これが $A_2,A_3$ であり、$K$ は $\Q$ 上で定義されるので、表示した三分割が $K$ に一致する。
+
+四次式の因数分解は
+\[
+ R(T)=\left\{\left(T-\frac r5\right)^2-\frac{41+40r}{400}\right\}
+       \left\{\left(T+\frac r5\right)^2-\frac{41-40r}{400}\right\}
+\]
+である。$t=t_\pm$ なら
+\[
+       r=\frac{400t^2-9}{40(4t+1)},\qquad
+       b=\pm(20t-4r)
+\]
+だから $\Q(t)=F$ であり、同様に $\Q(t'_\pm)=F'$ である。
+従って $R$ は $\Q$ 上既約で、四根の同型類の固定体は主張の通りとなる。
+
+八核の安定化群も明示できる。
+六点へのGalois群は、基準の三対を保つ位数48の群の中で、0と $-1$ を個別に固定する全ての元からなる。
+この部分群は位数8である。
+式\eqref{eq:c8d12-orientation-sign}で第一対を固定し、$\eta_1=1$ とすれば、
+第二・第三対の交換が $e_1$ を反転し、$\eta_2,\eta_3$ は残る二符号を自由に変える。
+従って八符号列への作用は単純推移的であり、各核の定義体は $L$ 全体である。
+定理\ref{thm:c9d12-minimal-field}により全八商の最小相対定義体も $L$ となる。
+
+最後に $t_\pm$ は実数、$b'$ は純虚数であり、
+\begin{equation}\label{eq:c9d12-negative-polarization-square}
+ \frac{33}{50}+2t_\pm
+       =\left(\frac12\pm\frac b{10}\right)^2>0.
+\end{equation}
+$b^2\ne25$ なので右辺は零にならない。
+$D<0$ より、その上の二つの $W$ は純虚数である。
+複素共役は各 $t_\pm$ を固定して、反対の二核を交換する。
+補題\ref{lem:c8d12-kernel-descent}を $B_\R$ に適用すると、対応する面に実模型がないことが分かる。
+この場合の偏極二重体が $F(s)$ であることは、
+$\delta=7s/2500$ と式\eqref{eq:c9d12-negative-polarization-square}からも直接確認できる。
+\end{proof}
+
+ここでは $F\subset\R$ は指定した一つの実埋込みについての主張であり、$F$ は全実数体ではない。
+その共役 $b'$ が純虚数になるため、$F$ のsignatureは $(2,1)$ である。
+自己準同型体 $F_{\mathrm{RM}}=\Q(\sqrt3)$ と、field of moduli $F$ を混同しない。
+上の二つの面には複素共役で交換される非同型な種数2曲線が各二つ付随し、
+Jacobianの偏極を忘れると同型になるが、実アーベル面にはならない。
+
+\section{残る問題と再現資料}
+
+本稿の被覆は実乗法と分岐核を指定したモジュライ問題についてのものである。
+個別のK3係数族へ適用するには、その係数から六つのWeierstrass点と三対分割を取り出す必要がある。
+格子の判別式が一致することだけでは、この係数対応や全monodromyは決まらない。
+また、偏極準同型の定義体を決定しても、それを表す個々の線束の降下障害は別に残る。
+
+整数行列、十五のmatching、八核のGalois作用、四次式と二次twist、数体例、
+CM反例の有理写像は、付属の \texttt{scripts/verify\_d12.py} により厳密演算で再現できる。
+Galois降下、Hodge locus、偏極の存在の証明は本文にあり、有限計算の出力だけに依存しない。
+必要な環境と実行方法はリポジトリのREADMEに記す。
+
+\section*{AI利用と原稿の確認状態}
+資料整理、式の導出と照合、検算コードの作成、文献調査、本文の編集には生成AIを用いた。
+担当を分けた点検もAIによるものであり、人間による最終確認と形式証明器による検証は未実施である。
+本文は公表に向けた原稿であり、著者表示と投稿先の要件に応じた最終確認を要する。
+
+\begingroup\small
+\bibliographystyle{alpha}
+\bibliography{references}
+\endgroup
+\end{document}

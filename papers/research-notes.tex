@@ -1,0 +1,1603 @@
+% 現行研究ノート。公表用五稿に含めない比較模型と未解決入力。2026-11-30 / v2.0
+\RequirePackage{fix-cm}
+\documentclass[a4paper,11pt]{ltjsarticle}
+\input{common/preamble}
+\hypersetup{pdftitle={K3曲面族と保型形式：現行研究ノート},pdfauthor={}}
+\title{K3曲面族と保型形式：現行研究ノート\\\large 比較模型・未解決入力・研究間の接続}
+\author{}
+\date{2026年11月30日\quad v2.0}
+\begin{document}
+\maketitle
+\begin{abstract}
+本ノートは、公表用五稿に収めない正規形、不変式、Siegel模型、Hilbert模型の比較候補、
+および研究の再開に必要な入力をまとめる。
+公表用原稿の証明本文は重複して収録せず、必要な主張と参照先を示す。
+証明済みの座標恒等式・環の計算と、群・周期・格子の未確認な同定を区別する。
+研究全体の目的と優先課題はリポジトリ直下の研究方針を正本とする。
+\end{abstract}
+
+\section{資料の分担と現在の問題}
+\label{sec:notes-entry}
+
+現在の研究内容は次の五稿と本ノートに分担する。
+\begin{center}
+\begin{tabularx}{\textwidth}{@{}p{31mm}X@{}}
+\toprule
+原稿 & 証明を置く内容\\\midrule
+判別式21稿\cite{K3D212026} & 整数周期、全monodromy、代数的開埋込み、明示quadricと九成分境界、Hilbert cuspとの比較。\\
+Fermat稿\cite{K3Fermat2026} & 全MWとGalois作用、有限配置からの1404fiber類、三つのNikulin商、中心pencilの相対定数体。\\
+Richelot稿\cite{K3Richelot2026} & 実乗法の整数偏極、六偏極、十五核、resolvent、相対最小定義体と実模型の障害。\\
+四元数稿\cite{K3Quaternionic2026} & 判別式12族の整数格子・order・周期orbifold、種数2曲線・Prym・Kummer模型と算術、別pencilの非Kummer商と十四曲線上限。\\
+例外型稿\cite{K3Exceptional2026} & 隣接正規形、Segre正規化・導手、保型境界、中心fiberの整数MHS、係数退化と有限chartの半安定化。\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+五稿における定理の仮定・証明・既知入力を、そのまま本ノートの未確認な候補へ移してはならない。
+特に判別式12の二変数族と四元数乗法曲線のmonodromy、
+中心fiberのMHSと平滑化の極限MHS、格子の等長と曲面のHodge等長はそれぞれ別の問題である。
+
+再開する際の主な課題は次の通りである。
+\begin{enumerate}
+\item 元のK3商とJacobian Kummerの係数体上の直接同定。
+四元数稿のnorm模型、全MW、十四曲線上限を入力とし、
+次数8・10の直交する有効 $(-2)$ 類について線形系・固定成分・既約性を調べる。
+有効性と整数交点は証明されているが、実際の二曲線と十六本配置は未構成である。
+\item 判別式21の九境界成分全体とtoroidal模型の共通解消。
+二軸上の全次数逆周期、$(-5,-5)$ cycle、座標の主因子を境界条件として保型函数を探索する。
+\item Fermat型の1404fiber類の自己同型軌道と全fiber型。
+三中間商の全MW・整数Tと二つの共役型を既知の入力として使う。
+全切断体の次数48と先行論文の96は、補助模型の平行移動に使う $\sqrt2$ の追加で結ばれる。
+Fermat稿にその降下と体の比較を示し、公表前の重点点検対象とする。
+\item 例外型の無限遠 $D_{14}+A_2+A_1$ の同時解消と大域半安定化。
+有限chartのSNC模型、導手の整数MHS、反対留数から出発し、
+射影性と特殊化写像を確定してから整数LMHSとKulikov模型を論じる。
+\end{enumerate}
+
+\begingroup\small\tableofcontents\endgroup
+
+\section{一つの例外的繊維を持つ族と三つの正規形}
+\label{sec:ade-families}
+
+\subsection{共通Weierstrass模型と繊維型}
+以下では複素数体上で考え、$E_n(-1)$ は負定値根格子を表す。
+$E_{12},E_{13},E_{14}$ は例外型単峰特異点の名前であり、
+無限遠の楕円特異繊維の根格子 $E_8,E_7,E_6$ と区別する。
+共通するアフィン方程式は
+\begin{equation}\label{eq:ade-full-family}
+ z^2+y^3+A(x)y+B(x)=0,\qquad
+ A(x)=\sum_{i=0}^{5}a_i x^{5-i},\quad
+ B(x)=\sum_{j=0}^{8}c_jx^{8-j}
+\end{equation}
+である。この節の $a_i,c_j$ は降冪順の係数であり、
+昇冪順の係数を使う他節とは添字を読み替える。
+$t=x^{-1}$、$Y=t^4y$、$Z=t^6z$ と置くと無限遠の模型は
+\[
+ Z^2+Y^3+t^8A(t^{-1})Y+t^{12}B(t^{-1})=0
+\]
+となる。したがって、判別式の非零定数倍を $4A^3+27B^2$ とする規約で、
+標数零のKodaira判定（例えば\cite{SchuettShioda2010}）は次の表を与える。
+\begin{center}
+\begin{tabular}{lllll}
+\toprule
+係数の条件 & $\operatorname{ord}_\infty A$ & $\operatorname{ord}_\infty B$
+ & $\operatorname{ord}_\infty\Delta$ & 繊維 / 根格子\\
+\midrule
+$c_0\ne0$ & $\ge3$ & $4$ & $8$ & $\mathrm{IV}^*/E_6$\\
+$c_0=0,\ a_0\ne0$ & $3$ & $\ge5$ & $9$ & $\mathrm{III}^*/E_7$\\
+$c_0=a_0=0,\ c_1\ne0$ & $\ge4$ & $5$ & $10$ & $\mathrm{II}^*/E_8$\\
+\bottomrule
+\end{tabular}
+\end{center}
+ここで $\operatorname{ord}_\infty A$ は $t^8A(t^{-1})$ の位数を意味する。
+$\mathrm{IV}^*$ の場合には $27c_0^2t^8$、$\mathrm{III}^*$ の場合には
+$4a_0^3t^9$、$\mathrm{II}^*$ の場合には $27c_1^2t^{10}$ が最低次項なので、
+位数の打消しは起こらない。有限点での非最小点を除いた開集合上では、
+$\mathcal O_{\mathbb P^1}(2)$ を基本線束とする楕円K3の最小解消が得られる。
+切断と繊維、および指定繊維の成分は $U\perp E_n(-1)$ を与える。
+この部分格子の判別式はそれぞれ $3,2,1$ なので、同じ有理部分空間内の
+整数格子への指数の平方が判別式を割ることから、この埋込みは原始的である。
+これは一般点でのPicard格子の等号を、次元計算だけで証明するという意味ではない。
+
+$E_6$ の係数空間は15次元である。$E_7$ 条件 $c_0=0$ を課すと14次元、
+さらに $E_8$ 条件 $a_0=0$ を課すと13次元になる。
+以下の正規化は、各開集合でアフィン座標の平行移動と一つの拡大縮小を除き、
+係数数を順に $13,12,11$ にする。残る重み付き拡大縮小を除いた次元は
+$12,11,10$ であり、$U\perp E_n(-1)$ の周期領域の次元と一致する。
+
+\subsection{正の重さの変形とJacobi環}
+三つの正規形を、まず $w=1$ で次のように定める。
+\begin{align}
+ F_{12}&=z^2+y^3+A_{12}(x)y+B_{12}(x),\notag\\
+ A_{12}(x)&=\sum_{j=0}^{4}t_{4+6j}x^{4-j},&
+ B_{12}(x)&=x^7+\sum_{j=0}^{5}t_{12+6j}x^{5-j},\label{eq:ade-E12}\\
+ F_{13}&=z^2+y^3+A_{13}(x)y+B_{13}(x),\notag\\
+ A_{13}(x)&=x^5+\sum_{j=0}^{3}s_{8+4j}x^{3-j},&
+ B_{13}(x)&=\sum_{j=0}^{7}s_{2+4j}x^{7-j},\label{eq:ade-E13}\\
+ F_{14}&=z^2+y^3+A_{14}(x)y+B_{14}(x),\notag\\
+ A_{14}(x)&=\sum_{j=0}^{5}r_{1+3j}x^{5-j},&
+ B_{14}(x)&=x^8+\sum_{j=0}^{6}r_{6+3j}x^{6-j}.
+ \label{eq:ade-E14}
+\end{align}
+各係数 $t_k,s_k,r_k$ に $w^k$ を掛ければ、順に
+$\mathbb P(6,14,21,1)$、$\mathbb P(4,10,15,1)$、
+$\mathbb P(3,8,12,1)$ の次数 $42,30,24$ の方程式となる。
+例えば $E_{14}$ の $y$ 係数の重さは $1,4,7,10,13,16$、
+定数項側は $6,9,12,15,18,21,24$ である。
+$E_{12}$ の $y$ 係数には重さ28も含まれる。
+
+これらの係数は全miniversal変形の係数を全て含むわけではない。
+主部のJacobi環を直接計算すると、次の基底と除外した負重さ方向が得られる。
+\begin{center}
+\begin{tabular}{llll}
+\toprule
+型 & 主部 & Jacobi環の基底 & 負重さの単項式\\
+\midrule
+$E_{12}$ & $z^2+y^3+x^7$ & $x^i,\ x^iy\ (0\le i\le5)$ & $x^5y$（重さ$-2$）\\
+$E_{13}$ & $z^2+y^3+x^5y$ & $1,x,\ldots,x^8;\ y,xy,x^2y,x^3y$ & $x^8$（重さ$-2$）\\
+$E_{14}$ & $z^2+y^3+x^8$ & $x^i,\ x^iy\ (0\le i\le6)$ & $x^6y$（重さ$-2$）\\
+\bottomrule
+\end{tabular}
+\end{center}
+$E_{13}$ では $3y^2+x^5=0$ と $x^4y=0$ から $x^9=0$ を得る。
+他の二型は直積型のJacobi環である。この計算はMilnor数が $12,13,14$ で、
+正の重さの係数数が $11,12,13$ であることも説明する。
+$E_{12}$ の正規形と $U\perp E_8(-1)$ の保型形式環の関係は
+Hashimoto--Ueda \cite{HashimotoUeda2022} を参照する。
+
+\subsection{全係数の正規化を再生する公式}
+\label{sec:ade-normalization}
+長い係数展開は、次の一つの公式で全て再生できる。
+\begin{equation}\label{eq:ade-binomial-normalization}
+ [X^k]\left(L\,P\left(\frac{X-h}{\sigma}\right)\right)
+ =L\sum_{j=k}^{\deg P}p_j\sigma^{-j}\binom jk(-h)^{j-k},
+ \qquad P(x)=\sum_jp_jx^j.
+\end{equation}
+$A,B$ を式\eqref{eq:ade-full-family}の多項式とし、以下の表を使う。
+\begin{center}
+\begin{tabular}{llllll}
+\toprule
+型 & 前提 & $\sigma$ & $h$ & $L_A$ & $L_B$\\
+\midrule
+$E_{12}$ & $a_0=c_0=0,\ c_1\ne0$ & $c_1$ & $c_2/7$ & $c_1^4$ & $c_1^6$\\
+$E_{13}$ & $c_0=0,\ a_0\ne0$ & $a_0$ & $a_1/5$ & $a_0^4$ & $a_0^6$\\
+$E_{14}$ & $c_0\ne0$ & $c_0^2$ & $c_0c_1/8$ & $c_0^{10}$ & $c_0^{15}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+すなわち $A_{n}(X)=L_A A((X-h)/\sigma)$、
+$B_n(X)=L_B B((X-h)/\sigma)$ であり、その係数を
+式\eqref{eq:ade-E12}--\eqref{eq:ade-E14}と比較する。
+座標変換は、左を正規形、右を全係数模型の座標として、
+\begin{align*}
+ E_{12}:&\quad X=c_1x+c_2/7,\quad Y=c_1^2y,\quad Z=c_1^3z,\\
+ E_{13}:&\quad X=a_0x+a_1/5,\quad Y=a_0^2y,\quad Z=a_0^3z,\\
+ E_{14}:&\quad X=c_0^2x+c_0c_1/8,\quad Y=c_0^5y,\quad Z=c_0^{15/2}z.
+\end{align*}
+$w$ を戻す場合には、平行移動項に順に $w^6,w^4,w^3$ を補う。
+
+代表的な係数は
+\begin{align*}
+ t_4&=a_1,& t_{10}&=a_2c_1-\frac47a_1c_2,&
+ t_{12}&=c_1c_3-\frac37c_2^2,\\
+ s_8&=a_0a_2-\frac25a_1^2,&
+ s_{12}&=a_0^2a_3-\frac35a_0a_1a_2+\frac4{25}a_1^3,&
+ s_2&=c_1/a_0,\\
+ r_1&=a_0,&r_4&=c_0^2a_1-\frac58c_0a_0c_1,&
+ r_6&=c_0^3c_2-\frac7{16}c_0^2c_1^2
+\end{align*}
+である。式\eqref{eq:ade-binomial-normalization}は残る係数の厳密な定義でもあり、
+展開表を外部Mathematicaファイルから取り戻す必要はない。
+\texttt{verify\_ade.py} は各型の全係数について逆代入の恒等式を検証する。
+
+$E_{14}$ の $Z$ の式には $c_0$ の平方根がある。
+従って族の同型を主張するときは $q^2=c_0$ の基底変更上で
+$Z=q^{15}z$ と書く必要がある。個々の複素数値の繊維では平方根を選べるが、
+基底上での降下、$\mu_2$ の作用、Hodge線束の符号を自動的に無視することはできない。
+この点はe14の平方根係数 $c$ と奇数重さを含む環の規約に接続する。
+
+\subsection{繊維型の特殊化と模型の変更}
+全係数模型で $c_0=0$、さらに $a_0=0$ と置く操作は多項式的である。
+一方、$c_0\ne0$ や $a_0\ne0$ を使った正規化を先に行ってから、その分母を零にする
+操作は同型族の特殊化ではない。正規化前に戻る必要がある。
+重み付きコンパクト化の変更は $w\ne0$ 上で
+\begin{align*}
+ E_6\to E_7:&\quad (x,y,z)\longmapsto(xw,yw^2,zw^3),\\
+ E_7\to E_8:&\quad (x,y,z)\longmapsto(xw^2,yw^4,zw^6)
+\end{align*}
+で表せる。これらの式は共有するアフィン模型を同定するが、
+$w=0$ を含む固定された射影空間内での同型を与えない。
+例えば $E_{13}$ 正規形から $a_0\to0$ を直接代入しようとする方法では、
+$x^5y/w^2$ の極が残る。失敗の理由は計算量ではなく、
+正規化の開条件とコンパクト化を同時に変えていることにある。
+最小K3模型、境界stack、コンパクト化全体の比較は別途行う。
+
+\section{三つの型を結ぶ同時Laurent族}
+\label{sec:ade-simultaneous}
+
+\subsection{補正項のある係数表示}
+$\alpha=t_{-1}$、$\beta=t_{-2}$、$p=t_4$ と書く。
+$w\ne0$ の共通アフィンチャートで、次の族を考える。
+\begin{align}
+ A_F(x)&=\beta x^5+\sum_{j=0}^{4}t_{4+6j}x^{4-j},\notag\\
+ B_F(x)&=\alpha^2\beta^2x^8+
+ \left(1+\frac85p\alpha^2\beta\right)x^7+
+ \frac{28}{25}p^2\alpha^2x^6+
+ \sum_{k=0}^{5}t_{12+6k}x^{5-k},\notag\\
+ F&=z^2+y^3+A_F(x)y+B_F(x)=0.
+ \label{eq:ade-simultaneous-family}
+\end{align}
+$\alpha,\beta$ の重さを $-1,-2$ とした $E_{12}$ 型の斉次表示では、
+$\beta x^5y$ に $w^{-2}$、$\alpha^2\beta^2x^8$ に $w^{-6}$、
+$x^6$ 項に $w^6$ を補う。他の係数には添字どおりの $w$ の冪を補う。
+したがってこれは $w=0$ まで正則な一つの重み付き超曲面族としては、
+まだ定義していない。``slice'' という呼称はここではこの明示的係数表示を意味し、
+普遍性・miniversality・moduli stack上の\'etale sliceを主張しない。
+
+$\alpha=\beta=0$ では式\eqref{eq:ade-E12}が得られる。
+$\alpha=0,\beta\ne0$ では
+\[
+ x=x_{01}/\beta,\qquad y=y_1/\beta^2,\qquad z=z_1/\beta^3,
+ \qquad x_{01}=x_1-p/5
+\]
+によって式\eqref{eq:ade-E13}の形になる。最低重さの係数は
+\[
+ s_2=1/\beta,\qquad s_6=-7p/(5\beta)
+\]
+であり、残りは式\eqref{eq:ade-binomial-normalization}で求まる。
+この表示は $\beta\ne0$ の係数空間と $s_2\ne0$ の係数空間の双有理対応である。
+
+\subsection{\texorpdfstring{$E_{14}$}{E14} チャートとの厳密な双有理対応}
+$\alpha\beta\ne0$ とする。
+まず
+\[
+ x=\frac{x_{02}}{\alpha\beta},\quad
+ y=\frac{y_2}{(\alpha\beta)^2},\quad
+ z=\frac{z_2}{(\alpha\beta)^3}
+\]
+と置く。$E_{12}$ 型の $w$ を戻すと、これらの分子には順に $w^3,w^6,w^9$ が付く。
+二段階に分ける場合の第二段は
+$x_{01}=wx_{02}/\alpha$、$y_1=w^2y_2/\alpha^2$、$z_1=w^3z_2/\alpha^3$
+である。変換後の二つの多項式は
+\begin{align}
+ A_2(X)&=\alpha^{-1}X^5+pX^4+
+ \sum_{j=1}^{4}t_{4+6j}(\alpha\beta)^jX^{4-j},\notag\\
+ B_2(X)&=X^8+8hX^7+\frac{28}{25}p^2\alpha^2X^6+
+ \sum_{k=0}^{5}t_{12+6k}(\alpha\beta)^{k+1}X^{5-k},\notag\\
+ h&=\frac1{8\alpha\beta}+\frac{p\alpha}{5}
+ \label{eq:ade-slice-polynomials}
+\end{align}
+である。$X=x_2-h$ と平行移動すれば、$B_2$ の次数7の項が消え、
+$E_{14}$ 正規形が得られる。
+
+\begin{proposition}\label{prop:ade-slice-birational}
+式\eqref{eq:ade-simultaneous-family}から $E_{14}$ 正規形への係数変換の
+低重さ部分は
+\begin{equation}\label{eq:ade-slice-low}
+ r_1=\frac1\alpha,\qquad
+ r_4=-\frac5{8\alpha^2\beta},\qquad
+ r_6=-\frac{7p}{5\beta}-\frac7{16\alpha^2\beta^2}
+\end{equation}
+であり、その逆は
+\begin{equation}\label{eq:ade-slice-inverse}
+ \alpha=\frac1{r_1},\qquad
+ \beta=-\frac{5r_1^2}{8r_4},\qquad
+ p=\frac{r_4}{2}+\frac{25r_1^2r_6}{56r_4}
+\end{equation}
+である。残る十係数も含め、$\alpha\beta\ne0$ と $r_1r_4\ne0$ のチャートは双有理に対応する。
+\end{proposition}
+\begin{proof}
+$A_2(x_2-h)$ の次数5、4の係数は $\alpha^{-1}$ と $p-5h/\alpha$ である。
+$B_2(x_2-h)$ の次数6の係数は $28p^2\alpha^2/25-28h^2$ なので、
+式\eqref{eq:ade-slice-low}を得る。三式を順に解けば
+式\eqref{eq:ade-slice-inverse}となる。
+$\alpha,\beta,p$ を固定すると、残る四つの $A_2$ 係数、六つの $B_2$ 係数については、
+平行移動が対角成分 $(\alpha\beta)^j$ または $(\alpha\beta)^{k+1}$ の
+可逆三角変換である。従って全ての係数が有理的に復元できる。
+\end{proof}
+
+補正係数 $8/5$ と $28/25$ は、$r_4$ の $p$ 項と $r_6$ の $p^2$ 項を
+それぞれ打ち消して、上の三角的な逆写像を得るために選んでいる。
+補正を入れず $B_F=\alpha^2\beta^2x^8+x^7+\cdots$ とした場合には、
+$r_1=1/\alpha$、$r_6=-7/(16\alpha^2\beta^2)$ となり、
+一般点で $\beta$ を復元する際に平方根が必要になる。
+この場合の二対一性は、式\eqref{eq:ade-slice-inverse}の双有理性と異なる。
+ただし上の補正が唯一の可能な係数選択であるという一意性は主張しない。
+
+\section{二つの係数sliceと不変式環の交差}
+\label{sec:ade-slice-intersection}
+
+\subsection{同じ添字の係数を同じ函数とみなせない理由}
+斉次Weierstrass係数を
+\[
+ g_2(x,w)=\sum_{i=0}^{5}u_{i,8-i}x^iw^{8-i},\qquad
+ g_3(x,w)=\sum_{j=0}^{8}u_{j,12-j}x^jw^{12-j}
+\]
+とし、$H=\{(a,a^{-1})\}$ の重さを $\mathrm{wt}_H(u_{i,j})=i-j$ とする。
+$u_{5,3}\ne0$ 上で $u_{4,4}=0$ とするsliceと、$u_{8,4}\ne0$ 上で
+$u_{7,5}=0$ とするsliceは、異なる平行移動を用いている。
+例えば $b_8x^8+b_7x^7+b_6x^6+\cdots$ を
+$x=X-b_7/(8b_8)$ と変換すると、
+\begin{equation}\label{eq:ade-shift-b6}
+ \widetilde b_7=0,\qquad
+ \widetilde b_6=b_6-\frac{7b_7^2}{16b_8}.
+\end{equation}
+従って、二つのsliceで同じ文字 $u_{6,6}$ を書いたからといって、それらが共通分数体の
+同じ元になるわけではない。分母が互いに異なることだけから幾何学的な交差環を
+決定することはできず、まずtranslationを含む埋込みを指定する必要がある。
+
+\subsection{正しい幾何学的交差に用いるデータ}
+昇冪順の係数に切り替え、
+\[
+ f(x)=\sum_{i=0}^5 a_ix^i,\qquad
+ g(x)=c^2x^8+\sum_{j=0}^7b_jx^j,\qquad
+ B=\mathbb C[a_0,\ldots,a_5,b_0,\ldots,b_7,c]
+\]
+とする。平行移動の導分 $D$ と有効トーラス重さ $\ell$ は
+\begin{align*}
+ D(a_i)&=(i+1)a_{i+1}\ (i<5),& D(a_5)&=0,\\
+ D(b_j)&=(j+1)b_{j+1}\ (j<7),&D(b_7)&=8c^2,&D(c)&=0,\\
+ \ell(a_i)&=i-4,&\ell(b_j)&=j-6,&\ell(c)&=1.
+\end{align*}
+$R=(\ker D)_{\ell=0}$ と定める。
+$a_5\ne0$ 上では $x\mapsto x-a_4/(5a_5)$ を行い、その係数を帽子で表すと
+\[
+ z=c/a_5,\quad a_5^{4-i}\widehat a_i\ (0\le i\le3),\quad
+ \widehat b_7/a_5,\quad a_5^{6-j}\widehat b_j\ (0\le j\le6)
+\]
+が局所不変式環 $S$ の座標を与える。
+$c\ne0$ 上では $x\mapsto x-b_7/(8c^2)$ を行い、波付き係数を用いて
+\[
+ c^{4-i}\widetilde a_i\ (0\le i\le5),\qquad
+ c^{6-j}\widetilde b_j\ (0\le j\le6)
+\]
+がもう一方の環 $T$ の座標を与える。
+これらは全て $D$ 不変かつ $\ell=0$ である。
+$B=B[a_5^{-1}]\cap B[c^{-1}]$ と不変部分の交差を取ることにより、
+この明示的な埋込みに対して
+\begin{equation}\label{eq:ade-correct-intersection}
+ R=S\cap T
+\end{equation}
+を得る。$S,T$ は局所正規形の環であり、その各座標が大域的な正則保型形式だとは限らない。
+この構成はe14の現行稿A \cite[係数半不変式環の節]{E14A}
+と一致する。なお、同稿では $\widehat b_7/(8a_5)$ を $s_2$ としており、
+ここまでの $E_{13}$ 正規形の $s_2$ とは非零定数8だけ規格化が異なる。
+保型形式としての意味は、同稿の周期比較を別の入力として用いる。
+
+\subsection{単項式の交差計算として残る有用な補題}
+上の幾何学的な同定とは分けて、形式的に同じ独立変数を用いる場合には、
+元の単項式の議論を厳密な補題として使える。
+$p,q,v,u,z_1,\ldots,z_N$ を独立変数とし、$H=\mathbb G_m$ の重さを
+\[
+ \mathrm{wt}(p)=2,\quad \mathrm{wt}(q)=4,\quad
+ \mathrm{wt}(v)=2,\quad\mathrm{wt}(u)=0,\quad
+ \mathrm{wt}(z_i)=-2d_i\quad(d_i\ge0)
+\]
+とする。共通分数体内で
+\begin{equation}\label{eq:ade-formal-intersection}
+ \mathbb C[p^{\pm1},q,v,z_i]^H\cap
+ \mathbb C[q^{\pm1},p,u,z_i]^H
+ =\mathbb C[p,q,z_i]^H.
+\end{equation}
+実際、一方では $u$ が、他方では $v$ が現れず、$p,q$ は互いに素だから、
+交差は多項式である。逆包含は明らかである。
+右辺の単項式は、指数を $e_p,e_q,e_i$ として
+\[
+ e_p+2e_q=\sum_i d_ie_i,\qquad e_p,e_q,e_i\ge0
+\]
+で特徴付けられる。$q^{1/2}$ を導入して計算する場合は、最後に
+$q^{1/2}\mapsto-q^{1/2}$ の不変部分を取って降下する必要がある。
+
+例えば $z=u_{5,7}$、$v'=u_{3,5}$、$q=u_{8,4}$ の重さは $-2,-2,4$ なので、
+\[
+ P=qz^2,\qquad Q=qzv',\qquad R'=q(v')^2
+\]
+は不変で、
+\begin{equation}\label{eq:ade-semigroup-relation}
+ Q^2=PR'
+\end{equation}
+という非自明な関係を持つ。したがって、単項式環の生成元の間に関係式が生じるか、
+という問いにはこの部分環だけでも肯定的に答えられる。
+ただしこれらの単項式はtranslation不変とは限らず、
+式\eqref{eq:ade-semigroup-relation}をそのままe14の保型形式環の関係式とは呼ばない。
+
+
+\section{e14 の現行成果と本ノートの接続}
+
+\label{sec:e14-current}
+
+参照する版は \texttt{uedakazushi/e14} の
+\texttt{46553b4f}（完全なcommit識別子は文献 \cite{E14A,E14B,E14C}）である。
+三稿は、Aが $P_6$ の保型形式環、Bがコンパクト化とmodular stacks、
+Cが $P_7$ の環・半不変加群を担当する。
+以下は本ノートに必要な入力の再述であり、三稿全体の独立した再監査を主張しない。
+
+\subsection{正規形の係数環を同一の函数体で比較する}
+
+第\ref{sec:ade-slice-intersection}節の係数環 $B$、平行移動の導分 $D$、
+トーラス重さ $\ell$ を用いる。Hodge重さと係数重さの二重次数を
+\[
+ \deg a_i=(4,i-4),\quad \deg b_j=(6,j-6),\quad \deg c=(3,1)
+\]
+とすれば、係数半不変式環は
+\begin{equation}
+ R_6=(\ker D)_{\ell=0}
+     =\bigoplus_{k\ge0}\ker(D:B_{k,0}\to B_{k,1})
+ \label{eq:e14-ring}
+\end{equation}
+である。
+\cite[\texttt{inv:finite}, \texttt{per:ring-comparison}]{E14A} は有限生成・正規性と、
+適切な標識・small cone・Hodge規約のもとで
+$R_6\simeq A(\widetilde{\mathrm O}^{+}(P_6^\perp))$ を与える。
+ここでは係数環としての構成と、保型形式環との比較を別の段階に保つ。
+
+式\eqref{eq:ade-correct-intersection}は、translationの遷移を含めて共通函数体内へ
+埋め込んだ二つのsliceの交差として、この環を記述する。
+同じ添字の係数を同じ函数とみなす形式的な交差計算との違いは、
+式\eqref{eq:ade-shift-b6}と\eqref{eq:ade-semigroup-relation}に具体的に現れている。
+
+\subsection{正則な環と鏡に極を許す環}
+
+$E_{14}$ 標準形の係数は重み
+\[
+ (1,4,6,7,9,10,12,13,15,16,18,21,24)
+\]
+の13変数を持つ。この多項式環を $\mathcal T_{14}$ と書く。
+$\mathcal T_{14}$ は、E6側の全ての正則保型形式からなる環 $R_6$ ではない。
+\cite[\texttt{loo:section}]{E14B} では、特定の鏡配置に極を許す
+有理型保型形式の環として位置付ける。
+その鏡 $H_6$ は、原始ベクトル $v\in P_6^\perp$ で
+\[
+ (v,v)=-6,\qquad \operatorname{div}(v)=3
+\]
+を満たすものから定まる。全てのノルム $-6$ ベクトルをまとめてよいわけではない。
+根鏡 $H_2$ も区別する。
+
+Aの現行原稿には、$R_6$ の232最小生成、重さ168以下の全有限表示、
+非Cohen--Macaulay性と局所コホモロジーの計算がある。
+これらの大規模認証は本ノートの整理では再実行していない。
+したがって古いノートで望まれていた「E6の環を係数の多項式環として書く」という
+目標をそのまま未解決課題として残すのではなく、正則環と有理型環の違いを
+前提として次の問題を定める。
+
+\subsection{E7・E8への制限と高Picard数の族}
+
+係数を特殊化することに対応する $P_7,P_8$ への周期的制限について、
+\cite{E14C} の現行原稿では
+\[
+ R_6\longrightarrow R_7\quad\hbox{は全重さで全射},\qquad
+ \operatorname{coker}(R_7\to R_8)=\C(-4)
+\]
+とされている。$R_7$ は69最小生成、$R_8$ は重み
+\[
+ (4,10,12,16,18,22,24,28,30,36,42)
+\]
+の多項式環である。後者および指標を含む拡大の既刊の根拠は
+Hashimoto--Ueda \cite{HashimotoUeda2022} にある。
+$E_8$ で指標を含む環の重さ252の形式と重さ504の関係を、
+自明指標環の生成元と混同しない。
+本ノートはこれらの生成数や全関係を再認証したものではなく、
+明示係数族を現行の正しい環へ結び付ける入口を記録する。
+
+一方、$N=U\oplus E_8(-1)\oplus E_7(-1)$ の族は、
+Clingher--Doran \cite{ClingherDoran2012} の種数2のSiegel保型形式の設定である。
+そこに現れる $4,6,10,12$ という重みと、上記 $R_7$ の重みを対応させるには、
+追加の $E_8$ 配置の指定と算術群・標識・正規化の比較が必要である。
+名称の一致だけでは制限写像も関係式も定まらない。
+
+\subsection{周期stack、Hodge線束、コンパクト化}
+
+\cite[\texttt{stk:algebraicity}, \texttt{stk:relative-coarse}]{E14B} は、
+周期orbifold $\mathscr X=[\mathcal D/\Gamma]$ を代数化し、
+保型形式環のstacky $\Proj$ の内部 $\mathscr Y$ への比較を
+Hodge線束 $\lambda$ のdual frame $(\lambda^\vee)^\times$ の粗空間から構成する。
+点 $x$ の慣性群 $G_x$ とそのHodge作用 $\chi_x$ に対して
+\[
+ G_x\longrightarrow\operatorname{Aut}_{\mathscr Y}(q(x))
+       =\operatorname{im}\chi_x,
+ \qquad\ker q_x=\ker\chi_x
+\]
+となる。従って両stackが一致するためにはHodge作用の忠実性が必要である。
+E6の場合には $-1\notin\widetilde{\mathrm O}^{+}(P_6^\perp)$ であり、
+全直交群を使うと一般の $\mu_2$ を追加する点にも注意する。
+
+E7方向の局所的なstacky weighted blowupの重みは
+\[
+ (2,6,8,10,12,14,16,18,20,22,26,30)
+\]
+であり、粗空間の原始重みはこれを2で割ったものになる
+\cite[\texttt{loo:weighted-blowup}]{E14B}。
+後に記す変換式で現れる負重みパラメータはこの比較を考える材料になるが、
+双有理式だけで全コンパクト化を決めたとはしない。
+境界stack、特殊cuspのscheme構造等については、e14自身にも未完の課題がある。
+本ノートの裸の係数商や点配置のGIT模型を、その未完部分の解決として扱わない。
+
+\subsection{一次資料との関係}
+
+Clingher--Doranの定理は $N$ 偏極とSiegel modular threefoldを結び、
+Hashimoto--Uedaは $P_8$ 偏極の指標付き保型形式環を扱う。
+Nagano \cite{Nagano2012} は別の反射多面体由来の二パラメータ族について
+格子、微分方程式、射影monodromyを決定しており、
+その中の $\Q(\sqrt5)$ の結果を本ノートの $\Q(\sqrt3)$ 族へ直接転用しない。
+これらの既刊結果、e14の未公表原稿、提供ノート中の独自計算という三つの出典を区別する。
+文献の書誌と対象は確認したが、本ノートの全計算について網羅的な先行性調査を
+終えたという意味ではない。
+
+\section{隣接正規形の座標変換とHodge形式}
+\label{sec:shiga-transitions}
+
+ここでは局所的な多項式の恒等式を、係数抽出により全て明示する。
+記号 $[u^i]P(u)$ は $u^i$ の係数を表す。
+以下の処方は任意の次数の係数まで指定し、長い展開式と同じ情報を保持する。
+付属の \texttt{verify\_shiga.py} は両方向の全係数と残差形式の因子を
+有理数係数で検算する。これは周期写像や大域的blowupの検証とは別である。
+
+\subsection{\texorpdfstring{$E_{13}\leftrightarrow E_{12}$}{E13/E12}}
+
+$E_{12}$ 側に負の重さの係数 $a=t_{-2}$ を加え
+\begin{align}
+ A_t(u)&=au^5+\sum_{i=0}^{4}t_{28-6i}u^i,
+ &G_t(u)&=u^7+\sum_{j=0}^{5}t_{42-6j}u^j
+ \label{eq:shiga-E12-extended}
+\end{align}
+とする。$a=0$ が $E_{12}$ 族である。
+$a\ne0$ で $h=t_4/5$ と置くと
+\begin{align}
+ A_s(x)&=a^4A_t((x-h)/a)
+       =x^5+\sum_{i=0}^{3}s_{20-4i}x^i,\label{eq:shiga-ts-forward}\\
+ G_s(x)&=a^6G_t((x-h)/a)
+       =\sum_{j=0}^{7}s_{30-4j}x^j.
+ \notag
+\end{align}
+したがって全ての $s_k$ は右辺の係数で与えられる。例えば
+\begin{align*}
+ s_2&=a^{-1}, &s_6&=-\frac{7t_4}{5a},\\
+ s_8&=at_{10}-\frac{2t_4^2}{5},
+ &s_{12}&=a^2t_{16}-\frac{3at_4t_{10}}5+\frac{4t_4^3}{25},\\
+ s_{16}&=a^3t_{22}-\frac{2a^2t_4t_{16}}5
+              +\frac{3at_4^2t_{10}}{25}-\frac{3t_4^4}{125},\\
+ s_{20}&=a^4t_{28}-\frac{a^3t_4t_{22}}5
+       +\frac{a^2t_4^2t_{16}}{25}-\frac{at_4^3t_{10}}{125}
+       +\frac{4t_4^5}{3125}.
+\end{align*}
+逆に $s_2\ne0$ で
+\begin{equation}
+ a=s_2^{-1},\qquad h=-\frac{s_6}{7s_2},\qquad
+ A_t(u)=a^{-4}A_s(au+h),\quad G_t(u)=a^{-6}G_s(au+h)
+ \label{eq:shiga-ts-inverse}
+\end{equation}
+とすれば全ての $t_k$ が復元される。
+このとき $G_t$ の $u^6$ 係数は零であり、
+\begin{align*}
+ t_4&=-\frac{5s_6}{7s_2},&
+ t_{10}&=s_2s_8+\frac{10s_6^2}{49s_2},\\
+ t_{12}&=s_2s_{10}-\frac{3s_6^2}{7},&
+ t_{18}&=s_2^2s_{14}-\frac{5s_2s_6s_{10}}7+\frac{10s_6^3}{49}.
+\end{align*}
+特に $t_{12}$ は右辺の多項式であり、その逆数ではない。
+
+\subsection{\texorpdfstring{$E_{14}\leftrightarrow E_{13}$}{E14/E13}}
+
+今度は $a=s_{-1}$ とし
+\begin{equation}
+ A_s(u)=u^5+\sum_{i=0}^{3}s_{20-4i}u^i,\qquad
+ G_{s,a}(u)=a^2u^8+\sum_{j=0}^{7}s_{30-4j}u^j
+ \label{eq:shiga-E13-extended}
+\end{equation}
+を考える。$a=0$ が $E_{13}$ 族である。
+負の重さ $-2$ の $u^8$ 係数を $a^2$ と書くため、
+この表示はその係数の平方根を選んだ基底変更を含む。
+$a\ne0$ で $h=s_2/(8a)$ と置けば
+\begin{align}
+ A_r(x)&=a^4A_s((x-h)/a)=\sum_{i=0}^{5}r_{16-3i}x^i,
+ \label{eq:shiga-sr-forward}\\
+ G_r(x)&=a^6G_{s,a}((x-h)/a)
+       =x^8+\sum_{j=0}^{6}r_{24-3j}x^j.
+ \notag
+\end{align}
+これが $E_{14}$ 正規形であり、全ての $r_k$ を与える。
+低い重さでは
+\[
+ r_1=\frac1a,\quad r_4=-\frac{5s_2}{8a^2},\quad
+ r_6=s_6-\frac{7s_2^2}{16a^2},\quad
+ r_7=as_8+\frac{5s_2^2}{32a^3}.
+\]
+逆に $r_1\ne0$ なら
+\begin{equation}
+ a=r_1^{-1},\qquad h=-\frac{r_4}{5r_1},\qquad
+ A_s(u)=a^{-4}A_r(au+h),\quad
+ G_{s,a}(u)=a^{-6}G_r(au+h)
+ \label{eq:shiga-sr-inverse}
+\end{equation}
+で全係数を得る。このとき
+\begin{align*}
+ s_2&=-\frac{8r_4}{5r_1^2},&
+ s_8&=r_1r_7-\frac{2r_4^2}{5},\\
+ s_{12}&=r_1^2r_{10}-\frac{3r_1r_4r_7}{5}
+                         +\frac{4r_4^3}{25},&
+ s_6&=r_6+\frac{28r_4^2}{25r_1^2},\\
+ s_{14}&=\frac{125r_1^4r_{12}+14r_4^4+75r_1^2r_4^2r_6
+                    -125r_1^3r_4r_9}{125r_1^2}.
+\end{align*}
+最後の分母 $125r_1^2$ は係数比較で必要となる。
+式\eqref{eq:shiga-ts-forward}--\eqref{eq:shiga-sr-inverse}は
+全展開を一意に再生成でき、個々の長い式を別々に保持する必要がない。
+
+\subsection{極とコンパクト化について分かること}
+
+両変換とも相対座標の関係は
+\[
+ u=(x-h)/a,\qquad y_{\mathrm{old}}=y/a^2,\qquad
+ z_{\mathrm{old}}=z/a^3
+\]
+である。パラメータを固定した相対二形式に対して
+\begin{equation}
+ \Omega_{\mathrm{old}}
+ =\frac{du\wedge dy_{\mathrm{old}}}{2z_{\mathrm{old}}}
+ =\frac{dx\wedge dy}{2z}=\Omega_{\mathrm{new}}
+ \label{eq:shiga-Hodge-transition}
+\end{equation}
+が成立する。従って $E_{13}$ 座標の $s_2\Omega^{\otimes2}$ は
+$E_{12}$ 近傍では $a^{-1}\Omega^{\otimes2}$ となり、
+$E_{14}$ 座標の $r_1\Omega$ は $E_{13}$ 近傍では
+$a^{-1}\Omega$ となる。一般の滑らかなファイバーで $\Omega$ は消えないので、
+これは真の極である。
+係数として正則であることと、より広い周期空間上で正則な保型形式であることは
+同じではない。
+
+$E_{13}$ の係数空間における点 $s_2=1$、他の $s_k=0$ は
+\[
+ z^2+y^3+x^5y+x^7=0
+\]
+で表される。この式の $x=0$ での消滅次数は $(5,7,14)$ であり、
+非最小なWeierstrass模型である。判別式の零点の重複度は
+$0,\infty$ と残る一点で $14,9,1$ となる。
+この点を一般の $E_8$ 偏極K3そのものと同一視せず、
+正規化された係数コンパクト化で族が一点に潰れる境界像として扱う。
+これらの座標計算だけから一回のweighted blowupが全周期コンパクト化を与えるとは
+結論しない。大域的比較には、e14の現行稿における基底曲線、有限群、
+法線の重さ、境界での障害を合わせて使う必要がある。
+
+\section{四つの非順序点と一つの標識点の模型}
+\label{sec:shiga-point-model}
+
+この模型はK3の係数コンパクト化を考えるための低次元の比較例である。
+それ自体からK3のモジュライの同定を導くものではない。
+標数零で、$0<a<2$ を有理数とし、最初の四点の重さを $b=(2-a)/4$、第五点の重さを $a$ とし、
+総和を2に規格化する。
+GITの安定性は、同じ点に集まった重さの和が1未満、半安定性は1以下であることと
+同値である \cite[Introduction]{Vakil2005Points}。
+
+\subsection{二つの順序付き模型と対称群商}
+
+$a>1$ では半安定点がなく、$a=1$ では商は一点になる。
+$2/3<a<1$ では第五点は他と交わらないので第五点を $\infty$ と置ける。
+四つの有限点の重心を零にし、同時拡大縮小で割ると
+\[
+ X_1=\mathbb P\{(x_1,x_2,x_3,x_4)\in\mathbb A^4:
+ x_1+x_2+x_3+x_4=0\}\simeq\mathbb P^2
+\]
+を得る。壁 $a=2/3$ のGIT商も同じ粗空間である。
+$2/5\le a<2/3$ では、三つの有限点の衝突が許されなくなる代わりに
+第五点と一つの点との衝突が許される。
+この範囲の安定点集合は等重み $a=b=2/5$ の場合と同じである。
+対応する模型 $X_2$ は $X_1$ の四つの三重点の爆発、すなわち次数5のdel Pezzo曲面である。
+対称重さ $a=2/5$ のGIT商の同定は
+\cite[\S2]{Vakil2005Points} を参照。
+重みを変えるコンパクト化の一般的枠組みは
+\cite{Hassett2003} にある。
+
+最初の四点を置換する $\mathfrak S_4$ による商を $Y_i=X_i/\mathfrak S_4$ とする。
+有限点の非順序配置はモニック四次式に対応し、平行移動で三次項を消すと
+\[
+ F(x)=x^4+cx^2+dx+e
+\]
+となる。四点が全て一致する場合を除いた後、拡大縮小で割ることにより
+\begin{equation}
+ Y_1\simeq\mathbb P(2,3,4)
+ \simeq\mathbb P(1,3,2),\qquad[c:d:e]\longmapsto[c:d^2:e]
+ \label{eq:shiga-quartic-quotient}
+\end{equation}
+を得る。最後の同型は粗空間の同型であり、重み付き射影stackの同型ではない。
+係数空間から割る際には、単に $\mathbb Cx^4$ だけでなく
+平行移動した全ての四重根多項式を除く必要がある。
+
+$X_2\to X_1$ は $\mathfrak S_4$ 同変であり、
+$Y_2\to Y_1$ は四つの例外曲線を一つの例外曲線へまとめる。
+その粗空間は、三つの有限点をアファイン変換と置換で割ることから
+$\mathbb P(2,3)\simeq\mathbb P^1$ となる。
+一般的なblowupの商表示も併記しておくと、
+\[
+ \operatorname{Bl}_0\mathbb A^2
+ \simeq[((\mathbb A^2\setminus\{0\})\times\mathbb A^1)/\mathbb G_m],
+ \quad t\cdot(x,y,\lambda)=(tx,ty,t^{-1}\lambda)
+\]
+である。射影平面の一点爆発は
+\[
+ \{([X:Y:Z],[u:v])\in\mathbb P^2\times\mathbb P^1:Xv=Yu\}
+\]
+またはイデアル $(X,Y)$ のRees代数のrelative Projとして書く。
+次数を指定しない部分環のordinary Projだけで爆発を記述しない。
+
+\subsection{判別曲線：順序付き空間と粗商の局所形}
+
+$X_1$ の衝突因子は六本の直線 $x_i=x_j$ の和である。
+三点が一致する点は $\binom43=4$ 個、二組の二点が一致する点は3個であり、
+局所式はそれぞれ $uv(u+v)=0$ と $uv=0$ である。
+四点爆発は前者を分離し、後者は順序付き空間では残る。
+この三重点と二重点の個数を逆にしてはいけない。
+
+粗商 $Y_1$ の判別曲線 $D_1$ は
+\begin{equation}
+ \delta(c,d,e)=256e^3-128c^2e^2+144cd^2e-27d^4
+                   +16c^4e-4c^3d^2=0
+ \label{eq:shiga-quartic-discriminant}
+\end{equation}
+で与えられる。三重根と単純根の配置では、局所的な
+$A_2$ 反射群の不変式によって尖点となる。
+一方、二つの二重根の配置では、順序付き空間の結点が
+粗商でも結点であるとは限らない。
+実際、$(x^2-1)^2$ の近傍で $c=-2$, $e=1+u$, $q=d^2$ と置くと
+\begin{equation}
+ \delta(-2,d,1+u)
+ =256u^2+256u^3-256q-288uq-27q^2.
+ \label{eq:shiga-double-pair-quotient}
+\end{equation}
+$q$ に関する一次係数が非零なので、粗商の $D_1$ はここで滑らかである。
+二つの枝を交換する $x\mapsto-x$ を割る前には結点が見えるが、
+その局所表示を粗空間へそのまま移してはいけない。
+$Y_2$ でもこの点の近傍は変更されないので、同じ結論となる。
+この具体式により、添付されていない模式図を使わずに局所形を復元できる。
+
+$\operatorname{Pic}(X_2)\otimes\mathbb Q$ の
+$\mathfrak S_4$ 不変部分は、直線類 $H$ と四例外曲線の和 $E$ で張られる。
+有限商のpullbackとnormから
+\[
+ \operatorname{Pic}(Y_2)\otimes\mathbb Q
+ \simeq(\operatorname{Pic}(X_2)\otimes\mathbb Q)^{\mathfrak S_4}
+ \simeq\mathbb Q^2
+\]
+を得る。衝突直線の狭義変換の和は $6H-3E$ なので、
+判別因子と例外因子の類も有理係数では生成する。
+これらが整数係数のPicard群の基底であるという主張には、
+各因子のCartier性と有限指数をさらに調べる必要がある。
+
+\subsection{一つの根が無限遠へ移る極限}
+
+$F_a(x)=ax^4+x^3+cx^2+dx+e$ とし、$a\ne0$ で
+$x=y-1/(4a)$ と置く。モニック化後の係数は
+\begin{align*}
+ F_a(y-1/(4a))/a
+ ={}&y^4+\frac{8ac-3}{8a^2}y^2
+       +\frac{8a^2d-4ac+1}{8a^3}y\\
+ &+\frac{256a^3e-64a^2d+16ac-3}{256a^4}.
+\end{align*}
+重さ $(2,3,4)$ に従って $4a$ で再スケールすると、$a\to0$ の極限は
+\[
+ [c:d:e]=[-6:8:-3],\qquad
+ (x-1)^3(x+3)=x^4-6x^2+8x-3
+\]
+となる。これは三つの根が衝突する判別曲線の尖点である。
+同じ計算は任意の $n\ge2$ に対して成り立つ。
+$F_a(x)=ax^n+bx^{n-1}+\text{低次項}$、$b\ne0$ とし、低次係数が有界なら
+$x=b(z-1)/(na)$ と代入して最高次係数で割ることにより
+\[
+ \lim_{a\to0}\frac{F_a(b(z-1)/(na))}{a(b/(na))^n}
+ =(z-1)^{n-1}(z+n-1)
+\]
+を得る。この初等的極限は証明できるが、K3族について対応する
+コンパクト化の射が存在するかどうかは別途検討する。
+
+\section{高Picard階数の二つの比較模型}
+
+\label{sec:ade-high-picard}
+
+\subsection{\texorpdfstring{$U\perp E_8(-1)\perp E_8(-1)$}{U+E8(-1)+E8(-1)} と二つの楕円曲線}
+この格子の直交補は $2U$ であり、周期領域は二つの上半平面の積で記述できる。
+二つの楕円曲線を順序を忘れて用いる粗モジュライの記述と具体的な不変量は
+Clingher--Doran \cite{ClingherDoran2007}、
+Picard--Fuchs方程式との比較はClingher--Doran--Lewis--Whitcher
+\cite{ClingherDoranLewisWhitcher2009}にある。
+ここでは、関連する代数的な対称積計算を自足的に記録する。
+
+$\mathcal P=\mathbb P(4,6)$ を重み付き射影\emph{stack}とし、
+$\mathcal X=[(\mathcal P\times\mathcal P)/\mathfrak S_2]$ と置く。
+これは境界を含む補助的なstackである。楕円曲線のmoduliでは判別式の非零条件を課す。
+$\mathcal X$ を、群の中心やHodge線束を指定せずにK3の周期商stackと同一視しない。
+そのPicard群は
+\[
+ \operatorname{Pic}(\mathcal X)\simeq\mathbb Z\oplus\mathbb Z/2\mathbb Z
+\]
+であり、第一の生成元は対称線形化を持つ
+$L=\mathcal O(1)\boxtimes\mathcal O(1)$、第二は交換の符号表現 $\rho$ である。
+これは積のPicard群 $\mathbb Z^2$ の交換不変部分が対角 $\mathbb Z$ で、
+線形化の選択が符号表現だけ異なることから従う。
+
+各因子の座標を $(x_i,y_i)$、重さを $(4,6)$ とすると、
+\begin{align*}
+ X&=x_1x_2,&Y&=y_1y_2,\\
+ Z&=x_1^3y_2^2+y_1^2x_2^3,&
+ D&=x_1^3y_2^2-y_1^2x_2^3
+\end{align*}
+は順に $L^4,L^6,L^{12},L^{12}\otimes\rho$ の切断で、
+\begin{equation}\label{eq:ade-symmetric-discriminant}
+ D^2=Z^2-4X^3Y^2.
+\end{equation}
+対角次数の全切断環は、$P=x_1^3y_2^2$、$Q=y_1^2x_2^3$ として
+$\mathbb C[X,Y,P,Q]/(PQ-X^3Y^2)$ である。
+実際、両因子の次数の等式は
+$4(a_1-a_2)+6(b_1-b_2)=0$ であり、共通因子 $X,Y$ を除くと $P$ または $Q$ の冪になる。
+交換は $P,Q$ を入れ替えるから、対称部分は $\mathbb C[X,Y,Z]$、
+反対称部分は $D\mathbb C[X,Y,Z]$ である。
+これが式\eqref{eq:ade-symmetric-discriminant}と全生成性の証明を与える。
+
+楕円曲線の判別式を座標の非零定数倍を選んで $x_i^3-y_i^2$ と書けば、
+その積は $X^3+Y^2-Z$ である。一方、$D=0$ は二つの $j$ 不変量が等しい
+対角の分岐に対応する。これらの二つの因子は区別する。
+
+\subsection{\texorpdfstring{$U\perp E_8(-1)\perp E_7(-1)$}{U+E8(-1)+E7(-1)} の二つの転置模型}
+$\mathbb P(5,3,1,1)$ の一般反標準超曲面のPicard格子は
+$U\perp A_1(-1)$ である\cite[Table 3, No.~42]{Belcastro2002}。
+周囲の重み付き射影空間は、重さ3が次数10を割らないためGorensteinではない。
+次数10の可逆多項式には
+\[
+ x^2+y^3z+z^{10}+w^{10},\qquad y^3z+z^5x+x^2+w^{10}
+\]
+があり、その転置から二つの係数模型が得られる。
+\begin{align}
+ F^{(1)}={}&x^2+y^3+yz^{10}+t_2z^{12}w^2+t_4yz^4w^4
+                 +t_6z^6w^6+t_{10}w^{10},
+ \label{eq:ade-transpose-one}\\
+ F^{(2)}={}&x^2z+z^5y+y^3+t_2z^6w^2+t_4yz^2w^4
+                 +t_6z^3w^6+t_{10}w^{10}.
+ \label{eq:ade-transpose-two}
+\end{align}
+第一式は $\mathbb P(15,10,2,3)$ 上の次数30で、
+$[x:y:z:w]\mapsto[x:y:-z:-w]$ の商を取る。
+第二式は $\mathbb P(13,10,4,3)$ 上の次数30で、追加の有効な対角商はない。
+いずれも係数の重さは $(2,4,6,10)$ である。
+
+第一の転置の行列式一対角群は
+\[
+ \alpha^2=\beta^3=\beta\gamma^{10}=\delta^{10}
+ =\alpha\beta\gamma\delta=1
+\]
+で、$\beta=\gamma^{-10}$、$\gamma^{30}=1$、
+$\delta=\alpha^{-1}\gamma^9$ より $\mu_2\times\mu_{30}$ となる。
+次数30の指数的grading群を除くと、上記の $\mu_2$ が残る。
+$x,w$ を除いたJacobi環は
+\[
+ \mathbb C[y,z]/(3y^2+z^{10},10yz^9)
+\]
+で、$1,z,\ldots,z^{18}$ と $y,yz,\ldots,yz^8$ の28元が基底になる。
+$w^9=0$ も含めて次数30の不変変形を調べると
+$z^{12}w^2,z^6w^6,yz^4w^4$ が残る。
+
+第二の転置では $\gamma=\alpha^{-2}$、$\beta=\alpha^{10}$、
+$\delta=\alpha^{-9}$、$\alpha^{30}=1$ なので、群は $\mu_{30}$ である。
+これはgrading群そのものである。
+主部 $x^2z+z^5y+y^3$ のJacobi環の基底は
+\[
+ 1,z,\ldots,z^9,\quad y,yz,\ldots,yz^4,\quad x,xy
+\]
+の17元である。$y$ を除外してはいけない。
+関係式 $xz=0$、$z^5+3y^2=0$、$x^2+5z^4y=0$ から
+$xy^2=0$、$yz^5=0$、$z^{10}=0$ が従い、この基底を得る。
+$w$ の冪を掛けて次数30になるのは
+$w^{10},z^3w^6,z^6w^2,yz^2w^4$ である。
+これらの模型からClingher--Doran標準形への明示的変換は
+第\ref{sec:tm-siegel}節で扱う。
+
+\subsection{二つの重みと保型形式との比較条件}
+係数を正規化せず
+\[
+ x^2+y^3+(a_0z^{10}+a_4z^4w^4)y+
+ b_2z^{12}w^2+b_6z^6w^6+b_{10}w^{10}
+\]
+を考える。二トーラスの係数重さを
+\[
+\begin{array}{c|rrrrr}
+ &a_0&a_4&b_2&b_6&b_{10}\\\hline
+ \lambda&0&4&2&6&10\\
+ \mu&4&4&6&6&6
+\end{array}
+\]
+としたとき、二つの重さが等しい単項式の環は
+\begin{equation}\label{eq:ade-siegel-diagonal-ring}
+ \mathbb C[a_4,b_6,c_{10},c_{12}],\qquad
+ c_{10}=a_0b_{10},\quad c_{12}=b_2b_{10}.
+\end{equation}
+実際、単項式の $a_0,b_2,b_{10}$ の指数を $p,r,t$ とすると
+等重さ条件は $t=p+r$ で、全単項式は上記四元の積になる。
+四元の指数ベクトルは独立なので、環は多項式環である。
+この代数計算自体は周期比較に依存しない。
+元の座標に対する二トーラスの作用を記述するときには、各項の次数と
+residue二形式の変換則を同時に確認する必要がある。
+例えば $w=1$ 上の置換 $(x,y,z)=(s^3X,s^2Y,rZ)$ により、
+係数は順に $r^{10}s^{-4},r^4s^{-4},r^{12}s^{-6},r^6s^{-6},s^{-6}$ 倍される。
+これから有限isogenyを介して上の整数重さ表が得られる。
+
+$a_0$ を逆にした同じ等重さ環は
+\[
+ \mathbb C[b_2/a_0,a_4,b_6,c_{10}]
+ =\mathbb C[c_{12}/c_{10},a_4,b_6,c_{10}]
+\]
+という重さ $(2,4,6,10)$ の模型である。
+これは指定した係数チャートの環であり、$c_{10}=0$ に任意の極を許す全保型形式環と
+同一視しない。例えば任意の極を許せば $a_4^3/c_{10}$ も候補になる。
+
+標準的な $\mathrm{Sp}_4(\mathbb Z)$ の規約では、正則偶数重さ環は
+$\mathbb C[E_4,E_6,\chi_{10},\chi_{12}]$ である。
+自明characterの全重さ環には $\chi_{35}$ を加え、
+$\chi_{35}^2=\chi_{10}P_{60}$ という重さ70の関係を課す。
+$\chi_5^2=\chi_{10}$、$\chi_{30}^2=P_{60}$ とするcharacter付き生成元を
+同時に加える表示の関係は重さ60であり、70ではない。
+$\chi_5,\chi_{30}=\chi_{35}/\chi_5$ のcharacterと因子は
+\cite[Introduction and Corollary 1.6]{GritsenkoNikulin1996}を参照する。
+ここでの重さ・character・直交群の中心の規約は区別し、
+同じ粗空間を持つことから異なる保型形式環を同一視しない。
+Humbert面 $H_1$ は $\chi_{10}=0$ であり、非零条件ではない。
+$U\perp E_8(-1)\perp E_7(-1)$ の正確な周期比較は
+Clingher--Doran \cite{ClingherDoran2012}を用いる。
+
+$Q=2U\perp\langle-2\rangle$ に対して実Lie群と整数格子の算術群は別物である。
+局所的な実群の同型 $\mathrm{SO}_0(2,3)\simeq\mathrm{PSp}_4(\mathbb R)$ と、
+算術部分群の同定を混同しない。
+また、$\chi_{35}$ を用いた重み付き次数70の超曲面の粗Projは、
+偶数Veroneseを取ることで $\mathbb P(2,3,5,6)$ と同じ粗空間を与えるが、
+そのstack構造まで一致するという結論は含まない。
+Siegel作用素で定まる境界の被約閉包は $\chi_{10}=\chi_{12}=0$ であり、
+その粗空間は $\operatorname{Proj}\mathbb C[E_4,E_6]\simeq\mathbb P(2,3)$ となる。
+重さ10と60の分岐候補に対する数値
+\[
+ -(4+6+10+12)+\frac{10+60}{2}=3
+\]
+は次元3との整合性を示すに留まり、分岐重複度や周期同定の証明を代替しない。
+
+\section{\texorpdfstring{$U\perp E_8(-1)\perp E_7(-1)$}{U+E8(-1)+E7(-1)}とSiegelモジュラー}
+
+\label{sec:tm-siegel}
+
+\subsection{Weierstrass係数と粗モジュライ}
+
+この族は上の二次元Hilbert族とも、$E_6,E_7,E_8$だけを指定する
+より低いPicard数の族とも区別する。
+\[
+z^2+y^3+g_2(x)y+g_3(x)=0,
+\qquad g_2=a_4x^4+a_3x^3,\quad
+g_3=b_7x^7+b_6x^6+b_5x^5
+\]
+を考える。一般には$x=0$が$III^*$、$x=\infty$が$II^*$である。
+座標拡大の重みは
+\[
+\begin{array}{c|ccccc}
+&a_3&a_4&b_5&b_6&b_7\\ \hline
+\lambda&3&4&5&6&7\\
+\mu&4&4&6&6&6
+\end{array}
+\]
+であり、$x\mapsto\lambda^{-1}x$, $(y,z)\mapsto(\mu^2y,\mu^3z)$に対応する。
+残差形式$\Omega=\operatorname{Res}(dx\wedge dy\wedge dz/f)$は
+それぞれ$\lambda^{-1}$、$\mu^{-1}$倍される。
+\[
+(A,B,C,D)=(a_4,b_6,a_3b_7,b_5b_7),\qquad\deg(A,B,C,D)=(4,6,10,12)
+\]
+はHodge重みに合った半不変式である。
+Clingher--Doran\cite[Theorems 1.2, 1.4, 1.5]{ClingherDoran2012}により、
+対応する粗モジュライは
+\[
+\mathbb P(4,6,10,12)\setminus\{C=D=0\}
+\cong\mathbb P(2,3,5,6)\setminus\{C=D=0\}
+\]
+と記述される。$b_7=0$または$a_3=b_5=0$では示したWeierstrass模型が非最小となる。
+重みを半分にしても粗空間は変わらないが、weighted projective stackの
+generic stabilizerは変わる。
+$T=2U\perp\langle-2\rangle$の直交群とSiegel群を比較する際も、
+$O^+(T)$、$PO^+(T)$、$\operatorname{Sp}_4(\mathbb Z)$、
+$\operatorname{PSp}_4(\mathbb Z)$を同じ記号で扱わない。
+
+\subsection{二種類の判別因子}
+
+$b_7=1$に正規化して
+\[
+p(x)=4(Ax+C)^3+27x(x^2+Bx+D)^2,
+\qquad R_{20}=A^2D+C^2-ABC
+\]
+とおく。$p$はWeierstrass判別式を$x^9$で割った五次多項式である。
+\begin{equation}\label{eq:tm-siegel-discr}
+\operatorname{Disc}_x(p)=136048896\,R_{20}^3\,\delta_{60}
+\end{equation}
+は記号計算で確認済みであり、$\delta_{60}$は次の重み60の多項式である。
+\begin{align*}
+\delta_{60}={}&11664D^5-5832B^2D^4+864A^3D^4
+ +16200AC^2D^3-2592A^2BCD^3+729B^4D^3\\
+&+216A^3B^2D^3+16A^6D^3-13500BC^3D^2
+ -5670AB^2C^2D^2+888A^4C^2D^2\\
+&+4125A^2C^4D+6075B^3C^3D-3420A^3BC^3D
+ +729AB^4C^2D+216A^4B^2C^2D\\
+&+16A^7C^2D+3125C^6-5625ABC^5+2700A^2B^2C^4
+ +16A^5C^4\\
+&-729B^5C^3-216A^3B^3C^3-16A^6BC^3.
+\end{align*}
+$R_{20}=0$では一般に$g_2,g_3$が同じ根を持ち、$2I_1\to II$となる。
+一方、$R_{20}\ne0$の範囲で$\delta_{60}=0$に入ると$2I_1\to I_2$となる。
+後者は追加の$(-2)$曲線を生じる。
+また$C=0$は$E_7\to E_8$の増大に対応する。
+一般点における超越格子候補は、それぞれ
+$C=0$で$2U$、$\delta_{60}=0$で
+$U\perp\langle2\rangle\perp\langle-2\rangle$である。
+粗モジュライの因子、period orbifoldのstabilizer、Hodge characterは
+別のデータなので、判別式だけからstack同型を結論しない。
+
+\subsection{二つの重み付き模型からClingher--Doran形へ}
+\label{sec:tm-cd-transform}
+
+$t_{10}\ne0$を仮定する。式\eqref{eq:ade-transpose-one}の第一模型
+$F^{(1)}$の座標を$(x_1,y_1,z_1,w_1)$と書く。
+$z_1\ne0$で$W=w_1/z_1$とし、
+$(z_1,w_1)\mapsto(-z_1,-w_1)$による商を取って$Z_1=z_1^2$とおくと
+\[
+x_1^2+y_1^3+(t_4W^4Z_1^4+Z_1^5)y_1
+ +t_{10}W^{10}Z_1^5+t_6W^6Z_1^6+t_2W^2Z_1^7=0.
+\]
+$(x_1,y_1,Z_1)=(t_{10}^3X,t_{10}^2Y,t_{10}Z)$により
+\begin{equation}\label{eq:tm-cd-normal}
+X^2+Y^3+(t_4W^4Z^4+t_{10}Z^5)Y
+ +W^{10}Z^5+t_6W^6Z^6+t_2t_{10}W^2Z^7=0
+\end{equation}
+となる。これは$\mathbb P(15,10,4,1)$内の次数30の式である。
+
+式\eqref{eq:ade-transpose-two}の第二模型$F^{(2)}$の座標を
+$(x_2,y_2,z_2,w_2)$と書き、
+\[
+(x_2,y_2,z_2,w_2)=
+\left(\frac{X}{t_{10}^4Z^7},\frac{Y}{t_{10}^3Z^5},
+      \frac1{t_{10}Z},\frac W{t_{10}Z}\right)
+\]
+を代入すると$t_{10}^9Z^{15}F^{(2)}$は\eqref{eq:tm-cd-normal}の左辺になる。
+これらの多項式恒等式は検証済みである。
+第一模型からはinvolutionによる商を経ているので、
+第一模型そのものと第二模型が双有理だとは主張しない。
+二つの中間模型を結ぶ式は
+$(x_1,y_1,Z_1,W)=(x_2/z_2^7,y_2/z_2^5,1/z_2,w_2/z_2)$である。
+
+$W=1$で$v=\sqrt{-1}X$, $u=Y$, $t=Z$とおくと
+\[
+v^2=u^3+(-3\alpha t^4-\gamma t^5)u+t^5-2\beta t^6+\delta t^7,
+\quad
+(\alpha,\beta,\gamma,\delta)=(-t_4/3,-t_6/2,-t_{10},t_2t_{10}).
+\]
+$t\mapsto1/x$とfiberの重み付き拡大により
+$(A,B,C,D)=(t_4,t_6,t_{10},t_2t_{10})$という第\ref{sec:tm-siegel}節の係数になる。
+式\eqref{eq:ade-siegel-diagonal-ring}の半不変式との記法の対応は
+\[
+ (A,B,C,D)=(a_4,b_6,c_{10},c_{12})
+           =(a_4,b_6,a_0b_{10},b_2b_{10})
+\]
+であり、$a_0=1$のチャートが上の$(t_4,t_6,t_{10},t_2t_{10})$に対応する。
+Clingher--Doranのquartic標準形からこの楕円式への変換は、
+チャート$w=1,z=t$で$u=2t^2x$, $v=\sqrt2t^3y$として直接確認できる。
+
+この規約でIgusa--Clebsch不変量は、$\gamma\ne0$において
+\[
+\alpha=I_4/9,\qquad\beta=(-I_2I_4+3I_6)/27,
+\qquad\gamma=8I_{10},\qquad\delta=2I_2I_{10}/3.
+\]
+これは\cite[Theorem 1.7]{ClingherDoran2012}のweighted projectiveな式を
+重み付き拡大$\lambda^2=(2\gamma)^{-1}$で書き換えたものであり、
+有理な絶対不変量と任意に正規化した不変量を区別する。
+特に$\gamma=0$へこれらの逆式をそのまま延長してはならない。
+
+\section{トーリック完全交叉の鏡映族と周期計算}
+\label{sec:tm-toric}
+
+この節は完全交叉の鏡映構成、判別式12・21の二次元族、
+および判別式12のHilbertモジュラー曲面との比較をまとめる。
+方程式からの恒等式と、格子偏極モジュライの同定を区別する。
+特に、二つのパラメータを持つことだけから一般Picard数18は従わない。
+後述する格子・群・周期写像の同定には、この点を埋める証明が必要である。
+
+\subsection{nef partitionと三つの例}
+
+トーリック弱Fano多様体の反標準因子を
+$-K_X=E_1+\cdots+E_k$ と書き、各$E_j$を大域生成されるCartier因子とする。
+fanのrayの原始生成元を分割して
+$E_j=\sum_{\rho\in I_j}D_\rho$ としたとき、
+$\nabla_j=\operatorname{Conv}(\{0\}\cup\{v_\rho:\rho\in I_j\})$
+から双対nef partitionを作るのがBorisovの構成である\cite{Borisov1993}。
+以下の方程式は稠密トーラス上の模型であり、K3曲面というときは
+適切なコンパクト化の最小解消を意味する。
+
+\begin{center}
+\begin{tabular}{c|c}
+完全交叉&ambient由来の交差形式\\ \hline
+$(2,3)\subset\mathbb P^4$&$\langle6\rangle$\\
+$(1,1),(2,2)\subset\mathbb P^2\times\mathbb P^2$
+&$\left(\begin{smallmatrix}2&4\\4&2\end{smallmatrix}\right)$\\
+$(1,2),(2,1)\subset\mathbb P^2\times\mathbb P^2$
+&$\left(\begin{smallmatrix}2&5\\5&2\end{smallmatrix}\right)$
+\end{tabular}
+\end{center}
+対応する鏡映族は、それぞれ
+\begin{align*}
+&x+y+z=1,\quad u+v=1,\quad xyzuv=q;\\
+&xyz=q_1,\quad uvw=q_2,\quad x+y+u+v=1,\quad z+w=1;\\
+&xyz=q_1,\quad uvw=q_2,\quad x+y+u=1,\quad z+v+w=1
+\end{align*}
+で与えられる。
+表の交差数はChow環で直接計算できる。例えば第二行は
+$H_1^2(H_1+H_2)(2H_1+2H_2)=2$、
+$H_1H_2(H_1+H_2)(2H_1+2H_2)=4$であり、
+基底$(H_1,H_2-2H_1)$では$\langle2\rangle\perp\langle-6\rangle$になる。
+これを一般Picard格子全体と呼ぶには、ambient部分の原始性と
+一般Picard数を別途確認する。
+
+格子鏡映の指針はDolgachev\cite{Dolgachev1996}の枠組みにある。
+完全交叉ではambientのMukai格子への像と消滅サイクルのmonodromy軌道の
+原始閉包を交換するという拡張が考えられる。
+ただし、両者の直交性、符号、$H^0\oplus H^4$の寄与を含む定義は未整備であり、
+ここでは一般定理・定式化済みの予想とはしない。
+後の具体例について原始埋め込みを構成することを先に目指す。
+
+\subsection{\texorpdfstring{$(2,3)$}{(2,3)}完全交叉の再現データ}
+
+$v_1=e_1,\ldots,v_4=e_4$, $v_5=-e_1-e_2-e_3-e_4$ とおく。
+$I_1=\{1,2\}$, $I_2=\{3,4,5\}$に対する多面体は
+\begin{align*}
+\Delta_1&=\operatorname{Conv}\{(1,-1,0,0),(-1,1,0,0),(-1,-1,0,0),
+ (-1,-1,2,0),(-1,-1,0,2)\},\\
+\Delta_2&=\operatorname{Conv}\{(3,0,-1,-1),(0,3,-1,-1),(0,0,-1,-1),
+ (0,0,2,-1),(0,0,-1,2)\},\\
+\nabla_1&=\operatorname{Conv}\{0,e_1,e_2\},\qquad
+\nabla_2=\operatorname{Conv}\{0,e_3,e_4,-e_1-e_2-e_3-e_4\}.
+\end{align*}
+$\Delta=\Delta_1+\Delta_2$の頂点は
+$(-1,-1,-1,-1)$とその各一成分を4へ置き換えた四点である。
+$\nabla=\nabla_1+\nabla_2$は11頂点を持ち、12個の頂点和のうち0を除いたものが頂点になる。
+この有限データからfacet・反射性を再計算できるので、計算機の対話ログは不要である。
+
+楕円曲線のgeneric fiberは
+\[
+x^2y+xy^2+r z^3=xyz,\qquad r=\frac{q}{u(1-u)}.
+\]
+$[1:0:0]$からの射影は、$[y:z]$上の二重被覆であり、
+分岐四点を定めるbinary quarticは
+$y^2(y-z)^2-4r yz^3$である。
+チャート$y=1$で三つの有限分岐点は
+$4r z^3-(z-1)^2=0$を満たし、残りは$y=0$にある。
+$z\mapsto z+1/(12r)$により三次式は
+\[
+z^3-\frac{1-24r}{48r^2}z-
+\frac{1-36r+216r^2}{864r^3}
+\]
+になる。この式は$t^2=$三次式という二重被覆模型を与え、
+平方定数倍の選択は複素数体上の座標拡大で吸収できる。
+
+定数項積分の正則周期は
+\[
+I_{2,3}(q)=\sum_{n\ge0}\frac{(2n)!(3n)!}{(n!)^5}q^n.
+\]
+係数の漸化式から
+\[
+\left[\theta^3-6q(2\theta+1)(3\theta+1)(3\theta+2)\right]I_{2,3}=0,
+\qquad\theta=q\frac{d}{dq}
+\]
+が従う。係数付き方程式
+$a_1x+a_2y+a_3z=t_1$,
+$a_4w+a_5/(xyzw)=t_2$のtorus商の不変量は
+$a_1a_2a_3a_4a_5/(t_1^3t_2^2)$である。
+関係格子は$(1,1,1,1,1,-3,-2)$で生成され、secondary fanは一次元である。
+
+\section{Hilbertモジュラー曲面との比較}
+\label{sec:tm-hilbert}
+
+\subsection{格子への作用と未確定の群}
+
+$K=\mathbb Q(\sqrt3)$, $\mathfrak o=\mathbb Z[\sqrt3]$とし、共役を$\beta\mapsto\beta'$で表す。
+\[
+L=\left\{\begin{pmatrix}a&x+y\sqrt3\\x-y\sqrt3&d\end{pmatrix}
+ :a,d,x,y\in\mathbb Z\right\},\qquad
+\tfrac12(v,v)=-\det v=-ad+x^2-3y^2
+\]
+とすれば$L\cong U\perp\langle2\rangle\perp\langle-6\rangle$である。
+$\gamma\in\operatorname{SL}_2(\mathfrak o)$は
+$M\mapsto(\gamma')^tM\gamma$で作用し、
+$\operatorname{PSL}_2(\mathfrak o)\hookrightarrow O(L)$を得る。
+例えば
+\[
+g_1=\begin{pmatrix}1&1\\0&1\end{pmatrix},\quad
+g_2=\begin{pmatrix}1&\sqrt3\\0&1\end{pmatrix},\quad
+g_3=\begin{pmatrix}0&1\\-1&0\end{pmatrix}
+\]
+の作用は、それぞれ
+\begin{align*}
+(a,d,x,y)&\mapsto(a,a+d+2x,a+x,y),\\
+(a,d,x,y)&\mapsto(a,d-3a-6y,x,y+a),\\
+(a,d,x,y)&\mapsto(d,a,-x,y).
+\end{align*}
+これらが格子を保つことは直接確認できる。
+この二次体は類数1、基本単数$2+\sqrt3$を持ち、
+ノルムEuclid互除法から$g_1,g_2,g_3$によるHilbert群の生成が得られる。
+全直交群の生成問題とは異なる主張である。
+より一般に共役不変なfractional ideal $\mathfrak a$に対して
+\[
+\Gamma(\mathfrak o\oplus\mathfrak a)=
+\begin{pmatrix}\mathfrak o&\mathfrak a^{-1}\\\mathfrak a&\mathfrak o\end{pmatrix}
+\cap\operatorname{SL}_2(K)
+\]
+は、Hermitian行列空間の中の
+$\left(\begin{smallmatrix}\mathfrak o&\mathfrak a^{-1}\\
+\mathfrak a^{-1}&\mathfrak a^{-2}\end{smallmatrix}\right)$を保つ。
+これは別のlevel・ideal classの模型を比較する際の再利用可能な構成である。
+判別形式は
+\[
+A_L\cong\mathbb Z/2\oplus\mathbb Z/6,\qquad
+q_L\cong\langle1/2\rangle\oplus\langle-1/6\rangle.
+\]
+上の三生成元は$A_L$上で自明に作用する。
+さらに$\tau:M\mapsto M'$と
+$h:(a,d,\beta)\mapsto(a,d,(2+\sqrt3)\beta)$は格子等長変換で、
+$O(q_L)\cong(\mathbb Z/2)^2$の二つの非自明な方向を与える。
+
+period domainの一成分は、Gram形式$U\perp\langle2\rangle\perp\langle-6\rangle$に対し
+\[
+(z_1,z_2)\longmapsto
+\left[z_1z_2:-1:\frac{z_1+z_2}{2}:\frac{-z_1+z_2}{2\sqrt3}\right]
+\]
+で$\mathbb H\times\mathbb H$と同一視できる。
+候補となる算術群は
+$\langle\operatorname{PSL}_2(\mathfrak o),\tau\rangle$と、その$h$による拡大である。
+全群との等号、向きを保つ部分群、$\pm1$による射影化、
+実際の族のmonodromy群は別々に決める必要がある。
+特に$\sqrt{2-\sqrt3}$を成分に持つ実行列を
+$\operatorname{GL}_2(\mathfrak o)$の元と呼ばない。
+$h$をfractional linear transformationとして表すときは
+$\operatorname{diag}(2-\sqrt3,1)$を用いる。
+反射の比較に用いる明示ベクトルは
+\[
+\begin{array}{c|c|c|c}
+作用&v=(a,d,x,y)&v^2&族上の対応候補\\ \hline
+\tau&(0,0,0,1)&-6&無限遠\\
+h\tau&(0,0,1,1)&-4&q_1=q_2\\
+-\tau g_3&(1,1,0,0)&-2&\mathcal D=0
+\end{array}
+\]
+である。各作用が$v$を$-v$へ送ることは直接確認できるが、
+最後の列はperiod markingを固定してから証明すべき対応である。
+
+\subsection{対称群不変式と分岐模型}
+
+$V=\{x_1+x_2+x_3+x_4=0\}\subset\mathbb C^4$に$\mathfrak S_4$を置換で作用させる。
+基本対称式を$\sigma_2,\sigma_3,\sigma_4$とおけば
+\[
+\mathbb C[V]^{\mathfrak S_4}=\mathbb C[\sigma_2,\sigma_3,\sigma_4],
+\qquad \mathbb P(V)/\mathfrak S_4\cong\mathbb P(2,3,4).
+\]
+差積$\Delta_V=\prod_{i<j}(x_i-x_j)$は
+\begin{equation}\label{eq:tm-s4-discr}
+27\Delta_V^2=4(\sigma_2^2+12\sigma_4)^3
+ -(27\sigma_3^2+2\sigma_2^3-72\sigma_2\sigma_4)^2
+\end{equation}
+を満たす。
+Hirzebruch\cite[Section 4]{Hirzebruch1978}との比較で使われる候補模型は、
+主合同群$\Gamma=\ker(\operatorname{PSL}_2(\mathfrak o)\to\operatorname{PSL}_2(\mathbb F_3))$
+に対し$\overline{(\mathbb H\times\mathbb H)/\langle\Gamma,\tau\rangle}\cong\mathbb P(V)$、
+$\tau$による二重被覆の分岐式
+\[
+(\sigma_2^2+12\sigma_4)(8\sigma_2^3+27\sigma_3^2)=0
+\]
+というものである。引用文献のコンパクト化・解消・群の規約を含む対応は未照合であり、
+上式から本族のmoduli同定が完了したとはしない。
+有限商については$\operatorname{PSL}_2(\mathbb F_3)\cong\mathfrak A_4$であり、
+$\mathfrak S_4$への拡大は$\mathfrak A_4\rtimes\mathbb Z/2$である。
+
+アフィン座標$x,y$を用いる別の規約は
+\[
+A=x^2+y^2+2,\quad B=x^2-y^2,\quad C=(x^2-1)(y^2-1),
+\qquad X=B^2/A^3,\quad Y=C/A^2.
+\]
+$x_1+x_2=1$, $u=x_1+x_3$, $v=x_1+x_4$のチャートで
+$x=u+v$, $y=-u+v$とすると
+$A=-4\sigma_2$, $B=4\sigma_3$, $C=16\sigma_4$となる。
+従って
+\[
+X=-\frac{\sigma_3^2}{4\sigma_2^3},\qquad
+Y=\frac{\sigma_4}{\sigma_2^2}
+\]
+であり、分岐候補と判別曲線は
+\[
+(12Y+1)(27X-2)=0,\qquad
+(54X+36Y-1)^2=(12Y+1)^3.
+\]
+四つの点$(1:1:1:-3)$の置換は$(X,Y)=(2/27,-1/12)$へ、
+$(0:0:1:-1)$の置換は$(0,0)$へ、
+$(1:1:-1:-1)$の置換は$(0,1/4)$へ写る。
+前者二つの分岐曲線はcusp候補と$(2/27,2/3)$でも交わる。
+これらの座標関係は多項式計算で再現できる。
+
+Sato\cite[Example 2]{Sato1991}に帰属する共形構造の式は
+\[
+e^{2\theta}=\{X^{1/2}(27X-2)^{1/2}(12Y+1)^{1/2}
+[(54X+36Y-1)^2-(12Y+1)^3]^{3/2}\}^{-1}.
+\]
+これは$(q_1,q_2)\dashrightarrow(X,Y)$の探索に使える零・極因子の候補である。
+原典の規約を確認し、四元数稿\cite[二変数族の周期微分方程式の節]{K3Quaternionic2026}の主記号と座標変換を照合するまでは、
+本族のGauss--Manin接続の式として使用しない。
+
+\paragraph{残しておく幾何学的手掛かり。}
+合同群商には四つのcusp、六つの2次商特異点、六つの3次商特異点が記録され、
+cuspの解消cycleの自己交差数候補は$(-2,-3,-2,-3)$である。
+上の分岐二重被覆の極小模型には
+$2I_0^*+3I_2+3I_6$という楕円構造が予想され、成立すればEuler数は36となる。
+これらは図版と証明が未添付なので確認課題として保持する。
+$2\zeta_{\mathbb Q(\sqrt3)}(-1)=1/3$という体積の規格化を使うときも、
+全Hilbert群から$\Gamma$への指数12を忘れてはならない。
+
+\subsection{\texorpdfstring{$D_{10}+E_6$}{D10+E6}楕円模型}
+\label{sec:tm-d10e6}
+
+四元数稿\cite[二変数K3族とShioda--Inose構造の節]{K3Quaternionic2026}の一般NS格子には
+$U\perp D_{10}(-1)\perp E_6(-1)$、
+または$U\perp A_1(-1)^{\oplus2}\perp E_6(-1)\perp E_8(-1)$
+という別表示が期待される。
+そこから導かれた次の方程式族は、元の$(q_1,q_2)$族との明示的双有理対応を
+まだ与えていないが、独立に計算可能な重要な模型である。
+\[
+y^2=x^3-4^{-1/3}g_8(s)x+(3\sqrt3)^{-1}g_{12}(s),\qquad
+g_8=s^2A(s),\quad g_{12}=s^3B(s),
+\]
+\[
+A(s)=1+a_1s+a_2s^2+a_3s^3,\qquad
+B(s)=[A(s)^{3/2}]_{\le5}=1+\sum_{i=1}^5b_i s^i.
+\]
+切捨ては形式冪級数の$s$次数5以下を取る意味であり、係数は
+\begin{align*}
+b_1&=3a_1/2,&b_2&=(12a_2+3a_1^2)/8,\\
+b_3&=(24a_3+12a_1a_2-a_1^3)/16,\\
+b_4&=3(32a_1a_3+16a_2^2-8a_1^2a_2+a_1^4)/128,\\
+b_5&=3(4a_2-a_1^2)(16a_3-4a_1a_2+a_1^3)/256.
+\end{align*}
+この有限式が判別多項式の全係数を再生成する。
+$[a_1:a_2:a_3]\in\mathbb P(1,2,3)$であり、
+\[
+H(s)=\frac{B(s)^2-A(s)^3}{s^6}=\sum_{i=0}^4h_i s^i
+\]
+は多項式となる。特に
+\begin{align*}
+h_0&=-\frac{7a_1^6-60a_1^4a_2+96a_1^3a_3+144a_1^2a_2^2
+                    -384a_1a_2a_3-64a_2^3+384a_3^2}{512},\\
+h_4&=\frac9{2^{16}}(a_1^2-4a_2)^2(a_1^3-4a_1a_2+16a_3)^2.
+\end{align*}
+展開された$h_1,h_2,h_3$を重複して持たず、上の$H$の係数抽出を正本とする。
+
+$\Psi$を次の多項式恒等式で定義する。
+\[
+2^{24}\operatorname{Res}_s(A,B)
+ =(a_1^3-4a_1a_2+8a_3)\Psi.
+\]
+$\Psi$の重みは12であり、例えば$a_1=0$では
+$\Psi=12288a_2^6+262144a_3^4$となる。
+記号計算で検証した判別式は
+\begin{equation}\label{eq:tm-H-discriminant}
+\operatorname{Disc}_s(H)=-\frac{27}{2^{71}}
+(a_1^3-4a_1a_2+8a_3)^3
+(7a_1^3-36a_1a_2+144a_3)\Psi^3.
+\end{equation}
+$\operatorname{Res}(H,H')=h_4\operatorname{Disc}(H)$なので、
+先頭係数の消失因子と有限根の衝突因子は区別する。
+
+\begin{center}
+\begin{tabular}{c|c|c}
+一般点を取る因子&fiberの型&付加ベクトルの平方候補\\ \hline
+なし&$I_6^*+IV^*+4I_1$&---\\
+$h_0=0$&$I_7^*+IV^*+3I_1$&$-4$\\
+$a_1^2-4a_2=0$&$I_6^*+III^*+3I_1$&$-6$\\
+$a_1^3-4a_1a_2+16a_3=0$&$I_6^*+III^*+3I_1$&$-6$\\
+$7a_1^3-36a_1a_2+144a_3=0$&$I_6^*+IV^*+I_2+2I_1$&$-2$\\
+$a_1^3-4a_1a_2+8a_3=0$または$\Psi=0$
+&$II$型化は要検証&---
+\end{tabular}
+\end{center}
+最後の行は$g_8,g_{12}$の共通根を意味する。共通根の次数と局所最小性を調べずに
+$2II$というfiber配置を結論しない。
+表の各行では他の因子との交点を避ける。
+原資料には、上から四つの付加根を加えた直交和
+$U\perp D_{10}(-1)\perp E_6(-1)\perp\mathbb Zv$から
+Picard格子への指数候補として、それぞれ$2,6,3,1$が記録されている。
+これは$\operatorname{NS}$の判別形式を比較するための未検証データであり、
+fiber型だけからこの指数は決まらない。
+
+最初の四つの因子に沿う分岐二重被覆候補は
+\[
+\eta^2=h_0(a_1^2-4a_2)(a_1^3-4a_1a_2+16a_3)
+                   (7a_1^3-36a_1a_2+144a_3)
+\quad\subset\mathbb P(1,2,3,7).
+\]
+右辺の重みは14である。この代数曲面の候補をHilbertモジュラー曲面と同定するには、
+群・period map・分岐指数の照合が必要である。
+その照合のため、原資料の有限点データを次に保持する。
+表の$T_X$とstabilizerは未検証の候補であり、点の方程式と混同しない。
+\begin{center}
+\begin{tabular}{c|c|c|c}
+$[a_1:a_2:a_3]$&二重被覆の局所型候補&$T_X$候補&stabilizer候補\\ \hline
+$[1:1/4:0]$&cusp&---&---\\
+$[0:1:0]$&$\frac1{12}(1,5)$&$\left(\begin{smallmatrix}2&0\\0&2\end{smallmatrix}\right)$&$C_{12}$\\
+$[0:0:1]$&$\frac13(1,1)$&$\left(\begin{smallmatrix}2&-1\\-1&2\end{smallmatrix}\right)$&$C_3$\\
+$[1:5/8:3/32]$&$A_1$&$\left(\begin{smallmatrix}2&0\\0&4\end{smallmatrix}\right)$&$C_2$\\
+$[1:7/24:7/288]$&$A_1$&$\left(\begin{smallmatrix}2&0\\0&12\end{smallmatrix}\right)$&$C_2$\\
+$[1:1/4:1/72]$&$A_1$&$\left(\begin{smallmatrix}2&0\\0&2\end{smallmatrix}\right)$&$C_2$\\
+$[1:5/12:1/18]$&$A_3$&$\left(\begin{smallmatrix}4&-2\\-2&4\end{smallmatrix}\right)$&$C_4$
+\end{tabular}
+\end{center}
+この表のcusp以外の六点に対応して記録されたroot配置は、同じ順に
+$D_{10}+E_8$, $D_{10}+E_7$, $D_{11}+E_7$,
+$D_{11}+E_6+A_1$, $D_{10}+E_7+A_1$, $D_{12}+E_6$である。
+$L$内の$T_X$の直交補候補はそれぞれ
+$A_2(-1)$、$\langle-6\rangle^{\oplus2}$、
+$\langle-4\rangle\perp\langle-6\rangle$、
+$\langle-2\rangle\perp\langle-4\rangle$、
+$\langle-2\rangle\perp\langle-6\rangle$、
+$\langle-2\rangle^{\oplus2}$である。
+これらも生成性とglueを検証するための候補データとして保持する。
+局所式として、$[0:0:1]$では
+$w^2=z_2$を$(z_1,z_2,w)\mapsto(\omega z_1,\omega^2z_2,\omega w)$で割り、
+$[0:1:0]$では$w^2=(z_1^3+z_2)(z_1^3-z_2)$を
+$(z_1,z_2,w)\mapsto(-z_1,-z_2,-w)$で割る模型が記録されている。
+この局所模型からのquotient型は独立に検算可能である。
+
+
+\section{実乗法から生じる四つのKummer曲面の全写像次数}
+\label{sec:notes-kummer-degrees}
+四元数稿\cite[二変数K3族とShioda--Inose構造の節]{K3Quaternionic2026}の一般点で得られる
+型 $(1,2)$ のアーベル面 $A=A_q$ と $Y_q=\operatorname{Km}(A)$ を固定する。
+Richelot稿\cite[実乗法と主偏極商の整数幾何の節]{K3Richelot2026}の三つの次数2商を
+$f_i:A\to B_i$ と書く。
+以下に必要な整数入力を再述する。
+$T(A)$ の基底を $t_1,\ldots,t_4$、Gram行列を
+$G_A=U\perp\langle2\rangle\perp\langle-6\rangle$ とすると、
+$L_i=f_i^*T(B_i)$ は指数4で、$z=\sum c_\nu t_\nu$ に対し
+\[
+\begin{array}{c|l}
+ i&z\in L_i\text{ の条件（modulo 2）}\\\hline
+1&c_1=0,\quad c_3=c_4\\
+2&c_2=0,\quad c_3=c_4\\
+3&c_1=c_2=c_3+c_4
+\end{array}
+\]
+となる。$T(B_i)$ のGram行列は $U\perp\langle-2\rangle\perp\langle6\rangle$ である。
+$h_i:B_i\to A$ は $1+\rho$ を因数分解する次数2写像、
+$q_{ij}:B_i\to B_j$ は $i\ne j$ のとき次数4のRichelot対応とする。
+これらの存在と整数Homは同稿の六偏極の配置で証明されている。
+ここではその入力から、fibrationを固定しない全有理写像の次数を決める。
+\paragraph{Kummer上の三つの新しい二重被覆。}
+$H_i$ の非零2-torsionによる平行移動は $[-1]$ と可換し、
+$Y_q=\operatorname{Km}(A)$ 上のsymplectic involutionを誘導する。
+その商の最小解消は $\operatorname{Km}(B_i)$ であり、
+\[
+ Y_q\dashrightarrow\operatorname{Km}(B_i),\qquad
+ T(\operatorname{Km}(B_i))
+   \cong U(2)\perp\langle-4\rangle\perp\langle12\rangle .
+\]
+pullbackは $T(Y_q)=T(A)(2)$ の指数4部分格子を与える。
+これは四元数稿\cite[二変数K3族とShioda--Inose構造の節]{K3Quaternionic2026}の
+$T(X_q)(2)\cong T(Y_q)$ という指数1のpushforwardとは別の対応である。
+現行の楕円fibrationで見える双対2-isogeny $Y_q\dashrightarrow X_q$ は、
+この三つのKummer商のいずれでもない。
+実際、$T(X_q)$ は交点1を持つ $U$ を含むので、
+アーベル面の格子を2倍したKummer超越格子にはなれない。
+従ってこの三つのinvolutionを $Y_q$ の既存のWeierstrass式上に書くには、
+別の幾何学的表示または別の楕円fibrationを取り出す必要がある。
+
+\subsection{四つのKummer曲面の間の全写像次数}
+\label{sec:c6d12-kummer-degrees}
+
+$K_i=\operatorname{Km}(B_i)$ と置く。
+六つの主偏極曲線をKummer曲面として見ると、偏極を忘れた三つの $K_i$ になる。
+一方で $Y_q=\operatorname{Km}(A)$ は別の曲面であり、
+四曲面の間の最小次数は整数超越格子だけで区別できる。
+
+\begin{theorem}[四曲面間の次数集合]\label{thm:c6d12-degree-table}
+very generalな $q$ に対して、次の表の $(S,T)$ 成分を $m_{ST}$ とすれば
+\[
+ \{\deg g:g:S\dashrightarrow T\text{ dominant rational}\}
+   =\{m_{ST}n^2:n\in\mathbb Z_{>0}\}.
+\]
+\begin{center}
+\begin{tabular}{c|rrrr}
+ $S\backslash T$ & $Y_q$ & $K_1$ & $K_2$ & $K_3$\\\hline
+ $Y_q$ &1&2&2&2\\
+ $K_1$ &2&1&4&4\\
+ $K_2$ &2&4&1&4\\
+ $K_3$ &2&4&4&1
+\end{tabular}
+\end{center}
+特に四つのK3曲面は互いに非同型である。
+\end{theorem}
+\begin{proof}
+$T=T(A)$ のGram行列を $G_A$ とする。
+共通の有理Hodge空間で
+\[
+ T(Y_q)=(T,2G_A),\qquad T(K_i)=(L_i,G_A)
+\]
+と書ける。後者は $f_i^*$ が $T(B_i)$ の形式を2倍し、
+Kummer操作も形式を2倍することによる。
+Richelot稿\cite[補題「一般周期の有理Hodge自己準同型」]{K3Richelot2026}の議論はこの共通有理空間に適用でき、
+very generalには全有理Hodge自己準同型がスカラーに限られる。
+従って任意の有理写像のpullbackは $c\operatorname{id}$、$c\in\mathbb Q$ である。
+以下に記した三つの合同条件から
+\[
+ \{c:cL_i\subset T\}=\mathbb Z,\quad
+ \{c:cT\subset L_i\}=2\mathbb Z,\quad
+ \{c:cL_j\subset L_i\}=2\mathbb Z\quad(i\ne j)
+\]
+を得る。最後の式では、$L_j$ に座標の最大公約数が1の元があるので
+$c$ は整数であり、奇数倍はmodulo 2で異なる二つの平面を移せない。
+同一格子間では $c\in\mathbb Z$ である。
+pullbackの相似比を計算すれば、それぞれ $2n^2,2n^2,4n^2,n^2$ を得る。
+
+最小次数は $f_i,h_i,q_{ij}$ が誘導するKummer写像で実現する。
+これらの写像の次数は元のアーベル面のisogenyと同じである。
+$Y_q$ は既存の零切断付き楕円fibrationを持つ。
+各 $K_i$ も、種数2のKummer面の六直線二重平面模型から、
+交点を通る直線束を使った零切断付き楕円fibrationを持つ
+\cite[Section~4.2.1, equations~(4.12)--(4.19)]{ClingherMalmendier2017}。
+従って始域のfiber上の乗法 $[n]$ を合成すればすべての $m_{ST}n^2$ が実現する。
+\end{proof}
+
+この表はfibrationを保存する写像だけに制限したものではない。
+下界は全有理写像に適用され、存在の証明に楕円fibrationを使っている。
+一方、Richelot稿の整数周期基底から $q$ 係数への逆周期写像や、
+三商を選ぶ被覆の実際のmonodromyは、この次数分類からは決まらない。
+
+\section{外部入力、検証、貢献表示}
+\label{sec:notes-inputs}
+
+\subsection{e14との分担}
+
+e14の全環・コンパクト化・E7加群の長い証明は同リポジトリを正本とする。
+本ノートの参照版は
+\texttt{46553b4fed5f788a04b868dbb749184b1bcd7d66}である。
+本文の比較では固定版のファイル・定理ラベル・格子・群・重さの規約を保持する。
+五つの公表用稿のうち、例外型稿の主定理はWang--Williams、Clingher--Malmendier--Williams等の
+一次資料を入力としており、e14の未公表原稿の証明を追加の前提にはしていない。
+e14の大規模な環の認証を今回再実行したとは扱わない。
+
+\subsection{再現資産の位置}
+
+\texttt{scripts/verify\_ade.py}、\texttt{verify\_shiga.py}、\texttt{verify\_toric.py}
+は本ノートの正規形・不変式・比較模型を検算する。
+\texttt{verify\_exceptional.py}、\texttt{verify\_fermat.py}、
+\texttt{verify\_d12.py}、\texttt{verify\_d21.py} は対応する公表用稿の計算も含む。
+いずれもPythonとSymPyによる厳密演算を用いる。
+有限項の周期級数の一致は、周期系の完全性や全monodromyの証明とは別である。
+組版・実行済みの計算・今回の論理点検の範囲はREADMEに区別して記す。
+
+\subsection{提供資料と公表時の貢献表示}
+
+現在の内容の出発点は、提供された
+\nolinkurl{E6を持つK3曲面族.tex}、\nolinkurl{E6,E7,E8を持つK3曲面族.tex}、
+\nolinkurl{E14,E13,E12 を同時に考える.tex}、
+\nolinkurl{shiga_K3_II.tex}、\nolinkurl{shiga_K3_III.tex}、\nolinkurl{shiga_K3_III_note.tex}、
+\nolinkurl{toric_K3_II.tex}、\nolinkurl{toric_K3_II_note.tex}、\nolinkurl{toric_K3_III.tex}、
+\nolinkurl{k3_family-U_E8_E7.tex}、\nolinkurl{Clingher-Doran への式変形.tex}である。
+この一覧は出典を示し、研究再開のために旧ファイルを取得することを要求しない。
+
+\nolinkurl{toric_K3_II.tex}にはKenji Hashimoto、Atsuhira Nagano、Kazushi Uedaの氏名が
+著者欄のコメントと末尾に記されている。
+現在の公表用稿の著者と貢献表示は、この出典を踏まえて別途確定する必要がある。
+共有権限や本文の再構成を、著者の決定や公表への同意と解釈しない。
+このため現在の五稿の著者欄は空白としている。
+
+\subsection{AI利用と確認状態}
+
+資料整理、数式の導出・照合、検算コード、文献調査、編集には生成AIを用いた。
+担当を分けた独立点検もAIによるものである。
+本文に証明があること、今回その証明の指定箇所を点検したこと、有限計算を実行したことを区別する。
+全体の新規性、人間による最終確認、形式証明器による検証は未了である。
+本ノートに未確認と明記した表・群・対応は、計算の再開に有用な候補として保持する。
+
+\begingroup\small
+\bibliographystyle{alpha}
+\bibliography{references}
+\endgroup
+\end{document}

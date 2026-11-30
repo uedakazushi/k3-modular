@@ -1,0 +1,3729 @@
+% Fermat型K3曲面の楕円構造と算術的torsor。2026-11-30 / v2.0
+% LuaLaTeXはrepoの.latexmkrcで指定する。
+\RequirePackage{fix-cm}
+\documentclass[a4paper,11pt]{ltjsarticle}
+\input{common/preamble}
+\hypersetup{pdftitle={Fermat型K3曲面の楕円構造と算術的torsor},pdfauthor={}}
+\title{Fermat型K3曲面の楕円構造と算術的torsor\\
+\large 整数Mordell--Weil格子、Nikulin商、最小定数体}
+\author{}
+\date{2026年11月30日\quad v2.0}
+\begin{document}
+\maketitle
+\begin{abstract}
+有理数体上のK3曲面 $\mathcal F:Y^2=X^3+s^{12}+1$ において、
+切断格子の有限配置から種数1 pencilを構成し、その算術的降下と整数超越格子を調べる。
+中心となるpencilは $\mathbb Q(t)$ 上でperiodとindexがともに2であるが、
+定数体の代数拡大 $K/\mathbb Q$ によって切断を得るための必要十分条件は
+$\mathbb Q((3+2\sqrt3)^{1/4},i)\subset K$ である。この唯一の最小定数体は次数16を持つ。
+そのJacobianへの次数4写像を二つのNikulin商に分解し、
+三つの中間商のMordell--Weil格子、整数超越格子、算術的torsorの相違を決定する。
+証明の基礎として、元の楕円構造の全十六切断からなる整数基底と次数48の最小切断体を明示する。
+位数3のGalois部分群の固定格子はCoxeter--Todd格子であり、
+その126個の最短六角形と三つの直交frameから1404個の異なるfiber類を得る。
+さらに、次数4対応の半分が整数超越Hodge格子および整数超越Galois表現の等長を与えることを示す。
+\end{abstract}
+
+{\small\tableofcontents}
+
+\section{Introduction}
+\label{sec:ft-introduction}
+
+同じK3曲面の上にある二つの種数1構造は、幾何学的には切断を持っていても、
+その定義体上で異なるtorsorを与え得る。
+この差を明示的に捉えるには、fiberの方程式や有理数係数の周期だけでなく、
+Néron--Severi格子の整数構造とGalois作用を同時に調べる必要がある。
+本稿は、滑らかな最小模型
+\begin{equation}\label{eq:ft-surface}
+ \mathcal F:\quad Y^2=X^3+s^{12}+1
+\end{equation}
+を固定し、全Mordell--Weil格子から新しいpencilを構成することで、
+定数体上の切断の存在とNikulin商の算術を記述する。
+基礎となる楕円構造は $s$ を底座標とし、その零切断を $O$ とする。
+新しいpencilの底座標を $t$ と書く。
+
+\subsection{中心pencilの最小定数体}
+
+$P_0=(-s^4,1)$ と $Q_0=(-1,s^6)$ は $\mathbb Q$ 上の切断である。
+曲線の和 $D=P_0+Q_0$ は原始nefな平方零因子であり、種数1 pencilを定める。
+次の定理では、$\overline{\mathbb Q}\subset\mathbb C$ と正の実四乗根を固定する。
+
+\begin{theorem}[中心pencilの算術]\label{thm:ft-main-torsor}
+$\mathcal F$ のpencil $|D|$ は $\mathbb Q$ 上で
+\begin{equation}\label{eq:ft-main-quartic}
+ C_t:\quad w^2=A(t)(s^4+1)+B(t)s^2,
+ \qquad
+ \begin{aligned}
+ A(t)&=t^4+4t^3-6t^2+4t+1,\\
+ B(t)&=2(t-1)(t+1)^3
+ \end{aligned}
+\end{equation}
+と双有理に書け、そのJacobianは
+\[
+ \mathcal J_t:\quad y^2=x(x-B-2A)(x-B+2A)
+\]
+である。次が成り立つ。
+\begin{enumerate}
+ \item $C_t$ の $\mathbb Q(t)$ 上のperiodとindexはともに2であり、
+ $\mathcal J_t(\mathbb Q(t))=(\mathbb Z/2)^2$ である。
+ \item 任意の代数拡大 $K\subset\overline{\mathbb Q}$ に対して
+ \[
+ C_t(K(t))\ne\varnothing
+ \quad\Longleftrightarrow\quad
+ L:=\mathbb Q((3+2\sqrt3)^{1/4},i)\subset K.
+ \]
+ 特に唯一の最小定数体 $L$ の次数は16である。
+ \item 幾何的fiberは十二本の $I_2$ 型で、Jacobianの全高さ格子は
+ $\langle3/2\rangle^{\oplus4}$、torsionは $(\mathbb Z/2)^2$ である。
+ 曲面 $\mathcal F$ と $\mathcal J$ は幾何的に同型であるが、
+ $\mathbb Q$ 上では同型でない。
+\end{enumerate}
+\end{theorem}
+
+模型と全MW群は定理\ref{thm:c8f-central-pencil}、
+最小定数体の必要十分条件は定理\ref{thm:c9f-minimal-constant-field}で証明する。
+有理数体上の非同型性は、両曲面のGalois不変なNSの階数が4と7であることから従う。
+periodとindexは $\mathbb Q(t)$ の有限拡大に関する不変量であるのに対し、
+上の次数16は底座標を固定する\emph{定数体拡大}についての結果である。
+また、pencilを忘れた曲面同型の最小定義体はこの定理の対象に含めない。
+
+\subsection{Nikulin商と整数超越格子}
+
+quartic模型は二つの符号反転と逆数変換を持ち、
+それらの積からsymplecticなKlein四元群が得られる。
+$U$ をGram行列 $\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)$ の双曲平面、
+$L(a)$ を双線型形式を $a$ 倍した格子と書く。
+
+\begin{theorem}[次数4写像の整数構造]\label{thm:ft-main-correspondence}
+$\mathbb Q$ 上の次数4有理写像 $\Psi:\mathcal F\dashrightarrow\mathcal J$ は
+二つのNikulin商
+\[
+ \mathcal F\xrightarrow{\pi_1}\mathcal E\xrightarrow{\pi_2}\mathcal J,
+ \qquad \mathcal E:\ v^2=u(u^2+Bu+A^2)
+\]
+に分解する。中間曲面について
+\[
+ T(\mathcal F)=U(6)^{\oplus2},\qquad T(\mathcal E)=U(3)^{\oplus2},\qquad
+ \operatorname{MWL}(\mathcal E)=D_4(3/4),
+\]
+全torsionは $\mathbb Z/2$、fiberは $4I_4+8I_1$ であり、
+$\pi_1^*:T(\mathcal E)(2)\simeq T(\mathcal F)$ である。
+$L$ 上のpencilを保つ同型 $\iota_R:\mathcal F\simeq\mathcal J$ を用いると
+\[
+ \Psi^*=2\iota_R^*,\qquad \Psi^*T(\mathcal J)=2T(\mathcal F).
+\]
+従って $\frac12\Gamma_\Psi$ は整数超越Hodge格子の等長を与え、
+$2$ 進を含む整数超越Galois表現でも等長を与える。
+\end{theorem}
+
+証明は定理\ref{thm:c9f-middle-lattice}と系\ref{cor:c9f-transcendental-correspondence}にある。
+同じKlein四元群の残り二つの商は、ともにJacobianの全MW格子が $D_4(3/2)$、
+超越格子の行列式が1296となる（定理\ref{thm:c10f-three-lattices}）。
+その一方は $\mathbb Q(t)$ 上の切断を持ち、他方はperiod=index=2のtorsorである。
+この三involutionは、K3自己同型による共役で正確に二型に分かれる。
+これは三つの指定したinvolutionについての結論であり、
+全K3自己同型群や全Nikulin involutionの分類は含まない。
+
+\subsection{全切断格子から有限配置へ}
+
+証明を支えるのは、元の $s$-楕円構造に関する全MW格子 $M$ の明示的な整数模型である。
+Shiodaの理論から既知である階数16と行列式 $6^4$ を入力とし、
+十六本の高さ4の切断、glue、Galois作用行列を与える。
+全切断が個々に定義される最小体は
+\[
+ K_{\mathrm{MW}}=L(\sqrt[3]{2}),\qquad [K_{\mathrm{MW}}:\mathbb Q]=48,
+ \qquad \operatorname{Gal}(K_{\mathrm{MW}}/\mathbb Q)
+ \simeq C_3\rtimes\operatorname{SD}_{16}.
+\]
+ここで $\operatorname{SD}_{16}$ は位数16の半二面体群である。
+正規な $C_3$ の固定格子 $N=M^{C_3}$ はCoxeter--Todd格子 $K_{12}$ と同型になる。
+$N$ の756最短元をEisenstein単数による126個の六角形にまとめると、
+直交関係は既知の強正則グラフ $(126,45,12,18)$ を実現する。
+全MW格子へのglueが選ぶ一辺を含む三つの直交frameから、
+各540個、共通部分108個、合併1404個の異なるfiber類を構成する。
+この1404は自己同型で割った同型類の個数ではない。
+
+\subsection{先行研究との関係}
+
+Shioda--Inose族とその底変換の整数格子はShioda
+\cite[Theorems 2.1--2.6]{Shioda2008}による。
+Kumar--Kuwata \cite[Theorems 7.7 and 7.11]{KumarKuwata2017}は、
+非isogenousな楕円曲線対から得る $F^{(6)}$ の指数16のglueと全切断基底を構成している。
+本稿ではこれらの一般結果を新規成果とは扱わず、
+$J$ 不変量が $0,1$ の対に対応する係数を固定して、
+切断の整数座標、全Galois作用、新しいpencilの因子類を計算する。
+
+同一の曲面の全切断とその定義体については、Salami--Shamsi Zargar
+\cite[Theorem 1.8 and Section 10]{SalamiZargar2025Shioda}
+が $y^2=x^3+t^{12}+1$ を扱っている。
+また掲載版 \cite[Theorem 1.5, p.~320]{SalamiZargar2026Published} の $n=6$ の模型
+$y^2=x^3+t^6+t^{-6}$ は、$X=t^2x$, $Y=t^3y$ により
+$\mathbb Q(t)$ 上で式\eqref{eq:ft-surface}と一致する。
+同論文は切断体を全切断が定義される最小の有限拡大として定義し、
+掲載版にも次数96と記載しているが、
+本稿の系\ref{cor:c3f-field-of-definition}で得る48とは異なる。
+本稿は全十六基底が $K_{\mathrm{MW}}$ 上にあること、
+その高さ行列式が既知の全格子の行列式 $6^4$ に等しいこと、
+切断座標から体の生成元を回収できることを個別に証明する。
+さらに補題\ref{lem:ft-shifted-splitting-field}で、
+同論文の補助有理楕円曲面の最小切断体も $K_{\mathrm{MW}}$ であり、
+$\sqrt2$ による底変数の平行移動後、基礎体 $\mathbb Q(\sqrt2)$ を含む最小体は
+$K_{\mathrm{MW}}(\sqrt2)$、次数96となることを示す。
+この比較は二つの模型の最小体をそれぞれ証明するものであり、
+先行文献の補助多項式や全計算コードを再検証したという主張を含まない。
+
+Coxeter--Todd格子そのもの、その最短元と等長群は既知である
+\cite{ConwaySloane1983CT,NebeSloaneK12}。
+126頂点グラフと直交frameの有限幾何は
+Crnković--Mikulić--Rodrigues \cite[Remark 5.4(i), Section 5.2]{CrnkovicMikulicRodrigues2010}
+と比較する。
+本稿の追加内容は、この有限幾何を特定のK3曲面の\emph{実際の切断と因子類}として実現し、
+全MW格子のglueが選ぶ一辺、三つのframe、算術的torsor、三つのNikulin商を同時に追跡する点にある。
+中心pencilと最小定数体定理を含むこれらの組合せについて、網羅的な先行性の確認は未了である。
+
+\subsection{証明の方法と構成}
+
+第\ref{sec:ft-inose}節でFermat型族をInose模型へ移し、
+必要なPicard数と整数超越格子を定める。
+第\ref{sec:ft-mw}節は切断の交点を用いて全整数MW基底を構成する。
+第\ref{sec:ft-galois}節と第\ref{sec:ft-symmetry}節では
+Galois作用、固定格子、判別形式を保つ等長群を求める。
+第\ref{sec:ft-pencils}節で最短切断の直交対からpencilを構成し、
+第\ref{sec:ft-central}節で中心pencilの方程式と全MW格子を決定する。
+第\ref{sec:ft-nikulin}節では切断体の2群作用と実点のないfiberを組み合わせて
+最小定数体の必要性を証明し、整数超越対応を求める。
+第\ref{sec:ft-three-quotients}節で残る二商と共役型を比較する。
+付録\ref{sec:ft-hecke}には、周囲のInose族の二次Hecke曲線、
+その節点と判別式 $-15$ の整数格子計算を収める。
+これは固定曲面の算術とは独立に読める関連計算である。
+
+\paragraph{規約.}
+断らない限り幾何学的格子は $\overline{\mathbb Q}$ または $\mathbb C$ 上で取り、
+$T(X)=\NS(X)^\perp\subset H^2(X,\mathbb Z)$ とする。
+根格子と高さ格子は正定値の規約を用い、NSへ入れるときに符号を反転する。
+$\operatorname{MWL}$ はtorsionで割った切断群にShiodaの高さ対を備えたものを表す。
+算術的主張では定義体を明記する。種数1曲線のperiodはJacobianの一次Galois cohomologyにおけるtorsor類の位数、
+indexは閉点の次数の最大公約数である。周囲の複素係数族の楕円曲線の不変量は
+$J=j/1728$ と正規化し、$J(i)=1$、$J(e^{2\pi i/3})=0$ とする。
+
+\section{Fermat型族とInose模型}
+\label{sec:ft-inose}
+\label{sec:fermat-development}
+\subsection{Fermat型の対角商と二つの因子}\label{sec:fermat-setup}
+$\mathbb P(6,4,1,1)$ の一般反標準超曲面の最小解消のPicard格子は $U$ である
+\cite[Table 3, No.~10]{Belcastro2002}。その格子鏡の候補として考える次の模型では、
+多項式だけでなく対角商も記録する。
+重み $(6,4,1,1)$ のFermat多項式の対角対称群を
+\[
+ G=\{(\alpha,\beta,\gamma,\delta):
+ \alpha^2=\beta^3=\gamma^{12}=\delta^{12}
+ =\alpha\beta\gamma\delta=1\}/\langle J\rangle,
+ \quad J=\tfrac1{12}(6,4,1,1)
+\]
+とする。Jacobi環の次数12の $G$ 不変部分は $z^6w^6,yz^4w^4$ で張られる。
+係数の拡大縮小を含めた模型は
+\begin{equation}\label{eq:ade-fermat-family}
+ x^2+y^3+z^{12}+c w^{12}+2b z^6w^6+3a yz^4w^4=0
+ \quad\text{in }\mathbb P(6,4,1,1)/G,
+\end{equation}
+係数の重さは $(a,b,c)=(4,6,12)$ である。
+$w=1$ のアフィン模型の特異点条件の消去結果は
+\begin{equation}\label{eq:ade-fermat-discriminant}
+ c\left((a^3-b^2+c)^2+4a^3b^2\right)=0.
+\end{equation}
+$z=0$ では $x=y=c=0$ となる。
+$z\ne0$ では $v=y/z^2$ と置くと $v^2+a=0$、
+$z^6=-(b+av)$、$c=(b+av)^2$ なので、$v$ の消去から第二因子が得られる。
+これは\texttt{verify\_ade.py}のresultant計算でも検証する。
+
+これらの因子の周期的な意味は、第\ref{sec:fermat-development}節で
+商の関数体をInose方程式へ移して確定する。
+商を取る前の曲面も同時に追跡すると、Kummer曲面を経由する六次被覆構造が現れる。
+
+\subsection{対角商からInose方程式への直接変換}
+
+\(c\ne0\) とし、重み付き射影超曲面
+\begin{equation}\label{eq:fermat-unquotiented}
+ S_{a,b,c}:\quad
+ x^2+y^3+z^{12}+cw^{12}+2bz^6w^6+3ayz^4w^4=0
+ \quad\text{in }\mathbb P(6,4,1,1)
+\end{equation}
+の最小モデルと、第\ref{sec:fermat-setup}節の対角群 \(G\) による商を区別する。
+係数の重さは \((4,6,12)\) である。
+
+\begin{proposition}\label{prop:fermat-inose-quotient}
+\(w=1\) のチャートで、\(G\) は
+\[
+ g(x,y,z)=(-x,\zeta_3y,\zeta_6z),\qquad \zeta_3=\zeta_6^2,
+\]
+で生成される巡回群 \(\mu_6\) である。
+\(z\ne0\) 上の不変量
+\begin{equation}\label{eq:fermat-quotient-coordinates}
+ t=z^6,\qquad U=y/z^2,\qquad V=\sqrt{-1}\,x/z^3
+\end{equation}
+は商の関数体を生成し、その関係式は
+\begin{equation}\label{eq:fermat-inose-laurent}
+ V^2=U^3+3aU+t+2b+c/t
+\end{equation}
+である。さらに \(\xi=t^2U\)、\(\eta=t^3V\) により
+\begin{equation}\label{eq:fermat-inose-weierstrass}
+ \eta^2=\xi^3+3at^4\xi+t^5(t^2+2bt+c)
+\end{equation}
+を得る。この楕円K3曲面は \(t=0,\infty\) に二つの
+\(\mathrm{II}^*\) ファイバーを持ち、
+\(M=U\oplus E_8(-1)^{\oplus2}\) によって偏極される。
+\end{proposition}
+
+\begin{proof}
+射影的な重み作用で第四座標を固定すると、対角群の残りの元は
+\(\alpha^2=\beta^3=1\)、\(\alpha\beta\gamma=1\)
+を満たす。したがって六元からなり、上の \(g\) が生成する。
+式\eqref{eq:fermat-quotient-coordinates}は \(g\) 不変であり、
+逆に \(z^6=t\)、\(y=z^2U\)、\(x=-\sqrt{-1}z^3V\)
+により元の関数体はこの不変体の六次巡回拡大になる。
+式\eqref{eq:fermat-unquotiented}を \(z^6\) で割れば
+式\eqref{eq:fermat-inose-laurent}を得る。
+Weierstrass判別式は
+\[
+ -432t^{10}\bigl((t^2+2bt+c)^2+4a^3t^2\bigr).
+\]
+\(c\ne0\) により \(t=0\) の消滅次数は
+\((\operatorname{ord}f,\operatorname{ord}g,\operatorname{ord}\Delta)
+=(\ge4,5,10)\) であり、無限遠も同様である。
+従って零切断と二つの \(E_8\) ファイバー成分が \(M\) を与える。
+\(M\) はunimodularなので、この埋め込みは原始的である。
+\end{proof}
+
+文献の規格化との対応は、根の選択を用いずに確認できる。
+Clingher--Doran--Lewis--Whitcher
+\cite[Theorems 3.1--3.3]{ClingherDoranLewisWhitcher2009}の四次曲面を
+\[
+ Q(A,B,d):\quad
+ y_q^2z_qw_q-4x_q^3z_q+3Ax_qz_qw_q^2+Bz_qw_q^3
+ -\tfrac12(dz_q^2w_q^2+w_q^4)=0
+\]
+と書くと、\(w_q=1\) 上の変換は
+\begin{equation}\label{eq:fermat-cd-quartic}
+ x_q=U/2,\quad y_q=V/\sqrt2,\quad z_q=1/t,
+ \qquad (A,B,d)=(-a,-b,c).
+\end{equation}
+従って以下の周期不変量の同定は、判別式の類似からの推測ではなく、
+既知の周期公式を適用できる双有理変換によって裏付けられる。
+
+\subsection{二つの楕円曲線の復元と境界}
+
+\begin{theorem}\label{thm:fermat-j-invariants}
+\(S_{a,b,c}/G\) の最小解消に対応する順序を忘れた楕円曲線対
+\(\{E_1,E_2\}\) の不変量は
+\begin{equation}\label{eq:fermat-j-symmetric}
+ \boxed{\quad
+ \pi=J(E_1)J(E_2)=-\frac{a^3}{c},\qquad
+ \sigma=J(E_1)+J(E_2)=\frac{c-a^3-b^2}{c}.
+ \quad}
+\end{equation}
+特に
+\begin{equation}\label{eq:fermat-j-quadratic}
+ cJ^2-(c-a^3-b^2)J-a^3=0
+\end{equation}
+の二根が求める \(J\) 不変量である。
+\end{theorem}
+
+\begin{proof}
+式\eqref{eq:fermat-cd-quartic}と文献の公式
+\(\pi=A^3/d\)、\(\pi-\sigma+1=B^2/d\) を組み合わせる。
+\end{proof}
+
+\[
+ \mathfrak D_F=(a^3-b^2+c)^2+4a^3b^2
+\]
+と置けば、二根と通常の \(j\) 不変量は
+\begin{align}
+ J_\pm&=\frac{c-a^3-b^2\pm\sqrt{\mathfrak D_F}}{2c},
+ &j_\pm&=\frac{864}{c}
+ (c-a^3-b^2\pm\sqrt{\mathfrak D_F}).\label{eq:fermat-j-roots}
+\end{align}
+\(J\notin\{0,1\}\) なら、対応する楕円曲線の具体的な一模型は
+\begin{equation}\label{eq:fermat-explicit-elliptic}
+ E_J:\quad v^2=u^3-\frac{3J}{J-1}u-\frac{2J}{J-1}.
+\end{equation}
+\(J=0\) では \(v^2=u^3+1\)、\(J=1\) では \(v^2=u^3-u\) を用いる。
+式\eqref{eq:fermat-explicit-elliptic}の係数から
+\(J(E_J)=J\) が直接計算できる。
+これは複素数体上の復元である。有理数体などへの降下では、同じ \(j\) を持つ
+twistの区別と対応の定義体を別途確認する必要がある。
+
+二つの楕円曲線の重さ4、6の座標を $(x_i,y_i)$ とし、
+判別式を $x_i^3-y_i^2$ と規格化する。
+対称な切断座標を $X=x_1x_2$, $Y=y_1y_2$,
+$Z=x_1^3y_2^2+y_1^2x_2^3$ とする。
+反対称座標 $D=x_1^3y_2^2-y_1^2x_2^3$ は $D^2=Z^2-4X^3Y^2$ を満たす。
+この規約での係数との対応は
+\begin{equation}\label{eq:fermat-correct-period-map}
+ [a:b:c]\longmapsto[X:Y:Z]=[-a:b:-a^3+b^2-c].
+\end{equation}
+実際、二つの重要な因子が同時に
+\begin{align}
+ X^3+Y^2-Z&=c,\label{eq:fermat-boundary-match}\\
+ Z^2-4X^3Y^2&=\mathfrak D_F\label{eq:fermat-branch-match}
+\end{align}
+と対応する。前者は楕円曲線の判別式の積、後者は交換分岐
+\(J(E_1)=J(E_2)\) である。
+この対応は重み付き座標環の多項式的な座標変換でもあり、逆変換は
+\(a=-X\)、\(b=Y\)、\(c=X^3+Y^2-Z\) で与えられる。
+
+粗空間の記述をさらに簡単にすると、重み12のVeronese環は
+\(\mathbb C[a^3,b^2,c]\) なので、コンパクト化の粗空間は
+\(\mathbb P^2\) である。対称積 \(\operatorname{Sym}^2\mathbb P^1_J\)
+への座標対応は
+\[
+ [a^3:b^2:c]\longmapsto[-a^3:c-a^3-b^2:c]
+ =[\pi:\sigma:1]
+\]
+という線形変換になる。境界 \(c=0\) の一般点では一方の \(J\) が無限大となり、
+他方は \(a^3/(a^3+b^2)\) に収束する。
+\([a^3:b^2:c]=[-1:1:0]\) は二つとも無限大になる点であり、
+\(\mathfrak D_F|_{c=0}=(a^3+b^2)^2\) は対角と境界の接触を表す。
+ここで得た粗空間・切断環の対応から、中心の作用を含む周期商stackと
+\([(\mathbb P(4,6)\times\mathbb P(4,6))/\mathfrak S_2]\) の同一視までを
+自動的に主張するものではない。
+
+\subsection{商を取る前の曲面、Kummer曲面、Inose曲面}
+
+\(F^{(n)}_{a,b,c}\) を
+\begin{equation}\label{eq:fermat-fn-family}
+ V^2=U^3+3aU+s^n+2b+c/s^n,
+ \qquad 1\le n\le6
+\end{equation}
+の最小滑らかなK3モデルとする。
+\(c\ne0\) の下で
+\(s=c^{1/(2n)}\tau\)、\(U=c^{1/6}u\)、\(V=c^{1/4}v\)
+と置けば
+\[
+ v^2=u^3-3\alpha u+\tau^n+\tau^{-n}-2\beta,
+ \qquad \alpha=-a/c^{1/3},\quad\beta=-b/c^{1/2}
+\]
+となる。これはShioda\cite[(1.2)--(1.4)]{Shioda2008}の \(F^{(n)}\) であり、
+\(\alpha^3=J_1J_2\)、\(\beta^2=(1-J_1)(1-J_2)\) を満たす。
+ここでの根は文献との規格化を比較するために選ぶものであり、
+式\eqref{eq:fermat-fn-family}自体はその選択を必要としない。
+
+元のFermat型曲面は \(F^{(6)}\)、全対角商は \(F^{(1)}\) である。
+さらに \(G\) の三次部分群による商は \(F^{(2)}\) なので
+\begin{equation}\label{eq:fermat-quotient-tower}
+\begin{aligned}
+ S_{a,b,c}\simeq F^{(6)}_{a,b,c}
+ &\overset{s=z^3}{\dashrightarrow}
+ F^{(2)}_{a,b,c}\simeq\operatorname{Km}(E_1\times E_2)
+ &&(\deg3),\\
+ F^{(2)}_{a,b,c}
+ &\overset{t=s^2}{\dashrightarrow}F^{(1)}_{a,b,c}
+ &&(\deg2).
+\end{aligned}
+\end{equation}
+という商の塔を得る。\(F^{(2)}\) とKummer曲面の同定は
+\cite[(1.3)]{Shioda2008}の既知の結果であり、本稿の新規成果として扱わない。
+同様に二次部分群の商は \(F^{(3)}\) である。
+
+反対向きには、\(F^{(1)}\) 上のShioda--Inose involution
+\begin{equation}\label{eq:fermat-nikulin}
+ \iota(U,V,t)=(U,-V,c/t)
+\end{equation}
+を取れる。これは \cite[Section 4.4, (46)]{ClingherDoran2007}の
+標準involutionを上の座標へ移したものである。不変量
+\(r=t+c/t\)、\(W=(t-c/t)V\) を用いた商方程式は
+\begin{equation}\label{eq:fermat-kummer-quotient}
+ W^2=(r^2-4c)(U^3+3aU+r+2b).
+\end{equation}
+この商の最小解消も \(\operatorname{Km}(E_1\times E_2)\) である。
+したがって式\eqref{eq:fermat-quotient-tower}の二次商と
+式\eqref{eq:fermat-nikulin}は、同じ二曲面の間の逆向きの二次有理写像を与える。
+積 \(E_1\times E_2\) 自身はアーベル曲面であり、これらのK3曲面とは区別する。
+
+Hodge形式も直接追跡できる。元の超曲面上で
+\(\omega_S=dy\wedge dz/(2x)\) とすると、
+\[
+ \omega_1=\frac{dU\wedge dt}{2tV},\qquad
+ \omega_1\big|_{S}=-6\sqrt{-1}\,\omega_S.
+\]
+また \(\iota\) は \(dt/t\) と \(V\) の符号をともに変えるので
+\(\iota^*\omega_1=\omega_1\) である。
+この計算は商写像が正則二形式を非零定数倍で対応させることを確認する。
+
+\subsection{六次被覆で変わる整超越格子とFermat点}
+
+\begin{theorem}[Shiodaの格子定理の適用]\label{thm:fermat-transcendental}
+\(c\ne0\)、\(1\le n\le6\) とし、
+\(h=\operatorname{rank}_{\mathbb Z}\operatorname{Hom}(E_1,E_2)\) とする。
+格子の双線形形式を \(n\) 倍する操作を \(L(n)\) と書けば
+\begin{equation}\label{eq:fermat-lattice-scaling}
+ T(F^{(n)})\simeq T(F^{(1)})(n),\qquad
+ \operatorname{rank}T(F^{(n)})=4-h,\qquad
+ \rho(F^{(n)})=18+h.
+\end{equation}
+第一の同型は \cite[Theorem 2.1]{Shioda2008}であり、
+原文の仮定は任意の複素 \(\alpha,\beta\) と \(1\le n\le6\) である。
+非isogenousという仮定はこの定理には付いていない。
+\end{theorem}
+
+階数の式は \(T(F^{(1)})\simeq T(E_1\times E_2)\) と
+\(\rho(E_1\times E_2)=2+h\) からも従う。
+従って非isogenousなら \(h=0\)、isogenousでCMを持たなければ \(h=1\)、
+isogenousでCMを持てば \(h=2\) である。
+両方がCM曲線でもCM体が異なれば非isogenousであり、\(h=0\) である。
+
+特に非isogenousな対について
+\begin{equation}\label{eq:fermat-generic-lattices}
+ T(F^{(1)})=U\oplus U,\qquad
+ T(F^{(2)})=U(2)\oplus U(2),\qquad
+ T(S_{a,b,c})=T(F^{(6)})=U(6)\oplus U(6).
+\end{equation}
+元のFermat型曲面とその全対角商は、整超越格子の段階で区別される。
+\(F^{(6)}\) のN\'eron--Severi格子の判別式の絶対値は \(6^4=1296\) である。
+
+Mordell--Weil階数については、\cite[(1.5), Theorem 2.4]{Shioda2008}が
+\begin{equation}\label{eq:fermat-mw-rank}
+ \operatorname{rank}\operatorname{MW}(F^{(n)})
+ =h+\min\{4(n-1),16\}
+ -\begin{cases}
+ 0,&J_1\ne J_2,\\
+ n,&J_1=J_2\notin\{0,1\},\\
+ 2n,&J_1=J_2\in\{0,1\}
+ \end{cases}
+\end{equation}
+を与える。特に非isogenousなら \(n=1,2,3,4,5,6\) の順に
+\(0,4,8,12,16,16\) である。
+同文献Theorem 2.3のtorsion例外は
+\(J_1=J_2=0\) かつ \(n=2,4,6\) の場合と、
+\(J_1=J_2=1\) かつ \(n=3,6\) の場合であり、
+非isogenousな場合のtorsion-free性を対角上へ無条件に延長しない。
+
+\begin{example}[Fermat点]\label{ex:fermat-picard18}
+\((a,b,c)=(0,0,1)\) では \((\sigma,\pi)=(1,0)\) なので
+\[
+ \{J_1,J_2\}=\{0,1\},\qquad
+ E_1:v^2=u^3+1,\quad E_2:v^2=u^3-u.
+\]
+二曲線のCM体はそれぞれ \(\mathbb Q(\sqrt{-3})\)、\(\mathbb Q(\sqrt{-1})\)
+で異なる。isogenyは有理自己準同型環を同型にするから、この二曲線は非isogenousである。
+従って元のFermat曲面も、そのInose商もPicard数は \(18\) である。
+元の曲面は \(T=U(6)\oplus U(6)\)、Mordell--Weil階数は \(16\) となる。
+CM楕円曲線の積に対応することと、Picard数20のK3曲面であることは同じではない。
+
+この点の簡単な切断が作る整数格子を、次節で完全に求める。
+\end{example}
+
+\section{全Mordell--Weil格子の整数基底}\label{sec:ft-mw}
+
+\subsection{六次の整固有部分}
+\label{sec:c2f-mw-sixth}
+
+Fermat点 $(a,b,c)=(0,0,1)$ に戻る。
+式\eqref{eq:fermat-fn-family}の $n=6$ に対して
+$X=s^2U$, $Y=s^3V$ と置くと
+\begin{equation}\label{eq:c2f-fermat-weierstrass}
+ Y^2=X^3+s^{12}+1
+\end{equation}
+となる。$X,Y$ はこのWeierstrass模型の座標であり、
+元の重み付き射影超曲面の座標とは区別する。
+この楕円K3曲面を $\mathcal F$、その切断群を $M$ とする。
+$\zeta_6=e^{2\pi i/6}$, $\zeta=\zeta_6^2$ と置く。
+本稿の $F^{(6)}\to F^{(1)}$ を与える対角作用は
+\begin{equation}\label{eq:c2f-symplectic-action}
+ \gamma(X,Y,s)=(\zeta X,-Y,\zeta_6s)
+\end{equation}
+である。単に $s$ だけを変える作用とは区別する。
+この作用は $dX\wedge ds/Y$ を保つ。
+以下で $\sigma$ は切断のグラフへの $\gamma$ のpushforward、すなわち
+\begin{equation}\label{eq:c2f-section-action}
+ (\sigma R)(s)=
+ \bigl(\zeta X_R(\zeta_6^{-1}s),-Y_R(\zeta_6^{-1}s)\bigr)
+\end{equation}
+を意味する。
+
+\begin{proposition}\label{prop:c2f-cyclic-mw}
+$M$ はtorsion-freeな階数 $16$ の群であり、
+$\mathbb Q[\langle\sigma\rangle]$ 加群として
+\begin{equation}\label{eq:c2f-cyclic-decomposition}
+ M\otimes\mathbb Q\cong
+ \mathbb Q_{-1}^{\oplus4}\oplus
+ \mathbb Q(\zeta_3)^{\oplus4}\oplus
+ \mathbb Q(\zeta_6)^{\oplus2}.
+\end{equation}
+特に $\ker(\sigma^2-\sigma+1)$ の階数は $4$ である。
+\end{proposition}
+
+\begin{proof}
+この点の楕円曲線対は $J=0,1$ なので非isogenousである。
+\cite[(1.5), Theorem 2.4]{Shioda2008}より
+$F^{(1)},F^{(2)},F^{(3)},F^{(6)}$ のMW階数は順に $0,4,8,16$ となる。
+Laurent座標では $\gamma$ は $U,V$ を固定して $s\mapsto\zeta_6s$ とするので、
+Galois降下により
+\[
+ \operatorname{rank}M^{\langle\sigma\rangle}=0,\qquad
+ \operatorname{rank}M^{\langle\sigma^2\rangle}=4,\qquad
+ \operatorname{rank}M^{\langle\sigma^3\rangle}=8.
+\]
+有理既約表現 $\Phi_1,\Phi_2,\Phi_3,\Phi_6$ の次数は $1,1,2,2$ であるから、
+その重複度は $0,4,4,2$ と決まる。
+torsionの不在は\cite[Theorem 2.3]{Shioda2008}からも分かるが、
+次の証明の高さ公式からも直接従う。
+\end{proof}
+
+\begin{theorem}[四本の切断による整固有部分]
+\label{thm:c2f-primitive-sixth-lattice}
+$i\in\mathbb Z/3\mathbb Z$ に対し
+\begin{equation}\label{eq:c2f-six-sections}
+ P_i=(-\zeta^i s^4,1),\qquad Q_i=(-\zeta^i,s^6)
+\end{equation}
+と置く。これらは $P_0+P_1+P_2=Q_0+Q_1+Q_2=O$ を満たし、
+\[
+ \sigma P_i=-P_{i-1},\qquad \sigma Q_i=-Q_{i+1}.
+\]
+四本 $P_0,P_1,Q_0,Q_1$ は正確に
+\begin{equation}\label{eq:c2f-integral-sixth-lattice}
+ M_6:=\ker(\sigma^2-\sigma+1:M\to M)
+ \cong A_2(2)\oplus A_2(2)
+\end{equation}
+の整数基底を与える。その高さ行列は
+\[
+ \begin{pmatrix}
+ 4&-2&0&0\\-2&4&0&0\\0&0&4&-2\\0&0&-2&4
+ \end{pmatrix}.
+\]
+\end{theorem}
+
+\begin{proof}
+代入で切断であることを確かめる。
+各三本はそれぞれ直線 $Y=1$, $Y=s^6$ 上にあるので、三本の和は $O$ である。
+作用は式\eqref{eq:c2f-section-action}から得られる。
+
+式\eqref{eq:c2f-fermat-weierstrass}の特異ファイバーは
+$s^{12}+1=0$ の十二点の $\mathrm{II}$ 型のみである。
+$s=0,\infty$ は滑らかであり、無限遠では
+$u=1/s$, $X_\infty=u^4X$, $Y_\infty=u^6Y$ を用いる。
+従って全ファイバーは既約である。
+$\chi(\mathcal O_{\mathcal F})=2$ とShiodaの高さ公式
+\cite[(8.18)--(8.19), Theorem 8.7, Corollary 8.10]{Shioda1990}より
+\begin{align*}
+ \langle R,R\rangle&=4+2(R\cdot O)\ge4\quad(R\ne O),\\
+ \langle R,T\rangle&=2+(R\cdot O)+(T\cdot O)-(R\cdot T).
+\end{align*}
+特に $M$ は偶整数格子であり、非零torsionを持たない。
+六本の切断は全て $O$ と交わらないので高さは $4$ である。
+
+$i\ne j$ の $P_i,P_j$ は $s=0$ の $(X,Y)=(0,1)$ でだけ交わり、
+$X$ 座標の差の消失次数は $4$ である。
+同様に $Q_i,Q_j$ は無限遠でだけ交わり、重複度は $4$ となる。
+$P_i,Q_j$ の交点は
+\[
+ s^6=1,\qquad s^4=\zeta^{j-i}
+\]
+を満たす二点であり、各点の重複度は $1$ である。
+従って同じ組の異なる切断の高さ対は $-2$、異なる組の高さ対は $0$ となる。
+これで四本の生成する格子 $\Lambda\cong A_2(2)^{\oplus2}$ を得る。
+作用の式と三本の和の関係より $\Lambda\subset M_6$ であり、
+命題\ref{prop:c2f-cyclic-mw}より両者の階数は $4$ である。
+
+残る問題は飽和である。
+一つの $A_2(2)$ の基底を $e,f$、行列を
+$\left(\begin{smallmatrix}4&-2\\-2&4\end{smallmatrix}\right)$ とすると、
+判別群の $2$ primary部分の三つの非零元は
+$e/2,f/2,(e+f)/2$ で表され、全てノルム $1$ である。
+$3$ primary部分は $(2e+f)/3$ で生成され、そのノルムは $4/3$ である。
+二つの直和では $3$ primary判別形式は
+\[
+ q_3(a,b)=\frac43(a^2+b^2)\pmod{2\mathbb Z}
+\]
+となり、異方的である。
+$2$ primary部分の非零等方元は、両方の成分が非零の九つだけであり、
+どれもノルム $2$ の代表を持つ。
+従って $\Lambda$ の真の偶整上格子は必ずノルム $2$ の元を含む。
+一方、$M_6\subset M$ の非零元の高さは $4$ 以上なので、
+$M_6$ はそのような上格子ではあり得ない。
+ゆえに $M_6=\Lambda$ である。
+\end{proof}
+
+上の四本は六次の整固有部分 $M_6$ を与える。次に他の整固有部分との
+三進・二進glueを明示し、階数16の全MW格子へ拡張する。
+
+\subsection{Fermat点の全MW格子：三進tetracodeと四本の二進glue}
+\label{sec:c3f-full-mw}
+
+ここでは式\eqref{eq:c2f-fermat-weierstrass}の切断群 $M$ を、
+十六本の高さ4の切断によって完全に記述する。
+$F^{(3)}$ と有理楕円曲面の二次基底変換を組み合わせる構成、
+および指数16の貼り合わせ自体は既知である
+\cite[Section 7.3, (7.13)--(7.15)]{Shioda2008}
+\cite[Theorems 7.7 and 7.11]{KumarKuwata2017}。
+以下ではFermat係数で切断・高さ行列・整数関係を具体化し、
+既存の整 $\Phi_6$ 部分を含む全整数格子を求める。
+同一模型を扱う \cite[Theorem 1.8]{SalamiZargar2025Shioda} との切断体の比較は、
+系\ref{cor:c3f-field-of-definition}の後で明示する。
+
+切断への作用 $\sigma$ は引き続き式\eqref{eq:c2f-section-action}の
+\emph{graph pushforward} とする。さらに
+\begin{align}
+ \delta R(s)&=(X_R(-s),Y_R(-s)),\notag\\
+ \rho R(s)&=(\zeta X_R(s),Y_R(s)),\notag\\
+ \iota R(s)&=(s^4X_R(1/s),s^6Y_R(1/s))
+ \label{eq:c3f-actions}
+\end{align}
+と置く。いずれも高さを保ち、$\delta$ は $\rho,\iota$ と可換である。
+切断群上では $\sigma^3=-\delta$ であり、$\delta$ 自身は
+非symplecticな底の二次被覆の作用である。
+\[
+ M_2=\ker(\sigma+1),\quad
+ M_3=\ker(\sigma^2+\sigma+1),\quad
+ M_6=\ker(\sigma^2-\sigma+1)
+\]
+と書く。これらのkernelはtorsion-freeな群 $M$ の原始部分群である。
+命題\ref{prop:c2f-cyclic-mw}により、それぞれの階数は $4,8,4$ である。
+
+以下の計算の幾何学的入力を明記しておく。
+このFermat点では $T(\mathcal F)=U(6)^{\oplus2}$ であり、
+全特異ファイバーは既約で、torsionもない。従って
+\begin{equation}\label{eq:c3f-full-determinant-input}
+ \det M=|\det\NS(\mathcal F)|=|\det T(\mathcal F)|=6^4.
+\end{equation}
+ここには既に用いたShiodaの超越格子のスケーリング定理を入力している。
+また $\deg X\le4,\deg Y\le6$ の多項式切断は零切断と交わらない。
+相異なる二本 $R,T$ に対し、$d_X=X_R-X_T$, $d_Y=Y_R-Y_T$ と置くと
+\begin{equation}\label{eq:c3f-exact-intersections}
+ \langle R,T\rangle
+ =2-\deg\gcd(d_X,d_Y)
+   -\min\{4-\deg d_X,6-\deg d_Y\}.
+\end{equation}
+零多項式に対応する消失次数は $+\infty$ とする。
+有限部分は二つのグラフの局所交点長、最後の項は
+$(X_\infty,Y_\infty)=(s^{-4}X,s^{-6}Y)$ による無限遠の交点長である。
+$\mathrm{II}$ 型の尖点を切断が通ることは、方程式を底の局所座標で微分すれば
+不可能と分かる。従って特異ファイバーでもこの交点計算をそのまま使える。
+自己対は全て4である。以下の行列は、この式による正確な代数的数体上の計算である。
+
+\subsubsection{三進glueと原始な $E_8(2)$}
+
+$\lambda=\sqrt[3]{2}>0$, $\epsilon=\sqrt{-3}=i\sqrt3=1+2\zeta$ とする。
+既存の $P_i,Q_i$ に加えて
+\begin{equation}\label{eq:c3f-phi2-sections}
+ R_i^+=(\lambda\zeta^i s^2,s^6+1),\qquad
+ R_i^-=(-\lambda\zeta^i s^2,s^6-1)
+ \quad (i\in\mathbb Z/3\mathbb Z)
+\end{equation}
+と置く。各三本の和は $O$ であり、$\sigma R_i^\pm=-R_i^\pm$ である。
+順序付きの八本
+\[
+ \mathcal A=(P_0,P_1,Q_0,Q_1,R_0^+,R_1^+,R_0^-,R_1^-)
+\]
+の高さ行列は $A_2(2)^{\oplus4}$ である。
+
+二本の追加切断を
+\begin{align}
+ A&=(-s^4-\lambda^2,\epsilon(\lambda s^4+1)),\notag\\
+ B=\iota A&=(-\lambda^2s^4-1,\epsilon(s^6+\lambda s^2))
+ \label{eq:c3f-ternary-sections}
+\end{align}
+とする。$\mathcal A$ の座標で
+\begin{align}
+ [A]_{\mathcal A}&=\tfrac13(-1,-2,0,0,1,2,-1,-2)^{\mathsf t},\notag\\
+ [B]_{\mathcal A}&=\tfrac13(0,0,-1,-2,1,2,1,2)^{\mathsf t}.
+ \label{eq:c3f-ternary-glue}
+\end{align}
+各 $A_2(2)$ の3-primary判別群の生成元を
+$-(e_0+2e_1)/3$ とすれば、貼り合わせの符号は
+\begin{equation}\label{eq:c3f-tetracode}
+ \mathcal C_3=
+ \operatorname{span}_{\mathbb F_3}
+ \{(1,0,-1,1),(0,1,-1,-1)\}\subset\mathbb F_3^4
+\end{equation}
+となる。これは自己双対な三元 $[4,2,3]$ tetracodeであり、
+八つの非零語はいずれも三つの非零成分を持つ。
+
+\begin{proposition}\label{prop:c3f-e8-glue}
+$M^{\delta}=M^{\sigma^3=-1}$ は原始な $E_8(2)$ であり、
+$\langle\mathcal A\rangle$ はその指数9の部分格子である。
+$A,B$ がその商 $(\mathbb Z/3)^2$ を生成する。
+さらに
+\[
+ M_2=\langle R_0^+,R_1^+,R_0^-,R_1^-\rangle\cong A_2(2)^{\oplus2}.
+\]
+\end{proposition}
+\begin{proof}
+$\delta$ 不変な有理関数は $t=s^2$ の有理関数なので、
+Galois降下により $M^\delta$ は有理楕円曲面
+\[
+ y^2=x^3+t^6+1
+\]
+の切断群の引戻しに等しい。この有理楕円曲面の特異ファイバーは
+六本の $\mathrm{II}$ 型であり、MW格子は $E_8$ である。
+これは有理楕円曲面のunimodularなN\'eron--Severi格子で
+零切断とファイバーの張る部分を直交分解しても得られる。
+二次基底変換は高さを2倍にするので $M^\delta=E_8(2)$ である。
+この固定部分群はkernelであるから原始である。
+
+式\eqref{eq:c3f-exact-intersections}で
+式\eqref{eq:c3f-ternary-glue}を得る。
+二つの剰余類は独立な位数3の元であり、
+$A_2(2)^{\oplus4}$ の行列式 $12^4$ を指数9で割ると $2^8$ となる。
+これは $E_8(2)$ の行列式なので、これらで $M^\delta$ 全体を生成する。
+$\Phi_2$ 部分だけに入る符号語は、最初の二成分が零でなければならず、
+式\eqref{eq:c3f-tetracode}では零語だけである。
+従って $R_i^\pm$ の部分は $M_2$ 全体である。
+同様に最後の二成分が零となる語も零語だけであり、
+$M_6$ の原始性もこの貼り合わせから確認できる。
+\end{proof}
+
+後の二進glueに合わせ、$E_8(2)$ の基底を
+\begin{equation}\label{eq:c3f-e8-basis}
+ \mathcal E=(E_1,\ldots,E_8)
+ =(P_0,P_1,Q_0,Q_1,A,R_1^+,W,R_1^-),\qquad
+ W=B-A+R_2^-
+\end{equation}
+と取る。ここで $W$ も高さ4の多項式切断である。
+$\mu=\lambda\zeta^2$ と置けば、その座標は
+\begin{align}
+ X_W&=-(\mu^2+2\mu+2)(s^2-1)^2-\mu s^2,\notag\\
+ Y_W&=\epsilon(1-s^2)
+ \bigl\{(2\mu^2+2\mu+3)(s^2-1)^2+(\mu^2+1)s^2\bigr\}.
+ \label{eq:c3f-W-polynomial}
+\end{align}
+群法則で $W=B-A+R_2^-$ を確認できる。
+基底\eqref{eq:c3f-e8-basis}の高さ行列は
+\begin{equation}\label{eq:c3f-E8-Gram}
+ G_E=2\begin{pmatrix}
+ 2&-1&0&0&0&0&0&0\\
+ -1&2&0&0&-1&0&1&0\\
+ 0&0&2&-1&0&0&0&0\\
+ 0&0&-1&2&0&0&-1&0\\
+ 0&-1&0&0&2&1&-1&-1\\
+ 0&0&0&0&1&2&0&0\\
+ 0&1&0&-1&-1&0&2&1\\
+ 0&0&0&0&-1&0&1&2
+ \end{pmatrix},\qquad \det G_E=2^8.
+\end{equation}
+
+\subsubsection{八本の $\Phi_3$ 切断と $D_4\otimes A_2$}
+
+$r=\sqrt3>0$, $\theta=(3+2r)^{1/4}>0$ と置く。
+従って $r=(\theta^4-3)/2$ および $\theta^8-6\theta^4-3=0$ である。
+\begin{align}
+ T_+&=(-s^4+\theta^2s^2-1,
+       r\theta s^5-\theta^3s^3+r\theta s),\notag\\
+ T_-&=(-s^4-\theta^2s^2-1,
+       ir\theta s^5+i\theta^3s^3+ir\theta s)
+ \label{eq:c3f-phi3-sections}
+\end{align}
+とし、八本の順序を
+\begin{equation}\label{eq:c3f-phi3-basis}
+ \mathcal T=(T_1,\ldots,T_8)
+ =(T_+,T_-,\rho T_+,\rho T_-,
+   \sigma T_+,\sigma T_-,\sigma\rho T_+,\sigma\rho T_-)
+\end{equation}
+と固定する。全て $\delta T_j=-T_j$ であり、
+$T+\sigma T+\sigma^2T=O$ が成立する。
+後者は三点が同一直線上にあることから直接確認できる。
+高さ行列は
+\begin{equation}\label{eq:c3f-phi3-Gram}
+ G_3=\begin{pmatrix}2C&-C\\-C&2C\end{pmatrix},\qquad
+ C=\begin{pmatrix}
+ 2&0&-1&-1\\0&2&1&-1\\-1&1&2&0\\-1&-1&0&2
+ \end{pmatrix},\qquad \det G_3=1296.
+\end{equation}
+$C$ は標準的な $D_4\subset\mathbb Z^4$ の基底
+\[
+ e_1+e_2,\quad e_1-e_2,\quad -e_2+e_3,\quad -e_1-e_4
+\]
+のGram行列である。従って $\langle\mathcal T\rangle\cong D_4\otimes A_2$ である。
+この段階では行列式だけで $M_3$ への飽和を仮定せず、
+次の全格子の証明から飽和も導く。
+
+\subsubsection{四本の二進glueと全整数基底}
+
+次の切断は $M^\delta$ と $M^{\delta=-1}$ の双方に非零の射影を持つ。
+\begin{equation}\label{eq:c3f-mixed-section}
+ S=\bigl((1+i)\theta s^3-1-r,
+       s^6+(i-1)\theta^3s^3-ir\theta^2\bigr).
+\end{equation}
+\begin{equation}\label{eq:c3f-four-mixed-sections}
+ (S_1,S_2,S_3,S_4)=(\iota S,\rho\iota S,S,\rho S)
+\end{equation}
+と置くと
+\begin{equation}\label{eq:c3f-binary-traces}
+ S_j+\delta S_j=-E_j\qquad(1\le j\le4).
+\end{equation}
+実際、$\kappa=(1+i)\theta$, $D=-1-r$, $\eta=-ir\theta^2$ と書けば
+$S=(\kappa s^3+D,s^6+\kappa^3s^3/2+\eta)$ である。
+$S,\delta S$ を結ぶ直線の傾きは $\kappa^2/2$ で、
+\[
+ \kappa^4/4-2D=-1,\qquad \kappa^2(D+1)/2=\eta
+\]
+より $S+\delta S=(-1,-s^6)=-Q_0$ となる。
+$\rho,\iota$ を適用すれば残りの三式を得る。
+
+さらに八本の $T_k$ との交点計算から、正確な整数関係
+\begin{equation}\label{eq:c3f-binary-relations}
+ 2S_j=-E_j+\sum_{k=1}^8 Q_{kj}T_k\qquad(1\le j\le4)
+\end{equation}
+が得られる。ここで
+\begin{equation}\label{eq:c3f-Q-matrix}
+ Q=\begin{pmatrix}
+ 0&-1&1&-1\\
+ 0&1&-1&1\\
+ 1&-1&1&0\\
+ -1&1&-1&0\\
+ -1&0&1&0\\
+ 1&0&-1&0\\
+ 0&-1&0&1\\
+ 0&1&0&-1
+ \end{pmatrix}.
+\end{equation}
+この関係式の確認に、切断の半分が存在するという仮定は用いていない。
+左辺の切断は式\eqref{eq:c3f-mixed-section}で既に与えられている。
+式\eqref{eq:c3f-binary-traces}が $\delta=1$ 側の射影を決め、
+$H_{kj}=\langle T_k,S_j\rangle$ の計算が $Q=2G_3^{-1}H$ を与える。
+二つの直交部分の階数の和は16なので、全ての高さ対が一致することと
+torsionの不在から式\eqref{eq:c3f-binary-relations}が従う。
+
+\begin{theorem}[Fermat点の全MW格子]
+\label{thm:c3f-full-integral-mw}
+十六本の切断
+\begin{equation}\label{eq:c3f-full-basis}
+ \mathcal B=(T_1,\ldots,T_8,A,R_1^+,W,R_1^-,S_1,S_2,S_3,S_4)
+\end{equation}
+は $M$ の整数基底である。全て高さ4を持つ。
+三つの整固有部分とその直和の指数は
+\begin{gather}
+ M_2\cong A_2(2)^{\oplus2},\qquad
+ M_3\cong D_4\otimes A_2,\qquad
+ M_6\cong A_2(2)^{\oplus2},\label{eq:c3f-three-integral-parts}\\
+ M/(M_2\oplus M_3\oplus M_6)
+ \cong(\mathbb Z/3)^2\oplus(\mathbb Z/2)^4,
+ \qquad [M:M_2\oplus M_3\oplus M_6]=144.
+ \label{eq:c3f-full-glue-quotient}
+\end{gather}
+特に $E_8(2)\oplus(D_4\otimes A_2)$ は $M$ の指数16の部分格子であり、
+四つの二進glueは式\eqref{eq:c3f-Q-matrix}で完全に指定される。
+\end{theorem}
+\begin{proof}
+$L_0=\langle\mathcal E\rangle\oplus\langle\mathcal T\rangle$ と置く。
+二つの部分は $\delta$ の異なる固有値を持つので直交する。
+式\eqref{eq:c3f-binary-relations}により $2S_j\in L_0$ であり、
+$\delta=1$ 側の射影が $-E_j/2$ であるため四つの剰余類は独立である。
+従って $L=L_0+\sum_j\mathbb ZS_j$ は $L_0$ の指数16の上格子であり、
+\[
+ \det L=\frac{2^8\cdot1296}{16^2}=1296=\det M.
+\]
+式\eqref{eq:c3f-full-determinant-input}と比較して $L=M$ を得る。
+関係式で $E_1,\ldots,E_4$ を消去できるので
+式\eqref{eq:c3f-full-basis}の十六本が基底になる。
+
+$\delta=-1$ 部分の飽和もここで確認できる。
+任意の元を $L_0$ の元と $\sum n_jS_j$ の和で表し、$n_j\in\{0,1\}$ とする。
+その $\delta=1$ 射影が零なら、$-\sum n_jE_j/2$ が
+$\langle\mathcal E\rangle$ に属するので、四つの $n_j$ は全て零である。
+残る $L_0$ の元の $E_8(2)$ 成分も零であり、元は $\langle\mathcal T\rangle$ に入る。
+命題\ref{prop:c2f-cyclic-mw}では $\Phi_1$ 部分がないから
+$M^{\delta=-1}=M_3$ であり、これで $M_3$ の完全な基底が確定する。
+$M_2,M_6$ は既に求めた。
+三進商は式\eqref{eq:c3f-tetracode}、二進商は四本の $S_j$ で生成される。
+しかも $2S_j\in M_3\oplus M_6$ なので、商の表示もそのまま従う。
+\end{proof}
+
+全Gram行列を再構成するためのデータも記しておく。
+式\eqref{eq:c3f-E8-Gram}を最初の四本と最後の四本で
+\[
+ G_E=\begin{pmatrix}B_0&Z\\Z^{\mathsf t}&U\end{pmatrix},\qquad
+ B_0=\begin{pmatrix}4&-2&0&0\\-2&4&0&0\\0&0&4&-2\\0&0&-2&4\end{pmatrix}
+\]
+と分けると、基底\eqref{eq:c3f-full-basis}のGram行列は
+\begin{equation}\label{eq:c3f-full-Gram}
+ G_M=\begin{pmatrix}
+ G_3&0&G_3Q/2\\
+ 0&U&-Z^{\mathsf t}/2\\
+ Q^{\mathsf t}G_3/2&-Z/2&B_0
+ \end{pmatrix}.
+\end{equation}
+ここでは $\langle S_j,S_k\rangle=(B_0)_{jk}$ であり、
+$G_E,G_3,Q$ がこの行列を全て明示している。
+整数行列で、対角成分は全て4、行列式は1296、
+Smith標準形は $\operatorname{diag}(1^{\times12},6^{\times4})$ である。
+従って判別群は $(\mathbb Z/6)^4$ となる。
+全ファイバーが既約なので $\NS(\mathcal F)=U\oplus M(-1)$ であり、
+K3格子のunimodularityと既知の超越格子から、判別形式も
+\[
+ (A_M,q_M)\cong (A_{U(6)^{\oplus2}},q_{U(6)^{\oplus2}}),\qquad
+ q_M(\bar a,\bar b,\bar c,\bar d)
+ =\frac{ab+cd}{3}\pmod{2\mathbb Z}
+\]
+と決まる。ここで四つの整数は6を法として取る。
+また $F^{(3)}$ へのGalois降下により、
+そのMW格子は $(D_4\otimes A_2)(1/2)$ であり、行列式は $81/16$ となる。
+これは\cite[Table 1]{Shioda2008}および
+\cite[Theorem 4.8]{KumarKuwata2017}の非isogenousの場合と整合する。
+
+\subsubsection{全切断の最小定義体}
+
+\begin{corollary}\label{cor:c3f-field-of-definition}
+$\mathbb Q$ 上の模型 $Y^2=X^3+s^{12}+1$ を固定する。
+全ての幾何学的切断が個々に定義される最小の係数体は
+\begin{equation}\label{eq:c3f-definition-field}
+ K_{\mathrm{MW}}=\mathbb Q(\sqrt[3]{2},\theta,i),\qquad
+ [K_{\mathrm{MW}}:\mathbb Q]=48.
+\end{equation}
+これは切断の集合が安定になる体ではなく、各切断の座標関数が定義される体の主張である。
+\end{corollary}
+\begin{proof}
+$r=(\theta^4-3)/2$, $\zeta=(-1+ir)/2$ なので、
+基底\eqref{eq:c3f-full-basis}の全座標はこの体に属する。
+群法則は $\mathbb Q(s)$ 上で定義されているため、全切断がこの体上で定義される。
+逆に $A$ の $X$ 座標の定数項から $\lambda^2$、従って
+$\lambda=(\lambda^2)^2/2$ が回収できる。
+$T_+$ の係数から $\theta^2$ と $r\theta$ が分かり、
+$r=(\theta^4-3)/2$ を用いて $\theta$ が回収できる。
+$T_-$ と $T_+$ の $s^5$ 係数の比は $i$ である。
+従ってこれより小さい係数体では全切断は定義されない。
+
+$\theta^8-6\theta^4-3$ は3でEisensteinなので $[\mathbb Q(\theta):\mathbb Q]=8$。
+この体は実体であるため、$i$ を加えると次数は16となる。
+その上で $x^3-2$ が可約なら三次式なので根を持つ。
+既に $\zeta$ が属しているので、いずれかの根が属すれば $\lambda$ も属するが、
+次数3は16を割らないため不可能である。
+従って最後の拡大次数は3であり、全次数は48となる。
+\end{proof}
+
+\begin{lemma}[補助模型の96次体と元模型の48次体]\label{lem:ft-shifted-splitting-field}
+$K=K_{\mathrm{MW}}$, $\lambda=\sqrt[3]{2}$ と置き、
+\[
+ f_6(u)=u^6-6u^4+9u^2-2,\qquad
+ E'_6:\ y^2=x^3+f_6(u)
+\]
+を $\mathbb Q(u)$ 上で考える。
+$E'_6$ の全幾何学的切断が個々に定義される最小の定数体は $K$ である。
+一方、$\mathbb Q(\sqrt2)(v)$ 上の平行移動模型
+\begin{equation}\label{eq:ft-shifted-rational-model}
+ \widetilde E'_6:\quad y^2=x^3+f_6(v-\sqrt2)
+ =x^3+v(v-2\sqrt2)(v^2-\sqrt2v-1)(v^2-3\sqrt2v+3)
+\end{equation}
+について、基礎体 $\mathbb Q(\sqrt2)$ を含む最小の定数体は
+\[
+ K(\sqrt2)=\mathbb Q\bigl(i,2^{1/6},\theta\bigr),\qquad
+ [K(\sqrt2):\mathbb Q]=96
+\]
+である。
+\end{lemma}
+\begin{proof}
+恒等式 $f_6(s+s^{-1})=s^6+s^{-6}$ により、$u=s+s^{-1}$ は
+$E'_6(\overline{\mathbb Q}(u))$ から
+$y^2=x^3+s^6+s^{-6}$ の切断群への単射を与える。
+さらに $X=s^2x$, $Y=s^3y$ は後者を本稿の $\mathcal F$ と
+$\mathbb Q(s)$ 上で同一視する。
+$E'_6$ の任意の切断 $P$ に対し、その像は
+系\ref{cor:c3f-field-of-definition}により $K(s)$ 上で定義される。
+$\operatorname{Gal}(\overline{\mathbb Q}/K)$ の各元はこの像を固定するから、
+単射性により $P$ 自身を固定する。
+有理関数のGalois降下から $P\in E'_6(K(u))$ である。
+従って $E'_6$ の最小切断体は $K$ に含まれる。
+
+逆包含には、次の三つの切断で十分である。
+\begin{align}
+ Q_\lambda&=(\lambda,u^3-3u),\notag\\
+ Q_+&=(-u^2+2+\theta^2,\ r\theta u^2-2r\theta-\theta^3),\notag\\
+ Q_-&=(-u^2+2-\theta^2,\ ir\theta u^2-2ir\theta+i\theta^3).
+ \label{eq:ft-rational-model-sections}
+\end{align}
+$\lambda^3=2$, $r^2=3$, $\theta^4=3+2r$ を用いた代入で切断方程式を確認できる。
+$Q_\lambda$ の $x$ 座標から $\lambda$、
+$Q_+$ の係数から $\theta^2$ と $r\theta$ が回収される。
+$r=(\theta^4-3)/2$ なので $\theta$ も回収され、
+$Q_-$ と $Q_+$ の $y$ 座標の二次係数の比から $i$ が回収される。
+従って三切断の係数体は既に $K$ である。
+
+次に $\sqrt2\notin K$ を確かめる。
+命題\ref{prop:c4f-galois-group}で証明する
+$\operatorname{Gal}(K/\mathbb Q)=C_3\rtimes\operatorname{SD}_{16}$ の表示では、
+可換化において $\tau=1$, $b^2=c^2=1$ となる。
+$\mathbb Q(i)$ と $\mathbb Q(r)$ は異なる二次部分体であるから、
+可換化は正確に $(\mathbb Z/2)^2$ である。
+よって二次部分体は
+\[
+ \mathbb Q(i),\qquad\mathbb Q(\sqrt3),\qquad\mathbb Q(\sqrt{-3})
+\]
+の三つに限られ、$\sqrt2\notin K$ となる。
+ここで引用したGalois群の証明は $K$ の根の明示に基づき、
+本補題を用いない。
+従って $[K(\sqrt2):\mathbb Q]=2\cdot48=96$ である。
+
+任意の代数拡大 $H/\mathbb Q(\sqrt2)$ に対し、
+$v=u+\sqrt2$ による変数変換は $H$ 上で定義され、
+$E'_6(H(u))$ と $\widetilde E'_6(H(v))$ の切断を対応させる。
+従って後者の全幾何学的切断が $H$ 上で定義される条件は $K\subset H$ と同値であり、
+基礎体を含む最小体は $K(\sqrt2)$ となる。
+最後に $\beta_0=2^{1/6}$ とすると
+$\beta_0^2=\lambda$, $\beta_0^3=\sqrt2$, $\beta_0=\sqrt2/\lambda$ なので、
+表示した二つの96次体は等しい。
+\end{proof}
+
+\begin{remark}[既存の切断体の記述との比較]\label{rem:ft-splitting-field-comparison}
+Salami--Shamsi Zargar の掲載版 \cite[p.~317]{SalamiZargar2026Published} は、
+切断体を全切断が定義される最小の有限拡大として定義する。
+同論文のTheorem 1.5（p.~320）は $F^{(6)}$ の切断体の次数を96と記載し、
+\cite[Theorem 1.8]{SalamiZargar2025Shioda} も本稿と同じ方程式について96を記載する。
+掲載版のSection 7（pp.~333--336）で用いる補助方程式(7.1)は
+式\eqref{eq:ft-shifted-rational-model}であり、Theorem 7.1はその体を96次とする。
+さらにp.~335の体は
+$\mathbb Q(i,\beta_0,\beta_1)$ を含むと記載され、
+同論文のTable 1.1では $\beta_0=2^{1/6}$, $\beta_1=\theta$ である。
+補題\ref{lem:ft-shifted-splitting-field}は、この補助模型について96を与える一方、
+元の $\mathbb Q$ 模型 $E'_6$ と $F^{(6)}$ の最小切断体は48次であることを示す。
+従って補助模型の96という次数を元模型の最小体の次数へ移すには、
+平行移動で加えた $\sqrt2$ に関する降下を区別する必要がある。
+上の比較は、全十六基底による上界と切断係数からの下界に基づく。
+先行文献が掲げる高次多項式への具体的な原始元の埋込みや、
+同文献の全補助コードの再検証は行っていない。
+\end{remark}
+
+本節の有限検算は \path{scripts/verify_fermat.py} にまとめる。
+切断方程式、三進の群法則、交点からの高さ行列、四本の二進glue、
+全Gram行列とSmith標準形を正確な数体演算で確認する。
+補助有理模型の三切断と底変数の平行移動の恒等式も同じスクリプトで検算する。
+全MW群の階数・行列式、Galois降下、固定部分群の原始性の証明は本文に置き、
+有限計算による確認や形式証明とは区別する。
+
+
+\section{Galois作用とCoxeter--Todd固定格子}\label{sec:ft-galois}
+\label{sec:c4f-galois}
+
+前節で求めた全MW基底を使うと、Fermat模型
+$Y^2=X^3+s^{12}+1$ の係数体と切断格子の関係をさらに決定できる。
+以下のGalois作用は底の変数 $s$ を固定し、切断の係数だけに作用する。
+幾何学的な作用 $\sigma,\delta,\rho,\iota$ は前節の規約を保つ。
+\[
+ \lambda=\sqrt[3]{2}>0,\quad r=\sqrt3>0,\quad
+ \theta=(3+2r)^{1/4}>0,\quad
+ \epsilon=ir,\quad\zeta=(-1+ir)/2,
+\]
+\[
+ L=\mathbb Q(\theta,i),\qquad K=L(\lambda)
+\]
+と置く。既に $[L:\mathbb Q]=16$, $[K:\mathbb Q]=48$ であり、
+$K$ は全切断が個々に定義される最小係数体である。
+
+\begin{proposition}[係数体のGalois群]\label{prop:c4f-galois-group}
+$K/\mathbb Q$ はGalois拡大である。
+$h=(r-1)(1+i)/2$ と置き、次の三つの自己同型を取れる。
+\[
+\begin{array}{c|ccccc}
+ &\lambda&\theta&i&r&\zeta\\\hline
+ \tau&\zeta\lambda&\theta&i&r&\zeta\\
+ b&\lambda&h\theta&i&-r&\zeta^2\\
+ c&\lambda&\theta&-i&r&\zeta^2
+\end{array}
+\]
+$c$ は複素共役である。群の表示は
+\begin{equation}\label{eq:c4f-galois-presentation}
+ \begin{gathered}
+ \tau^3=b^8=c^2=1,\qquad cbc=b^3,\\
+ b\tau b^{-1}=\tau^{-1},\qquad c\tau c=\tau^{-1}.
+ \end{gathered}
+\end{equation}
+従って
+\[
+ \operatorname{Gal}(L/\mathbb Q)
+ \cong\operatorname{SD}_{16}
+ =\langle b,c\mid b^8=c^2=1,\ cbc=b^3\rangle,
+ \qquad
+ \operatorname{Gal}(K/\mathbb Q)\cong C_3\rtimes\operatorname{SD}_{16},
+\]
+ここで $\operatorname{SD}_{16}$ は位数16の半二面体群であり、
+$b,c$ はともに $C_3$ を反転する。
+\end{proposition}
+\begin{proof}
+$h^4=-7+4r$ だから $(h\theta)^4=3-2r$ である。
+従って $x^8-6x^4-3$ の八根は
+\[
+ i^j\theta,\quad i^jh\theta\qquad(0\le j<4)
+\]
+であり、全て $L$ に属する。
+$L$ は $(x^8-6x^4-3)(x^2+1)$ の分解体である。
+$K$ はさらに $x^3-2$ の三根 $\zeta^j\lambda$ も含むのでGalois拡大となる。
+上の $b,c$ は $L$ の自己同型であり、$\lambda$ を固定して $K$ に延長する。
+これは $x^3-2$ が $L$ 上既約であることからも直接定義できる。
+
+具体的に
+\[
+ b^2(\theta)=-i\theta,\qquad b^4(\theta)=-\theta,
+ \qquad cbc(\theta)=-ih\theta=b^3(\theta)
+\]
+であり、$i$ に対しても同じ群関係が成り立つ。
+$b$ は位数8で $i$ を固定し、$c$ は $i$ を反転するので、
+$\langle b,c\rangle$ は $\operatorname{Gal}(L/\mathbb Q)$ の全16元を与える。
+$\tau$ は $L$ を固定し $\lambda$ の三根を巡回する。
+$b,c$ が $\zeta$ を反転することから残りの関係を得る。
+$\tau^a b^j c^k$ ($0\le a<3$, $0\le j<8$, $0\le k<2$) は
+全48個の異なる元である。
+\end{proof}
+
+この群には四元数群も自然に現れる。
+$x=b^2$, $y=bc$ とすれば
+\[
+ x^2=y^2=b^4,\qquad yxy^{-1}=x^{-1}
+\]
+なので $\langle x,y\rangle\cong Q_8$ である。
+これらは $\epsilon$ を固定し、$\tau$ と可換である。従って
+\begin{equation}\label{eq:c4f-quaternion-subgroup}
+ \operatorname{Gal}(K/\mathbb Q(\sqrt{-3}))\cong C_3\times Q_8.
+\end{equation}
+
+\subsection{全十六本上の整数行列}
+
+行列は列に基底像を並べる規約とする。
+前節の基底 $\mathcal A,\mathcal E,\mathcal T,\mathcal B$ および
+二進glue行列 $Q$ をそのまま用いる。
+$\mathcal E$ の列を $\mathcal A$ 座標で並べた行列を $E$ とする。
+具体的には式\eqref{eq:c3f-ternary-glue}の二列を $u,v$ として
+\[
+ E=(e_1,e_2,e_3,e_4,u,e_6,v-u-e_7-e_8,e_8).
+\]
+$\mathcal B$ の列を有理基底 $(\mathcal T,\mathcal E)$ で表す行列は
+\begin{equation}\label{eq:c4f-basis-change}
+ P=\begin{pmatrix}
+ I_8&0&Q/2\\
+ 0&0&-I_4/2\\
+ 0&I_4&0
+ \end{pmatrix},\qquad |\det P|=1/16.
+\end{equation}
+下二行のblockは $\mathcal E$ の最初の四本・最後の四本に対応する。
+
+$R=\left(\begin{smallmatrix}0&-1\\1&-1\end{smallmatrix}\right)$,
+$J=\left(\begin{smallmatrix}1&-1\\0&-1\end{smallmatrix}\right)$ と置くと、
+$E_8(2)$ 上の作用は
+\begin{equation}\label{eq:c4f-e8-action}
+ T_E=E^{-1}\operatorname{diag}(I_4,R,R)E,
+ \qquad C_E=E^{-1}\operatorname{diag}(J,J,J,J)E.
+\end{equation}
+ここで $\tau$ が $T_E$、$b,c$ がともに $C_E$ で表される。
+これは $\tau R_i^\pm=R_{i+1}^\pm$ と、
+$b,c$ が $\lambda$ を固定して $\zeta$ を共役に移すことによる。
+
+$\mathcal T$ の最初の四本に関する行列を
+\begin{equation}\label{eq:c4f-four-dimensional-actions}
+ B_4=\begin{pmatrix}
+ 0&-1&-1&0\\1&0&0&-1\\-1&-1&0&1\\1&-1&-1&0
+ \end{pmatrix},\qquad
+ C_4=\begin{pmatrix}
+ 1&0&-1&0\\0&-1&0&1\\0&0&-1&0\\0&0&0&1
+ \end{pmatrix}
+\end{equation}
+と置くと、$M_3$ 上では
+\begin{equation}\label{eq:c4f-eight-dimensional-actions}
+ B_3=\begin{pmatrix}B_4&-B_4\\0&-B_4\end{pmatrix},\qquad
+ C_3=\begin{pmatrix}C_4&-C_4\\0&-C_4\end{pmatrix}
+\end{equation}
+がそれぞれ $b,c$ の作用であり、$\tau$ は恒等作用となる。
+例えば $b$ の最初の二列は
+\[
+ bT_+=T_--\rho T_++\rho T_-,\qquad
+ bT_-=-T_+-\rho T_+-\rho T_-
+\]
+である。これは係数への $b$ の代入と
+式\eqref{eq:c3f-exact-intersections}から高さ対を求め、
+既知の基底で解くことで正確に確認できる。
+$b\rho b^{-1}=c\rho c=\rho^{-1}$ および
+$b\sigma b^{-1}=c\sigma c=\sigma^{-1}$ なので、残りの列も上の二列から従う。
+
+以上により全十六本上の行列は、展開せずとも次の有限データで一意に定まる。
+\begin{equation}\label{eq:c4f-sixteen-dimensional-actions}
+ \tau_M=P^{-1}\operatorname{diag}(I_8,T_E)P,\qquad
+ b_M=P^{-1}\operatorname{diag}(B_3,C_E)P,\qquad
+ c_M=P^{-1}\operatorname{diag}(C_3,C_E)P.
+\end{equation}
+三行列は整数であり、全MWのGram行列を保つ。
+式\eqref{eq:c4f-galois-presentation}を満たし、生成する行列群は48元である。
+この表示は全切断の最小定義体が $K$ であることとも整合する忠実な作用である。
+ここでの計算は正確な数体演算と整数行列演算であり、
+切断へのGalois作用と、底を変える幾何学的作用とを同一視していない。
+
+\subsection{算術作用と有理切断}
+
+\begin{theorem}\label{thm:c4f-rational-sections}
+全切断群 $M$ 上で $b^4=\delta$ が成立する。
+特に $\mathbb Q(s)$ 上の切断群はtorsion-freeで、
+\begin{equation}\label{eq:c4f-rational-MW}
+ \mathcal F(\mathbb Q(s))=\mathbb ZP_0\oplus\mathbb ZQ_0,
+ \qquad P_0=(-s^4,1),\quad Q_0=(-1,s^6),
+\end{equation}
+その高さ行列は $\operatorname{diag}(4,4)$ である。
+\end{theorem}
+\begin{proof}
+$b^4$ は $\lambda,i,r,\zeta$ を固定し、$\theta$ を $-\theta$ に移す。
+従って $\mathcal E$ の八本を固定し、$\mathcal T$ の八本を $-T_j$ に移す。
+これらはそれぞれ $\delta=1,-1$ の部分である。
+混合切断\eqref{eq:c3f-mixed-section}では、$s^3$ の係数だけが符号を変え、
+$s^6$ の係数と定数項は変わらないので、$b^4S=\delta S$ である。
+$b^4$ は $\rho,\iota$ と可換だから他の三本の混合切断でも一致する。
+したがって既知の全整数基底の十六本で $b^4=\delta$ が成り立つ。
+
+Galois不変な元は、まず $b^4$ に不変なので $M^\delta=E_8(2)$ に入る。
+その有理空間で $\tau$ は $M_6$ を固定し、$M_2$ の二つの $A_2$ 部分では
+位数3の固定点を持たない作用をする。
+$M_6$ は $M$ の原始部分格子であるから、整数でも
+\[
+ (M^\delta)^\tau=M_6=\langle P_0,P_1,Q_0,Q_1\rangle.
+\]
+最後に $b,c$ はともに $P_0,Q_0$ を固定し、
+$P_1\mapsto-P_0-P_1$, $Q_1\mapsto-Q_0-Q_1$ とする。
+その不変部分は正確に $\mathbb ZP_0\oplus\mathbb ZQ_0$ である。
+高さとtorsionの不在は前節から従う。
+\end{proof}
+
+同じ議論は中間体上の切断も決める。次の表の格子はいずれも
+単に有限指数部分ではなく、表示した体上の切断群全体である。
+\begin{center}
+\begin{tabular}{c|r|r|c}
+係数体 $F$&$[F:\mathbb Q]$&MW階数&高さ格子\\\hline
+$\mathbb Q$&1&2&$\langle4\rangle^{\oplus2}$\\
+$\mathbb Q(i),\ \mathbb Q(r)$&2&2&$\langle4\rangle^{\oplus2}$\\
+$\mathbb Q(\epsilon)$&2&4&$A_2(2)^{\oplus2}$\\
+$\mathbb Q(\lambda)$&3&4&$\langle4\rangle^{\oplus4}$\\
+$\mathbb Q(\lambda,\epsilon)$&6&8&$E_8(2)$\\
+$L=\mathbb Q(\theta,i)$&16&12&$K_{12}$\\
+$K$&48&16&$M$
+\end{tabular}
+\end{center}
+ここで $K_{12}$ は次に同定するCoxeter--Todd格子である。
+$\mathbb Q(i)$ と $\mathbb Q(r)$ の固定群も $b^4,\tau$ と
+$M_6$ 上の共役作用を含むので階数2のままである。
+$\mathbb Q(\epsilon)$ の固定群は\eqref{eq:c4f-quaternion-subgroup}であり、
+$M_6$ 全体が残る。
+$\mathbb Q(\lambda)$ 上では、$E_8(2)$ の共役不変部分として
+$P_0,Q_0,R_0^+,R_0^-$ が残る。
+式\eqref{eq:c3f-ternary-glue}の $P_1,Q_1$ 係数を見ると、
+この固定部分へ三進の非自明な剰余類が入ることはない。
+$\mathbb Q(\lambda,\epsilon)$ では $E_8(2)$ 全体が定義され、
+固定群に $b^4$ が残るためこれ以上は増えない。
+
+\subsection{位数3のGalois部分群の固定格子}
+
+\begin{theorem}\label{thm:c4f-coxeter-todd}
+$\tau$ の固定部分は原始な階数12の格子であり、
+\begin{equation}\label{eq:c4f-twelve-basis}
+ N=M^\tau=\mathcal F(L(s))
+ =\langle T_1,\ldots,T_8,S_1,S_2,S_3,S_4\rangle
+ \cong K_{12}.
+\end{equation}
+ここでCoxeter--Todd格子は最小ノルム4の実格子という規約である。
+$\det N=3^6$、判別群は $(\mathbb Z/3)^6$ であり、
+$L(s)$ 上の高さ4の切断はちょうど756本ある。
+\end{theorem}
+\begin{proof}
+$T_j,S_j$ は $\lambda$ を含まないので $\tau$ に固定される。
+一方、$\mathcal B$ の残り四本 $E_5,\ldots,E_8$ の
+$M_2\otimes\mathbb Q$ への射影は一次独立である。
+実際、$\mathcal E$ は $E_8(2)$ の基底であり、
+最初の四本は補空間 $M_6\otimes\mathbb Q$ の基底である。
+従って全整数基底で表した $\tau$ 不変な元では、
+$E_5,\ldots,E_8$ の四係数は零となる。
+これで式\eqref{eq:c4f-twelve-basis}が整数でも成立する。
+固定部分群であるから原始である。
+
+$H_0=\left(\begin{smallmatrix}4&-2\\-2&4\end{smallmatrix}\right)^{\oplus2}$
+とすると、その明示Gram行列は
+\begin{equation}\label{eq:c4f-twelve-Gram}
+ G_N=\begin{pmatrix}G_3&G_3Q/2\\Q^{\mathsf t}G_3/2&H_0\end{pmatrix},
+ \qquad \det G_N=729.
+\end{equation}
+この不変量だけで格子を同定するのではなく、整数基底変換を与える。
+式\eqref{eq:c4f-twelve-basis}の順序付き基底を $n_1,\ldots,n_{12}$ とし、
+\begin{align*}
+ f_1&=n_1,& f_2&=-n_2,\\
+ f_3&=-n_4-n_9-n_{11},& f_4&=n_5,\\
+ f_5&=-n_6,& f_6&=-n_8+n_9+n_{10}-n_{12},\\
+ f_7&=-n_3,& f_8&=-n_6-n_{11},\\
+ f_9&=n_2+n_6-n_9,& f_{10}&=-n_7,\\
+ f_{11}&=n_2+n_6-n_{12},& f_{12}&=-n_2+n_9+n_{10}
+\end{align*}
+と置く。この基底変換の行列式は $-1$ である。
+$f_1,\ldots,f_{12}$ のGram行列は
+\begin{equation}\label{eq:c4f-catalog-Gram}
+ \begin{gathered}
+ G_{\mathrm{CT}}=\begin{pmatrix}D&C_{\mathrm{CT}}\\C_{\mathrm{CT}}^{\mathsf t}&D\end{pmatrix},
+ \qquad D=\begin{pmatrix}4I_3&-2I_3\\-2I_3&4I_3\end{pmatrix},\\
+ C_{\mathrm{CT}}=\begin{pmatrix}
+ 2&-1&-1&-1&2&-1\\
+ 2&-1&-1&-1&-1&2\\
+ 2&2&2&-1&-1&-1\\
+ -1&-1&2&2&-1&-1\\
+ -1&2&-1&2&-1&-1\\
+ -1&-1&-1&2&2&2
+ \end{pmatrix}.
+ \end{gathered}
+\end{equation}
+これはNebe--Sloaneの一次データ\cite[\texttt{GRAM} entry]{NebeSloaneK12}
+に掲載された $K_{12}$ のGram行列そのものである。
+従って整数格子としての同型が従う。
+Coxeter--Todd格子の各構成とその関係は
+\cite[Section 2]{ConwaySloane1983CT}に詳しい。
+本稿では分類定理による一意性を入力せず、上の基底変換で同型を確認した。
+
+Smith標準形は $\operatorname{diag}(1^{\times6},3^{\times6})$ である。
+判別形式も式\eqref{eq:c4f-twelve-Gram}の逆行列、同値に
+式\eqref{eq:c4f-catalog-Gram}の逆行列から完全に指定される。
+高さ4の元の数はこのGram行列による正確な有限列挙で756となり、
+既知の $K_{12}$ の最小ベクトル数とも一致する。
+切断の非零最小高さは既に4以上と証明されているので、
+これは $L(s)$ 上の高さ4の切断の全数である。
+\end{proof}
+
+以上により、有理数体上の二本から出発して、
+$x^3-2$ の分解体で $E_8(2)$、次数16の体で $K_{12}$、
+両者の合成体で全階数16の格子という関係が得られる。
+$\operatorname{Gal}(L/\mathbb Q)$ はこの $K_{12}$ 上にも忠実に作用する。
+各中間体の固定格子・全十六本の整数行列・$K_{12}$ への整数変換は
+\path{scripts/verify_fermat.py} で再現できる。
+一次データのURL・確認日・Gram行列も同コードに保持し、
+最小ベクトル全件の出力は保存しない。
+
+\section{格子の対称性と幾何的な判別核}\label{sec:ft-symmetry}
+
+\subsection{楕円構造の対称性と三次構造}
+\label{sec:c5f-geometric-symmetry}
+
+ここでは、前節の $N=M^\tau\cong K_{12}$ に現れる対称性を、
+曲面上の幾何、係数体のGalois作用、抽象格子の等長変換に分けて比較する。
+$\pi:\mathcal F\to\PP^1_s$ は式\eqref{eq:c2f-fermat-weierstrass}の楕円構造、
+$O$ は零切断である。$\omega=\exp(2\pi i/12)=(\sqrt3+i)/2$ と置く。
+
+\begin{theorem}[楕円構造と零切断を保つ全自己同型]
+\label{thm:c5f-geometric-group}
+底の自己同型も許して楕円構造と零切断を保つ群
+$\mathscr G=\operatorname{Aut}(\mathcal F,\pi,O)$ は位数144であり、
+次の三つの自己同型で生成される。
+\begin{align}
+ \mathsf C(X,Y,s)&=(\zeta X,-Y,s),\notag\\
+ \mathsf R(X,Y,s)&=(X,Y,\omega s),\notag\\
+ \iota(X,Y,s)&=(s^{-4}X,s^{-6}Y,s^{-1}).
+ \label{eq:c5f-geometric-generators}
+\end{align}
+群の表示は
+\begin{equation}\label{eq:c5f-geometric-relations}
+ \mathsf C^6=\mathsf R^{12}=\iota^2=1,\qquad
+ \mathsf C\text{ は中心的},\qquad
+ \iota\mathsf R\iota=\mathsf C^{-1}\mathsf R^{-1}.
+\end{equation}
+特に全ての元は $\mathsf C^a\mathsf R^b\iota^e$
+($0\le a<6$, $0\le b<12$, $0\le e<2$) と一意に書ける。
+
+$\Omega=dX\wedge ds/Y$ 上の指標は
+\[
+ \chi(\mathsf C)=\omega^{-2},\qquad
+ \chi(\mathsf R)=\omega,\qquad \chi(\iota)=-1.
+\]
+そのkernelは、既存の $\gamma=\mathsf C\mathsf R^2$ と
+$\mathsf R^6\iota$ が生成する位数12の二面体群である。
+また、零切断を固定する条件を外した楕円構造の自己同型群は
+$M\rtimes\mathscr G$ である。
+\end{theorem}
+\begin{proof}
+特異fiberの底は $s^{12}=-1$ の十二点である。
+これを保つM\"obius変換は単位円も保つ。
+実際、単位円とその像は十二点を共有し、相異なる一般化円は三点を共有しない。
+従って円上の巡回順序を保存または反転するので、その十二点への作用は
+巡回置換または反転と巡回置換の合成である。
+三点上の作用がM\"obius変換を一意に決めることから、底の群の位数は24以下である。
+$s\mapsto\omega s$ と $s\mapsto1/s$ は実際に十二点を保ち、
+位数24の二面体群を生成するので、これが底の全群である。
+
+底を固定して原点を保つgeneric fiberの自己同型は、$j=0$ の楕円曲線の
+$(X,Y)\mapsto(u^2X,u^3Y)$ ($u^6=1$) である。
+これは標数0の短いWeierstrass式で $X^2$ 項・$XY$ 項・$Y$ 項を比較しても従う。
+従ってkernelは正確に $\mu_6=\langle\mathsf C\rangle$ である。
+表示された三写像は方程式を保ち、底の二面体群を全て持ち上げる。
+これらの双有理写像は滑らかな極小K3曲面上の自己同型へ延長する。
+よって位数は $6\cdot24=144$ であり、直接合成すると
+式\eqref{eq:c5f-geometric-relations}を得る。
+
+微分形式の引戻しを直接計算すると上の指標を得る。
+その像は $\mu_{12}$ なのでkernelの位数は12である。
+$\gamma$ は位数6、$j=\mathsf R^6\iota$ は位数2で、
+$j\gamma j=\gamma^{-1}$ が成立するから、表示された二面体群がkernel全体である。
+最後に任意の楕円構造の自己同型は $O$ をある切断 $P$ へ移す。
+$-P$ による平行移動と合成すれば $O$ を固定する。
+切断による平行移動も極小K3曲面上で正則となるので、半直積の表示を得る。
+\end{proof}
+
+以下でも同じ記号を切断のグラフへのpushforwardに用いる。
+この規約では $\mathsf C=-\rho$, $\sigma=\mathsf C\mathsf R^2$、
+$\delta=\mathsf R^6$ である。
+全ての幾何生成元は $\Q(\omega)\subset L$ 上定義されるため、
+$\tau$ と可換であり $N$ を保つ。
+その $N$ 上の作用も忠実である。
+実際、$P_0,Q_0$ を共に固定する $\mathsf C^a\mathsf R^b$ では
+$a=0$, $b\equiv0\pmod6$ であり、$\iota$ を含む元はこの二本を交換する型になる。
+残る $\mathsf R^6=\delta$ は $T_1$ を $-T_1$ に移すので恒等作用ではない。
+
+\paragraph{整数作用の再現データ.}
+前節の基底を $(T_1,\ldots,T_8,S_1,\ldots,S_4)$ とする。
+$\mathsf C$ は六つの順序付き対
+\[
+ (T_1,T_3),(T_2,T_4),(T_5,T_7),(T_6,T_8),(S_1,S_2),(S_3,S_4)
+\]
+のそれぞれで $(x,y)\mapsto(-y,x+y)$ として作用する。
+$\iota T_j=T_j$, $\iota T_{j+4}=-T_j-T_{j+4}$ ($1\le j\le4$) であり、
+$\iota$ は $S_1,S_3$ と $S_2,S_4$ を交換する。
+残る $\mathsf R$ の全ての列は次の表で指定される。
+\begin{center}
+\begin{tabular}{c|l}
+$P$&$\mathsf RP$\\\hline
+$T_1$&$-T_4-T_8$\\
+$T_2$&$T_3+T_7$\\
+$T_3$&$T_2+T_4+T_6+T_8$\\
+$T_4$&$-T_1-T_3-T_5-T_7$\\
+$T_5$&$T_4$\\
+$T_6$&$-T_3$\\
+$T_7$&$-T_2-T_4$\\
+$T_8$&$T_1+T_3$\\
+$S_1$&$T_2+T_6+T_8-S_1-S_2$\\
+$S_2$&$T_4-T_6+S_1$\\
+$S_3$&$T_1+T_3+T_5-S_3$\\
+$S_4$&$-T_1+T_7-S_4$
+\end{tabular}
+\end{center}
+この表は切断の係数に $s\mapsto\omega^{-1}s$ を代入し、
+式\eqref{eq:c3f-exact-intersections}で全高さ対を計算して得られる。
+前節で全基底とtorsionの不在が証明されているため、
+全高さ対による座標の一意性が、表示された切断の等式を保証する。
+
+\subsubsection{三次deck作用が与えるEisenstein構造と3-modularity}
+
+\begin{proposition}\label{prop:c5f-eisenstein}
+$N$ 上で $\nu=\sigma^2=\mathsf C^2\mathsf R^4$ と置くと
+$\nu^2+\nu+1=0$ である。これによって $N$ は階数6のEisenstein格子となる。
+$\Theta=1+2\nu$ は
+\begin{equation}\label{eq:c5f-three-modularity}
+ \Theta^2=-3,\qquad
+ \langle\Theta x,\Theta y\rangle=3\langle x,y\rangle,\qquad
+ \Theta N^\vee=N
+\end{equation}
+を満たす。従って $N$ の3-modularityは、
+$F^{(6)}\to F^{(2)}$ のsymplecticな三次deck作用の整数結合で実現される。
+\end{proposition}
+\begin{proof}
+$N\otimes\Q=(M_3\oplus M_6)\otimes\Q$ 上では、
+$\sigma^2$ の最小多項式は $t^2+t+1$ である。
+$\Z[\zeta]$ は主イデアル環なので、対応するtorsion-free加群は階数6で自由である。
+$\nu$ は等長変換で $\nu^{-1}=\nu^2=-1-\nu$ だから、
+$\Theta^2=-3$ と $\Theta^*\Theta=3$ を得る。
+
+整数的な主張を確認するため、前節のCoxeter--Todd基底 $f_1,\ldots,f_{12}$ を使う。
+その基底で $\Theta$ は
+\begin{equation}\label{eq:c5f-catalog-similarity}
+ \Theta_f=\operatorname{diag}(D,D),\qquad
+ D=\begin{pmatrix}-I_3&2I_3\\-2I_3&I_3\end{pmatrix}
+\end{equation}
+となる。これは一次データ\cite[\texttt{SIMILARITY} entry]{NebeSloaneK12}の
+行ベクトル規約を転置したものである。
+式\eqref{eq:c4f-catalog-Gram}への代入により
+$\Theta_fG_{\mathrm{CT}}^{-1}$ は行列式1の整数行列となる。
+従って $\Theta N^\vee=N$ が整数格子として従う。
+\end{proof}
+
+このEisenstein作用は、fiberのCM作用 $\rho$ とは異なる。
+実際、$\nu P_i=P_{i+1}$ である一方、$\nu Q_i=Q_{i-1}$ である。
+$\Theta$ は切断群の加法を使う格子準同型である。
+幾何学的な作用では $\mathsf C,\mathsf R$ が $\nu$ と可換で、
+$\iota$ は $\nu$ を $\nu^{-1}$ に移す。
+係数体の $b,c$ も $\nu$ を $\nu^{-1}$ に移すので、
+ここに現れる線形・半線形の区別も具体的に追える。
+
+\subsubsection{算術対称性との合成と最小切断の軌道}
+
+\begin{proposition}\label{prop:c5f-arithmetic-geometric}
+$N$ 上の $\mathscr H=\langle\mathscr G,b,c\rangle$ は位数1152の等長群である。
+$\mathscr G\cap\langle b,c\rangle=\langle\delta\rangle$ であり、
+$\langle b,c\rangle\cong\operatorname{SD}_{16}$ の生成元 $b$ は
+$\mathscr G$ の作用としては実現しない。
+\end{proposition}
+\begin{proof}
+係数体上で $b(\omega)=\omega^5$, $c(\omega)=\omega^{-1}$ なので
+\begin{gather*}
+ b\mathsf Rb^{-1}=\mathsf R^5,\quad
+ c\mathsf Rc=\mathsf R^{-1},\quad
+ b\mathsf Cb^{-1}=c\mathsf Cc=\mathsf C^{-1},\\
+ b\iota=\iota b,\qquad c\iota=\iota c.
+\end{gather*}
+従って $\langle b,c\rangle$ は $\mathscr G$ を正規化する。
+両方のGalois生成元は有理切断 $P_0,Q_0$ を固定するので、
+先ほどの忠実性の議論から共通部分は $\{1,\delta\}$ に含まれる。
+定理\ref{thm:c4f-rational-sections}の $b^4=\delta$ により等号である。
+ゆえに $|\mathscr H|=144\cdot16/2=1152$ となる。
+
+一方、$\mathsf C^a\mathsf R^b$ の位数は12を割り、
+$(\mathsf C^a\mathsf R^b\iota)^2=\mathsf C^{2a-b}$ だから、
+$\mathscr G$ の全ての元の位数は12を割る。
+$N$ 上の $b$ は位数8であるため、この群には属さない。
+これは指定された楕円構造と零切断を保つ幾何についての結論である。
+\end{proof}
+
+高さ4の756本は、上の整数行列により完全に軌道分解できる。
+$h_\pm(P)=\langle(P\pm\delta P)/2,(P\pm\delta P)/2\rangle$ と置く。
+全生成元は $\delta$ と可換なので、この二つの数は $\mathscr H$ 不変である。
+次表は正定値Gram行列\eqref{eq:c4f-twelve-Gram}からの厳密な全列挙で得る。
+\begin{center}
+\begin{tabular}{c|c|r|c}
+代表&$(h_+,h_-)$&$\mathscr H$ 軌道の大きさ&$\mathscr G$ 軌道への分解\\\hline
+$P_0$&$(4,0)$&12&12\\
+$T_1$&$(0,4)$&72&$36+36$\\
+$S_1$&$(1,3)$&96&$48+48$\\
+$T_1+S_2+S_4$&$(2,2)$&288&$72+72+72+72$\\
+$T_1+S_2$&$(1,3)$&288&$144+144$
+\end{tabular}
+\end{center}
+従って幾何群では11軌道、Galois作用も加えると5軌道となる。
+特に $(h_+,h_-)$ だけでは二つの $(1,3)$ 軌道を区別できない。
+全列挙では有理数上の $LDL^{\mathsf t}$ 分解を使い、
+各段階で残るノルム予算から整数座標の有限範囲を厳密に絞る。
+得られた756ベクトルに対する生成元の置換を閉じることで、表の全軌道を確認する。
+
+\subsubsection{一つの追加involutionから全等長群へ}
+
+標準Coxeter--Todd基底で
+\begin{equation}\label{eq:c5f-extra-involution}
+ \alpha f_3=-f_3+f_7+f_8+f_9,\qquad
+ \alpha f_6=-f_6+f_{10}+f_{11}+f_{12}
+\end{equation}
+とし、他の $f_j$ を固定する。
+これは一次データ\cite[\texttt{AUTO}, third matrix]{NebeSloaneK12}にある生成元である。
+表示されたGram行列への代入で、$\alpha^2=1$ と等長性を直接確認できる。
+$\alpha$ は $\nu$ と可換だが $\delta$ とは可換でない。
+例えば元の切断基底では
+\[
+ \alpha(P_0)=T_2+T_4-T_5+T_6-S_1+S_3
+\]
+であり、この元の $(h_+,h_-)$ は $(2,2)$ である。
+従って $\alpha\notin\mathscr H$ であり、
+とくにこの楕円構造の幾何学的対称性としては現れない。
+
+\begin{proposition}[既知の群位数と有限計算による生成]
+\label{prop:c5f-full-orthogonal}
+$\langle\mathscr G,\alpha\rangle=\mathrm O(N)$ である。
+\end{proposition}
+\begin{proof}
+上の四生成元を756本の最小ベクトルの置換として表す。
+最小ベクトルには全基底が含まれるので、この置換表現は忠実である。
+有理数・整数のみを使う計算で、Schreier--Simsの安定化群列の軌道長は
+\[
+ 756,\quad80,\quad2,\quad27,\quad12,\quad2
+\]
+となり、積は $78\,382\,080$ となる。
+この有限計算は付属コードが入力行列から再生成する。
+一方、実格子 $K_{12}$ の全等長群の位数は
+\cite[Section 5, equation (16) and the following paragraph]{ConwaySloane1983CT}
+により $2\cdot39\,191\,040=78\,382\,080$ である。
+従って部分群の位数と全群の位数が等しく、結論を得る。
+\end{proof}
+
+この最後の命題は、明示整数行列の有限計算と既知の全群位数を入力とする。
+756本の軌道分解も同じ検算コードで再現し、大きい置換一覧を保存する必要はない。
+次節では $\alpha$ のNS格子への延長障害を決定する。
+
+\subsection{全切断格子の内在的な分解と追加等長の障害}
+\label{sec:c6f-primitive-glue}
+
+前節の追加involution $\alpha$ は、抽象的な $K_{12}$ の対称性を大きくする。
+しかし、それをこの曲面の自己同型として実現しようとすると、
+原始埋込み $N\subset M$ の三進glueが障害になる。
+この障害は楕円構造を保つという条件だけに由来するものではない。
+同時に、$N$ は全切断格子の中で内在的に復元でき、
+$M$ の全直交群も決定できる。
+
+以下、$M$ は式\eqref{eq:c3f-full-basis}の全MW格子、
+$N=M^\tau\cong K_{12}$ とし、正定値の高さ形式を用いる。
+\[
+ C=N^\perp\cap M
+  =\langle R_0^+,R_1^+,R_0^-,R_1^-\rangle
+  \cong A_2(2)^{\oplus2}
+\]
+と置く。右辺の等号は式\eqref{eq:c3f-three-integral-parts}の
+$M_2$ の原始性と、$N_{\Q}=(M_3\oplus M_6)_{\Q}$ による。
+$N$ も有限位数作用の固定格子なので原始である。
+行列式から
+\begin{equation}\label{eq:c6f-index-nine}
+ [M:N\oplus C]^2=\frac{3^6\cdot144}{1296}=81,
+ \qquad [M:N\oplus C]=9
+\end{equation}
+を得る。
+
+\begin{proposition}[三進glueと内在的な直交補]
+\label{prop:c6f-characteristic}
+次の双対格子の元を用いる。
+\[
+ u=\frac{P_0+2P_1}{3},\quad v=\frac{Q_0+2Q_1}{3}\in N^\vee,
+ \qquad
+ d=\frac{R_0^++2R_1^+}{3},\quad
+ e=\frac{R_0^-+2R_1^-}{3}\in C^\vee.
+\]
+このとき
+\begin{equation}\label{eq:c6f-graph-glue}
+ M=N\oplus C+\Z(-u+d-e)+\Z(-v+d+e).
+\end{equation}
+また、$C$ は全切断格子だけから
+\begin{equation}\label{eq:c6f-characteristic-complement}
+ C=\left\langle x\in M:x^2=4,\ (x,M)\subset2\Z\right\rangle_{\Z}
+\end{equation}
+と復元できる。従って全ての $M$ の等長は $C$ と $N$ を保つ。
+\end{proposition}
+
+\begin{proof}
+式\eqref{eq:c3f-ternary-glue}の二切断 $A,B$ はそれぞれ
+$-u+d-e$、$-v+d+e$ である。
+$u,v$ が $N^\vee$ に属することは、八本の $T_i$ および
+式\eqref{eq:c3f-binary-relations}の四本の $S_j$ とのpairingから分かる。
+\[
+ u^2=v^2=d^2=e^2=\frac43,\qquad (u,v)=(d,e)=0.
+\]
+二つのglue類は独立な位数3の元なので、
+式\eqref{eq:c6f-index-nine}から式\eqref{eq:c6f-graph-glue}を得る。
+
+前節の $\Theta=1+2\nu$ による
+$\Theta N^\vee=N$、$(\Theta x)^2=3x^2$ と $\min N=4$ により
+\begin{equation}\label{eq:c6f-dual-minimum}
+ \min N^\vee=\frac43.
+\end{equation}
+$x\in M$ が $x^2=4$、$(x,M)\subset2\Z$ を満たすとする。
+その $N_{\Q}$ への直交射影 $x_N$ は $2N^\vee$ に属する。
+もし $x_N\ne0$ なら $x_N^2\ge16/3>4$ であり、正定値性に反する。
+従って $x\in C$ である。
+逆に、$(C,N\oplus C)\subset2\Z$ で指数9が奇数だから、
+$(C,M)\subset2\Z$ である。
+$C=A_2(2)^{\oplus2}$ の十二個の最小ベクトルは $C$ 全体を生成する。
+よって式\eqref{eq:c6f-characteristic-complement}が従う。
+$N=C^\perp\cap M$ も内在的なので、最後の主張を得る。
+\end{proof}
+
+算術的には三次Galois部分群の固定格子として現れた $N$ が、
+高さ形式だけからも復元できる点がこの命題の要点である。
+付属の有理数LDL分解による完全列挙では、$M$ の最小ベクトルは1848個、
+そのうち全pairingが偶数となるものは正確に上の十二個である。
+内在性の証明自体は、この列挙を必要としない。
+
+\subsection{glue平面の安定化群と全MW格子の対称群}
+\label{sec:c6f-extension-group}
+
+$A_N=N^\vee/N$ とし、その二次形式を
+\[
+ V=A_N\simeq\mathbb F_3^6,\qquad
+ Q_V(\bar x)=\frac32x^2\pmod3
+\]
+と書き直す。$x^2\in\frac23\Z$ なので、この表示はwell-definedである。
+\[
+ \mathcal U=\langle\bar u,\bar v\rangle\subset V
+\]
+は $Q_V=2(a^2+b^2)$ を持つanisotropicな二次元部分空間である。
+式\eqref{eq:c6f-graph-glue}は反等長
+\begin{equation}\label{eq:c6f-glue-anti-isometry}
+ \varphi:\mathcal U\longrightarrow A_{C,3},\qquad
+ \bar u\longmapsto-\bar d+\bar e,\quad
+ \bar v\longmapsto-\bar d-\bar e
+\end{equation}
+のgraphによるglueである。
+
+\begin{lemma}[三進判別表現の全射性]
+\label{lem:c6f-discriminant-surjection}
+$V$ はminus型の六次元直交空間であり、
+\begin{equation}\label{eq:c6f-ct-discriminant-sequence}
+ 1\longrightarrow\langle\nu\rangle
+ \longrightarrow\mathrm O(N)\xrightarrow{\ r_N\ }
+ \mathrm O^-_6(3)\longrightarrow1
+\end{equation}
+は完全である。特にkernelは位数3である。
+また、$\mathcal U^\perp$ はsplitな四次元空間であり、
+\begin{equation}\label{eq:c6f-plane-stabilizer}
+ \operatorname{Stab}_{\mathrm O(V)}(\mathcal U)
+  =\mathrm O(\mathcal U)\times\mathrm O(\mathcal U^\perp)
+  \cong\mathrm O^-_2(3)\times\mathrm O^+_4(3)
+\end{equation}
+の位数は $8\cdot1152=9216$ である。
+\end{lemma}
+
+\begin{proof}
+$N$ の基底を $(T_1,\ldots,T_8,S_1,\ldots,S_4)$ とする。
+その双対基底の第 $1,2,3,4,9,11$ 成分の判別類を選ぶと、
+$Q_V$ の極化のGram行列は $\mathbb F_3$ 上で
+\begin{equation}\label{eq:c6f-finite-gram}
+ B_V=\begin{pmatrix}
+ 1&1&2&0&1&2\\
+ 1&1&1&2&2&1\\
+ 2&1&1&1&2&1\\
+ 0&2&1&1&1&2\\
+ 1&2&2&1&1&0\\
+ 2&1&1&2&0&1
+ \end{pmatrix}
+\end{equation}
+となる。$\bar u,\bar v$ はこの基底の最後の二つである。
+基底変換により、最後の二つを先頭に置いたGram行列は
+\[
+ I_2\oplus\begin{pmatrix}0&1\\1&0\end{pmatrix}^{\oplus2}
+\]
+となる。基底変換の整数行列は検証コードに明示する。
+これは $V$ のminus型と $\mathcal U^\perp$ のplus型を示す。
+
+直交群の位数はこの小さい有限空間から数えられる。
+六次元minus空間の非零等方元は224個で、指定した一つとpairing 1を持つ
+等方元は81個である。一組の双曲基底を除いた四次元minus空間では
+同じ二数は20と9、最後のanisotropic平面の直交基底の選択は8通りである。
+従って
+\[
+ |\mathrm O^-_6(3)|=224\cdot81\cdot20\cdot9\cdot8=26\,127\,360.
+\]
+四次元plus空間では $32\cdot9\cdot4=1152$ となる。
+いずれも二次式の有限の値の計数であり、付属コードでも全点を数える。
+
+残る全射性には有限証明書を用いる。
+前節の四つの整数行列 $\mathsf C,\mathsf R,\iota,\alpha$ を
+$A_N$ の全729元に作用させると、生成する置換群の位数は
+Schreier--Sims法で厳密に $26\,127\,360$ となる。
+各行列は $B_V$ を保つので、位数比較により像は全 $\mathrm O(V)$ である。
+前節で確定した $|\mathrm O(N)|=78\,382\,080$ と比較してkernelの位数は3。
+一方、$\Theta N^\vee=N$ は判別群上で $1+2\nu=0$ を与え、
+$\nu=1$ となる。$\nu$ は位数3なのでkernelを生成する。
+$\mathcal U$ は非退化だから、その安定化群は直交分解の両因子の
+直交群の直積であり、式\eqref{eq:c6f-plane-stabilizer}も従う。
+\end{proof}
+
+\begin{theorem}[全MW格子の直交群と延長可能な部分群]
+\label{thm:c6f-full-mw-orthogonal}
+$\mathscr E=r_N^{-1}(\operatorname{Stab}(\mathcal U))$ と置く。
+$g\in\mathrm O(N)$ が $M$ の等長へ延びるための必要十分条件は
+\begin{equation}\label{eq:c6f-extension-criterion}
+ r_N(g)\mathcal U=\mathcal U
+\end{equation}
+である。制限写像について
+\begin{equation}\label{eq:c6f-full-orthogonal-sequence}
+ 1\longrightarrow W(A_2)\times W(A_2)
+ \longrightarrow\mathrm O(M)\longrightarrow\mathscr E\longrightarrow1
+\end{equation}
+が完全であり、
+\begin{equation}\label{eq:c6f-full-orders}
+ |\mathscr E|=27\,648,\qquad
+ [\mathrm O(N):\mathscr E]=2835,\qquad
+ |\mathrm O(M)|=995\,328
+\end{equation}
+となる。
+\end{theorem}
+
+\begin{proof}
+命題\ref{prop:c6f-characteristic}により、全ての $M$ の等長は
+直交分解 $N_{\Q}\oplus C_{\Q}$ を保つ。
+$(g,h)\in\mathrm O(N)\times\mathrm O(C)$ が $M$ を保つ条件は、
+式\eqref{eq:c6f-graph-glue}のgraphを保つこと、すなわち
+\begin{equation}\label{eq:c6f-fiber-product}
+ r_N(g)\mathcal U=\mathcal U,\qquad
+ \bar h\circ\varphi=\varphi\circ r_N(g)|_{\mathcal U}
+\end{equation}
+である。
+$C=A_2(2)^{\oplus2}$ の最小ベクトルは二つの六角形をなし、
+その直交群は二つの $\mathrm O(A_2)$ と因子交換からなる位数288の群である。
+各 $W(A_2)$ は三進判別群上で自明で、各因子の $-1$ と因子交換が
+$A_{C,3}$ 上の全 $\mathrm O^-_2(3)$ を与える。
+従って
+\[
+ \mathrm O(C)\twoheadrightarrow\mathrm O(A_{C,3}),\qquad
+ \ker=W(A_2)\times W(A_2),\quad |\ker|=36.
+\]
+これにより、式\eqref{eq:c6f-extension-criterion}を満たす $g$ には
+必ず整合する $h$ があり、延長は36通りある。
+補題\ref{lem:c6f-discriminant-surjection}から
+$|\mathscr E|=3\cdot9216$、従って
+$|\mathrm O(M)|=36\cdot27\,648=995\,328$ となる。
+指数2835は、$V$ のanisotropicな二次元部分空間の軌道の大きさでもある。
+\end{proof}
+
+\begin{corollary}[追加involutionはNSにも延びない]
+\label{cor:c6f-alpha-obstruction}
+前節の $\alpha$ は $M$ の等長へ延びない。
+さらに、Shioda埋込みで $N(-1)\subset\NS(\mathcal F)$ と見たとき、
+$\alpha$ をこの $N$ 上の作用として実現するNS格子の等長も、
+$\mathcal F$ の自己同型も存在しない。
+\end{corollary}
+
+\begin{proof}
+$h=3u$ を $N$ の切断基底で書くと
+\[
+ h=(-2,2,-1,1,-1,1,-2,2,-2,-4,0,0)^{\mathsf t},
+\]
+一方、前節の行列から
+\[
+ \alpha h=(-2,1,0,-1,-1,-1,0,-2,-1,-2,-1,-2)^{\mathsf t}
+\]
+である。$3N^\vee/3N$ 上で最初の二成分の和を取る線形汎関数は、
+$3u,3v$ の張る部分空間上で0だが、$\alpha h$ 上では $-1\ne0$ となる。
+従って $r_N(\alpha)\mathcal U\ne\mathcal U$ であり、延長条件を満たさない。
+
+全fiberが既約なので
+\[
+ \NS(\mathcal F)=U_{\mathrm{ell}}\oplus M(-1),\qquad
+ N(-1)^\perp=U_{\mathrm{ell}}\oplus C(-1).
+\]
+$U_{\mathrm{ell}}$ はunimodularだから、この原始埋込みのglueの
+$A_{N(-1)}$ への射影も同じ $\mathcal U$ である。
+従ってNS格子の等長への延長にも同じ必要条件が課される。
+これは楕円構造を保つか否かに依存しない。
+逆に $g\in\mathscr E$ は $M$ へ延びるので、
+$U_{\mathrm{ell}}$ 上で恒等としてNSへ延びる。
+従って、$N(-1)$ を保つNS等長群の $N$ 上の像も正確に $\mathscr E$ である。
+K3自己同型はNSの整数等長を誘導するので、$\alpha$ についての主張が従う。
+\end{proof}
+
+\subsection{判別核の十二元と幾何群の復元}
+\label{sec:c6f-geometric-discriminant}
+
+$M$ の全直交群は、前節の楕円構造と零切断を保つ幾何群
+$\mathscr G$ よりはるかに大きい。
+しかしその差も、全判別群上の作用として正確に記述できる。
+
+\begin{theorem}[全切断格子の判別核]
+\label{thm:c6f-mw-discriminant-kernel}
+判別表現 $r_M:\mathrm O(M)\to\mathrm O(q_M)$ は全射であり、
+\begin{equation}\label{eq:c6f-discriminant-kernel}
+ \mathrm O(q_M)\cong\mathrm O^+_4(2)\times\mathrm O^+_4(3),\qquad
+ |\mathrm O(q_M)|=72\cdot1152=82\,944,
+ \qquad\ker r_M=\mathscr G_{\mathrm{symp}}\cong D_{12}.
+\end{equation}
+ここで $D_{12}$ は位数12の二面体群である。
+底の十二次回転 $\mathsf R$ の判別作用は位数12を持ち、
+\begin{equation}\label{eq:c6f-geometric-preimage}
+ \mathscr G=r_M^{-1}(\langle r_M(\mathsf R)\rangle),
+ \qquad |\mathscr G|=144
+\end{equation}
+となる。
+\end{theorem}
+
+\begin{proof}
+三進glueを行っても二進判別群は変わらないので
+$A_{M,2}=A_{C,2}$ である。
+三進側ではgraphの二因子が相殺され、$A_{M,3}$ は
+$\mathcal U^\perp\subset A_N$ と等長になる。
+前節の $q_M(\bar a,\bar b,\bar c,\bar d)=(ab+cd)/3\pmod{2\Z}$ を
+二進・三進に分けると、どちらもsplitな四次元二次形式である。
+二進側の直交群の位数は、双曲基底を数えて $9\cdot4\cdot2=72$、
+三進側は既に求めた1152である。
+
+$\mathrm O(C)\to\mathrm O(A_{C,2})$ は全射で、kernelは
+二つの因子の独立な符号変更、すなわち位数4の群である。
+実際、各 $A_2$ のWeyl群が $\mathrm{GL}_2(\mathbb F_2)$ を与え、
+因子交換を加えると位数 $6^2\cdot2=72$ となる。
+任意の二進等長を $h\in\mathrm O(C)$ へ持ち上げ、その三進作用に
+整合する $\mathcal U$ 上の作用を選ぶ。
+$\mathcal U^\perp$ 上には任意の等長を独立に指定できる。
+補題\ref{lem:c6f-discriminant-surjection}の全射性とglue条件により、
+これらを実現する $g\in\mathrm O(N)$ が存在する。
+従って $r_M$ は全射である。
+また、二進側で恒等な $h$ は4通り、三進側で
+$\mathcal U^\perp$ を恒等とし、指定された $\mathcal U$ 上の作用を持つ
+$g$ は $\langle\nu\rangle$ による3通りなので、$|\ker r_M|=12$ である。
+
+この十二元を実際の幾何で同定する。
+$R_2=\left(\begin{smallmatrix}0&-1\\1&-1\end{smallmatrix}\right)$ とすると、
+$C$ の四切断への作用は
+\[
+ \mathsf C|_C=\operatorname{diag}(-R_2,-R_2),\qquad
+ \mathsf R|_C=\begin{pmatrix}0&-R_2\\-R_2&0\end{pmatrix},\qquad
+ \iota|_C=\operatorname{diag}(I_2,-I_2)
+\]
+である。これは $R_i^\pm$ の座標への代入から直接従う。
+$N$ 上の既知の整数行列と合わせ、式\eqref{eq:c6f-graph-glue}で
+全MW基底へ戻すと、整数等長となる。
+その判別作用を計算すると
+\begin{equation}\label{eq:c6f-geometric-discriminant-relations}
+ r_M(\mathsf C)=r_M(\mathsf R)^{-2},\qquad
+ r_M(\iota)=r_M(\mathsf R)^6,\qquad
+ \operatorname{ord}r_M(\mathsf R)=12
+\end{equation}
+を得る。計算は各行列 $g$ に対する
+$(g-I)G_M^{-1}$ の整数性で行い、有限精度を使わない。
+従って前節のsymplectic群の生成元
+$\gamma=\mathsf C\mathsf R^2$ と $\mathsf R^6\iota$ は判別核に入る。
+これらは位数12の二面体群を生成するので、kernel全体に等しい。
+最後に $\mathscr G$ の判別像は位数12の上の巡回群で、
+その全逆像の位数も $12\cdot12=144$ だから
+式\eqref{eq:c6f-geometric-preimage}が従う。
+\end{proof}
+
+この結果は、抽象的な $K_{12}$、その原始埋込みを含む全切断格子、
+指定した楕円構造を保つ幾何群の三段階を、glue平面と判別作用で区別する。
+追加involution $\alpha$ の幾何化には、同じ $N$ を保つK3自己同型という方法は使えない。
+異なる $K_{12}$ 埋込みの間の対応や、次数1を超える代数対応は別の問題として残る。
+本節は、楕円構造を変える全K3自己同型群そのものを分類してはいない。
+
+\paragraph{証明と有限確認の範囲.}
+原始埋込み、特性部分格子の復元、glueによる延長条件、NSへの非延長は上の数学的証明である。
+有限証明書はGramとSmith形、glueの二生成元、三進二次形式、729元上の厳密な群位数、
+glue平面の2835元の軌道、補格子の288等長、幾何的十二元の判別作用を検証する。
+Coxeter--Todd全群の位数は前節の既知の入力を引き継ぐ。
+
+\section{最短切断の有限配置と種数1 pencil}\label{sec:ft-pencils}
+
+\subsection{126頂点の直交グラフ}
+\label{sec:c7f-hexagon-graph}
+
+$N\cong K_{12}$ の756個の高さ4の元は、実在する最短切断である。
+本節ではこれらを三次deck作用でまとめ、前節の2835個のglue平面を
+切断配置として読み直す。有限グラフと直交frameの組合せ論は古典的である
+\cite[Remark 5.4(i), Section 5.2]{CrnkovicMikulicRodrigues2010}。
+以下ではFermat曲面上の切断、原始埋込み $N\subset M$、
+幾何作用とGalois作用を、この組合せ論へ具体的に対応させる。
+
+$\nu$ と $\Theta=1+2\nu$ は命題\ref{prop:c5f-eisenstein}の作用とする。
+$r\in N$, $r^2=4$ に対し
+\[
+ \mathcal H(r)=\{\pm r,\pm\nu r,\pm\nu^2r\}
+\]
+をその\emph{六角形}と呼ぶ。$\nu^2+\nu+1=0$ により
+$\langle r,\nu r\rangle=-2$ であり、この六元は
+$\Z r+\Z\nu r\cong A_2(2)$ の最小ベクトル全体である。
+$V=A_N$ の極化を $B_V(\bar x,\bar y)=3(x,y)\bmod3$ と書く。
+
+\begin{lemma}[最短切断と判別空間の非等方点]
+\label{lem:c7f-hexagon-discriminant}
+写像
+\begin{equation}\label{eq:c7f-minimal-residue}
+ r\longmapsto [\Theta^{-1}r]\in V
+\end{equation}
+は高さ4の756元を、$B_V(x,x)=1$ を満たす252元へ三対一で送る。
+各fiberは $\{r,\nu r,\nu^2r\}$ である。
+従って六角形全体は、$B_V(x,x)=1$ 型の126個の射影点と一対一に対応する。
+この射影的対応は $\mathrm O(N)$ と同変である。
+\end{lemma}
+\begin{proof}
+$\Theta N^\vee=N$ と $\Theta^2=-3$ より
+$(\Theta^{-1}r)^2=4/3$ なので、像の $B_V$ ノルムは $4=1\bmod3$ である。
+$\nu$ は $V$ に自明に作用するから、三元 $r,\nu r,\nu^2r$ は同じfiberに入る。
+
+同じfiberの相異なる最短元 $r,t$ について、
+$r-t\in\Theta N$ だから $(r-t)^2\ge12$ であり、
+$(r,t)\le-2$ である。もし $t$ が表示した三元以外なら、
+$r+\nu r+\nu^2r=0$ と三つの不等式から
+\[
+ 0=(t,r+\nu r+\nu^2r)\le-6
+\]
+となって矛盾する。従ってfiberは正確に三元である。
+
+$B_V$ は式\eqref{eq:c6f-finite-gram}により
+$I_2\oplus H\oplus H$ と同値であり、$\mathbb F_3$ 上で $I_6$ とも同値である。
+この表示でノルム1のベクトルは、非零成分を一つまたは四つ持つものだから
+\[
+ 6\cdot2+\binom64\,2^4=252
+\]
+個ある。像の個数も $756/3=252$ なので全射である。
+符号で割れば最後の一対一対応を得る。
+
+式\eqref{eq:c6f-ct-discriminant-sequence}のkernel
+$\langle\nu\rangle$ は $\mathrm O(N)$ で正規である。
+従って任意の $g\in\mathrm O(N)$ に対し
+$g\Theta g^{-1}=\Theta$ または $-\Theta$ である。
+射影化するとこの符号が消えるので、対応は同変である。
+\end{proof}
+
+相異なる六角形を頂点とし、両者が高さ形式で直交するときに辺を結ぶグラフを
+$\mathcal G_N$ とする。
+\begin{proposition}[実切断上の直交グラフ]
+\label{prop:c7f-srg}
+$\mathcal G_N$ は強正則グラフ $NO^-_6(3)$ であり、
+\begin{equation}\label{eq:c7f-srg-parameters}
+ (v,k,\lambda,\mu)=(126,45,12,18),\qquad
+ \#E(\mathcal G_N)=2835
+\end{equation}
+を持つ。ここで $\lambda,\mu$ は隣接・非隣接二頂点の共通隣接数である。
+$\mathcal F$ 上の切断の交点数で言い換えると、二六角形が隣接する必要十分条件は、
+それぞれから任意に選んだ二切断の交点数が常に2となることである。
+\end{proposition}
+\begin{proof}
+異なる六角形の最短元 $r,t$ は $r\ne\pm t$ なので、
+$\min N=4$ から $|(r,t)|\le2$ を得る。
+また
+\[
+ B_V([\Theta^{-1}r],[\Theta^{-1}t])=(r,t)\pmod3.
+\]
+$\nu$ は判別群上で自明だから、右辺が0なら
+$(r,\nu^it)\equiv0\bmod3$ が全ての $i$ で成立する。
+上の評価から実際に全て0となる。従って前補題の対応は、
+有限直交空間の非等方点の直交グラフとの同型である。
+
+パラメータは $V=(\mathbb F_3^6,I_6)$ で直接数えられる。
+$[e_1]$ に直交するノルム1の射影点は
+$(5\cdot2+5\cdot16)/2=45$ 個。
+隣接する $[e_1],[e_2]$ の共通隣接数は $(4\cdot2+16)/2=12$ である。
+非隣接二点はWittの延長補題により
+$[e_1],[(1,1,1,1,0,0)]$ に移せる。
+共通直交条件は $x_1=0$, $x_2+x_3+x_4=0$。
+後者を満たす三成分の平方和0は3通り、平方和2は6通りあり、
+最後の二成分の平方和1,2はいずれも4通りある。
+よってノルム1の非零ベクトルは $3\cdot4+6\cdot4=36$ 個で、
+射影点は18個となる。辺数は $126\cdot45/2=2835$。
+
+全fiberが既約で、最短切断は零切断と交わらないので、
+相異なる最短切断 $R,T$ の高さは
+$\langle R,T\rangle=2-R\cdot T$ である。
+これにより最後の幾何的な特徴付けを得る。
+\end{proof}
+
+\subsection{全MW格子が選ぶ一辺と三つの整固有部分の内在性}
+\label{sec:c7f-characteristic-eigenspaces}
+
+\begin{theorem}[glueは最短切断の一辺を選ぶ]
+\label{thm:c7f-glue-edge}
+$V$ のanisotropic二平面全体と $E(\mathcal G_N)$ は自然に一対一に対応する。
+式\eqref{eq:c6f-graph-glue}の平面 $\mathcal U$ が選ぶ辺は
+\begin{equation}\label{eq:c7f-distinguished-edge}
+ e_M=\{\mathcal H(P_0),\mathcal H(Q_0)\}.
+\end{equation}
+従って $\mathrm O(N)$ の $M$ へ延長可能な部分群 $\mathscr E$ は、
+この一辺の集合としての安定化群である。
+
+さらに三つの整固有部分
+\[
+ M_2=\langle R_0^+,R_1^+,R_0^-,R_1^-\rangle,\quad
+ M_6=\langle P_0,P_1,Q_0,Q_1\rangle,\quad
+ M_3\cong D_4\otimes A_2
+\]
+は、全高さ格子 $M$ からそれぞれ内在的に復元できる。
+特に全ての $\mathrm O(M)$ の元は、これら三部分格子を個別に保つ。
+\end{theorem}
+\begin{proof}
+anisotropic二平面は $B=I_2$ と同値であり、四つの射影点のうち
+ノルム1型はちょうど二つで、互いに直交する。
+逆に直交するノルム1型の二点はanisotropic平面を張る。
+これが最初の対応である。
+
+$u=(P_0+2P_1)/3$, $v=(Q_0+2Q_1)/3$ に対して、
+既存の三次作用から
+\begin{equation}\label{eq:c7f-theta-marked-edge}
+ \nu P_0=P_1,\quad \nu P_1=-P_0-P_1,\quad
+ \nu Q_0=-Q_0-Q_1,\quad \nu Q_1=Q_0,
+ \qquad \Theta u=-P_0,\quad \Theta v=Q_0
+\end{equation}
+を得る。従って $\mathcal U$ の二点は
+式\eqref{eq:c7f-distinguished-edge}に対応する。
+延長条件は定理\ref{thm:c6f-full-mw-orthogonal}と
+補題\ref{lem:c7f-hexagon-discriminant}の同変性による。
+
+$M_2=C$ と $N=C^\perp\cap M$ は
+命題\ref{prop:c6f-characteristic}によって既に内在的である。
+原始glueの $A_N$ への射影 $\mathcal U$ も $M$ から定まるため、
+一辺 $e_M$、従ってその十二最短元が張る $M_6$ も内在的となる。
+最後に
+\[
+ M_3=M_6^\perp\cap N
+\]
+である。右辺は原始であり、既知の有理整固有分解と
+$M_3$ の原始性により、この整数格子の等号を得る。
+\end{proof}
+
+\begin{corollary}[底のinvolutionは全高さ等長群の中心にある]
+\label{cor:c7f-central-delta}
+$\delta=\mathsf R^6=b^4$ は $\mathrm O(M)$ の中心元である。
+\end{corollary}
+\begin{proof}
+$\sigma^3=-\delta$ より、$\delta$ は $M_2,M_6$ 上で $+1$、
+$M_3$ 上で $-1$ として作用する。
+前定理により全ての等長がこの有理直交分解を保つので、
+$\delta$ と可換である。
+\end{proof}
+
+これは選んだ底座標の回転の全てを内在化する主張ではない。
+その六乗であるinvolutionと、三つの整固有部分が、
+最短切断と原始glueから復元できるという主張である。
+
+\subsection{567個の六角形frameと幾何・算術のtriality}
+\label{sec:c7f-three-frames}
+
+互いに直交する六つの六角形の組を\emph{frame}と呼ぶ。
+\begin{proposition}[一辺の三通りの完成]
+\label{prop:c7f-frames}
+$\mathcal G_N$ の極大cliqueは全て六頂点で、567個ある。
+各辺はちょうど三つのframeに含まれ、各頂点は27個のframeに含まれる。
+各frameの36最短元が張る格子 $K$ は
+\begin{equation}\label{eq:c7f-frame-index}
+ K\cong A_2(2)^{\oplus6},\qquad [N:K]=64
+\end{equation}
+を満たす。
+\end{proposition}
+\begin{proof}
+有限空間を $I_6$ と表示すると、cliqueはノルム1ベクトルの
+直交系を符号で割ったものである。
+その非退化直交補は、次元と判別式により $I_{6-k}$ と同値なので、
+六元の直交基底へ延長できる。
+従って極大cliqueは六頂点で、その個数は
+\[
+ \frac{|\mathrm O^-_6(3)|}{2^6\,6!}
+ =\frac{26\,127\,360}{46\,080}=567.
+\]
+
+一辺を $[e_1],[e_2]$ とすれば、共通隣接点は
+$\mathbb F_3^4$ のノルム1型の12射影点である。
+四つは座標点、残り八つは全四成分が非零の点である。
+後者は符号の負号の個数の偶奇で四点ずつに分かれ、
+各四点集合は直交基底となる。
+異なる集合の間には辺がないので、共通隣接グラフは $3K_4$。
+これが一辺のちょうど三通りの完成を与える。
+頂点に含まれるframeの数は $567\cdot6/126=27$ である。
+
+各六角形は $A_2(2)$ を張り、互いに直交するので
+$\det K=12^6$。$\det N=3^6$ と比較して
+$[N:K]^2=12^6/3^6=2^{12}$ を得る。
+\end{proof}
+
+この指数64のglueは、frameからの四元符号の構成とも一致する。
+$N/K$ は $A_K$ の2-primary部分に入り、この部分は2-elementaryである。
+また $K$ は $\nu$ で保たれ、$\nu^2+\nu+1$ は $\mathbb F_2$ 上既約なので、
+$N/K$ は $\mathbb F_4$ 上の次元3の符号となり、
+そのHamming重み多項式は $1+45z^4+18z^6$ である。
+ここではこの最後の多項式を、一つの明示frameの逆基底行列から
+64個の剰余類を列挙して確認する。
+判別表現の全射性により $\mathrm O(N)$ は全frameに推移的に作用するので、
+この重み多項式はframeの選択によらない。
+上の整数格子の主張は、この符号の分類や一意性を入力としない。
+
+指定辺 $e_M$ の十二共通隣接六角形は、
+$M_3=D_4\otimes A_2$ の72最短元からなる。
+これにより三つのframe完成を、$D_4$ の三つの直交root-frameとして明示できる。
+次の表の四切断の六角形に、
+$\mathcal H(P_0),\mathcal H(Q_0)$ を加えたものを
+$\mathcal F_1,\mathcal F_2,\mathcal F_3$ とする。
+表中の和はMordell--Weil群の加法である。
+\begin{center}
+\begin{tabular}{c|llll}
+ &\multicolumn{4}{c}{$M_3$ 内の四つの代表切断}\\\hline
+$\mathcal F_1$&$T_1$&$T_2$&$T_1+T_3+T_4$&$-T_2+T_3-T_4$\\
+$\mathcal F_2$&$T_1+T_3$&$T_1+T_4$&$-T_2+T_3$&$T_2+T_4$\\
+$\mathcal F_3$&$T_1-T_2+T_3$&$T_1+T_2+T_4$&$T_3$&$T_4$
+\end{tabular}
+\end{center}
+実際、$D_4$ を標準直交空間の
+\[
+ d_1=e_1-e_2,\quad d_2=e_3-e_4,\quad
+ d_3=e_2+e_3,\quad d_4=e_2-e_3
+\]
+で表示すると、$T_1,\ldots,T_4$ の $D_4$ 座標と一致する。
+上の三行はそれぞれ
+$12|34$, $13|24$, $14|23$ という四添字の三つのpairingに対する
+$\{e_i+e_j,e_i-e_j,e_k+e_l,e_k-e_l\}$ である。
+
+\begin{theorem}[幾何的な三巡回と算術的な反転]
+\label{thm:c7f-triality-descent}
+上の三frameに対する作用は
+\begin{equation}\label{eq:c7f-frame-actions}
+ \mathsf C,\mathsf R\longmapsto(132),\qquad
+ \iota\longmapsto1,\qquad b,c\longmapsto(23).
+\end{equation}
+従って幾何群 $\mathscr G$ の像は $C_3$、
+幾何群とGalois作用を合わせた群の像は $S_3$ である。
+Galois作用に関しては $\mathcal F_1$ が固定され、
+$\mathcal F_2,\mathcal F_3$ は共役に交換される。
+各frameを36切断の非順序配置として扱うと、
+$\mathcal F_1$ は $\mathbb Q$ 上へ降下し、
+他の二つをそれぞれ定義する最小体は $\mathbb Q(\sqrt{-3})$ である。
+\end{theorem}
+\begin{proof}
+前節の $\mathsf C,\mathsf R,\iota$ の整数作用、および
+式\eqref{eq:c4f-eight-dimensional-actions}の $B_3,C_3$ を
+表の四列へ作用させる。
+得られた切断を $\{\pm1,\pm\nu,\pm\nu^2\}$ で同一視すると、
+三行上の置換は正確に式\eqref{eq:c7f-frame-actions}となる。
+例えば $\mathsf C$ は $T_1$ を $-T_3$ へ送り、
+第一行を第三行へ移す。全四列の像も同じ行に入り、
+$\mathsf R$ は同じ置換、$\iota$ は各行の集合を保つ。
+$b,c$ についても表示済みの四次行列 $B_4,C_4$ だけで計算でき、
+第一行を保ち、第二・第三行を交換する。
+
+三次Galois元 $\tau$ は $N$ の全てを固定する。
+$b,c$ はともに $\sqrt{-3}$ を反転し、
+式\eqref{eq:c4f-quaternion-subgroup}の
+$\operatorname{Gal}(K/\mathbb Q(\sqrt{-3}))=C_3\times Q_8$
+は上の三frameをそれぞれ固定する。
+他方 $b$ は第二・第三frameを交換するので、その定義体は
+この二次体より小さくならない。
+配置は互いに相異なる有限本の切断からなるため、
+このGalois不変性は非順序切断配置の通常の降下を与える。
+個々の切断がこの二次体上に定義されるという主張ではない。
+\end{proof}
+
+\paragraph{得られた幾何と残る問題.}
+2835という指数は、126個の実切断六角形の直交辺の数となった。
+全MW格子はその一辺を選び、三つのframe完成には
+幾何的な巡回と算術的な反転が作用する。
+この結果は、一つの楕円構造の切断配置としての実現である。
+2835個の辺を互いに異なるK3曲面や楕円構造へ一対一に対応させること、
+および追加等長 $\alpha$ を曲面間のdominant有理写像で実現することは、
+ここからはまだ従わない。
+次節では、これらのframeに属する切断の和から新しいnefな等方因子を作り、
+実際の楕円pencil、その明示方程式と算術を調べる。
+
+\paragraph{証明と有限検証の範囲.}
+最短類の三対一性、有限直交空間との同型、整固有部分の内在性、
+frameの個数と指数は上の証明による。
+付属計算は有理数LDL分解による756最短元の完全列挙、
+全126頂点・2835辺、全567 frame、実glueの64類、
+三つの明示frameと五生成元の作用を厳密に確認する。
+この有限検証は形式証明器による検証ではない。
+
+\subsection{直交する最短切断から実際の楕円pencilへ}
+\label{sec:c8f-neighbor-pencils}
+
+六角形frameの直交性は、曲面上の別の楕円構造を作る。
+以下では元の楕円構造の零切断を $O$、fiber類を $F$ とし、
+$E=O+F$ と置く。元のfiberは全て既約なので
+\[
+ \NS(\mathcal F_{\overline{\mathbb Q}})=U\oplus M(-1),\qquad
+ U=\langle E,F\rangle,\quad E^2=F^2=0,\quad E\cdot F=1.
+\]
+MW元 $r\in M$ に対応する曲線を $S_r$ と書き、
+$h(r)=\langle r,r\rangle$ とすると、その因子類は
+\begin{equation}\label{eq:c8f-section-class}
+ [S_r]=E+\bigl(h(r)/2-1\bigr)F+r.
+\end{equation}
+右辺の最後の項は $M(-1)$ に属するので、交点形式では高さ対の符号が反転する。
+特に $r=0$ の場合も $S_0=O=E-F$ として同じ式が成り立つ。
+
+\begin{proposition}[直交最短対が与えるpencil]
+\label{prop:c8f-nef-pencil}
+$r,r'\in N=K_{12}$ が
+$h(r)=h(r')=4$, $\langle r,r'\rangle=0$ を満たすとする。
+このとき
+\begin{equation}\label{eq:c8f-divisor-pair}
+ D_{r,r'}=S_r+S_{r'}=2E+2F+(r+r')
+\end{equation}
+は有効・nef・原始な平方零因子であり、
+$\operatorname{div}_{\NS}(D_{r,r'})=1$ である。
+したがって $|D_{r,r'}|$ は幾何的な切断を持つ楕円pencilとなる。
+元の楕円構造のfiber $F$ は、この新pencilの二重切断である。
+\end{proposition}
+\begin{proof}
+式\eqref{eq:c8f-section-class}から $S_r\cdot S_{r'}=2$ なので
+$D_{r,r'}^2=-2-2+2\cdot2=0$ である。
+$D_{r,r'}$ とその二成分との交点は零であり、それ以外の既約曲線との交点は
+相異なる有効曲線の交点の和だから非負である。従ってnef性は実際の曲線から従う。
+
+$m=r+r'$ と置くと $h(m)=8$。$U$ 成分が $(2,2)$ なので、
+非原始ならば $D_{r,r'}/2$ が整数類となり、$m/2\in M$ となる。
+$N\subset M$ の原始性から $m/2\in N$ だが、
+その高さは2となり $N$ の最小値4に反する。
+また $\det N=729$ は奇数であり、$m\notin2N$ だから
+$\langle m,u\rangle$ が奇数となる $u\in N$ が存在する。
+$D_{r,r'}\cdot F=2$ と合わせると因子のdivisibilityは1である。
+
+K3曲面上の非自明なnef平方零線束はbase-point-freeである
+\cite[著者公開稿 Chapter~2, Proposition~3.10]{Huybrechts2016}。
+原始性により $|D_{r,r'}|$ 自身が連結な種数1 fiberを持つpencilである。
+divisibilityが1なので、幾何的generic fiber上に次数1の線束が存在する。
+種数1曲線のRiemann--Rochによりそれは有効な次数1因子を持ち、切断を与える。
+最後の主張は $D_{r,r'}\cdot F=2$ から従う。
+\end{proof}
+
+各frame $\mathcal F_i$ の異なる二六角形から一点ずつ選び、
+式\eqref{eq:c8f-divisor-pair}で得るfiber類の集合を $\mathscr P_i$ とする。
+これは六角形の36切断を、別の楕円構造へ変換する操作である。
+
+\begin{proposition}[三frameからの1404個のfiber類]
+\label{prop:c8f-pencil-count}
+第\ref{sec:c7f-three-frames}節の三frameについて
+\begin{equation}\label{eq:c8f-pencil-count}
+ |\mathscr P_i|=540,\qquad
+ \mathscr P_i\cap\mathscr P_j=\mathscr P_1\cap\mathscr P_2\cap\mathscr P_3
+ \quad(i\ne j),
+\end{equation}
+共通部分の大きさは108、三集合の合併の大きさは1404である。
+三集合上の幾何・Galois作用は、三frame上の
+式\eqref{eq:c7f-frame-actions}と同じである。
+非順序のfiber類集合として、$\mathscr P_1$ は $\mathbb Q$ 上で定義され、
+$\mathscr P_2,\mathscr P_3$ のそれぞれの最小定義体は $\mathbb Q(\sqrt{-3})$ である。
+\end{proposition}
+\begin{proof}
+一つのframeが張る $A_2(2)^{\oplus6}$ 内では、
+異なる二成分に属する根の和は、その二成分と二根を一意に復元する。
+従って $\binom62\cdot6^2=540$ 個の和は相異なる。
+異なる和 $m$ は式\eqref{eq:c8f-divisor-pair}で異なるfiber類を与える。
+
+共通部分については、前節の三行の明示代表を使う有限整数計算である。
+各代表 $v$ から $\{\pm v,\pm\nu v,\pm\nu^2v\}$ を作り、
+異なる二六角形の元の和を列挙する。
+付属計算は三つの二集合の共通部分と三集合の共通部分が全て同じ108元集合であることを確認する。
+包除原理により合併は $3\cdot540-3\cdot108+108=1404$ 元となる。
+構成は幾何作用およびGalois作用と可換であり、
+三集合は相異なるので、置換と最小定義体は
+定理\ref{thm:c7f-triality-descent}から従う。
+\end{proof}
+
+ここで1404は、固定した曲面上で互いに異なるfiber類、従って異なるpencilの数である。
+曲面の自己同型で割った楕円構造の同型類数ではない。
+108という共通部分の数は有限列挙証明書を用いた主張であり、
+nef性と原始性は命題\ref{prop:c8f-nef-pencil}の幾何学的証明による。
+
+\section{中心pencilとそのJacobian}\label{sec:ft-central}
+\label{sec:c8f-central-pencil}
+
+三frameに共通する辺の代表 $P_0=(-s^4,1)$, $Q_0=(-1,s^6)$ を取る。
+元のMW群での和を $m=P_0+Q_0$、その切断曲線を $S_m$ とし、
+新しいfiber因子を
+\begin{equation}\label{eq:c8f-central-divisor}
+ D=P_0+Q_0\sim O+S_m
+\end{equation}
+と書く。左辺の和は曲線としての和である。
+高さは $h(m)=8$ であり、両辺の線形同値は
+式\eqref{eq:c8f-section-class}から従う。
+このpencilには、幾何的切断の存在と有理切断の不在が共存する。
+
+\begin{theorem}[中心pencilの明示式と算術]
+\label{thm:c8f-central-pencil}
+$D$ のpencilは $\mathbb Q$ 上で定義され、次のquartic模型を持つ。
+\begin{equation}\label{eq:c8f-quartic}
+ w^2=A(t)(s^4+1)+B(t)s^2,
+\qquad
+ \begin{cases}
+ A(t)=t^4+4t^3-6t^2+4t+1,\\
+ B(t)=2(t-1)(t+1)^3.
+ \end{cases}
+\end{equation}
+そのJacobianは
+\begin{equation}\label{eq:c8f-jacobian}
+ \mathcal J:\quad
+ y^2=x\bigl(x-B(t)-2A(t)\bigr)\bigl(x-B(t)+2A(t)\bigr).
+\end{equation}
+幾何的特異fiberは全て $I_2$ 型で、正確に十二本ある。
+$\overline{\mathbb Q}(t)$ 上の全MW群と高さ格子は
+\begin{equation}\label{eq:c8f-full-mw}
+ \mathcal J(\overline{\mathbb Q}(t))\cong
+ \mathbb Z^4\oplus(\mathbb Z/2)^2,\qquad
+ \operatorname{MWL}(\mathcal J)\cong\langle3/2\rangle^{\oplus4}.
+\end{equation}
+一方、quarticのgeneric fiberは $\mathbb Q(t)$ 上に点を持たず、
+そのperiodとindexはともに2である。そのJacobianの有理切断群は
+\begin{equation}\label{eq:c8f-rational-jacobian-mw}
+ \mathcal J(\mathbb Q(t))=(\mathbb Z/2)^2
+\end{equation}
+であり、自由部分はない。
+\end{theorem}
+
+\begin{proof}[模型とfiberの証明]
+まず
+\[
+ d=s^2+1,\quad L=s^4+s^2+1,\quad
+ H=s^8+s^6+s^4+s^2+1,\quad
+ K=L^2+(s^4+1)d^2
+\]
+と置く。$P_0,Q_0$ を結ぶ直線は $dY=LX+H$ であり、
+そのMW和は $X(S_m)=K/d^2$ を満たす。
+新しい底座標は
+\begin{equation}\label{eq:c8f-base-map}
+ t=\frac{dY-LX-H}{d^2X-K}.
+\end{equation}
+元のgeneric elliptic fiber上でこの関数の因子は
+$P_0+Q_0-O-S_m$ である。
+垂直成分も生じない。実際、$d\ne0$ の有限fiberでは分母は非零の一次式で、
+分子の直線が既約なWeierstrass三次曲線全体を含むことはない。
+$s^2=-1$ では $t=X+1$ となる。
+$s=\infty$ では $\xi=X/s^4$, $\eta=Y/s^6$ とすれば
+$t=(\eta-\xi-1)/(\xi-2)$ に特殊化し、やはり定数零・無限大ではない。
+従って式\eqref{eq:c8f-base-map}は正確に $D$ のpencilであり、
+$t=0,\infty$ のfiberはそれぞれ式\eqref{eq:c8f-central-divisor}の二辺となる。
+
+$C=s^4+1-t^2d^2-2tL$, $Q=t^2K-2tH+s^4$ と置くと
+\begin{align}
+ d^2(X^3+s^{12}+1)-\bigl((td^2+L)X+H-tK\bigr)^2
+   &=(d^2X-K)(X^2+CX+Q),\label{eq:c8f-eliminate}\\
+ C^2-4Q&=d^2\{A(t)(s^4+1)+B(t)s^2\}.\label{eq:c8f-discriminant}
+\end{align}
+従って $w=(2X+C)/d$ により式\eqref{eq:c8f-quartic}を得る。
+逆変換は、分母が零でない開集合上で
+\[
+ X=\frac{dw-C}{2},\qquad
+ Y=\frac{(td^2+L)X+H-tK}{d}
+\]
+であり、これは双有理対応である。
+Hodge形式についても
+\begin{equation}\label{eq:c8f-hodge}
+ \frac{dX\wedge ds}{2Y}=\frac{dt\wedge ds}{w}
+\end{equation}
+となる。例えば $X^2+CX+Q=0$ の $t$ 微分と
+式\eqref{eq:c8f-eliminate}から $w=2Y\,\partial t/\partial X$ を得る。
+
+Jacobianの同定はtwistも含めて直接確認できる。
+$a^2=A$ を満たす二次拡大上で
+\[
+ u=\frac{w+a}{s^2},\qquad
+ x=2au+B,\qquad y=2as(u^2-A)
+\]
+と置くと、quarticは $(u^2-A)s^2=2au+B=x$ を与え、
+$y^2=x\{(x-B)^2-4A^2\}$ となる。
+これは $(s,w)=(0,a)$ を零点へ送る双有理同型で、
+$dx/y=-ds/w$ を満たす。
+$a$ の符号を替えた二同型の差は同じ微分を保つ楕円曲線の自己同型、従って平行移動である。
+よって群としてのJacobianの同定は $\mathbb Q(t)$ へ降下し、
+式\eqref{eq:c8f-jacobian}が得られる。
+
+\[
+ g(t)=t(t^3-3t^2+3t+1)(t^3+3t^2-3t+1)
+\]
+と置くと
+\begin{align*}
+ B-2A&=-4(t^3-3t^2+3t+1),&
+ B+2A&=4t(t^3+3t^2-3t+1),\\
+ c_4&=16(B^2+12A^2),&
+ \Delta&=256A^2(B^2-4A^2)^2=2^{16}A^2g^2.
+\end{align*}
+$A,g$ は互いに素な平方因子を持たない多項式で、次数は4と7である。
+各有限零点では $\operatorname{ord}(\Delta)=2$, $c_4\ne0$。
+無限遠では $x=t^4x_\infty$, $y=t^6y_\infty$ と替えると
+同じく判別式の位数は2で $c_4$ は単元となる。
+従ってKodaira判定により十二本は全て $I_2$ 型である
+\cite[\S4.5, Table~1]{SchuettShioda2010}。
+特に交点数2だけからは排除できないIII型は、ここでは生じない。
+命題\ref{prop:c8f-nef-pencil}により元のpencilは幾何的切断を持つので、
+幾何的にはJacobianと同型であり、このfiber判定は元のpencilにも適用できる。
+\end{proof}
+
+\subsection{十二fiberの全成分と高さ格子}
+\label{sec:c8f-fiber-glue}
+
+十二本のfiberは、元の切断格子からも完全に復元できる。
+ここでは $N$ の756最短元だけでは足りず、全 $M$ のglueが現れる。
+
+\begin{proposition}[fiber成分の完全な列挙]
+\label{prop:c8f-decompositions}
+全MW格子 $M$ の高さ4の元は1848個ある。
+$m=P_0+Q_0$ に対し
+\[
+ m=r+r',\qquad h(r)=h(r')=4
+\]
+という非順序分解は11個あり、うち5個は $r,r'\in N$、残る6個は両元が $N$ の外にある。
+これらの $S_r+S_{r'}$ と $O+S_m$ は、中心pencilの十二本の特異fiberの全てである。
+また元の高さ4切断のうち32本が、新pencilの切断になる。
+\end{proposition}
+\begin{proof}
+前節で確定した全16次Gram行列に有理数LDL分解を適用し、
+平方長4の整数元を完全列挙する。得られる高さ対の分布は
+\begin{center}
+\begin{tabular}{c|rrrrrrrrr}
+$\langle m,r\rangle$&$-4$&$-3$&$-2$&$-1$&0&1&2&3&4\\\hline
+個数&22&32&256&352&524&352&256&32&22
+\end{tabular}
+\end{center}
+これは浮動小数点探索ではなく、残余平方長が非負である整数区間を逐次列挙する有限証明書である。
+$h(m-r)=12-2\langle m,r\rangle$ なので分解は $22/2=11$ 個となる。
+表示済みの原始埋込み $N\subset M$ への所属を検査すると5対と6対に分かれる。
+各対は直交し、式\eqref{eq:c8f-section-class}によりその二曲線の和は $D$ と線形同値である。
+相異なる分解は相異なる二成分fiberを与え、$O+S_m$ とも異なる。
+既に全十二本が $I_2$ と判定されているので、これで全fiberを尽くす。
+また
+\begin{equation}\label{eq:c8f-new-degree}
+ D\cdot S_r=h(r)-\langle m,r\rangle
+\end{equation}
+であるから、表の $\langle m,r\rangle=3$ の32本がちょうど次数1となる。
+\end{proof}
+
+式\eqref{eq:c8f-full-mw}の全格子を明示するため、
+新pencilの零切断として、元のMW加法で表した
+\begin{equation}\label{eq:c8f-zero-section}
+ Z=S_{r_0},\qquad r_0=T_3+T_8-S_1-S_2-S_3
+\end{equation}
+を選ぶ。$h(r_0)=4$, $\langle m,r_0\rangle=3$ なので、これは実際の切断である。
+次の四つの元も高さ4、$m$ との高さ対3を持つ。
+\begin{align*}
+ u_1&=-T_2+T_3-T_4-T_5-S_1+S_4,\\
+ u_2&=-T_5+T_6-T_7+T_8-S_1+S_4,\\
+ u_3&=T_1-T_2+T_3+T_8-S_1+S_4,\\
+ u_4&=T_1+T_3+T_6+T_8-S_1+S_4.
+\end{align*}
+従って四曲線 $S_{u_i}$ は、新しい零切断 $Z$ に関する楕円群の元となる。
+全て $N$ に属するため、これらの曲線と $Z$ は既知の次数16の体
+$L=\mathbb Q(\theta,i)$ 上で定義される。
+
+\begin{proof}[全MW群と高さ格子の証明]
+Picard数18と十二本の $I_2$ からShioda--Tate公式はMW階数4を与える。
+式\eqref{eq:c8f-jacobian}は全2-torsionを $\mathbb Q(t)$ 上に持つ。
+任意のtorsion切断 $T$ に対して $2T$ は全 $I_2$ fiberのidentity成分を通る。
+もし $2T\ne O_{\mathcal J}$ なら高さ公式は
+$0=h(2T)=4+2(2T\cdot O_{\mathcal J})\ge4$ を与えて矛盾する。
+従ってtorsion全体は正確に $(\mathbb Z/2)^2$ である。
+判別式公式\cite[\S11.10, equation~(22)]{SchuettShioda2010}により
+\begin{equation}\label{eq:c8f-height-det}
+ \det\operatorname{MWL}(\mathcal J)
+ =\frac{1296\cdot4^2}{2^{12}}=\frac{81}{16}.
+\end{equation}
+
+四切断の高さは、全fiber成分を用いて厳密に計算できる。
+$t=\infty$ では $O$ が $Z$ と交わらない成分である。
+他の11対 $\{r,r'\}$ では $\langle r,r_0\rangle=2$ を満たす方を選ぶと、
+$S_r\cdot Z=0$ となる。この十二成分を $C_1,\ldots,C_{12}$ と書く。
+NSの基底を $(E,F,\mathcal B)$ とし、そのGram行列を
+$G_{\NS}=U\oplus(-G_M)$ とする。
+列行列 $T=(D,Z,C_1,\ldots,C_{12})$ と射影
+\begin{equation}\label{eq:c8f-height-projection}
+ P=I_{18}-T(T^{\mathsf t}G_{\NS}T)^{-1}T^{\mathsf t}G_{\NS}
+\end{equation}
+に対し、既知の整数座標から
+\[
+ T^{\mathsf t}G_{\NS}T=
+ \begin{pmatrix}0&1\\1&-2\end{pmatrix}\oplus(-2I_{12}),\qquad
+ -\bigl(P[S_{u_i}]\bigr)^{\mathsf t}G_{\NS}\bigl(P[S_{u_j}]\bigr)
+   =\frac32\delta_{ij}
+\]
+を得る。これらは付属計算の有理数行列等式として再現される。
+射影による高さ対の定義\cite[\S\S11.3--11.8]{SchuettShioda2010}により、
+四切断は高さ格子 $\langle3/2\rangle^{\oplus4}$ を張る。
+その行列式が式\eqref{eq:c8f-height-det}に一致するので、全自由部分における指数は1である。
+\end{proof}
+
+\begin{proof}[算術的periodとindexの証明]
+元の $U$ は $\mathbb Q$ 上で固定されるから、
+定理\ref{thm:c4f-rational-sections}より
+\[
+ \NS(\mathcal F_{\overline{\mathbb Q}})^{\operatorname{Gal}(\overline{\mathbb Q}/\mathbb Q)}
+ =U\oplus(\mathbb ZP_0\oplus\mathbb ZQ_0)(-1).
+\]
+この格子の全元と $D=2E+2F+(P_0+Q_0)$ の交点は偶数である。
+従って $\mathbb Q(t)$ 上のgeneric fiberの閉点の次数は全て偶数となる。
+実際、その閉包は $\mathbb Q$ 上の因子であり、その幾何的NS類は上の不変格子に入る。
+一方、元の $\mathbb Q$ 上のfiber $F$ は次数2の因子を与えるのでindexは2である。
+種数1 torsorのperiodはindexを割り、periodが1であることはtorsorの自明性、
+従って有理点の存在と同値なので、periodも2となる。
+この議論はGalois不変NS類の全てが有理因子へ降下することを仮定しない。
+
+Jacobianの有理MW群も同じ不変格子から決まる。
+$D^\perp\subset\NS_{\mathbb Q}$ の不変部分は次元3であり、
+三つの有理な垂直因子 $D,P_0,O$ は独立なので、それを張る。
+generic fiberへの制限は、Galois同変な完全列
+\[
+ 0\longrightarrow V\longrightarrow D^\perp
+ \longrightarrow\mathcal J(\overline{\mathbb Q}(t))\otimes\mathbb Q
+ \longrightarrow0
+\]
+を与える。ここで $V$ は全fiber成分の有理線形包である。
+幾何的切断を一つ選べば全射性は明らかで、
+generic fiber上で自明な因子の核は垂直因子なので、この列自体は選択によらない。
+作用は有限群を通るから、$\mathbb Q$ 係数で不変部分を取る操作は完全である。
+上で $V$ が $D^\perp$ の不変部分を尽くしているので、
+JacobianのGalois不変自由部分は零となる。
+全2-torsionは既に式\eqref{eq:c8f-jacobian}で有理だから、
+式\eqref{eq:c8f-rational-jacobian-mw}を得る。
+\end{proof}
+
+\begin{corollary}[異なる有理形を結ぶ次数4写像]
+\label{cor:c8f-rational-forms}
+$G_{\mathbb Q}=\operatorname{Gal}(\overline{\mathbb Q}/\mathbb Q)$ と書くと
+\begin{equation}\label{eq:c8f-rational-picard-ranks}
+ \operatorname{rank}\NS(\mathcal F_{\overline{\mathbb Q}})^{G_{\mathbb Q}}=4,
+ \qquad
+ \operatorname{rank}\NS(\mathcal J_{\overline{\mathbb Q}})^{G_{\mathbb Q}}=7.
+\end{equation}
+従って $\mathcal F$ と $\mathcal J$ は幾何的には同型だが、
+$\mathbb Q$ 上では同型でないK3曲面である。
+両者の間には、$t$ を保つ次の $\mathbb Q$ 上の次数4のdominant有理写像がある。
+\begin{equation}\label{eq:c8f-degree-four-map}
+ \Psi:\quad
+ x=\frac{w^2}{s^2}=A(t)(s^2+s^{-2})+B(t),\qquad
+ y=\frac{A(t)w(s^4-1)}{s^3}.
+\end{equation}
+相対微分の変換則は $\Psi^*(dx/y)=2\,ds/w$ である。
+\end{corollary}
+\begin{proof}
+$\mathcal F$ の不変NSの階数4は既に用いた有理切断群から従う。
+$\mathcal J$ の判別式の閉点を調べるため、
+$g_-(t)=t^3-3t^2+3t+1$、$g_+(t)=t^3+3t^2-3t+1$ と置く。
+\[
+ A(t-1)=t^4-12t^2+24t-12,\quad
+ g_-(t+1)=t^3+2,\quad g_+(t-1)=t^3-6t+6
+\]
+はそれぞれ素数3,2,2についてEisensteinだから、三多項式は $\mathbb Q$ 上既約である。
+従って悪いfiberの底の閉点は $A=0$, $g_-=0$, $g_+=0$, $t=0$, $t=\infty$ の五つである。
+各 $I_2$ fiberは二成分しか持たず、有理零切断を通る成分がGaloisで保たれるため、
+その閉点の剰余体を固定するGalois群は他の成分も保つ。
+よって非identity成分の張るroot部分の不変階数は5である。
+Shioda--Tateの完全列に有理係数でGalois不変部分を取ると、
+式\eqref{eq:c8f-rational-jacobian-mw}により
+$\operatorname{rank}\NS(\mathcal J)^{G_{\mathbb Q}}=2+5+0=7$ を得る。
+これは $I_2$ の交点が剰余体上で個別に有理であるという主張を要しない。
+幾何的同型は新pencilの幾何的切断から従い、
+有理非同型性はこのGalois不変NS階数の差から従う。
+
+次数4写像は二つの次数2写像に分かれる。
+最初の写像は
+\[
+ (s,w)\longmapsto(u,v)=(As^2,Asw),\qquad
+ E_0:\ v^2=u(u^2+Bu+A^2)
+\]
+であり、第二は
+\[
+ (u,v)\longmapsto
+ \left(u+B+\frac{A^2}{u},\ v\left(1-\frac{A^2}{u^2}\right)\right)
+ \in\mathcal J.
+\]
+両式をそれぞれ代入すれば方程式を満たし、
+第一は $s$ の二通り、第二は $u+A^2/u$ の二通りの逆像を一般に持つ。
+従って合成は次数4で、その式が\eqref{eq:c8f-degree-four-map}となる。
+$t$ を固定して $x=A(s^2+s^{-2})+B$ を微分すれば
+$dx=2A(s^4-1)ds/s^3$ なので、相対微分の式も従う。
+全ての式は分母が零でない稠密開集合上のものであり、
+K3曲面間では有理写像として扱う。
+\end{proof}
+
+\paragraph{対応が示すことと未解決点.}
+元の十二本のII型fiberとtorsion-freeな階数16のMW群が、
+同じ幾何的K3曲面上で十二本の $I_2$ と
+$\langle3/2\rangle^{\oplus4}$ および全2-torsionへ組み替わる。
+その十二fiberのうち、$N$ 内の分解で見えるものは5本、
+$O+S_m$ を加えても6本にとどまり、全 $M$ へのglueが残る6本を供給する。
+さらに $\mathbb Q$ 上で定義されたpencilが幾何的には楕円構造でありながら、
+$\mathbb Q(t)$ 上では非自明な2-torsorになることが、既知のGalois固定格子から従う。
+そのJacobianは同じ幾何的K3曲面の異なる有理形であり、
+両者を結ぶ有理次数4写像まで明示できる。
+
+本節の有限列挙は、1848個の最短元、11分解、32切断、
+三frameの540・108・1404、および四切断の高さ行列を証明書として扱う。
+nef性、pencilの存在、quarticへの双有理対応、Jacobianのtwist、
+fiber型、MWの飽和、算術的torsorは上の論証による。
+K3のnef平方零因子の一般理論と高さ理論は引用した既知結果である。
+次節ではこのtorsorの最小定数体と明示的な降下cocycleを求める。
+
+\section{Nikulin商、最小定数体、整数超越対応}\label{sec:ft-nikulin}
+\label{sec:c9f-nikulin}
+
+次数4写像\eqref{eq:c8f-degree-four-map}の中間曲面は、
+単なるgeneric elliptic curveのisogeny以上の情報を持つ。
+以下でも $A=A(t)$, $B=B(t)$ は式\eqref{eq:c8f-quartic}の多項式である。
+
+\begin{theorem}[明示的な二段階のNikulin商]
+\label{thm:c9f-nikulin}
+\begin{equation}\label{eq:c9f-middle}
+ \mathcal E:\quad v^2=u(u^2+Bu+A^2)
+\end{equation}
+の相対極小模型はK3曲面であり、fiber配置は $4I_4+8I_1$ である。
+次数4写像は $\mathbb Q$ 上の次数2写像
+\begin{equation}\label{eq:c9f-factorization}
+ \mathcal F\dashrightarrow\mathcal E\dashrightarrow\mathcal J,
+ \qquad
+ (u,v)=(As^2,Asw),\qquad
+ (x,y)=\left(u+B+\frac{A^2}{u},\ v\left(1-\frac{A^2}{u^2}\right)\right)
+\end{equation}
+に分かれる。両写像は次のsymplectic involutionの商の最小解消である。
+\begin{equation}\label{eq:c9f-involutions}
+ \alpha(s,w)=(-s,-w),\qquad
+ \beta(u,v)=\left(\frac{A^2}{u},-\frac{A^2v}{u^2}\right).
+\end{equation}
+$\alpha$ の固定点は $A(t)=0$ の四fiberの $s=0,\infty$、計8点であり、
+$\beta$ の固定点は $\mathcal E$ の八つの $I_1$ fiberのnodeである。
+\end{theorem}
+\begin{proof}
+中間曲面のWeierstrass不変量は
+\[
+ c_4(\mathcal E)=16(B^2-3A^2),\qquad
+ \Delta(\mathcal E)=16A^4(B^2-4A^2).
+\]
+従って $A=0$ の四点で $I_4$、$B^2-4A^2=0$ の七つの有限点と無限遠で $I_1$ となる。
+全ての箇所で $c_4$ は単元であり、無限遠の判別式の位数は $24-23=1$ である。
+Weierstrass線束は $\mathcal O_{\mathbb P^1}(2)$ で、極小模型はK3曲面である。
+
+式\eqref{eq:c9f-factorization}の各段のgeneric次数は2で、
+表示したinvolutionがその非自明deck変換である。
+\[
+ \Omega_F=\frac{dt\wedge ds}{w},\quad
+ \Omega_E=\frac{dt\wedge du}{v},\quad
+ \Omega_J=\frac{dt\wedge dx}{y}
+\]
+とすると $\alpha^*\Omega_F=\Omega_F$, $\beta^*\Omega_E=\Omega_E$ であり、
+\begin{equation}\label{eq:c9f-forms}
+ \pi_1^*\Omega_E=2\Omega_F,\qquad \pi_2^*\Omega_J=\Omega_E
+\end{equation}
+となる。K3曲面の双有理自己写像は自己同型へ延びるので、
+両者は最小模型上のsymplectic involution、すなわちNikulin involutionである。
+
+$\alpha$ の固定点は $s=0,\infty$ に限られ、そこで $w=0$, $A=0$ となる。
+無限遠では $z=1/s$, $W=w/s^2$ を用いる。
+$A$ の零点は単純なので、これらの点の曲面自体は滑らかで、
+局所座標 $(s,w)$ または $(z,W)$ で作用は $(-1,-1)$ となる。
+第二段は有理2-torsion $(0,0)$ による平行移動である。
+有限の $I_1$ fiberではnode $(u,v)=(-B/2,0)$ が固定され、
+無限遠の極小座標ではnodeは $(-1,0)$ である。
+$A=0$ の局所 $A_3$ 解消では $u=v=0$ の切断は中央の番号2の成分を通る。
+従って $I_4$ では2-torsionがcomponent groupの非零な位数2の元となり、
+成分を二つずらすので固定点はない。
+以上が各々の8点を全て与える。
+\end{proof}
+
+全次数4写像のdeck群も明示できる。
+\[
+ \alpha_1(s,w)=(-s,-w),\quad
+ \alpha_2(s,w)=(s^{-1},-w/s^2),\quad
+ \alpha_3(s,w)=(-s^{-1},w/s^2)
+\]
+は $\mathbb Q$ 上のsymplecticなKlein四元群を作る。
+それぞれの固定点は、四点ずつの底の集合
+$A=0$, $B+2A=0$, $B-2A=0$ 上にあり、後二者では
+それぞれ $s=\pm1$, $s=\pm i$、かつ $w=0$ となる。
+$B-2A$ の零点には射影的な無限遠を含める。
+従って十二本の $I_2$ の24個のnodeは、三つの8点集合に分かれる。
+
+\subsection{中間曲面の全MWと超越格子}
+
+\begin{theorem}\label{thm:c9f-middle-lattice}
+中間曲面の全MW格子と超越格子は
+\begin{equation}\label{eq:c9f-lattices}
+ \mathcal E(\overline{\mathbb Q}(t))_{\mathrm{tors}}=\mathbb Z/2,
+ \qquad \operatorname{MWL}(\mathcal E)=D_4(3/4),\qquad
+ T(\mathcal E)=U(3)^{\oplus2}.
+\end{equation}
+ここで $D_4=\{(a_1,\ldots,a_4)\in\mathbb Z^4:\sum a_i\equiv0\pmod2\}$ は標準Euclid形式を持つ。
+また $\mathcal E(\mathbb Q(t))=\mathbb Z/2$ である。
+第一段のpullbackは、整数格子全体の同型
+\begin{equation}\label{eq:c9f-first-pullback}
+ \pi_1^*:T(\mathcal E)(2)\xrightarrow{\sim}T(\mathcal F)=U(6)^{\oplus2}
+\end{equation}
+を与える。
+\end{theorem}
+\begin{proof}
+$\mathcal E$ と $\mathcal J$ は2-isogenousなので幾何的Picard数はともに18、MW階数は4である。
+全component groupの指数は4だから、高さ公式によりtorsionの指数も4を割る。
+二次因子 $u^2+Bu+A^2$ は $\overline{\mathbb Q}(t)$ 上で分裂しないので、
+非零2-torsionは $(0,0)$ だけである。
+これを半分にする点が存在すれば、倍加公式からその $u$ 座標は $\pm A$ であり、
+$B+2A$ または $B-2A$ が平方となる必要がある。
+しかし両多項式は単純零を持つので平方でない。従ってtorsionは正確に $\mathbb Z/2$ である。
+
+高さ格子の飽和は次の有限2-descentで決める。
+$\pi_2$ の像は、$\mathcal J$ 上のsquare class写像
+\[
+ d(P)=[x(P)]\in\overline{\mathbb Q}(t)^*/\overline{\mathbb Q}(t)^{*2},
+ \qquad d(O)=1,\quad d((0,0))=[B^2-4A^2]
+\]
+の核である。実際、$x=z^2$ ならば
+$u=(x-B\pm y/z)/2$、$v=zu$ により逆像を作れ、逆向きは $x=v^2/u^2$ である。
+chordの三交点の $x$ 座標の積が平方になることから $d$ は群準同型である。
+
+前節の零切断 $Z$ と四生成切断を使って $\mathcal F$ を幾何的に $\mathcal J$ と同定する。
+$\alpha_1(Z)-Z$ に対応する2-torsionを $\kappa_1$、$\alpha_3(Z)-Z$ を $\kappa_3$ とする。
+$\kappa_1$ は $\mathcal J$ の $(0,0)$ に対応する。
+その旧MW座標も明示できる。新quarticの $w\mapsto-w$ は、
+旧fiber上では $P\mapsto m-P$ である。従って $\alpha_1$ は旧切断 $r$ を
+$m-\delta r$ へ送り、$\alpha_3$ は旧底の作用 $\delta\iota$ である。
+基底 $(T_1,\ldots,T_8,S_1,\ldots,S_4)$ において、$\alpha_1(Z)$ と $\alpha_3(Z)$ の旧MW座標は
+\begin{equation}\label{eq:c9f-torsion-coordinates}
+ \begin{aligned}
+ r_1&=(1,-1,2,-1,0,0,1,0,-1,1,-1,0),\\
+ r_3&=(0,0,1,-1,0,0,1,0,-1,0,-1,-1).
+ \end{aligned}
+\end{equation}
+これらの新高さが零であることも、前節の射影\eqref{eq:c8f-height-projection}で確認できる。
+$\kappa_1$ がnonidentity成分を通る八本の $I_2$ だけが、$d$ の奇数valuationに寄与する。
+その箇所でのvaluationの偶奇は、点がnonidentity成分を通るかどうかに等しい。
+これは極小Weierstrass式のnodeを解消すると $x$ の垂直位数がその成分で1となることから従う。
+他の四本では $x$ はnodeで単元であり、切断との水平交点は全て偶数の寄与となる。
+
+命題\ref{prop:c8f-decompositions}の11対と $O+S_m$ を用い、
+列を四自由生成元、$\kappa_1,\kappa_3$ の順に並べたvaluation行列は、八fiberを適当に並べると
+\begin{equation}\label{eq:c9f-descent-matrix}
+ \begin{pmatrix}
+ 0&0&0&0&1&0\\1&1&1&1&1&0\\
+ 0&0&0&0&1&1\\0&0&0&0&1&1\\0&0&0&0&1&1\\
+ 1&1&1&1&1&0\\1&1&1&1&1&0\\1&1&1&1&1&1
+ \end{pmatrix}\quad\text{over }\mathbb F_2
+\end{equation}
+となる。この行列は既知のNS座標による交点の有限証明書として検査する。
+階数は3で、核は四自由座標の和が偶数、二torsion座標が零という条件である。
+従って $\pi_2$ の自由部分の像は $D_4\subset\mathbb Z^4$ である。
+isogenyは高さを次数2倍するため、$\operatorname{MWL}(\mathcal J)=(3/2)I_4$ から
+$\operatorname{MWL}(\mathcal E)=D_4(3/4)$ を得る。
+特に行列式は $81/64$ であり、Shiodaの判別式公式は
+\[
+ |\det\NS(\mathcal E)|=\frac{4^4}{2^2}\frac{81}{64}=81
+\]
+を与える。
+
+$\pi_1^*T(\mathcal E)$ は $T(\mathcal F)$ の階数4の部分格子であり、
+形式は次数2倍される。その行列式は $2^4\cdot81=1296=|\det T(\mathcal F)|$ なので指数1である。
+既知の $T(\mathcal F)=U(6)^{\oplus2}$ を半分にすれば式\eqref{eq:c9f-lattices}を得る。
+有理MW階数は有理な2-isogenyで保たれ、$\mathcal J(\mathbb Q(t))$ の階数が0なので、
+$\mathcal E(\mathbb Q(t))$ は表示した2-torsionだけとなる。
+\end{proof}
+
+\subsection{最小定数体の必要十分条件}
+
+\begin{theorem}[最小定数体の鋭い決定]
+\label{thm:c9f-minimal-constant-field}
+$K\subset\overline{\mathbb Q}$ を代数拡大とする。
+中心pencil\eqref{eq:c8f-quartic}が $K(t)$ 上に点を持つための必要十分条件は
+\begin{equation}\label{eq:c9f-minimal-constant-field}
+ L=\mathbb Q\bigl((3+2\sqrt3)^{1/4},i\bigr)\subset K
+\end{equation}
+である。従って $t$ を保つ $\mathcal F\simeq\mathcal J$ の同型の最小定数体は、
+正確に次数16の $L$ である。
+この主張は、pencilを保つ条件を外した曲面同型の最小定義体の分類ではない。
+\end{theorem}
+\begin{proof}
+$L$ 上には式\eqref{eq:c8f-zero-section}の切断 $Z$ があるので十分性は既知である。
+必要性を示す。$K(t)$ 上の点の閉包のNS類を
+$aE+bF+r$、$r\in M$ と書けば、$D$ との交点は
+$2a+2b-\langle m,r\rangle=1$ なので $\langle m,r\rangle$ は奇数である。
+この $r$ は $\operatorname{Gal}(\overline{\mathbb Q}/K)$ で固定される。
+
+全切断の係数体のGalois群は $C_3\rtimes\operatorname{SD}_{16}$ で、
+正規な三次部分の生成元を $\tau$ とする。
+\[
+ v=(1+\tau+\tau^2)r\in M^\tau=N
+\]
+は整数元であり、trace作用素は全Galois作用と可換なので、同じ群で固定される。
+$m$ は有理だから $\langle m,v\rangle=3\langle m,r\rangle$ も奇数である。
+
+$N$ 上の像を $H\subset\operatorname{Gal}(L/\mathbb Q)=\operatorname{SD}_{16}$ とする。
+この2群の非自明部分群はinvolutionを含む。
+表示 $b^8=c^2=1$, $cbc=b^3$ から、その全involutionは
+$b^4$ と $b^{2j}c$ $(0\le j<4)$ であり、後四つは全て $c$ に共役である。
+$b^4$ の $N$ における固定格子は $M_6=A_2(2)^{\oplus2}$ であり、
+$m=P_0+Q_0$ とこの格子の全元との高さ対は偶数となる。
+
+他方、$N^c$ に $m$ との高さ対が奇数の元 $v$ があるとする。
+$c$ は複素共役なので、旧MW切断 $S_v$ は実数体上の実際の因子である。
+式\eqref{eq:c8f-new-degree}と $h(v)\in2\mathbb Z$ から、その新pencilでの次数は奇数となる。
+実数体上の旧fiber $F$ は次数2だから、整数線形結合により
+generic curve上に実数体上の次数1線束を作れる。
+Riemann--Rochにより $\mathbb R(t)$ 上の点が存在することになる。
+ところが $t=-1$ の滑らかなfiberは
+\[
+ w^2=-12(s^4+1)
+\]
+であり、無限遠を含めて実点を持たない。
+propernessによりgeneric sectionはこのfiberにも特殊化するので矛盾する。
+ここでは $c$ 不変類を抽象的に因子へ降下させたのではなく、旧切断 $S_v$ そのものを用いている。
+従ってPicard群の降下障害を仮定していない。
+同じ偶奇の障害は $m$ のGalois不変性により $c$ の全ての共役に適用できる。
+
+以上より $H$ が非自明なら必ず矛盾するので $H=1$ である。
+従って $\operatorname{Gal}(\overline{\mathbb Q}/K)$ は $L$ を点ごとに固定し、$L\subset K$ となる。
+この議論は $K$ がGalois拡大であることを要求せず、無限代数拡大の場合も有限像に適用できる。
+\end{proof}
+
+この例では旧fiberの二重切断が、$\mathbb Q(t)$ の次数2拡大で点を与える。
+その拡大が定数体の拡大であることは意味しない。
+ここで最小定数体が次数16になることは、この二つの問題の差を具体化する。
+
+\subsection{明示的降下と超越格子上の次数4写像}
+
+最小体上の同型は、平方根を一度使ってから平行移動で消す形で明示できる。
+$a^2=A(t)$ とし、既出の写像
+\[
+ f_a(s,w)=\left(2a\frac{w+a}{s^2}+B,
+                 2as\left(\frac{(w+a)^2}{s^4}-A\right)\right)\in\mathcal J
+\]
+を用いる。$R=Z$ を新pencilの点と見なして
+\begin{equation}\label{eq:c9f-descent-isomorphism}
+ \iota_R(P)=f_a(R)-f_a(P)
+\end{equation}
+と置く。差は $\mathcal J$ の群法則で取る。
+$a$ の符号を替えた二つの $f_a$ は同じ微分 $-ds/w$ を持ち、平行移動だけ異なるので、
+式\eqref{eq:c9f-descent-isomorphism}は $a$ に依存せず $L(t)$ 上に降下する。
+これは $R$ を零点へ送り、$\iota_R^*(dx/y)=ds/w$ を満たす。
+従って滑らかな最小K3模型上の $L$ 同型 $\mathcal F\simeq\mathcal J$ を与える。
+Galois共役との差は、点 $f_a(\sigma R)-f_a(R)$ による平行移動である。
+この表示はtorsorの降下cocycleを具体的な旧切断 $R$ から再構成する。
+
+\begin{corollary}[pullbackの整数像]
+\label{cor:c9f-transcendental-correspondence}
+$\Psi=\pi_2\pi_1$ とすると、上の整数Hodge等長を用いて
+\begin{equation}\label{eq:c9f-transcendental-images}
+ \Psi^*=2\iota_R^*:T(\mathcal J)\longrightarrow T(\mathcal F),\qquad
+ \Psi^*T(\mathcal J)=2T(\mathcal F),\qquad
+ \pi_2^*T(\mathcal J)=2T(\mathcal E)
+\end{equation}
+である。後二つの指数はともに16である。
+特に $\mathbb Q$ 上の有理係数対応 $\frac12\Gamma_\Psi$ は、
+全整数超越格子のHodge等長を実現する。
+\end{corollary}
+\begin{proof}
+$\Psi$ と $\iota_R$ を比較すると、generic elliptic curve上では
+\[
+ \Psi(P)=[2]\iota_R(P)+\Psi(R)
+\]
+である。実際、右辺と左辺は同じ相対微分 $2ds/w$ を持ち、$R$ で一致する。
+曲面上の平行移動は正則2形式を保つので、超越格子に恒等的に作用する。
+より一般に、超越格子の有理Hodge準同型で $H^{2,0}$ を零へ送るものは零である。
+その像は有理な $(1,1)$ 部分となるが、超越格子はそのような非零部分を持たないからである。
+この事実を $\Psi^*-2\iota_R^*$ に適用すると最初の等式を得る。
+第二の等式は $\iota_R$ の整数同型性から従い、第三は
+式\eqref{eq:c9f-first-pullback}の全射性と $\Psi^*=\pi_1^*\pi_2^*$ から従う。
+階数が4なので $[T:2T]=16$ である。
+\end{proof}
+
+同じ対応の $\ell$ 進実現もGalois同変である。
+pullbackを2で割っても整数超越格子を保つことは上で証明したので、
+比較同型により $\ell=2$ を含めて整数超越Galois表現の等長を得る。
+これは全 $H^2$ のGalois表現の等長ではない。
+実際、両曲面の代数部分の不変階数は4と7で異なる。
+
+\section{三つの中間商と二つの共役型}\label{sec:ft-three-quotients}
+\label{sec:c10f-three-quotients}
+
+Klein四元群の三つの非自明元は、同じ種類の中間曲面を与えるわけではない。
+さらに、幾何的には同型な二商の一方だけが有理な零切断を持つ。
+以下で $r=B+2A$, $s_0=B-2A$ と置き、元のquarticの変数 $s$ と $s_0$ を区別する。
+$\mathcal C_i$ を $\mathcal F/\langle\alpha_i\rangle$ の最小解消、
+$\mathcal E_i$ をその $t$-pencilのJacobianとする。
+既出の $\mathcal C_1=\mathcal E_1=\mathcal E$ はこの記法に含まれる。
+
+\begin{theorem}[三商の方程式と算術的な非対称性]
+\label{thm:c10f-three-models}
+残る二商は、$\Q$ 上の次の種数1模型を持つ。
+\begin{align}
+ \mathcal C_2:\quad v^2&=(u^2-4)(Au^2+s_0),
+ & (u,v)&=\left(s+s^{-1},\frac{w(s^2-1)}{s^2}\right),
+ \label{eq:c10f-second-quotient}\\
+ \mathcal C_3:\quad v^2&=(u^2+4)(Au^2+r),
+ & (u,v)&=\left(s-s^{-1},\frac{w(s^2+1)}{s^2}\right).
+ \label{eq:c10f-third-quotient}
+\end{align}
+それらのJacobianのWeierstrass式は
+\begin{align}
+ \mathcal E_2:\quad V^2&=U\{U^2+(12A-2B)U+r^2\},
+ \label{eq:c10f-second-jacobian}\\
+ \mathcal E_3:\quad V^2&=U\{U^2-(12A+2B)U+s_0^2\}.
+ \label{eq:c10f-third-jacobian}
+\end{align}
+両者の幾何的fiber配置は $4I_4+8I_1$ であり、$I_4$ の底はそれぞれ
+$r=0$ と $s_0=0$ である。後者には射影的な無限遠を含める。
+$\mathcal C_2$ は $\Q(t)$ 上の点を持ち、$\mathcal E_2$ と $\Q$ 上で同型である。
+これに対し $\mathcal C_3$ は $\R(t)$ 上にも点を持たず、
+$\Q(t)$ 上のperiodとindexはともに2である。
+$\Q(i)(t)$ 上には点 $(u,v)=(2i,0)$ を持つ。
+
+元の曲面上の自己同型
+\begin{equation}\label{eq:c10f-quarter-turn}
+ \gamma(t,s,w)=\left(t^{-1},is,\frac{w}{t^2}\right)
+\end{equation}
+は $\Q(i)$ 上で定義され、$\gamma\alpha_2\gamma^{-1}=\alpha_3$ を満たす。
+従って二商は $\Q(i)$ 上で同型であり、商模型上の同型は
+\begin{equation}\label{eq:c10f-quotient-isomorphism}
+ (t,u,v)\longmapsto\left(t^{-1},iu,\frac{v}{t^2}\right)
+ \colon\mathcal C_2\xrightarrow{\sim}\mathcal C_3
+\end{equation}
+となる。
+\end{theorem}
+\begin{proof}
+式\eqref{eq:c10f-second-quotient}と\eqref{eq:c10f-third-quotient}の函数は
+それぞれ $\alpha_2,\alpha_3$ で不変であり、$s$ は $u$ 上二次となる。
+直接代入により表示した方程式を得るので、これらは正確に商の函数体である。
+$\mathcal J$ への第二段はそれぞれ
+\[
+ (x,y)=(Au^2+s_0,Auv),\qquad (x,y)=(Au^2+r,Auv)
+\]
+である。どちらも $y^2=x(x-r)(x-s_0)$ を満たし、合成は既出の $\Psi$ になる。
+また第一段で $du/v=ds/w$、第二段で $dx/y=2du/v$ であり、
+各商はsymplecticな次数2の対応である。
+
+第二商について $z=(s-1)/(s+1)$, $W=(1-z)^2w$ と置くと
+\[
+ W^2=r(z^4+1)+(12A-2B)z^2.
+\]
+この表示では $\alpha_2(z,W)=(-z,-W)$ となる。
+従って $(U,V)=(rz^2,rzW)$ が式\eqref{eq:c10f-second-jacobian}を与える。
+これは $\Q$ 上の同じ商函数体であり、$\mathcal C_2$ に有理零切断を与える。
+式\eqref{eq:c10f-second-quotient}でも $(2,0)$ は有理点である。
+
+第三商では $x-r=Au^2$ であるから、$\mathcal C_3\to\mathcal J$ が誘導する
+$\mathcal J\to\operatorname{Pic}^0(\mathcal C_3)$ の核は $(r,0)$ の生成する部分群である。
+実際、$\operatorname{div}(x-r)=2(r,0)-2O$ の半分のpullbackは幾何的に主因子となり、
+非零な2-torsionがこの核に入る。写像の次数が2なので核全体を尽くす。
+$\mathcal J$ で $X=x-r$ と替え、原点を持つ通常の2-isogenyの式を用いると
+\[
+ \mathcal J:\ y^2=X\{X^2+(B+6A)X+4Ar\},\qquad
+ \mathcal J/\langle(r,0)\rangle:
+ V^2=U\{U^2-2(B+6A)U+s_0^2\}
+\]
+を得る。これが $\Q$ 上のJacobianであり、符号twistを省略していない。
+
+判別式は、共通の公式 $\Delta=16b^2(a^2-4b)$ を用いると
+\[
+ \Delta(\mathcal E_2)=-2^{10}Ar^4s_0,
+ \qquad
+ \Delta(\mathcal E_3)=2^{10}Ars_0^4.
+\]
+ここで $A,r,s_0$ を底の同次四次式として読む。
+その零点は互いに重ならず各四点で単純であり、$c_4=16(a^2-3b)$ はそこで零でない。
+従って表示したfiber型を得る。
+
+$t=-1$ における第三商の滑らかなfiberは
+\[
+ v^2=-12(u^2+4)(u^2+2)
+\]
+である。有限点では右辺が負で、無限遠の二点も実ではない。
+従ってこのfiberに実点はなく、propernessにより $\R(t)$ 上の点もない。
+他方 $(2i,0)$ は次数2の閉点を与えるのでindexは2であり、
+非自明な種数1 torsorのperiodも2となる。
+最後に $t^4A(t^{-1})=A(t)$, $t^4B(t^{-1})=-B(t)$ を代入すると
+\eqref{eq:c10f-quarter-turn}と\eqref{eq:c10f-quotient-isomorphism}を得る。
+これらの双有理対応は滑らかな最小K3模型の同型へ延びる。
+\end{proof}
+
+\begin{theorem}[他の二商の全MWと整数超越格子]
+\label{thm:c10f-three-lattices}
+$i=2,3$ に対し
+\begin{equation}\label{eq:c10f-other-mw}
+ \mathcal E_i(\overline{\Q}(t))_{\mathrm{tors}}=\Z/2,
+ \qquad\operatorname{MWL}(\mathcal E_i)=D_4(3/2),
+ \qquad\mathcal E_i(\Q(t))=\Z/2.
+\end{equation}
+さらに、偶格子 $\Lambda$ を次のGram行列で定義すると
+\begin{equation}\label{eq:c10f-transcendental-gram}
+ G_\Lambda=\begin{pmatrix}
+ 2&1&2&0\\1&2&0&2\\2&0&0&0\\0&2&0&0
+ \end{pmatrix},\qquad
+ T(\mathcal C_2)\cong T(\mathcal C_3)\cong \Lambda(3).
+\end{equation}
+$\Lambda$ の符号は $(2,2)$、行列式は16であり、
+$\Lambda(3)$ の判別群は $(\Z/3)^2\oplus(\Z/12)^2$ である。
+各段の超越格子上のpullbackの指数は次表の通りである。
+\begin{center}
+\begin{tabular}{c|c|c|c|c}
+中間商&自由MW格子&$|\det T|$&$\mathcal F\to\mathcal C_i$&$\mathcal C_i\to\mathcal J$\\\hline
+$\mathcal C_1$&$D_4(3/4)$&81&1&16\\
+$\mathcal C_2$&$D_4(3/2)$&1296&4&4\\
+$\mathcal C_3$&$D_4(3/2)$&1296&4&4
+\end{tabular}
+\end{center}
+第三行のMWはJacobian $\mathcal E_3$ のものであり、$\mathcal C_3$ に有理零切断があるとは主張しない。
+三つの $\alpha_i$ の間には、$\Aut(\mathcal F_{\overline\Q})$ による共役で正確に二つの型がある。
+\end{theorem}
+\begin{proof}[全MWの飽和]
+いずれも $\mathcal J$ と2-isogenousなのでPicard数18、MW階数4である。
+$I_4$ と $I_1$ しか持たないためtorsionの指数は4を割る。
+表示した二次因子の判別式はそれぞれ $-64As_0$, $64Ar$ で平方でなく、
+非零2-torsionは $(0,0)$ の一つだけである。
+これが二分可能なら $16A$ または $-4s_0$、あるいは $-16A$ または $-4r$ が平方になるが、
+どれも単純零を持つ。従って全torsionは $\Z/2$ である。
+
+既出の四自由生成切断を $P_1,\ldots,P_4$、torsionを
+$\kappa_1=(0,0)$, $\kappa_3=(r,0)$, $\kappa_2=\kappa_1+\kappa_3=(s_0,0)$ と書く。
+後二つの同定は、$\alpha_3$ が $s_0=0$、$\alpha_2$ が $r=0$ のnodeを固定することからも確認できる。
+$I_2$ のnodeを固定する平行移動の2-torsionは、そのfiberのidentity成分を通るからである。
+$\mathcal E_i\to\mathcal J$ の像は $[x-x(\kappa_i)]$ によるsquare class写像の核である。
+定理\ref{thm:c9f-middle-lattice}と同じ解消座標の議論から、そのvaluationの偶奇は
+$\kappa_i$ が非identity成分を通る八fiberでの成分番号で決まる。
+十二fiberの順序を既存の整数NS基底から定めると、成分番号の全証明書は
+\begingroup\setcounter{MaxMatrixCols}{12}
+\begin{equation}\label{eq:c10f-component-certificate}
+ \begin{pmatrix}
+ c(P_1)\\c(P_2)\\c(P_3)\\c(P_4)\\c(\kappa_1)\\c(\kappa_3)
+ \end{pmatrix}
+ =\begin{pmatrix}
+ 0&1&1&0&0&0&0&0&1&1&1&0\\
+ 0&1&0&0&1&0&0&0&1&1&1&0\\
+ 0&1&0&0&0&0&0&0&1&1&1&1\\
+ 0&1&0&1&0&0&0&0&1&1&1&0\\
+ 1&1&0&0&0&1&1&1&1&1&1&0\\
+ 0&0&1&1&1&1&1&1&0&0&1&1
+ \end{pmatrix}
+ \quad\text{over }\mathbb F_2.
+\end{equation}
+\endgroup
+これは新しい切断の存在を仮定する表ではなく、式\eqref{eq:c8f-height-projection}の
+整数交点から得られる表であり、付属計算で全行を再現する。
+四自由座標と $\kappa_1,\kappa_3$ の順に、二つのdescentの核はそれぞれ
+\[
+ \ker d_2=\langle(1,1,1,1,0,1)\rangle,
+ \qquad
+ \ker d_3=\langle(1,1,1,1,1,1)\rangle
+ \quad\text{in }\mathbb F_2^6.
+\]
+従って両像の自由座標は正確に
+\[
+ P=2\Z^4+\Z(1,1,1,1)\subset\Z^4,
+ \qquad[\Z^4:P]=8
+\]
+である。isogenyの高さ倍率2と $\operatorname{MWL}(\mathcal J)=(3/2)I_4$ から
+全MW格子は $P(3/4)$ となる。
+$\operatorname{diag}\bigl(\begin{smallmatrix}1&1\\1&-1\end{smallmatrix},
+\begin{smallmatrix}1&1\\1&-1\end{smallmatrix}\bigr)$ は $D_4$ を $P$ へ全射し、
+長さの二乗を2倍するので $P(3/4)\cong D_4(3/2)$ である。
+この議論は全群のsquare classの核を用いるため、追加の飽和を残さない。
+行列式は $81/4$、NSの絶対判別式は $4^4(81/4)/2^2=1296$ となる。
+有理MW階数は $\mathcal J$ との有理isogenyで不変であり、既知の階数0から最後の式を得る。
+\end{proof}
+
+\begin{proof}[整数超越格子の決定]
+判別式だけでは式\eqref{eq:c10f-transcendental-gram}を同定できないため、
+NSのglueと2-primary判別形式まで計算する。
+$\mathcal C_2=\mathcal E_2$ を用いれば十分である。
+四つの $I_4$ の根格子を $R=A_3(-1)^{\oplus4}$ とし、
+第 $j$ 成分の基本weightを $\lambda_{j,1},\lambda_{j,2},\lambda_{j,3}$ と書く。
+正の $A_3$ Cartan行列の逆行列を根の係数として使う規約である。
+双対isogeny $\mathcal J\to\mathcal E_2$ による $P_k$ の像のShioda射影を $e_k$ とすると
+$e_k\cdot e_l=-3\delta_{kl}$ である。
+
+局所Tate座標では $I_2\to I_4$ のこのisogenyは $z\mapsto z^2$ であり、
+成分群の写像は番号を二倍する。
+式\eqref{eq:c10f-component-certificate}で $c(\kappa_2)=0$ となる四列を見ると、
+四つの双対像は全て第四のfiberだけで番号2の成分を通るように順序を取れる。
+半和の切断 $Q$ の像はdescentの生成元から $\sum_k P_k+\kappa_3$ である。
+上の四列では $\sum_k c(P_k)=0$、$c(\kappa_3)=1$ であり、
+逆向きの $I_4\to I_2$ の成分群写像はmod 2だから、$Q$ は全四fiberで奇数番号を通る。
+従って四つの $A_3$ の向きを選んで全て番号1にできる。
+従って $U$ を除いた全frame格子 $\Gamma$ は、$R\oplus\bigoplus_k\Q e_k$ の中で
+\begin{equation}\label{eq:c10f-frame-glue}
+ R,\qquad e_k-\lambda_{4,2}\ (1\le k\le4),\qquad
+ -\sum_{j=1}^4\lambda_{j,2},\qquad
+ \frac12\sum_{k=1}^4e_k-\sum_{j=1}^4\lambda_{j,1}
+\end{equation}
+が生成する格子となる。
+最後の二元はそれぞれtorsionと半和切断のglueである。
+全MWが既に確定しているので、これらは全NSを生成する。
+
+$A_3$ の逆行列と式\eqref{eq:c10f-frame-glue}の有理数行列だけを使って
+Hermite標準形、Gram行列、Smith標準形を求めると
+\[
+ A_\Gamma=(\Z/3)^2\oplus(\Z/12)^2,\qquad
+ q_{\Gamma,2}(a,b)=-\frac{a^2+ab+b^2}{2}\pmod{2\Z},
+ \quad (a,b)\in(\Z/4)^2
+\]
+を得る。全16元の有限判別形式を付属計算で再現する。
+特に2-primary部分には位数4の等方元がない。
+K3格子のunimodularityから $q_T=-q_\Gamma$ であり、
+Smith不変因子により $T=3\Lambda'$、$\Lambda'$ は偶格子、$|\det \Lambda'|=16$ となる。
+その2-primary形式も位数4の等方元を持たない。
+
+第一段のpullbackの像 $S\subset T(\mathcal F)=6(U\oplus U)$ の指数は
+\[
+ [T(\mathcal F):S]^2=\frac{2^4\cdot1296}{1296}=16
+\]
+なので4である。
+また二段の合成は $\Psi$ だから、系\ref{cor:c9f-transcendental-correspondence}により
+$2T(\mathcal F)\subset S$ となる。
+従って $S/2T(\mathcal F)$ は $(U\oplus U)/2$ の二次元部分空間である。
+その全35平面について、逆像の格子のSmith不変因子と有限二次形式を調べると
+\begin{center}
+\begin{tabular}{c|c|c}
+mod 2平面上で $q=1$ となる元の数&平面の数&逆像格子のSmith不変因子\\\hline
+0&6&$(2,2,2,2)$\\
+2&9&$(2,2,2,2)$\\
+1&18&$(1,1,4,4)$\\
+3&2&$(1,1,4,4)$
+\end{tabular}
+\end{center}
+となる。最後の二行のうち、位数4の等方判別元を持たないのは最終行だけである。
+これは全35平面の整数基底を $\operatorname{HNF}(2I_4,v_1,v_2)$ で作る有限証明書であり、
+格子の一意性を行列式から仮定していない。
+二つの残存平面は互いに直交補で、二つの $U$ を交換する整数等長で移り合う。
+一方を
+\[
+ \langle e_1+f_1,\ e_1+e_2+f_2\rangle\subset(U\oplus U)/2
+\]
+と選ぶ。その逆像の整数基底
+\[
+ e_1+f_1,\quad e_1+e_2+f_2,\quad2e_1,\quad2e_2
+\]
+のGram行列は式\eqref{eq:c10f-transcendental-gram}の $G_\Lambda$ である。
+これで $T(\mathcal C_2)=\Lambda(3)$ を得て、$\gamma$ により $\mathcal C_3$ も同じになる。
+第二段の指数も判別式から4であり、合成の指数16と整合する。
+最後に $\mathcal C_1$ は判別式81、他二商は1296なので幾何的に同型でない。
+共役なinvolutionの商は同型になる一方、$\gamma$ は後二者を共役するので、正確に二つの型となる。
+\end{proof}
+
+三frame上の $S_3$ と、この三つのNikulin involutionへの共役作用は別の構造である。
+前者から後者の推移性は従わず、実際に商の整数超越格子がそれを妨げる。
+第三商のperiod=index=2と $\Q(i)$ による分裂も、元の中心pencilの最小定数体が次数16であることと両立する。
+$\Q(i)$ が第三商を分裂させる唯一の最小定数体であるとは、ここでは主張しない。
+三つの中間商の全MW・整数超越格子は上で決定したが、
+1404個のpencil全体の自己同型軌道・fiber型と、pencilを忘れた有理形の最小同型体は残る。
+
+\paragraph{主張と検証の範囲.}
+二段階の方程式、固定点、極小判別式、2-descentの行列と核は有限計算で再現する。
+最小定数体はSD16のinvolution分類、奇数trace、実fiberの障害を組み合わせた証明である。
+一般のNikulin・高さ理論と、本模型の全MW・整数像・最小定数体の明示的な決定を区別する。
+指定した三中間商の全MW・整数超越格子と三involutionの共役二型は決定した。
+1404pencil全体の自己同型軌道と、pencilを忘れた有理形の最小同型体はここでは分類しない。
+
+\section{残る問題と再現可能性}
+\label{sec:ft-questions}
+
+本稿で構成した1404個のfiber類について、全自己同型群による軌道分解と
+各fiber型の一覧を求める問題が残る。
+追加の格子involutionのNSへの延長障害は、
+同じCoxeter--Todd部分格子を保つという条件の下で証明したものであり、
+別のfibrationや別の対応としての幾何的実現を排除しない。
+三つのNikulin involutionの二共役型も、全involutionの分類へは拡張していない。
+中心pencilを保つ同型の唯一の最小定数体は $L$ であるが、
+pencilを忘れた $\mathcal F$ と $\mathcal J$ の同型の最小体を決める問題は別に残る。
+第三の中間商は $\mathbb Q(i)$ 上で切断を得るものの、
+この二次体の唯一最小性は主張しない。
+
+周囲の係数族については、付録の二次Hecke節点の計算を高次へ拡張できる。
+補題\ref{lem:c2f-collision-cm}は二つのisogenyの衝突から候補CM orderを与えるが、
+全自己準同型環の決定にはその指数とイデアル類の検査が必要である。
+粗周期写像の同定と、中心・Hodge線束・境界を含むmoduli stackの同定は区別する。
+整数超越格子の標識の比較、Newton多面体の極双対とsecondary stackの比較も残る。
+
+\paragraph{再現資料.}
+\path{scripts/verify_fermat.py} は、切断方程式、群法則、交点と高さ、
+整数glue、Galois行列、有限二次形式、グラフとframe、
+pencil・商の有理式、2-descentの有限行列を正確な演算で再計算する。
+対角商のJacobi環とresultantの計算は \path{scripts/verify_ade.py} に含む。
+Shiodaの格子定理、切断の飽和、nef性、実点による最小体の必要性などは、
+本文の幾何学的・算術的証明と、引用した一般定理に依存する。
+有限計算をこれらの議論全体の形式証明とは扱わない。
+
+\paragraph{執筆と検証について.}
+本稿の構成、文章、式の導出と計算コードの作成・点検には生成AIを用いた。
+担当を分けた数学的点検もAIによるものであり、
+形式証明器での検証と人間による公表前の最終確認は行っていない。
+
+\appendix
+\section{二次Hecke曲線とCM節点}\label{sec:ft-hecke}
+
+\subsection{二次isogenyの曲線と交換分岐の接触}
+
+\(n\)-isogenousな楕円曲線対に対応する部分曲線は、古典的なモジュラー多項式
+\(\Phi_n(j_1,j_2)=0\) を式\eqref{eq:fermat-j-symmetric}で対称化すれば求められる。
+この格子増大の解釈と一般の手法は
+\cite[Section 3.2]{ClingherDoranLewisWhitcher2009}にある。
+ここでは \(n=2\) の場合を、交換分岐まで追える形で具体化する。
+
+まず
+\[
+ E:v^2=u(u^2+pu+q),\qquad
+ E':v'^2=u'(u'^2-2pu'+p^2-4q)
+\]
+に対する二次isogenyは
+\[
+ u'=u+p+q/u,\qquad v'=v(1-q/u^2)
+\]
+である。\(q(p^2-4q)\ne0\) とし、\(\theta=16(p^2/q-4)\) と置くと、
+通常の \(j\) 不変量は順序を交換する自由度を除いて
+\begin{equation}\label{eq:fermat-two-isogeny-j}
+ j_1=\frac{(\theta+16)^3}{\theta},\qquad
+ j_2=\frac{(\theta+256)^3}{\theta^2}.
+\end{equation}
+Fricke involutionは \(\theta\mapsto4096/\theta\) である。
+従って順序を忘れた曲線のパラメータとして
+\(h=\theta+4096/\theta\) を取れば
+\begin{align}
+ \pi&=\frac{(h+272)^3}{1728^2},&
+ \frac{b^2}{c}&=\frac{(h-520)^2(h+128)}{1728^2},\label{eq:fermat-two-isogeny-pi}\\
+ \sigma&=\frac{h^2+49h-6656}{1728}.\label{eq:fermat-two-isogeny-sigma}
+\end{align}
+\(h\) を消去すると、本稿の係数での二次isogeny曲線は
+\begin{align}
+ \mathcal H_2(a,b,c)={}&64(a^3+b^2)^3\notag\\
+ &+c(21360a^6-83424a^3b^2+5808b^4)\notag\\
+ &+c^2(1792857a^3+175692b^2)+1771561c^3=0.\label{eq:fermat-hecke2}
+\end{align}
+これは同文献Section 3.2の式へ \((A,B,d)=(-a,-b,c)\) を代入したものとも一致する。
+一般点では \(\operatorname{Hom}(E_1,E_2)\) が二次isogenyで生成され、
+Inose曲面のPicard格子は \(M\oplus\langle-4\rangle\) へ増大する。
+
+特に交換の二重被覆をこの曲線へ制限すると
+\begin{equation}\label{eq:fermat-hecke2-branch}
+ \sigma^2-4\pi
+ =\frac{(h^2-128^2)(h+47)^2}{1728^2}.
+\end{equation}
+\(h=128,-128\) はFrickeの固定点であり、正規化後にも分岐する。
+一方、\(h=-47\) での零は二重である。
+平方因子 \((h+47)^2\) を除けば、二重被覆の正規化は
+\(w^2=h^2-128^2\) となるので、ここでは分岐しない。
+同じ \(j\) 不変量を持つことと、特定の二次isogenyがその双対と同一になることを
+区別する具体例になっている。
+
+対角 \(J_1=J_2=J\)、すなわち
+\(a^3=-cJ^2\)、\(b^2=c(J-1)^2\) 上では
+\begin{equation}\label{eq:fermat-hecke2-diagonal}
+ \frac{\mathcal H_2}{c^3}
+ =(J-1)(27J-125)(64J+125)^2.
+\end{equation}
+よって対応する通常の \(j\) 不変量は
+\(1728,8000,-3375\) であり、最後の点では接する。
+二次自己isogenyを与える自己準同型の特性多項式を
+\(x^2-rx+2\) と書くと \(r^2<8\) であるから、CM判別式は
+\(-4,-7,-8\) の三種類になる。
+\(j=1728\) は \(\mathbb Z[i]\) に対応する。
+\(\theta=64\) では \(p=4,q=2\) と取れ、二次isogenyの値域の係数
+\((-8,8)\) は始域の係数 \((4,2)\) を
+\(u'=\lambda^2u,v'=\lambda^3v\)、\(\lambda^2=-2\)
+で変換したものになる。従って \(j=8000\) の曲線は
+\(\sqrt{-2}\) によるCMを持つ。残る \(j=-3375\) が判別式 \(-7\) に対応する。
+これら三つの判別式の正定値二元二次形式は、それぞれ一つの被約類を持つ。
+
+\begin{center}
+\begin{tabular}{c|c|c|c}
+\(J_1=J_2\)&\([a:b:c]\)&CM判別式&\(T(F^{(1)})\)\\\hline
+\(1\)&\([-1:0:1]\)&\(-4\)&\(\begin{pmatrix}2&0\\0&2\end{pmatrix}\)\\[4pt]
+\(125/27\)&\([-25:98:729]\)&\(-8\)&\(\begin{pmatrix}2&0\\0&4\end{pmatrix}\)\\[4pt]
+\(-125/64\)&\([-25:189:4096]\)&\(-7\)&\(\begin{pmatrix}2&1\\1&4\end{pmatrix}\)
+\end{tabular}
+\end{center}
+これらの点では \(\rho=20\) であり、\(F^{(2)}\)、\(F^{(6)}\) の超越格子は
+表の行列をそれぞれ \(2\)、\(6\) 倍したものである。
+表のCM格子は次の直接計算でも確認できる。
+\(\tau^2+B\tau+C=0\) とし、\(E_\tau\times E_\tau\) の混合二次コホモロジーの
+基底を
+\(u=dx_1\wedge dx_2\)、\(v=dx_1\wedge dy_2\)、
+\(w=dy_1\wedge dx_2\)、\(z=dy_1\wedge dy_2\) と取る。
+交点積は \((u,z)=-1\)、\((v,w)=1\) であり、
+正則二形式は \((u-Cz)+\tau(v+w-Bz)\) である。
+従って原始な超越格子の基底 \((v+w-Bz,u-Cz)\) の行列は
+\(\left(\begin{smallmatrix}2&B\\B&2C\end{smallmatrix}\right)\) となる。
+\(\tau=i,i\sqrt2,(-1+\sqrt{-7})/2\) が表の三行を与える。
+
+
+\subsection{二次Hecke曲線の節点と判別式 \texorpdfstring{$-15$}{-15}}
+\label{sec:c2f-cm15}
+
+二次isogeny曲線の二重点は、判別式 $-15$ の二つのCMイデアル類を
+同じ組として記録した点である。このことを、正規化の二枝、二つのisogeny、
+整超越格子の三つの側から確定する。
+通常の $j$ 不変量の対称式を
+\[
+ S=j_0+j_1=1728\sigma,\qquad P=j_0j_1=1728^2\pi
+\]
+とする。古典的な $\Phi_2$ の係数は、例えば
+\cite[Section 3.1, Definition 3.2の直前]{BruinierOnoSutherland2016}
+にも掲載されている。これを対称式で書けば
+\begin{align}
+ F(S,P)={}&S^3-P^2+1485SP-162000S^2+41097375P\notag\\
+ &+8748000000S-157464000000000=0.
+ \label{eq:c2f-symmetric-cubic}
+\end{align}
+式\eqref{eq:fermat-two-isogeny-pi}--\eqref{eq:fermat-two-isogeny-sigma}の正規化は
+\[
+ S=h^2+49h-6656,\qquad P=(h+272)^3
+\]
+である。
+
+\begin{proposition}\label{prop:c2f-node-normal-form}
+曲線\eqref{eq:c2f-symmetric-cubic}は
+$(S,P)=(-191025,-121287375)$ に通常の二重点を持つ。
+この点を原点へ移す座標 $x=S+191025$, $y=P+121287375$ では
+\begin{equation}\label{eq:c2f-node-normal-form}
+ F=x^3-735075x^2+1485xy-y^2,
+ \qquad
+ x=h^2+49h+184369,\quad y=(h+767)x.
+\end{equation}
+二つの正規化点と接線の傾きはそれぞれ
+\begin{equation}\label{eq:c2f-node-branches}
+ h_\pm=\frac{-49\pm495\sqrt{-3}}2,
+ \qquad
+ \frac{y}{x}=\frac{1485\pm495\sqrt{-3}}2.
+\end{equation}
+従ってこの有理点は $\mathbb Q$ 上非分裂の節点であり、二枝は
+$\mathbb Q(\sqrt{-3})$ 上で定義される。
+\end{proposition}
+
+\begin{proof}
+式\eqref{eq:c2f-node-normal-form}は展開と除算で得られる。
+$x\ne0$ では $h=y/x-767$ なので、この写像は双有理である。
+接錐の判別式は
+$1485^2-4\cdot735075=-3\cdot495^2\ne0$ であり、二本の接線は異なる。
+同式から正規化点と接線の傾きも得られる。
+\end{proof}
+
+ここで
+\begin{equation}\label{eq:c2f-cm15-order}
+ K=\mathbb Q(\sqrt{-15}),\qquad
+ \omega=\frac{1+\sqrt{-15}}2,\qquad
+ \mathcal O=\mathbb Z[\omega],\qquad
+ \omega^2-\omega+4=0
+\end{equation}
+と置く。平方根は正の虚部を取る。
+$\mathcal O$ は $K$ の最大整環であり、判別式 $-15$ の原始被約正定値形式は
+$[1,1,4]$ と $[2,1,2]$ の二つである。従って類群は位数 $2$ となる。
+楕円曲線を
+\begin{equation}\label{eq:c2f-two-cm-curves}
+ E_0=\mathbb C/\mathcal O,\qquad
+ E_1=\mathbb C/L,
+ \qquad L=\mathbb Z+\mathbb Z\frac\omega2
+\end{equation}
+と取ると、その通常の $j$ 不変量は
+\begin{equation}\label{eq:c2f-cm15-j}
+ j_0=\frac{-191025-85995\sqrt5}{2},\qquad
+ j_1=\frac{-191025+85995\sqrt5}{2}.
+\end{equation}
+この二つの特異値は
+\cite[Introduction, 式(1.1)直後の無番号表示]{BruinierOnoSutherland2016}
+に明記されている。従って節点で得た多項式は正確に
+\[
+ H_{-15}(j)=(j-j_0)(j-j_1)=j^2+191025j-121287375
+\]
+である。ここでのCM同定は数値近似からの推定ではない。
+
+\begin{proposition}[二つの枝を与える二次isogeny]
+\label{prop:c2f-two-isogenies}
+$\mathfrak p=(2,\omega)$、$\overline{\mathfrak p}=(2,\overline\omega)$ と置くと
+\begin{equation}\label{eq:c2f-ideal-relations}
+ (2)=\mathfrak p\overline{\mathfrak p},\qquad
+ \mathfrak p^2=(\omega),\qquad
+ [\mathfrak p]=[\overline{\mathfrak p}]\ne1.
+\end{equation}
+曲線\eqref{eq:c2f-two-cm-curves}の間には
+\begin{equation}\label{eq:c2f-cm-isogenies}
+ \phi_{\overline{\mathfrak p}}(z)=z,
+ \qquad
+ \phi_{\mathfrak p}(z)=\frac\omega2z
+ \quad:E_0\longrightarrow E_1
+\end{equation}
+という二つの二次isogenyがある。
+始域・終域の符号自己同型を除けば、$E_0$ から $E_1$ への二次isogenyはこの二つだけである。
+双対はそれぞれ $z\mapsto2z$ と $z\mapsto\overline\omega z$ であり、
+\begin{equation}\label{eq:c2f-isogeny-compositions}
+ \phi_{\overline{\mathfrak p}}^\vee\phi_{\mathfrak p}=[\omega],
+ \qquad
+ \phi_{\mathfrak p}^\vee\phi_{\overline{\mathfrak p}}=[\overline\omega].
+\end{equation}
+順序を忘れ、各isogenyをその双対と同一視した二つの点が、
+式\eqref{eq:c2f-node-branches}の二枝に対応する。
+\end{proposition}
+
+\begin{proof}
+$\mathfrak p^2$ は $4,2\omega,\omega^2$ で生成され、
+$\omega^2=\omega-4$ より $(\omega)$ に等しい。
+$\mathfrak p$ が主イデアルならノルム $2$ の元があるが、
+\[
+ N(m+n\omega)=m^2+mn+4n^2=2
+\]
+は整数解を持たない。実際、左辺の $4$ 倍は
+$(2m+n)^2+15n^2$ である。これで式\eqref{eq:c2f-ideal-relations}を得る。
+
+$L=\mathfrak p/2=\overline{\mathfrak p}^{-1}$ であり、
+$\omega L\subset L$ だから式\eqref{eq:c2f-cm-isogenies}はよく定義される。
+核はそれぞれ
+\[
+ \left\langle\frac\omega2\bmod\mathcal O\right\rangle,
+ \qquad
+ \left\langle\frac{\overline\omega}2\bmod\mathcal O\right\rangle.
+\]
+前者を消すイデアルは $\overline{\mathfrak p}$、後者を消すイデアルは
+$\mathfrak p$ である。二つの核は異なる。
+格子の基本領域の面積比から $\deg(\lambda:E_0\to E_1)=2N(\lambda)$ であり、
+$\operatorname{Hom}(E_0,E_1)=L$ なので
+\begin{equation}\label{eq:c2f-hom-degree}
+ \deg\left(m+n\frac\omega2\right)=2m^2+mn+2n^2.
+\end{equation}
+これが $2$ となるのは $(m,n)=(\pm1,0),(0,\pm1)$ の四つである。
+双対と合成の公式は直接計算できる。
+
+二曲線の自己同型はともに $\{\pm1\}$ であるから、異なる二つの核は
+異なる $X_0(2)$ の点を与える。$E_0\not\cong E_1$ なので、
+Fricke involutionによる商の後にも二つは同一にならない。
+その像は同じ順序なしの対 $\{j_0,j_1\}$ であり、
+命題\ref{prop:c2f-node-normal-form}で計算した二点を尽くす。
+\end{proof}
+
+判別式 $-15$ では $2$ が分裂するが、二つの素イデアルは非主である。
+したがって二つの核は同じ楕円曲線への自己isogenyではなく、
+もう一つのイデアル類へ向かう二本のisogenyになる。
+合成\eqref{eq:c2f-isogeny-compositions}のトレースは $1$、次数は $4$ であり、
+特性多項式 $T^2-T+4$ の判別式が $-15$ を再び与える。
+
+\subsubsection{三つの二次体とlevel構造}
+
+二枝と楕円曲線の定義体の違いは、$X_0(2)$ のパラメータでも明示できる。
+$r^2=-3$, $w^2=5$ と置き、$w>0$ とする。
+式\eqref{eq:fermat-two-isogeny-j}で始域を $j_0$ に固定した二点は
+\begin{equation}\label{eq:c2f-theta-values}
+ \theta_\pm=
+ \frac{-49-21w\pm(495+231w)r}{4}.
+\end{equation}
+実際、直接代入すると
+\[
+ \frac{(\theta_\pm+16)^3}{\theta_\pm}=j_0,
+ \quad
+ \frac{(\theta_\pm+256)^3}{\theta_\pm^2}=j_1,
+ \quad
+ \theta_\pm+\frac{4096}{\theta_\pm}=h_\pm
+\]
+となる。二つのイデアルの名称と $\pm$ の名称は同時に交換できるので、
+ここではどちらの埋込みを $\theta_+$ と呼ぶかを固定しない。
+Fricke像を含む四点は
+\begin{equation}\label{eq:c2f-theta-quartic}
+ \theta^4+49\theta^3+192561\theta^2+200704\theta+2^{24}=0
+\end{equation}
+の根である。これは
+$\theta^2(h^2+49h+184369)$ に
+$h=\theta+4096/\theta$ を代入したものに等しい。
+
+\begin{center}
+\begin{tabular}{c|c}
+保持する情報&現れる体\\\hline
+順序なしの $j$ の対&$\mathbb Q$\\
+個々の $j$&$\mathbb Q(\sqrt5)$\\
+節点の個々の枝&$\mathbb Q(\sqrt{-3})$\\
+CMの自己準同型体&$K=\mathbb Q(\sqrt{-15})$\\
+順序付き二次isogenyの粗level座標 $\theta$&
+$H=\mathbb Q(\sqrt5,\sqrt{-3})$
+\end{tabular}
+\end{center}
+
+CMの類体論\cite[Section 2.1, (2.1)--(2.2)]{BruinierOnoSutherland2016}より
+$K(j_0)=K(\sqrt5)=H$ は $\mathcal O$ のHilbert類体である。
+式\eqref{eq:c2f-theta-values}は二次isogenyの粗level座標が同じ体に入ることを示す。
+逆に $h$ から $r$、$j_0$ から $w$ を復元できるので、
+$\mathbb Q(\theta_\pm)=H$ である。
+ここでいう定義体は $j$、枝、$\theta$ という粗モジュライ座標の体である。
+選んだWeierstrass模型のtwistや、isogenyの写像式の最小定義体を
+この表だけから同定するものではない。
+
+\begin{remark}[残る第三の核]
+\label{rem:c2f-third-kernel}
+$E_0[2]$ の第三の位数 $2$ の部分群は $\langle1/2\rangle$ であり、
+その商は $\mathbb C/(\mathbb Z+2\omega\mathbb Z)$ である。
+この曲線の自己準同型環は $\mathbb Z+2\mathcal O$、判別式は $-60$ となる。
+その $j$ を $j_v$ とすると
+\[
+ \Phi_2(j_0,Y)=(Y-j_1)^2(Y-j_v),\qquad
+ j_v=-192511j_0+121831425.
+\]
+共役も含めて
+\[
+ H_{-60}(Y)=Y^2-37018076625Y+153173312762625
+\]
+を得る。判別式 $-60$ の原始被約形式は $[1,0,15]$ と $[3,0,5]$ であり、
+二つの共役値はその全体を尽くす。従って節点の二枝は
+三つの位数 $2$ の核のうち、最大整環を保つ二つを記録している。
+\end{remark}
+
+\subsubsection{節点のInose曲面と六次被覆の整格子}
+
+\begin{theorem}\label{thm:c2f-cm15-lattice}
+節点に対応する本稿の係数は
+\begin{equation}\label{eq:c2f-cm15-parameters}
+ [a:b:c]=[55:539:4096]\in\mathbb P(4,6,12)
+\end{equation}
+と取れる。そのInose曲面および六次被覆は
+\begin{align}
+ F^{(1)}:&\quad V^2=U^3+165U+t+1078+\frac{4096}{t},\notag\\
+ F^{(6)}:&\quad Y^2=X^3+165s^4X+s^{12}+1078s^6+4096
+ \label{eq:c2f-cm15-k3-models}
+\end{align}
+で与えられる。最小滑らかなモデルについて
+\begin{equation}\label{eq:c2f-cm15-transcendental}
+ T(F^{(1)})\cong
+ \begin{pmatrix}4&1\\1&4\end{pmatrix},\qquad
+ T(F^{(2)})\cong
+ \begin{pmatrix}8&2\\2&8\end{pmatrix},\qquad
+ T(F^{(6)})\cong
+ \begin{pmatrix}24&6\\6&24\end{pmatrix}.
+\end{equation}
+従って三曲面のPicard数は $20$ であり、
+$F^{(6)}$ のMordell--Weil階数は $18$ である。
+\end{theorem}
+
+\begin{proof}
+式\eqref{eq:fermat-j-symmetric}へ\eqref{eq:c2f-cm15-parameters}を代入すると
+$\sigma=-7075/64$, $\pi=-166375/4096$ になる。
+格子を行列式だけから推測せず、積 $A=E_0\times E_1$ の整数Hodge構造から求める。
+$z_0=x_0+\omega y_0$, $z_1=x_1+(\omega/2)y_1$ とし、混合二次コホモロジーの基底を
+\[
+ u=dx_0\wedge dx_1,\quad v=dx_0\wedge dy_1,\quad
+ w_1=dy_0\wedge dx_1,\quad z=dy_0\wedge dy_1
+\]
+と取る。交点積は $(u,z)=-1$, $(v,w_1)=1$ であり、それ以外は零である。
+正則二形式は
+\[
+ dz_0\wedge dz_1=(u-2z)+\frac\omega2(v+2w_1+z).
+\]
+従って $T(A)$ の基底は
+$e_0=u-2z$, $e_1=v+2w_1+z$ である。
+これは $u,v$ 成分の小行列式が $1$ なので整数格子の中で原始である。
+行列は
+$\left(\begin{smallmatrix}4&-1\\-1&4\end{smallmatrix}\right)$、
+向きを保つ基底 $(e_1,-e_0)$ では
+$\left(\begin{smallmatrix}4&1\\1&4\end{smallmatrix}\right)$ となる。
+ここでは $H^{2,0}\oplus H^{0,2}$ が有理二次元平面を張るので、
+Lefschetzの $(1,1)$ 定理からその整数部分が正確に $T(A)$ である。
+
+Shioda--Inose対応\cite[Theorems 1.1--1.2]{ClingherDoran2007}により
+$T(F^{(1)})\cong T(A)$、Shiodaの定理
+\cite[Theorem 2.1]{Shioda2008}により
+$T(F^{(n)})\cong T(F^{(1)})(n)$ である。
+最後に $\operatorname{rank}\operatorname{Hom}(E_0,E_1)=2$ かつ $j_0\ne j_1$ なので、
+同論文式(1.5)は $\operatorname{rank}\operatorname{MW}(F^{(6)})=2+16=18$ を与える。
+\end{proof}
+
+式\eqref{eq:c2f-hom-degree}の次数を $2$ 倍してノルムとするHom格子も
+$\left(\begin{smallmatrix}4&1\\1&4\end{smallmatrix}\right)$ である。
+\cite[Theorem 2.6, $n=1$]{Shioda2008}はこれを
+$\operatorname{MW}(F^{(1)})$ の高さ格子と同定する。
+この点ではInose模型の可約ファイバーは二つの $\mathrm{II}^*$ だけなので
+\[
+ \operatorname{NS}(F^{(1)})\cong
+ U\oplus E_8(-1)^{\oplus2}\oplus
+ \begin{pmatrix}-4&-1\\-1&-4\end{pmatrix}.
+\]
+また同論文Theorem 2.6による $F^{(6)}$ の有限指数部分格子は
+\[
+ \operatorname{Hom}(E_0,E_1)(6)\oplus M_{\mathrm{gen}}^{(6)}
+ \ \subset\ \operatorname{MW}(F^{(6)}).
+\]
+ここで $M_{\mathrm{gen}}^{(6)}$ は非isogenousな対の階数 $16$ のMW格子である。
+この和を整直和分解だと解釈してはいけない。
+実際、$r=s^6$ と置くと式\eqref{eq:c2f-cm15-k3-models}の判別式は、定数倍を除き
+\[
+ (r^2+1078r+4096)^2+4\cdot55^3r^2
+ =\prod_{\epsilon=\pm1}
+ \bigl(r^2+(1078+\epsilon\,110i\sqrt{55})r+4096\bigr)
+\]
+となる。二つの二次因子に共通根はなく、それぞれの判別式の虚部は非零である。
+その四根は全て非零なので、$s$ 平面には $24$ 個の単純零がある。
+$s=0,\infty$ も滑らかであり、全特異ファイバーは $\mathrm I_1$ となる。
+従って\cite[Corollary 8.10]{Shioda1990}よりMW格子の行列式は $540$ である。
+一方、\cite[Theorem 2.4, Table 1]{Shioda2008}より
+$\det M_{\mathrm{gen}}^{(6)}=6^4$ なので、上の部分格子の行列式は $540\cdot6^4$ である。
+従ってこの包含の指数は正確に $36$ である。
+
+\subsubsection{対角CM点と節点を同じイデアル図式で見る}
+
+対角上の三点とこの節点は、$2$ の分解とノルム $2$ イデアルの類によって整理できる。
+表の $T_1$ は $T(F^{(1)})$ を表す。全てPicard数は $20$ であり、
+$T(F^{(6)})=T_1(6)$ である。MW階数は\cite[(1.5)]{Shioda2008}による。
+\begin{center}\small
+\begin{tabular}{c|c|c|c|c}
+CM判別式&$2$ とそのイデアル類&$h$ での現象&$T_1$&MW階数 $F^{(6)}$\\\hline
+$-4$&分岐・主&$-128$、Fricke固定&
+$\left(\begin{smallmatrix}2&0\\0&2\end{smallmatrix}\right)$&$6$\\[4pt]
+$-8$&分岐・主&$128$、Fricke固定&
+$\left(\begin{smallmatrix}2&0\\0&4\end{smallmatrix}\right)$&$12$\\[4pt]
+$-7$&分裂・主&$-47$、対角との接触&
+$\left(\begin{smallmatrix}2&1\\1&4\end{smallmatrix}\right)$&$12$\\[4pt]
+$-15$&分裂・非主、位数 $2$&$h_+,h_-$、節点の二枝&
+$\left(\begin{smallmatrix}4&1\\1&4\end{smallmatrix}\right)$&$18$
+\end{tabular}
+\end{center}
+
+$-4,-8$ では分岐したノルム $2$ イデアルが主であり、
+自己isogenyは双対と同じ粗点を与える。
+$-7$ では共役な二つのノルム $2$ イデアルがともに主で、
+異なる二つの自己isogenyが双対によって交換される。
+従ってFricke商では一つの点だが、交換被覆の正規化はそこでは分岐せず、
+対角への接触が残る。
+$-15$ では同じ位数 $2$ の非主イデアル類を使うため、
+二つの異なる楕円曲線の間に二本のisogenyが現れ、節点になる。
+これは判別式だけでなく、イデアル類を保持する必要性を示す。
+
+\begin{lemma}[高次Hecke曲線への判定原理]\label{lem:c2f-collision-cm}
+$\ell$ を素数とする。複素楕円曲線 $E,E'$ の間に、核の異なる二つの
+巡回 $\ell$ 次isogeny $f,g:E\to E'$ があれば、$E$ はCMを持つ。
+実際、$\alpha=g^\vee f$ は次数 $\ell^2$ の非実自己準同型であり、
+ある整数 $r$, $|r|<2\ell$ に対して
+\[
+ \alpha^2-r\alpha+\ell^2=0.
+\]
+したがって $\mathbb Z[\alpha]$ の判別式は $r^2-4\ell^2$ である。
+\end{lemma}
+\begin{proof}
+もし $\alpha=\pm\ell$ なら、左から $g$ を合成して
+$[\ell]f=\pm[\ell]g$ を得る。
+Hom群はtorsion-freeなので $f=\pm g$ となり、核が異なることに反する。
+従って $\alpha$ は非実である。その複素絶対値は $\ell$、
+トレースは整数だから結論を得る。
+\end{proof}
+対角との交点では次数 $\ell$ の自己準同型、異なるisogenyの衝突では
+次数 $\ell^2$ の自己準同型が現れる、という違いがある。
+一般には $\mathbb Z[\alpha]$ が全自己準同型環とは限らない。
+高次の場合はこの指数も調べてからCM判別式を確定する必要がある。
+
+
+\bibliographystyle{alpha}
+\bibliography{references}
+\end{document}

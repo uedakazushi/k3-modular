@@ -2,7 +2,7 @@
 """Exact algebra supporting the Fermat/Inose development (SymPy, Python 3).
 
 These checks do not prove the Shioda--Inose or transcendental-lattice theorems;
-those are invoked with their hypotheses in papers/k3-modular.tex.
+those are invoked with their hypotheses in papers/fermat-torsors.tex.
 """
 from itertools import product
 import sympy as s
@@ -15,6 +15,38 @@ checks = []
 def zero(name, expression):
     assert s.cancel(expression) == 0, (name, s.factor(expression))
     checks.append(name)
+
+
+def verify_fermat_auxiliary_field_identities():
+    """Polynomial identities used to distinguish the 48- and 96-degree fields.
+
+    Minimality and the quadratic subfield argument are proved in the paper;
+    this function checks the three sections and both changes of base variable.
+    """
+    import sympy as sp
+
+    u, v, q, th, rt, lam, ii = sp.symbols("u v q theta rt lambda ii")
+    relations = sp.groebner(
+        [rt**2-3, th**4-3-2*rt, lam**3-2, ii**2+1],
+        rt, th, lam, ii, u)
+    f6 = u**6-6*u**4+9*u**2-2
+    sections = [
+        (lam, u**3-3*u),
+        (-u**2+2+th**2, rt*th*u**2-2*rt*th-th**3),
+        (-u**2+2-th**2, ii*rt*th*u**2-2*ii*rt*th+ii*th**3),
+    ]
+    for j, (xx, yy) in enumerate(sections, 1):
+        assert relations.reduce(sp.expand(yy**2-xx**3-f6))[1] == 0, j
+    assert sp.cancel(f6.subs(u, q+1/q)-q**6-q**-6) == 0
+    sq2 = sp.sqrt(2)
+    shifted = v*(v-2*sq2)*(v**2-sq2*v-1)*(v**2-3*sq2*v+3)
+    assert sp.expand(f6.subs(u, v-sq2)-shifted) == 0
+    assert sp.expand((u**3-3*u).subs(u, v-sq2)
+                     -(v**3-3*sq2*v**2+3*v+sq2)) == 0
+    print("PASS: 6 exact identities for the auxiliary splitting-field comparison")
+
+
+verify_fermat_auxiliary_field_identities()
 
 
 # The SL diagonal group modulo the projective grading element.
@@ -769,7 +801,7 @@ def verify_fermat_symmetries():
 
     2026-11-30. Python 3.10+, SymPy 1.14.0. Run from any directory.
     The prior complete MW basis and its Gram are mathematical inputs proved in
-    papers/k3-modular.tex. The classification of base automorphisms and extensions
+    papers/fermat-torsors.tex. The classification of base automorphisms and extensions
     across the K3 model is a proof in the TeX, not asserted by finite tests.
 
     Primary data checked 2026-11-30:
