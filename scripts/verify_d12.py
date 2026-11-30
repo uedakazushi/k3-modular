@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Exact certificates for the D12 two-isogeny calculation, 2026-11-30.
+"""Exact certificates for D12 isogenies and quaternionic periods, 2026-11-30 / v1.11.
 
 Run: python scripts/verify_d12.py
 Requires SymPy 1.14.0. The geometric arguments about the period-map dimension,
@@ -1928,3 +1928,1020 @@ def verify_discriminant_quaternionic_curve():
 
 if __name__ == "__main__":
     verify_discriminant_quaternionic_curve()
+
+
+def verify_d12_integral_lattice():
+    from fractions import Fraction
+    from itertools import product
+    from math import isqrt
+
+    import sympy as s
+    from sympy.matrices.normalforms import smith_normal_form
+    from sympy.polys.domains import ZZ
+
+    def check(condition, label):
+        assert condition, label
+        print("PASS:", label)
+
+    U = s.Matrix([[0, 1], [1, 0]])
+    W = s.diag(2, 2, -6)
+    L = W/2
+    check(W.det() == -24 and L.det() == -3 and
+          [abs(v) for v in smith_normal_form(W, domain=ZZ).diagonal()] == [2, 2, 6],
+          "the integral diagonal candidate has the prescribed determinant and discriminant group")
+
+    # Explicit index-three odd-unimodular gluing of diag(1,1,-3)+<3>.
+    pre_glue = s.diag(1, 1, -3, 3)
+    glue_basis = s.eye(4)
+    glue_basis[:, 3] = s.Matrix([0, 0, s.Rational(2, 3), s.Rational(1, 3)])
+    M = glue_basis.T*pre_glue*glue_basis
+    check(glue_basis.det() == s.Rational(1, 3) and M.det() == -1 and
+          all(v.q == 1 for v in M) and M[3, 3] == -1,
+          "the three-primary gluing is integral odd unimodular of index three")
+    diagonal_basis = s.eye(4)
+    diagonal_basis[3, 2] = -2
+    J = s.diag(1, 1, 1, -1)
+    e = s.Matrix([0, 0, -2, 3])
+    check(diagonal_basis.det() == 1 and diagonal_basis.T*M*diagonal_basis == J and
+          (e.T*M*e)[0] == 3 and M*e == s.Matrix([0, 0, 0, 1]),
+          "the gluing contains a primitive square-three vector with complement L")
+
+    root = s.Matrix([1, 1, 1, 1])
+    reflection = s.eye(4)-root*(root.T*J)
+    check(reflection.T*J*reflection == J and reflection.det() == -1 and
+          reflection*s.Matrix([2, 0, 0, 1]) == s.Matrix([1, -1, -1, 0]),
+          "the Lorentzian square-two reflection gives the terminal square-three reduction")
+
+    def reduce_square_three(v):
+        v = tuple(abs(a) for a in v)
+        while v[3] > 0:
+            a, b, c, d = v
+            inner = a+b+c-d
+            nxt = tuple(abs(z-inner) for z in v)
+            assert sum(z*z for z in nxt[:3])-nxt[3]**2 == 3
+            assert nxt[3] < d
+            v = nxt
+        assert v == (1, 1, 1, 0)
+
+    count = 0
+    for a in range(25):
+        for b in range(a+1):
+            for c in range(b+1):
+                d2 = a*a+b*b+c*c-3
+                if d2 < 0:
+                    continue
+                d = isqrt(d2)
+                if d*d == d2:
+                    reduce_square_three((a, b, c, d))
+                    count += 1
+    check(count > 0,
+          f"bounded descent check for {count} square-three vectors with positive coordinates at most 24")
+
+    A2_minus_one = s.Matrix([[2, -1, 0], [-1, 2, 0], [0, 0, -1]])
+    basis = s.Matrix([[1, 0, 1], [0, 1, -1], [1, -1, 3]])
+    check(basis.det() == 1 and basis.T*A2_minus_one*basis == L,
+          "A2 plus <-1> is integrally diagonalized by the stated unimodular basis")
+
+    U3 = s.diag(U, U, U)
+    n_basis, t_basis = s.zeros(6, 3), s.zeros(6, 3)
+    for i in range(3):
+        n_basis[2*i, i] = t_basis[2*i, i] = 1
+        n_basis[2*i+1, i] = -1 if i < 2 else 3
+        t_basis[2*i+1, i] = 1 if i < 2 else -3
+    check(n_basis.T*U3*n_basis == s.diag(-2, -2, 6) and
+          t_basis.T*U3*t_basis == W and n_basis.T*U3*t_basis == s.zeros(3) and
+          [abs(v) for v in smith_normal_form(n_basis, domain=ZZ).diagonal()] == [1]*3 and
+          [abs(v) for v in smith_normal_form(t_basis, domain=ZZ).diagonal()] == [1]*3 and
+          abs(s.Matrix.hstack(n_basis, t_basis).det()) == 24,
+          "the complementary NS and T embeddings in 3U are primitive with total gluing index 24")
+
+    def finite_form(moduli, diagonal):
+        elements = tuple(product(*(range(m) for m in moduli)))
+
+        def q(x):
+            return sum(Fraction(diagonal[i])*x[i]*x[i] for i in range(len(x))) % 2
+
+        def add(x, y):
+            return tuple((x[i]+y[i]) % moduli[i] for i in range(len(x)))
+
+        def multiple(a, x):
+            return tuple((a*x[i]) % moduli[i] for i in range(len(x)))
+
+        zero = (0,)*len(moduli)
+        gens = tuple(tuple(int(i == j) for i in range(len(moduli))) for j in range(len(moduli)))
+        candidates = [tuple(x for x in elements
+                            if multiple(moduli[i], x) == zero and q(x) == q(gens[i]))
+                      for i in range(len(moduli))]
+        isometries = []
+        for images in product(*candidates):
+            action = []
+            for element in elements:
+                image = zero
+                for coeff, generator_image in zip(element, images):
+                    image = add(image, multiple(coeff, generator_image))
+                action.append(image)
+            if len(set(action)) == len(elements) and all(q(x) == q(y) for x, y in zip(elements, action)):
+                isometries.append(tuple(elements.index(y) for y in action))
+        return elements, q, tuple(isometries)
+
+    elements_W, qW, OqW = finite_form((2, 2, 6), (Fraction(1, 2), Fraction(1, 2), Fraction(-1, 6)))
+    check(len(OqW) == 12 and
+          {x for x in elements_W if all((2*x[i]) % (2, 2, 6)[i] == 0 for i in range(3))
+           and qW(x) == Fraction(1, 2)} == {(1, 0, 0), (0, 1, 0), (0, 0, 3)},
+          "the full ternary discriminant isometry group has order twelve and three half-square vectors")
+
+    def action_on_discriminant(matrix, diagonal):
+        moduli = tuple(abs(int(x)) for x in diagonal)
+        elements = tuple(product(*(range(m) for m in moduli)))
+        result = []
+        for element in elements:
+            # e_i/moduli_i is a valid representative, including negative diagonal entries.
+            vector = s.Matrix([s.Rational(element[i], moduli[i]) for i in range(len(moduli))])
+            image = matrix*vector
+            coordinates = [image[i]*moduli[i] for i in range(len(moduli))]
+            assert all(v.q == 1 for v in coordinates)
+            target = tuple(int(coordinates[i]) % moduli[i] for i in range(len(moduli)))
+            result.append(elements.index(target))
+        return tuple(result)
+
+    def generated_permutations(generators):
+        identity = tuple(range(len(generators[0])))
+        group, queue = {identity}, [identity]
+        while queue:
+            current = queue.pop()
+            for generator in generators:
+                nxt = tuple(generator[current[i]] for i in range(len(identity)))
+                if nxt not in group:
+                    group.add(nxt)
+                    queue.append(nxt)
+        return group
+
+    swap = s.Matrix([[0, 1, 0], [1, 0, 0], [0, 0, 1]])
+    flip = s.diag(1, 1, -1)
+    v = s.Matrix([1, 2, 1])
+    R = s.eye(3)-v*(v.T*L)
+    check(all(g.T*W*g == W for g in (swap, flip, R)) and
+          generated_permutations([action_on_discriminant(g, (2, 2, -6)) for g in (swap, flip, R)])
+          == set(OqW),
+          "the displayed integral matrices surject onto every discriminant isometry")
+
+    V = s.diag(U, 2, -6)
+    delta = s.Matrix([1, -1, 0, 0])
+    K_to_V = s.Matrix([[1, 1, 0, 0], [-1, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]])
+    check(abs(K_to_V.det()) == 2 and K_to_V.T*V*K_to_V == s.diag(-2, W),
+          "the old rank-four lattice is the index-two gluing of the root and its ternary complement")
+
+    w = s.Matrix([2, 1, 1])
+    Rstar = s.eye(3)-w*(w.T*L)
+    Gstar = K_to_V*s.diag(1, Rstar)*K_to_V.inv()
+    expected = s.Matrix([[-1, -2, -2, 6], [-2, -1, -2, 6],
+                         [-1, -1, 0, 3], [-1, -1, -1, 4]])
+    check(Gstar == expected and Gstar.T*V*Gstar == V and Gstar*delta == delta,
+          "the root stabilizer reflection has the asserted integral rank-four matrix")
+
+    elements_V, qV, OqV = finite_form((2, 6), (Fraction(1, 2), Fraction(-1, 6)))
+
+    def old_discriminant_action(g):
+        action = []
+        for a, b in elements_V:
+            image = g*s.Matrix([0, 0, s.Rational(a, 2), s.Rational(b, 6)])
+            assert image[0].q == image[1].q == 1
+            target = (int(2*image[2]) % 2, int(6*image[3]) % 6)
+            action.append(elements_V.index(target))
+        return tuple(action)
+
+    Gflip = s.diag(1, 1, 1, -1)
+    check(len(OqV) == 4 and
+          generated_permutations([old_discriminant_action(Gstar), old_discriminant_action(Gflip)]) == set(OqV),
+          "the standard root stabilizer surjects onto the old discriminant group of order four")
+    check({qV(x) for x in elements_V if x != (0, 0) and (2*x[0] % 2, 2*x[1] % 6) == (0, 0)}
+          == {Fraction(1, 2), Fraction(1)},
+          "no old discriminant order-two element can give a divisible square-minus-two root")
+
+    positive_root = s.Matrix([1, 1, 0, 0])
+    negative_root = s.Matrix([1, 1, 1, 1])
+    for root in (positive_root, negative_root):
+        norm = (root.T*V*root)[0]
+        reflection = s.eye(4)-(2/norm)*root*(root.T*V)
+        check(abs(norm) == 2 and reflection.T*V*reflection == V and reflection*delta == delta and
+              old_discriminant_action(reflection) == tuple(range(12)),
+              "a signed root reflection fixes delta and lies in the discriminant kernel")
+
+
+def verify_d12_integral_qm_order():
+    from itertools import product
+    import sympy as S
+
+
+    def rank_mod2(matrix):
+        rows = [[int(x) % 2 for x in matrix.row(i)] for i in range(matrix.rows)]
+        rank = 0
+        for col in range(matrix.cols):
+            pivot = next((i for i in range(rank, len(rows)) if rows[i][col]), None)
+            if pivot is None:
+                continue
+            rows[rank], rows[pivot] = rows[pivot], rows[rank]
+            for i in range(len(rows)):
+                if i != rank and rows[i][col]:
+                    rows[i] = [x ^ y for x, y in zip(rows[i], rows[rank])]
+            rank += 1
+        return rank
+
+
+    def kernel_mod2(matrix):
+        return {
+            x for x in product(range(2), repeat=matrix.cols)
+            if all(int(y) % 2 == 0 for y in matrix * S.Matrix(x))
+        }
+
+
+    r, s, v, w = S.symbols("r s v w")
+    root = r*s + v*v - 3*w*w + 1
+    groebner = S.groebner([root], r, s, v, w, domain=S.QQ)
+    J = S.Matrix([[0, 3, 0, 0], [1, 0, 0, 0], [0, 0, 0, 1], [0, 0, 3, 0]])
+    K = S.Matrix([[v, -3*w, 0, -s], [w, -v, s, 0],
+                  [0, r, v, w], [-r, 0, -3*w, -v]])
+    I = S.eye(4)
+    alpha = (I + K + J + K*J)/2
+    eta, zeta = J+K, J*K-K
+    kappa = eta*zeta-I
+    Ea = S.Matrix([[0, 0, 1, 0], [0, 0, 0, 1],
+                   [-1, 0, 0, 0], [0, -1, 0, 0]])
+    Eb, Ec = Ea*J, Ea*K
+    Ed = Ea+Eb+Ec
+
+
+    def vanishes(matrix):
+        assert all(groebner.reduce(S.expand(x))[1] == 0 for x in matrix)
+
+
+    identities = [
+        J**2-3*I, K**2+I, J*K+K*J,
+        alpha**2-alpha-I,
+        K*alpha-alpha+I+J, J*alpha+alpha-2*I-J+K,
+        alpha*K-K+alpha-J, alpha*J-alpha-I-K,
+        eta**2-2*I, zeta**2-2*I, (eta-zeta)**2-2*I,
+        eta*zeta+zeta*eta-2*I,
+        eta*zeta+zeta-eta-I-K,
+        2*eta-eta*zeta-zeta+I-J,
+        K.T*Ea*K+Ea, K.T*Eb*K-Eb, K.T*Ec*K+Ec,
+        eta.T*Ed-Ed*eta, zeta.T*Ed-Ed*zeta,
+        eta.T*Ed*eta-2*Ed, zeta.T*Ed*zeta-2*Ed,
+        zeta*eta-(I-J-3*K+J*K),
+        (eta-zeta)*eta-(I+J+3*K-J*K),
+        (eta-zeta)*zeta-(-I+J+3*K-J*K),
+        kappa**2+3*I, kappa.T*Ed+Ed*kappa,
+    ]
+    for identity in identities:
+        vanishes(identity)
+
+    q = [I, J, K, J*K]
+    trace_gram = S.Matrix([[S.trace(a*b)/2 for b in q] for a in q])
+    vanishes(trace_gram-S.diag(2, 6, -2, 6))
+    assert S.diag(2, 6, -2, 6).det() == -144
+
+    x, y, z = S.symbols("x y z")
+    e_square = -2*x*x+6*y*y-2*z*z
+    de = -2*x+6*y-2*z
+    assert S.expand(de**2-2*e_square-8*((x-y)**2+(x-y)*(z-y)+(z-y)**2)) == 0
+
+    aa, bb, cc, dd = S.symbols("aa bb cc dd")
+    generic_q = aa*I+bb*eta+cc*zeta+dd*kappa
+    # Under root=0, Ed^{-1}=(J+K-I) Ea^{-1}; avoid rational-function inversion.
+    q_dagger = (J+K-I)*Ea.inv()*generic_q.T*Ed
+    rosati_difference = S.trace(q_dagger*generic_q)/4 - (aa*aa+2*(bb*bb+bb*cc+cc*cc)+3*dd*dd)
+    for coefficient in S.Poly(S.expand(rosati_difference), aa, bb, cc, dd).coeffs():
+        assert groebner.reduce(coefficient)[1] == 0
+    primitive_pure_basis = S.Matrix([[1, 0, 1], [1, -1, 3], [0, 1, -1]])
+    assert abs(primitive_pure_basis.det()) == 1
+    assert [(b,c) for b,c in product(range(-2,3),repeat=2) if b*b+b*c+c*c==1] == [(-1,0),(-1,1),(0,-1),(0,1),(1,-1),(1,0)]
+
+    parities = []
+    Wbasis = S.Matrix([[1, 0], [1, 0], [0, 1], [0, 1]])
+    for rr, ss, vv, ww in product(range(2), repeat=4):
+        if (rr*ss+vv+ww+1) % 2 or (rr, ss) == (0, 0):
+            continue
+        parities.append((rr, ss, vv, ww))
+        KK = K.subs({r: rr, s: ss, v: vv, w: ww})
+        basis = S.Matrix.hstack(*[S.Matrix(list(a)) for a in (I, J, KK, J*KK)])
+        assert rank_mod2(basis) == 4
+        LL = S.Matrix([[vv+ww, ss], [rr, vv+ww]])
+        assert all(int(a) % 2 == 0 for a in KK*Wbasis-Wbasis*LL)
+        assert rank_mod2(LL+S.eye(2)) == 1
+        assert all(int(a) % 2 == 0 for a in (LL+S.eye(2))**2)
+        NN = (I+KK)*(I+J)
+        assert rank_mod2(NN) == 1
+        ee, zz = J+KK, J*KK-KK
+        kernels = [kernel_mod2(a) for a in (ee, zz, ee-zz)]
+        assert all(len(a) == 4 for a in kernels)
+        assert all(len(kernels[a] & kernels[b]) == 2 for a, b in ((0, 1), (0, 2), (1, 2)))
+        assert len(kernels[0] & kernels[1] & kernels[2]) == 2
+    assert len(parities) == 6
+
+    print(f"PASS: {len(identities)} symbolic matrix identities; trace discriminant; Humbert/Rosati forms;")
+    print("      all 6 admissible parity cases, unique invariant line, three Richelot kernels.")
+
+
+def verify_d12_qm_neighbors():
+    import itertools
+    import sympy as S
+
+    count = 0
+
+
+    def check(value, label):
+        nonlocal count
+        assert value, label
+        count += 1
+        print("PASS QM neighbors:", label)
+
+
+    I = S.eye(4)
+    Ea = S.Matrix([[0, 0, 1, 0], [0, 0, 0, 1],
+                   [-1, 0, 0, 0], [0, -1, 0, 0]])
+    Eb = S.Matrix([[0, 0, 0, 1], [0, 0, 3, 0],
+                   [0, -3, 0, 0], [-1, 0, 0, 0]])
+    J = Ea.inv()*Eb
+    Eh = Ea+Eb
+    P = [S.Matrix([[S.Rational(1,2), 0, 0, 0],
+                   [S.Rational(1,2), 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]),
+         S.Matrix([[1, 0, 0, 0], [0, 1, 0, 0],
+                   [0, 0, S.Rational(1,2), 0], [0, 0, S.Rational(1,2), 1]]),
+         S.Matrix([[S.Rational(1,2), 0, 0, 0],
+                   [S.Rational(1,2), 1, 0, 0],
+                   [S.Rational(1,2), 0, 1, 0],
+                   [S.Rational(1,2), 0, 0, 1]])]
+    W = [S.Matrix([1, 1, 0, 0]), S.Matrix([0, 0, 1, 1]),
+         S.Matrix([1, 1, 1, 1])]
+    representatives = [(2, 1, 0, 1), (-2, 1, 1, 0),
+                       (1, 2, 0, 1), (1, -2, 1, 0),
+                       (1, -1, 0, 0), (1, 1, 1, 1)]
+
+
+    def integral(M):
+        return all(a.q == 1 for a in M)
+
+
+    for r, s, v, w in representatives:
+        assert r*s+v*v-3*w*w == -1
+        K = S.Matrix([[v, -3*w, 0, -s], [w, -v, s, 0],
+                      [0, r, v, w], [-r, 0, -3*w, -v]])
+        Ec = Ea*K
+        star = [i for i in range(3) if all(int(a) % 2 == 0 for a in K*W[i]-W[i])]
+        assert len(star) == 1
+        star = star[0]
+        for i in range(3):
+            for a, b, c in itertools.product(range(2), repeat=3):
+                descent = integral(P[i].T*(a*Ea+b*Eb+c*Ec)*P[i])
+                expected = (a+b+c) % 2 == 0 if i == star else (a+b) % 2 == 0 and c == 0
+                assert descent == expected
+        check(True, f"full NS descent for parity {tuple(n % 2 for n in (r,s,v,w))}")
+        for i in range(3):
+            matrices = [P[i].inv()*M*P[i] for M in (I, J, K, K*J)]
+            valid = []
+            for a, b, c, d in itertools.product(range(4), repeat=4):
+                M = (a*matrices[0]+b*matrices[1]+c*matrices[2]+d*matrices[3])/2
+                actual = integral(M)
+                expected = (a % 2 == b % 2 == c % 2 == d % 2) if i == star else (
+                    all(n % 2 == 0 for n in (a,b,c,d)) and (c-d) % 4 == 0)
+                assert actual == expected
+                if actual:
+                    valid.append((a,b,c,d))
+            assert len(valid) == (32 if i == star else 8)
+            assert (P[i].T*Eh*P[i]).det() == 1
+        check(True, f"all half-integral order residues for root {(r,s,v,w)}")
+        other = [i for i in range(3) if i != star]
+        isom = P[other[1]].inv()*K*P[other[0]]
+        check(integral(isom) and isom.det() == 1,
+              f"integral isomorphism of the two nonmaximal quotients for root {(r,s,v,w)}")
+
+    G = S.diag(-2, 6, -2)
+    star_basis = S.Matrix([[1,3,2],[1,1,1],[0,0,-1]])
+    other_basis = S.Matrix([[1,3,0],[1,1,0],[0,0,2]])
+    Gstar = star_basis.T*G*star_basis/2
+    Gother = other_basis.T*G*other_basis/2
+    check(abs(star_basis.det()) == 2 and Gstar == S.Matrix([[2,0,1],[0,-6,-3],[1,-3,-2]])
+          and Gstar.det() == 12, "saturated maximal-branch NS basis and determinant 12")
+    check(abs(other_basis.det()) == 4 and Gother == S.diag(2,-6,-4)
+          and Gother.det() == 48, "saturated two other NS bases and determinant 48")
+
+    K = S.Matrix([[0,0,0,1],[0,0,-1,0],[0,1,0,0],[-1,0,0,0]])
+    Ec = Ea*K
+    alpha = (I+K)*(I+J)/2
+    nu = -K*(I+J)
+    check(Eh*alpha == 2*Ea+Eb-Ec and alpha.T*Eh == Eh*alpha
+          and alpha*alpha-alpha-I == S.zeros(4), "Humbert 5 action on the maximal branch")
+    check(nu == I+J-2*alpha and nu.T*Eh == Eh*nu and nu*nu == 2*I,
+          "Humbert 8 action on the maximal branch")
+    check(J.T*Eh == Eh*J and J*J == 3*I, "Humbert 12 action on the maximal branch")
+    SB = [I, J, K+K*J, 2*K]
+    SM = S.Matrix.hstack(*[S.Matrix(list(M)) for M in SB])
+    for L in SB:
+        for R in SB:
+            coeff = SM.gauss_jordan_solve(S.Matrix(list(L*R)))[0]
+            assert integral(coeff)
+    trace = S.Matrix([[(L*R).trace()/2 for R in SB] for L in SB])
+    check(trace.det() == -24**2, "nonmaximal order closure and reduced discriminant 24")
+    a,b,c,e = S.symbols('a b c e')
+    g = a*I+b*J+c*K+e*K*J
+    norm = S.expand((Eh.inv()*g.T*Eh*g).trace()/4)
+    check(S.expand(norm-(a*a+3*b*b+2*(c*c-3*c*e+3*e*e))) == 0,
+          "positive Rosati trace form for h")
+    check(K.T*Eh*K == -Ea+Eb and 2*Eh-(3*Ea+Eb) == -Ea+Eb,
+          "the two induced principal polarizations differ by 2 theta minus beta")
+    print(f"All {count} QM-neighbor certificate groups passed.")
+
+
+def verify_d12_finite_inertia():
+    from itertools import permutations, product
+    from math import gcd
+    from functools import reduce
+    import sympy as S
+
+    u, v, t, lam, r, ss, xx, yy, zz = S.symbols("u v t lam r ss xx yy zz")
+    passed = []
+
+
+    def same(lhs, rhs):
+        assert S.cancel(lhs - rhs) == 0, S.factor(lhs - rhs)
+
+
+    def ok(name):
+        passed.append(name)
+        print(f"[{len(passed):02d}] {name}")
+
+
+    def coeffs(aa, bb, uu):
+        pp = 4 * bb * (1 + uu) + uu * (-1 + 4 * aa * (1 + uu))
+        return -6 * uu * pp, 576 * aa * bb * uu**3 * (1 + uu)**2
+
+
+    def invariants(aa, bb):
+        return 16 * (aa**2 - 3 * bb), 16 * bb**2 * (aa**2 - 4 * bb)
+
+
+    def order_at(poly, var, point, infinity_weight=None):
+        poly = S.Poly(S.expand(poly), var)
+        if point == S.oo:
+            return infinity_weight - poly.degree()
+        shifted = S.Poly(S.expand(poly.as_expr().subs(var, var + point)), var)
+        return min(monom[0] for monom, coeff in shifted.terms() if coeff != 0)
+
+
+    # 1. Parameter and elliptic-base substitutions.
+    aa = (1 + t)**3 / 32
+    bb = (1 - t)**3 / 32
+    same(aa.subs(t, (1 - lam) / (1 + lam)), 1 / (4 * (1 + lam)**3))
+    same(bb.subs(t, (1 - lam) / (1 + lam)), lam**3 / (4 * (1 + lam)**3))
+    ok("lambda parameter and cubic coefficient formulas")
+
+    # 2. The model has polynomial coefficients in lambda and uses only sqrt(lambda).
+    aa_lam, bb_lam = 1 / (4 * (1 + lam)**3), lam**3 / (4 * (1 + lam)**3)
+    al, bl = coeffs(aa_lam, bb_lam, lam * v)
+    scale = lam**3 / (1 + lam)**4
+    AL = -6 * (1 + lam) * v * (v**2 - 3 * (1 + lam) * v + lam)
+    BL = 36 * (1 + lam)**2 * v**3 * (1 + lam * v)**2
+    same(al / scale, AL)
+    same(bl / scale**2, BL)
+    ok("polynomial Weierstrass family at t=1")
+
+    # 3. Relative two-form: du/dv times dx/dX divided by the y multiplier.
+    xs = ss**6 / (1 + ss**2)**4
+    ys = ss**9 / (1 + ss**2)**6
+    same(xs**3, ys**2)
+    same(ss**2 * xs / ys, (1 + ss**2)**2 / ss)
+    ok("exact Hodge multiplier at t=1")
+
+    # 4. Central discriminant and valuations at all four fibers.
+    A0, B0 = AL.subs(lam, 0), BL.subs(lam, 0)
+    c4, disc = invariants(A0, B0)
+    same(A0**2 - 4 * B0, 36 * v**3 * (v - 1)**2 * (v - 4))
+    same(disc, 2**10 * 3**6 * v**9 * (v - 1)**2 * (v - 4))
+    for point, expected in [(0, (3, 9)), (S.oo, (2, 12)), (1, (0, 2)), (4, (0, 1))]:
+        got = (order_at(c4, v, point, 8), order_at(disc, v, point, 24))
+        assert got == expected, (point, got)
+    ok("III*, I6*, I2, I1 central valuation certificate")
+
+    # 5. Swapping a,b and inverting the elliptic base is exact.
+    a_var, b_var = S.symbols("a_var b_var")
+    AO, BO = coeffs(a_var, b_var, u)
+    AS, BS = coeffs(b_var, a_var, u)
+    same(AO.subs(u, 1 / u) * u**4, AS)
+    same(BO.subs(u, 1 / u) * u**8, BS)
+    ok("t=-1 is carried to t=1 by the exact symmetry")
+
+    # 6. Infinity: a=(r+1)^3/(32r^3), b=(r-1)^3/(32r^3).
+    ar, br = coeffs((r + 1)**3 / (32 * r**3), (r - 1)**3 / (32 * r**3), u)
+    AR = -S.Rational(3, 4) * u * ((r - 1)**3 * (1 + u) + u * (r + 1)**3 * (1 + u) - 8 * r**3 * u)
+    BR = S.Rational(9, 16) * (r**2 - 1)**3 * u**3 * (1 + u)**2
+    same(ar * r**3, AR)
+    same(br * r**6, BR)
+    ok("regular Weierstrass family at infinity")
+
+    # 7. Exact two-form multiplier for r=s^2.
+    same((ss**-6)**3, (ss**-9)**2)
+    same(ss**-6 / ss**-9, ss**3)
+    ok("exact Hodge multiplier at infinity")
+
+    # 8. Three I2* fibers and no other discriminant zeros.
+    AI, BI = AR.subs(r, 0), BR.subs(r, 0)
+    c4i, disci = invariants(AI, BI)
+    same(AI, -S.Rational(3, 4) * u * (u**2 - 1))
+    same(BI, -S.Rational(9, 16) * u**3 * (u + 1)**2)
+    same(AI**2 - 4 * BI, S.Rational(9, 16) * u**2 * (u + 1)**4)
+    same(disci, S.Rational(3**6, 2**8) * u**8 * (u + 1)**8)
+    for point in (0, -1, S.oo):
+        assert (order_at(c4i, u, point, 8), order_at(disci, u, point, 24)) == (2, 8)
+    ok("three I2* central valuation certificate")
+
+    # 9. Full two-torsion on the infinity center.
+    same(xx**3 + AI * xx**2 + BI * xx,
+         xx * (xx - S.Rational(3, 4) * u**2 * (u + 1))
+            * (xx + S.Rational(3, 4) * u * (u + 1)))
+    assert S.Rational(2 * 4 * 2, 2**2) == 4
+    assert S.Rational(4**3, 4**2) == 4
+    ok("central torsion factorizations and NS determinant 4")
+
+    # 10. The residual discriminant is a simple zero at both nodal parameters.
+    qres = (t + 1)**4 * u**2 + 2 * (t**2 - 1) * (t**2 + 7) * u + (t - 1)**4
+    dres = S.factor(S.discriminant(qres, u))
+    same(dres, 64 * (t**2 - 1)**2 * (t**2 + 3))
+    assert S.rem(S.diff(dres, t), t**2 + 3, t) == 2048 * t
+    same(qres.subs(u, (1 - t) / (1 + t)), -12 * (t - 1)**2)
+    ok("simple transverse A1 collision at t=+/-sqrt(-3)")
+
+    # 11. Nodal central full two-torsion and fiber discriminant.
+    AN, BN = coeffs(-S.Rational(1, 4), -S.Rational(1, 4), u)
+    same(xx**3 + AN * xx**2 + BN * xx, xx * (xx + 6 * u**2) * (xx + 6 * u * (u + 1)**2))
+    c4n, discn = invariants(AN, BN)
+    qnode = u**2 + u + 1
+    same(AN**2 - 4 * BN, 36 * u**2 * qnode**2)
+    for point, expected in [(0, (2, 8)), (-1, (0, 4)), (S.oo, (2, 8))]:
+        assert (order_at(c4n, u, point, 8), order_at(discn, u, point, 24)) == expected
+    assert S.rem(c4n, qnode, u) != 0
+    assert S.rem(discn, qnode**2, u) == 0
+    ok("nodal center 2I2*+I4+2I2")
+
+    # 12. R remains away from both new nodes, and its saturation index is 1 or 2.
+    XR, YR = -6 * u * (u + 1), -6 * S.sqrt(6) * u**2 * (u + 1)
+    same(YR**2, XR**3 + AN * XR**2 + BN * XR)
+    same(XR - (-6 * u**2), -6 * u)
+    assert S.gcd(u, qnode) == 1
+    indices = [nn for nn in range(1, 13) if S.Rational(12, nn**2).q == 1]
+    assert indices == [1, 2]
+    assert S.Rational(256, 16) * S.Rational(3, 4) == 12
+    ok("nodal section height input and finite saturation candidates")
+
+    # 13. Enumerate reduced positive even binary lattices of determinant 4 and 12.
+    def binary_forms(determinant):
+        forms = []
+        for aa in range(1, int(S.sqrt(S.Rational(determinant, 3))) + 1):
+            for bb in range(aa + 1):
+                cc = S.Rational(determinant + bb**2, 4 * aa)
+                if cc.q == 1 and cc >= aa:
+                    forms.append((2 * aa, bb, 2 * int(cc)))
+        return forms
+
+    assert binary_forms(4) == [(2, 0, 2)]
+    assert binary_forms(12) == [(2, 0, 6), (4, 2, 4)]
+    assert {(x*x + 3*y*y - 2*z*z) % 3 for x in (1, 2) for y in range(3) for z in (1, 2)} == {2}
+    ok("complete reduced binary-lattice candidates")
+
+    # 14. The exponent-six discriminant and determinant-four complement force splitting.
+    possibilities = [(dd, S.Rational(dd**2, 6)) for dd in (1, 2, 3, 6)
+                     if S.Rational(dd**2, 6).q == 1 and int(S.Rational(dd**2, 6)) % 2 == 0]
+    assert possibilities == [(6, S.Integer(6))]
+    ok("primitive negative complement: norm -6 and divisibility 6")
+
+    # 15. Both reflection types in the now determined integral T.
+    G = S.diag(2, 2, -6)
+    delta = S.Matrix([1, 1, 1])
+    vv = S.Matrix([0, 0, 1])
+    ref = lambda w: S.eye(3) - 2 * w * (w.T * G) / (w.T * G * w)[0]
+    M_node, M_end = ref(delta), -ref(vv)
+    for MM in (M_node, M_end):
+        assert MM.T * G * MM == G and MM**2 == S.eye(3)
+        assert all(z.q == 1 for z in (MM - S.eye(3)) * G.inv())
+    assert any(z.q != 1 for z in -2 * G.inv())
+    assert S.factor(M_node.charpoly(zz).as_expr()) == (zz - 1)**2 * (zz + 1)
+    assert S.factor(M_end.charpoly(zz).as_expr()) == (zz - 1) * (zz + 1)**2
+    ok("two involution types, trivial discriminant action, and exclusion of -Id")
+
+    # 16. Primitive A1 orthogonal complement equals the determinant-twelve lattice.
+    K = S.Matrix([[1, 2], [-1, 1], [0, 1]])
+    assert delta.T * G * K == S.zeros(1, 2)
+    assert K.T * G * K == S.Matrix([[4, 2], [2, 4]])
+    minors = [int(K.extract(rows, [0, 1]).det()) for rows in [(0, 1), (0, 2), (1, 2)]]
+    assert reduce(gcd, minors) in (1, -1)
+    assert reduce(gcd, [abs(int(z)) for z in G * delta]) == 2
+    assert reduce(gcd, [abs(int(z)) for z in G * vv]) == 6
+    ok("primitive A1 complement and both divisibilities")
+
+    # 17. Finite diagram certificate for the NS marking.
+    d6edges = {tuple(sorted(edge)) for edge in [(0, 2), (1, 2), (2, 3), (3, 4), (4, 5), (4, 6)]}
+    auts = []
+    for perm in permutations(range(7)):
+        if perm[0] != 0 or perm[6] != 6:
+            continue
+        if {tuple(sorted((perm[a], perm[b]))) for a, b in d6edges} == d6edges:
+            auts.append(perm)
+    assert auts == [tuple(range(7))]
+    c4edges = {tuple(sorted((j, (j + 1) % 4))) for j in range(4)}
+    auts = []
+    for perm in permutations(range(4)):
+        if perm[0] != 0 or perm[1] != 1 or perm[2] != 2:
+            continue
+        if {tuple(sorted((perm[a], perm[b]))) for a, b in c4edges} == c4edges:
+            auts.append(perm)
+    assert auts == [tuple(range(4))]
+    ok("affine D6 and I4 graph markings have trivial stabilizer")
+
+    # 18. The full H2 characteristic polynomials use the fixed rank-19 NS.
+    same((zz - 1)**19 * M_node.charpoly(zz).as_expr(), (zz - 1)**21 * (zz + 1))
+    same((zz - 1)**19 * M_end.charpoly(zz).as_expr(), (zz - 1)**20 * (zz + 1)**2)
+    ok("rank-22 characteristic polynomials")
+
+    assert len(passed) == 18
+    print("All 18 exact groups passed.")
+
+
+def verify_d12_triangle_group():
+    from itertools import product
+    from math import isqrt
+    import sympy as s
+
+    def check(condition, label):
+        assert condition, label
+        print("PASS:", label)
+
+    G = s.diag(1, 1, -3)
+    W = 2*G
+    s1 = s.diag(1, -1, 1)
+    s2 = s.Matrix([[0, 1, 0], [1, 0, 0], [0, 0, 1]])
+    s3 = s.Matrix([[-2, 0, 3], [0, 1, 0], [-1, 0, 2]])
+    check(all(g.T*G*g == G and g*g == s.eye(3) and g.det() == -1 for g in (s1, s2, s3)),
+          "the three chamber reflections are integral involutive isometries")
+
+    normals = s.Matrix([[0, -1, 3], [-1, 1, 0], [0, 0, 1]])
+    gram = normals.T*G*normals
+    check(gram == s.Matrix([[1, -1, 0], [-1, 2, -3], [0, -3, 6]]) and
+          all(g == s.eye(3)-2*normals[:, i]*(normals[:, i].T*G)/gram[i, i]
+              for i, g in enumerate((s1, s2, s3))),
+          "the side normals have squared cosine data 1/2, 0, 3/4")
+
+    A, B, C = s1*s2, s2*s3, s3*s1
+    check(all(g**m == s.eye(3) and all(g**k != s.eye(3) for k in range(1, m))
+              for g, m in ((A, 4), (B, 6), (C, 2))) and A*B*C == s.eye(3),
+          "the holomorphic generators have exact orders four, six, two and product one")
+
+    c = s.symbols("c")
+    check(s.expand(9*(c-1)**2-(6*c*c-6)-3*(c-1)*(c-5)) == 0,
+          "the Dirichlet comparison inequality reduces to 3(c-1)(c-5)")
+    small = {}
+    for c in (2, 3, 4):
+        small[c] = {(a, b) for a in range(2*c) for b in range(2*c)
+                    if a*a+b*b == 3*c*c-3}
+    check(small == {2: {(3, 0), (0, 3)}, 3: set(), 4: {(6, 3), (3, 6)}} and
+          s3*s.Matrix([0, 0, 1]) == s.Matrix([3, 0, 2]),
+          "all small-height norm-minus-three vectors and the square faces are exact")
+
+    count = 0
+    for height in range(1, 81):
+        for aa in range(2*height):
+            bb2 = 3*height*height-3-aa*aa
+            if bb2 < 0:
+                continue
+            bb = isqrt(bb2)
+            if bb*bb != bb2 or bb > aa:
+                continue
+            a, b, c = aa, bb, height
+            while c > 1:
+                a, b = sorted((abs(a), abs(b)), reverse=True)
+                assert a > c
+                new_a, new_c = -2*a+3*c, 2*c-a
+                assert 0 < new_c < c
+                a, c = new_a, new_c
+                assert a*a+b*b-3*c*c == -3
+            assert a == b == 0
+            count += 1
+    check(count > 0,
+          f"bounded full-group descent check for {count} sorted vectors of height at most 80")
+
+    two_basis = (s.Matrix([s.Rational(1, 2), 0, 0]),
+                 s.Matrix([0, s.Rational(1, 2), 0]),
+                 s.Matrix([0, 0, s.Rational(1, 2)]))
+    three_generator = s.Matrix([0, 0, s.Rational(1, 3)])
+
+    def integral(v):
+        return all(x.q == 1 for x in v)
+
+    def discr_action(matrix):
+        perm = []
+        for vector in two_basis:
+            matches = [i for i, target in enumerate(two_basis) if integral(matrix*vector-target)]
+            assert len(matches) == 1
+            perm.append(matches[0])
+        signs = [eps for eps in (1, -1) if integral(matrix*three_generator-eps*three_generator)]
+        assert len(signs) == 1
+        return tuple(perm), signs[0]
+
+    identity = ((0, 1, 2), 1)
+    center = ((0, 1, 2), -1)
+    expected = (identity, ((1, 0, 2), 1), ((2, 1, 0), -1))
+    check(tuple(discr_action(g) for g in (s1, s2, s3)) == expected and
+          discr_action(-s.eye(3)) == center,
+          "the reflection discriminant images and the nontrivial central image of minus identity agree")
+
+    def compose(g, h):
+        return tuple(g[0][h[0][i]] for i in range(3)), g[1]*h[1]
+
+    generators = [discr_action(g) for g in (A, B, C)]
+    group, queue = {identity}, [identity]
+    while queue:
+        current = queue.pop()
+        for generator in generators:
+            nxt = compose(generator, current)
+            if nxt not in group:
+                group.add(nxt)
+                queue.append(nxt)
+    check(len(group) == 12 and len({g[0] for g in group}) == 6 and discr_action(B**3) == center,
+          "even words map onto S3 times C2 and the projective quotient has order six")
+
+    # Normal subgroup index six: d is the order in S3 of the local generator.
+    cover = [(2, 2, 3, 1), (4, 2, 3, 2), (6, 3, 2, 2)]
+    check(all(points == 6//d and upstairs == m//d for m, d, points, upstairs in cover) and
+          sum(points for m, d, points, upstairs in cover if upstairs == 2) == 5 and
+          6*(2-s.Rational(1, 2)-s.Rational(3, 4)-s.Rational(5, 6)) == -s.Rational(1, 2),
+          "the index-six cover has five order-two points and orbifold Euler characteristic minus one half")
+
+    root = s.Matrix([1, 1, 1])
+    r = s.eye(3)+2*root*(root.T*G)
+    check(A**2 == s.diag(-1, -1, 1) and -B**3 == r and
+          (A**2).det() == 1 and r.det() == -1 and
+          discr_action(A**2) == discr_action(r) == identity,
+          "the three order-four lifts and two order-six lifts have distinct integral involution types")
+    center4 = s.Matrix.hstack(s.Matrix([1, 0, 0]), s.Matrix([0, 1, 0]))
+    center6 = s.Matrix.hstack(s.Matrix([1, -1, 0]), s.Matrix([2, 1, 1]))
+    check(center4.T*W*center4 == s.diag(2, 2) and
+          center6.T*W*center6 == s.Matrix([[4, 2], [2, 4]]) and
+          center6.T*W*root == s.zeros(2, 1),
+          "the two elliptic lift types have the stated positive definite rank-two orthogonal complements")
+
+
+def verify_d12_period_quotient():
+    import sympy as S
+    t=S.symbols('t')
+    count=0
+
+    def check(value,label):
+        nonlocal count
+        assert value,label
+        count+=1
+        print('PASS D12 period map:',label)
+
+    sigma=-t
+    tau=(t+3)/(1-t)
+    J=(t*t+3)**3/(27*(t*t-1)**2)
+    check(S.cancel(tau.subs(t,tau).subs(t,tau)-t)==0,'the second generator has order three')
+    check(S.cancel(sigma.subs(t,sigma)-t)==0,'the first generator is an involution')
+    check(S.cancel(J.subs(t,sigma)-J)==0 and S.cancel(J.subs(t,tau)-J)==0,'both generators preserve the degree-six quotient')
+    M1=S.Matrix([[-1,0],[0,1]])
+    M2=S.Matrix([[1,3],[-1,1]])
+    def canonical(M):
+        v=next(a for a in M if a)
+        return tuple(S.cancel(a/v) for a in M)
+    known={canonical(S.eye(2)):S.eye(2)}
+    queue=[S.eye(2)]
+    while queue:
+        M=queue.pop()
+        for A in (M1,M2):
+            N=M*A;k=canonical(N)
+            if k not in known:known[k]=N;queue.append(N)
+    check(len(known)==6,'the projective Mobius group has exactly six elements')
+    check(S.cancel(J-1-t*t*(t*t-9)**2/(27*(t*t-1)**2))==0,'the third branch fiber has three double points')
+    num,den=S.fraction(S.factor(J))
+    check(S.gcd(num,den)==1 and max(S.degree(num,t),S.degree(den,t))==6,'coprime quotient coordinates and degree six')
+    check(S.factor(S.diff(J,t))==2*t*(t-3)*(t+3)*(t*t+3)**2/(27*(t-1)**3*(t+1)**3),'the finite critical divisor is exact')
+    check(2*(3-1)+3*(2-1)+3*(2-1)==2*6-2,'Riemann-Hurwitz accounts for all branch points')
+    check(-2+5*S.Rational(1,2)==S.Rational(1,2),'both marked orbifold canonical degrees are one half')
+    G=S.diag(2,2,-6)
+    V=S.Matrix([1,0,1]);B=S.Matrix([[0,3],[1,0],[0,1]])
+    check(V.T*G*B==S.zeros(1,2) and B.T*G*B==S.diag(2,12),
+          'the order-two triangle vertex has integral orthogonal complement <2,12>')
+    print(f'All {count} D12 period-map certificate groups passed.')
+
+
+if __name__ == "__main__":
+    verify_d12_integral_lattice()
+    verify_d12_integral_qm_order()
+    verify_d12_qm_neighbors()
+    verify_d12_finite_inertia()
+    verify_d12_triangle_group()
+    verify_d12_period_quotient()
+
+
+def verify_d12_bg_comparison():
+    from itertools import product
+    import sympy as S
+
+    GROUPS = []
+
+
+    def zero(x):
+        if isinstance(x, S.MatrixBase):
+            return all(S.factor(a) == 0 for a in x)
+        return S.factor(x) == 0
+
+
+    def checked(name, condition):
+        assert condition, name
+        GROUPS.append(name)
+
+
+    def multiply(x, y, a=-1, b=3):
+        x0, x1, x2, x3 = x
+        y0, y1, y2, y3 = y
+        return S.Matrix([
+            x0*y0 + a*x1*y1 + b*x2*y2 - a*b*x3*y3,
+            x0*y1 + x1*y0 - b*x2*y3 + b*x3*y2,
+            x0*y2 + x2*y0 + a*x1*y3 - a*x3*y1,
+            x0*y3 + x3*y0 + x1*y2 - x2*y1,
+        ]).applyfunc(S.expand)
+
+
+    one, i, r, k = [S.eye(4)[:, z] for z in range(4)]
+    alpha = (one+i+r+k)/2
+    O_basis = S.Matrix.hstack(one, i, r, alpha)
+    trace_form = S.diag(2, -2, 6, 6)
+    checked("trace discriminants and index", trace_form.det() == -144
+            and O_basis.det() == S.Rational(1, 2)
+            and (O_basis.T*trace_form*O_basis).det() == -36)
+
+    checked("maximal overorder is closed under multiplication",
+            all(all(z.q == 1 for z in O_basis.inv()*multiply(x,y))
+                for x in [one,i,r,alpha] for y in [one,i,r,alpha]))
+
+    integral_norm_classes = [v for v in product(range(2),repeat=4)
+                            if (v[0]**2+v[1]**2-3*v[2]**2-3*v[3]**2)%4 == 0]
+    checked("unique nonzero half-integral norm class",
+            integral_norm_classes == [(0,0,0,0),(1,1,1,1)])
+
+    # On the basis (1,i,r,alpha), trd is 2 a+d.  Even trace therefore
+    # recovers exactly R; its index-two basis has determinant 2 in O.
+    even_trace_basis = S.diag(1,1,1,2)
+    checked("R is the even-trace suborder",
+            even_trace_basis.det() == 2 and
+            all(z.q == 1 for z in O_basis*even_trace_basis) and
+            (O_basis*even_trace_basis).det() == 1)
+
+    M_basis = S.Matrix.hstack(r,k,3*i)
+    norm_form = S.diag(1,1,-3,-3)
+    checked("canonical pure lattice and norm",
+            M_basis.T*norm_form*M_basis == S.diag(-3,-3,9)
+            and all(z.q == 1 for z in trace_form*M_basis/6))
+
+    mu = -3*i-k
+    I = -i-k
+    J = -r-3*i-k
+    beta = (one+J)/2
+    checked("BG quaternion generators and polarization element",
+            multiply(I,I) == 2*one and multiply(J,J) == -3*one
+            and zero(multiply(I,J)+multiply(J,I))
+            and 2*J+multiply(I,J) == mu and multiply(mu,mu) == -6*one)
+
+    BG_basis = S.Matrix.hstack(one,I,beta,multiply(I,beta))
+    change = O_basis.inv()*BG_basis
+    checked("BG integral order equals O",
+            change.det() == 1 and all(z.q == 1 for z in change)
+            and I == one+r-2*alpha and beta == one-i-alpha
+            and multiply(I,beta) == r+i)
+
+    def bar(x):
+        return S.diag(1,-1,-1,-1)*x
+
+
+    def inverse(x):
+        n = multiply(x,bar(x))[0]
+        return bar(x)/n
+
+
+    mu_a = -k
+    def dagger_mu(x,m):
+        return multiply(multiply(inverse(m),bar(x)),m)
+
+    checked("Rosati polarization change",
+            all(zero(dagger_mu(x,mu) - multiply(multiply(inverse(one+r),
+                               dagger_mu(x,mu_a)),one+r))
+                for x in [one,i,r,k])
+            and multiply(mu_a,one+r) == mu)
+
+    def K(v):
+        rr,ss,vv,ww=v
+        return S.Matrix([[vv,-3*ww,0,-ss],
+                         [ww,-vv,ss,0],
+                         [0,rr,vv,ww],
+                         [-rr,0,-3*ww,-vv]])
+
+
+    def q(v):
+        rr,ss,vv,ww=v
+        return rr*ss+vv*vv-3*ww*ww
+
+
+    def pairing(v,w):
+        return S.expand(q(tuple(a+b for a,b in zip(v,w)))-q(v)-q(w))
+
+
+    v=S.symbols("r1 s1 v1 w1")
+    w=S.symbols("r2 s2 v2 w2")
+    d=S.symbols("r0 s0 v0 w0")
+    eye=S.eye(4)
+    rho=S.Matrix([[0,3,0,0],[1,0,0,0],[0,0,0,1],[0,0,3,0]])
+    checked("universal integral Clifford identities",
+            zero(K(v)**2-q(v)*eye)
+            and zero(K(v)*K(w)+K(w)*K(v)-pairing(v,w)*eye)
+            and zero(K(v)*rho+rho*K(v)))
+
+    checked("even Clifford products lie in the right commutant",
+            zero(K(v)*K(w)*rho-rho*K(v)*K(w))
+            and zero(K(v)*K(w)*K(d)-K(d)*K(v)*K(w)
+                     -pairing(w,d)*K(v)+pairing(v,d)*K(w)))
+
+    # A concrete lattice model is an additional check only.  The proof uses
+    # the preceding universal identity and does not assume a lift of an H2 marking.
+    delta=K((1,-1,0,0))
+    p1=K((1,1,0,0))
+    p2=K((0,0,1,0))
+    p3=K((0,0,0,1))
+    right_i=-p1*p2
+    right_r=p2*p3
+    left_alpha=(eye+delta+rho+delta*rho)/2
+    right_alpha=(eye+right_i+right_r+right_i*right_r)/2
+    e=S.eye(4)[:,0]
+    Lambda_star=S.Matrix.hstack(e,delta*e,rho*e,left_alpha*e)
+    checked("left and right maximal orders preserve the explicit quotient lattice",
+            abs(Lambda_star.det()) == S.Rational(1,2)
+            and all(all(z.q == 1 for z in Lambda_star.inv()*g*Lambda_star)
+                    for g in [delta,rho,left_alpha,right_i,right_r,right_alpha]))
+
+    omega_matrix=p1+S.I*p2
+    IA=-p1*p2
+    checked("actual Hodge kernel gives the Clifford complex structure",
+            IA**2 == -eye and len(omega_matrix.nullspace()) == 2
+            and all(zero((IA+S.I*eye)*xi) for xi in omega_matrix.nullspace()))
+
+    t=S.symbols("t")
+    D=t*t+3
+    j=-16*(t*t-1)**2/D**3
+    Jtri=D**3/(27*(t*t-1)**2)
+    checked("degree-six invariant and branch divisor identities",
+            zero(j+16/(27*Jtri))
+            and zero(Jtri.subs(t,-t)-Jtri)
+            and zero(Jtri.subs(t,(t+3)/(1-t))-Jtri)
+            and zero(D**3-27*(t*t-1)**2-t*t*(t*t-9)**2))
+
+    first=-6*j
+    second=-2*(27*j+16)
+    checked("Mestre squareclass reduction",
+            zero(first/(6*D)-(4*(t*t-1)/D**2)**2)
+            and zero(second/(-2*D)-(4*t*(t*t-9)/D**2)**2))
+
+    # Explicit generators of (3,D) inside (6D,-2D), giving more than a
+    # numerical check of a Hilbert-symbol identity.
+    a,b=6*D,-2*D
+    def m(x,y):
+        return multiply(x,y,a,b)
+
+
+    u,vq=i,r
+    C=m(u,vq)/(2*D)
+    E=m(3*one-C,u)/6
+    checked("explicit quaternion isomorphism (6D,-2D)=(3,D)",
+            zero(m(C,C)-3*one) and zero(m(E,E)-D*one)
+            and zero(m(C,E)+m(E,C))
+            and S.factor(S.Matrix.hstack(one,C,E,m(C,E)).det()) != 0)
+
+    checked("constant quadratic splitting points and sextic field",
+            zero(t*t-3*S.I**2-D)
+            and zero(S.sqrt(3)**2-3)
+            and zero((4*(t*t-1)/D**2)**2*(6*D)-first))
+
+    x,s=S.symbols("x s")
+    c=9*s*s-32
+    f=((-4+3*s)*x**6+6*c*x**5+3*c*(28+9*s)*x**4-4*c*c*x**3
+       +3*c*c*(28-9*s)*x*x+6*c**3*x-c**3*(4+3*s))
+    checked("BG sextic discriminant", zero(S.discriminant(f,x)
+            -2**39*3**12*s**6*c**15))
+
+    disc_t=2**39*3**12*first**3*second**15
+    expected= -2**129*3**15*t**30*(t*t-1)**6*(t*t-9)**30/D**54
+    checked("pulled-back discriminant and three model degenerations",
+            zero(disc_t-expected)
+            and all(second.subs(t,u) == 0 for u in (0,3,-3)))
+
+    print(f"PASS: {len(GROUPS)} exact check groups")
+    for name in GROUPS:
+        print(" - "+name)
+
+if __name__ == "__main__":
+    verify_d12_bg_comparison()
