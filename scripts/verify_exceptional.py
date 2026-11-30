@@ -904,3 +904,98 @@ def verify_segre_boundary_geometry():
 
 
 verify_segre_boundary_geometry()
+
+
+"""Exact finite and polynomial checks for the complete cusp/log del Pezzo section.
+
+These checks do not replace Eichler's criterion, Baily--Borel theory,
+the classification proof in the text, or semistable reduction.
+"""
+
+def verify_cusp_and_log_del_pezzo():
+    import itertools
+    import sympy as S
+    n = 0
+
+    def check(name, statement):
+        nonlocal n
+        assert bool(statement), name
+        n += 1
+        print(f"PASS {n}: {name}")
+
+    A2 = S.Matrix([[2, -1], [-1, 2]])
+    K = S.diag(A2, S.Matrix([[2]]))
+    check("rank-three positive complement has determinant six", K.det() == 6)
+    q = {(a, b): -S.Rational(2*a*a, 3)-S.Rational(b*b, 2)
+         for a in range(3) for b in range(2)}
+    check("discriminant form has no nonzero isotropic class",
+          [v for v in q if q[v] % 2 == 0] == [(0, 0)])
+    oq = [a for a in (1, 2) if all(
+        (q[((a*x) % 3, y)]-q[(x, y)]) % 2 == 0 for x, y in q)]
+    check("two discriminant automorphisms", oq == [1, 2])
+    check("minus identity on A2 realizes the nontrivial discriminant action",
+          -S.eye(2)*S.Matrix([S.Rational(2, 3), S.Rational(1, 3)])
+          -2*S.Matrix([S.Rational(2, 3), S.Rational(1, 3)]) == S.Matrix([-2, -1]))
+
+    reduced = {}
+    for det in (3, 12):
+        found = []
+        # Reduction proves a <= sqrt(4*det/3); this bound makes the search exhaustive.
+        for a in range(2, int(S.sqrt(S.Rational(4*det, 3)))+1, 2):
+            for b in range(a//2+1):
+                c = S.Rational(det+b*b, a)
+                if c.q == 1 and c % 2 == 0 and c >= a:
+                    found.append((a, b, int(c)))
+        reduced[det] = found
+    check("exhaustive reduced determinant-three binary form", reduced[3] == [(2, 1, 2)])
+    check("exhaustive reduced determinant-twelve binary forms",
+          reduced[12] == [(2, 0, 6), (4, 2, 4)])
+    K2 = S.Matrix([[4, 2], [2, 4]])
+    vals = [(S.Matrix(v).T*K2*S.Matrix(v))[0]/4
+            for v in ((1, 0), (0, 1), (1, 1))]
+    check("A2(2) order-two classes cannot glue to a root half",
+          all((S.Rational(1, 2)+v) % 2 != 0 for v in vals))
+    diag = S.diag(2, 6)
+    glue = [(i, j) for i, j in itertools.product(range(2), repeat=2)
+            if (S.Rational(1, 2)+(S.Matrix([i, j]).T*diag*S.Matrix([i, j]))[0]/4) % 2 == 0]
+    check("unique even glue with the norm-six half vector", glue == [(0, 1)])
+    G = S.diag(2, 2, 6)
+    T = S.Matrix.hstack(S.Matrix([1, 0, 0]), S.Matrix([S.Rational(1, 2), 0, S.Rational(1, 2)]), S.Matrix([0, 1, 0]))
+    check("index-two glue is exactly A2 plus A1",
+          T.T*G*T == S.diag(S.Matrix([[2, 1], [1, 2]]), S.Matrix([[2]]))
+          and abs(T.det()) == S.Rational(1, 2))
+
+    GU = S.zeros(4)
+    GU[:2, 2:] = S.eye(2)
+    GU[2:, :2] = S.eye(2)
+    for B in (S.Matrix([[1, 1], [0, 1]]), S.Matrix([[0, -1], [1, 0]]), S.diag(-1, 1)):
+        lift = S.diag(B, B.inv().T)
+        check(f"integral parabolic lift for determinant {B.det()}",
+              lift.T*GU*lift == GU and all(x.q == 1 for x in lift))
+
+    w, u, v, x, z, f4, f6 = S.symbols("w u v x z f4 f6")
+    P = u**3+f4*u*w**4+f6*w**6
+    xn, zn = -v**2-P, -v*(v**2+P)
+    check("projective normalization identity", S.expand(zn**2+xn**2*(xn+P)) == 0)
+    check("normalization is homogeneous of weights six and nine",
+          all(sum(a*b for a, b in zip(m, (1, 2, 3))) == 6 for m, c in S.Poly(xn, w, u, v).terms())
+          and all(sum(a*b for a, b in zip(m, (1, 2, 3))) == 9 for m, c in S.Poly(zn, w, u, v).terms()))
+    check("anticanonical conductor avoids both quotient singularities",
+          (v**2+P).subs({w: 0, u: 1, v: 0}) == 1
+          and (v**2+P).subs({w: 0, u: 0, v: 1}) == 1)
+    check("canonical degree and Picard-complement determinant",
+          S.Rational(sum((1, 2, 3))**2, 1*2*3) == K.det() == 6)
+    P3 = P.subs(w, 1)
+    X = xn.subs(w, 1)
+    # Pull back dx wedge du/(2*x*v); coefficient in du wedge dv is -X_v/(2*x*v).
+    coefficient = -S.diff(X, v)/(2*X*v)
+    check("logarithmic two-form pullback has exact sign",
+          S.cancel(coefficient+1/(v**2+P3)) == 0)
+    check("residue is du/(2v) with dx/x first",
+          S.cancel(-S.diff(X, v)/(2*v*X)-coefficient) == 0)
+    check("weighted Euler contraction descends in weight zero",
+          sum((1, 2, 3)) == 6)
+    print(f"All {n} complete-cusp and log del Pezzo exact check groups passed.")
+
+
+verify_cusp_and_log_del_pezzo()

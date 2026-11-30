@@ -1478,3 +1478,214 @@ def verify_d12_all_richelot_neighbors():
 
 
 verify_d12_all_richelot_neighbors()
+
+
+#!/usr/bin/env python3
+"""Exact certificates: Weierstrass cube, quartic resolvent, discriminant twist.
+
+2026-11-30. Run with Python 3 and SymPy. The period-domain argument proving
+universal Hilbert monodromy is mathematical, not a finite-computation claim.
+The sample Richelot curves below check formulas, not real multiplication.
+"""
+
+
+def verify_d12_weierstrass_resolvent():
+    from itertools import combinations, permutations, product
+    import sympy as S
+
+    def checked(condition, message):
+        assert condition, message
+        print("PASS:", message)
+
+    def canon(subset):
+        return min(subset, subset ^ 63)
+
+    def pairmask(pair):
+        return (1 << pair[0]) | (1 << pair[1])
+
+    def matching(edges):
+        return tuple(sorted(tuple(sorted(edge)) for edge in edges))
+
+    def matchings(vertices):
+        if not vertices:
+            yield ()
+        else:
+            i = vertices[0]
+            for j in vertices[1:]:
+                for rest in matchings(tuple(v for v in vertices if v not in (i, j))):
+                    yield matching(((i, j),) + rest)
+
+    def kernel(m):
+        return frozenset((0,) + tuple(canon(pairmask(edge)) for edge in m))
+
+    def act_mask(p, v):
+        return canon(sum((1 << p[i]) for i in range(6) if v & (1 << i)))
+
+    def act_matching(p, m):
+        return matching(tuple((p[i], p[j]) for i, j in m))
+
+    def parity(p):
+        return (-1) ** sum(p[i] > p[j] for i in range(len(p)) for j in range(i + 1, len(p)))
+
+    V = sorted({canon(v) for v in range(64) if v.bit_count() % 2 == 0})
+    match_list = sorted(set(matchings(tuple(range(6)))))
+    K_matching = matching(((0, 1), (2, 3), (4, 5)))
+    K = kernel(K_matching)
+    checked(len(V) == 16 and len(match_list) == 15,
+            "even-subset quotient has dimension four and fifteen perfect matchings")
+    checked(all(len(kernel(m)) == 4 and all((u & v).bit_count() % 2 == 0
+                    for u in kernel(m) for v in kernel(m)) for m in match_list),
+            "all fifteen matching kernels are Lagrangian")
+    checked(len({kernel(m) for m in match_list}) == 15,
+            "matching-to-kernel correspondence is injective")
+
+    antipode = (1, 0, 3, 2, 5, 4)
+    N = {v: canon(v ^ act_mask(antipode, v)) for v in V}
+    checked({v for v in V if N[v] == 0} == set(K) == set(N.values()),
+            "triple transposition has ker(N)=im(N)=the ramified kernel")
+    checked(all((v & N[v]).bit_count() % 2 == 0 for v in V),
+            "the nilpotent pairing E(v,Nv) is alternating")
+    shared = {j: [m for m in match_list if len(set(m) & set(K_matching)) == j]
+              for j in (0, 1, 3)}
+    checked(tuple(len(shared[j]) for j in (3, 1, 0)) == (1, 6, 8),
+            "canonical, one-edge, and zero-edge matchings split as 1+6+8")
+    checked(all((act_matching(antipode, m) == m) == (m not in shared[0])
+                for m in match_list), "exactly seven kernels are stable")
+
+    signs = list(product((1, -1), repeat=3))
+
+    def branch(i, sign):
+        return 2 * i + (0 if sign == 1 else 1)
+
+    def mixed(e):
+        return matching(tuple((branch(i, e[i]), branch((i + 1) % 3, -e[(i + 1) % 3]))
+                              for i in range(3)))
+
+    cube = {e: mixed(e) for e in signs}
+    checked(set(cube.values()) == set(shared[0]),
+            "cyclic mixed quadratic factors enumerate the eight unstable kernels")
+    checked(all((len(set(cube[e]) & set(cube[f])) == 1) ==
+                (sum(e[i] != f[i] for i in range(3)) == 1)
+                for e, f in combinations(signs, 2)), "kernel intersection graph is the cube")
+    checked(all(act_matching(antipode, cube[e]) == cube[tuple(-v for v in e)] for e in signs),
+            "the RM unit exchanges the antipodal sign vectors")
+
+    cube_actions, pair_actions = set(), set()
+    oriented_cube_actions, oriented_pair_actions = set(), set()
+    pairs = [frozenset((e, tuple(-v for v in e))) for e in signs if e[0] == 1]
+    no_twist_failures = 0
+    for sigma in permutations(range(3)):
+        for eta in signs:
+            p = tuple(branch(sigma[i], eta[i] * sign) for i in range(3) for sign in (1, -1))
+            image = {}
+            for e in signs:
+                f = [0] * 3
+                for i in range(3):
+                    f[sigma[i]] = parity(sigma) * eta[i] * e[i]
+                f = tuple(f)
+                assert act_matching(p, cube[e]) == cube[f]
+                image[e] = f
+                # W=Vandermonde(a_i)*sum(e_i*d_i) transforms with this extra sign.
+                coeff_w = [0] * 3
+                for i in range(3):
+                    coeff_w[sigma[i]] = parity(sigma) * eta[i] * e[i]
+                assert tuple(coeff_w) == f
+                if parity(sigma) == -1:
+                    no_twist_failures += int(tuple(-v for v in f) != f)
+            cube_action = tuple(signs.index(image[e]) for e in signs)
+            pair_action = tuple(pairs.index(frozenset(image[e] for e in pair)) for pair in pairs)
+            assert parity(pair_action) == parity(sigma)
+            cube_actions.add(cube_action)
+            pair_actions.add(pair_action)
+            if parity(sigma) == 1:
+                oriented_cube_actions.add(cube_action)
+                oriented_pair_actions.add(pair_action)
+    checked(len(cube_actions) == 48 and len(pair_actions) == 24,
+            "full wreath group acts faithfully on eight kernels and as S4 on four pairs")
+    checked(no_twist_failures == 192,
+            "all 192 odd-permutation checks require the Vandermonde twist")
+    checked(len(oriented_cube_actions) == 24 and len(oriented_pair_actions) == 12,
+            "orientation of the three-pair algebra cuts the groups to C2xA4 and A4")
+
+    a, b, c, T, U, W, Z = S.symbols("a b c T U W Z")
+    d = S.symbols("d1 d2 d3")
+    s1, s2, s3 = a+b+c, a*b+b*c+c*a, a*b*c
+    D = (a-b)**2 * (a-c)**2 * (b-c)**2
+    R = T**4 - 2*s2*T**2 - 8*s3*T + s2**2 - 4*s1*s3
+    radical_roots = [e[0]*e[1]*d[0]*d[1] + e[1]*e[2]*d[1]*d[2]
+                     + e[2]*e[0]*d[2]*d[0] for e in signs if e[0] == 1]
+    abc_subs = {a:d[0]**2, b:d[1]**2, c:d[2]**2}
+    checked(S.expand(S.prod(T-t for t in radical_roots) - R.subs(abc_subs)) == 0,
+            "four antipodal pairs satisfy the stated monic quartic resolvent")
+    checked(S.factor(S.discriminant(R, T) - 4096*s3**2*D) == 0,
+            "quartic discriminant is 2^12*s3^2*Disc(cubic of squared differences)")
+    cubic = Z**3 - s1*Z**2 + s2*Z - s3
+    checked(S.factor(S.discriminant(cubic, Z) - D) == 0,
+            "the alternating factor is the discriminant of the three-pair algebra")
+    checked(S.expand((Z-a*b)*(Z-b*c)*(Z-c*a)
+                     - (Z**3-s2*Z**2+s1*s3*Z-s3**2)) == 0,
+            "the three pair products give the cubic S4/S3 resolvent")
+    P = ((U**2-s1)**2-4*s2)**2-64*s3*U**2
+    checked(S.expand(S.prod(U-sum(e[i]*d[i] for i in range(3)) for e in signs)
+                     - P.subs(abc_subs)) == 0,
+            "the untwisted eight signed sums satisfy the even octic")
+    # Treat D as an independent symbol for this universal polynomial identity;
+    # expanding its six-degree expression first creates unnecessary large output.
+    DD = S.symbols("D")
+    twisted_octic = ((W**2-DD*s1)**2-4*DD**2*s2)**2-64*DD**3*s3*W**2
+    checked(S.expand(twisted_octic - DD**4*P.subs(U**2, W**2/DD)) == 0,
+            "the actual eight-kernel cover has the discriminant-twisted octic")
+    checked(S.expand(P.subs(U, 0)-(s1**2-4*s2)**2) == 0,
+            "zero signed sums are exactly the additional coordinate-collision locus")
+    for e, t in zip((e for e in signs if e[0] == 1), radical_roots):
+        u = sum(e[i]*d[i] for i in range(3))
+        assert S.expand(u*u-(s1.subs(abc_subs)+2*t)) == 0
+    checked(True, "W^2=D*(s1+2T) gives the polarization double cover over every quartic root")
+
+    # Formula-only sample: do not infer real multiplication from these points.
+    x = S.symbols("x")
+    centers, radii = (0, 10, 30), (1, 2, 4)
+    source = S.prod((x-centers[i])**2-radii[i]**2 for i in range(3))
+    for e in signs:
+        B = [S.expand((x-centers[i]-e[i]*radii[i]) *
+                      (x-centers[(i+1)%3]+e[(i+1)%3]*radii[(i+1)%3])) for i in range(3)]
+        assert S.expand(S.prod(B)-source) == 0
+        Delta = S.Matrix([[S.expand(g).coeff(x, j) for j in range(3)] for g in B]).det()
+        L = [S.expand(S.diff(B[(i+1)%3], x)*B[(i+2)%3]
+                      - B[(i+1)%3]*S.diff(B[(i+2)%3], x)) for i in range(3)]
+        assert Delta != 0 and S.discriminant(S.prod(L), x) != 0
+        assert S.degree(S.prod(L), x) in (5, 6)
+        # Reordering the three factors changes both determinant and bracket product signs.
+        for sigma in permutations(range(3)):
+            BB = [B[i] for i in sigma]
+            DD = S.Matrix([[g.coeff(x, j) for j in range(3)] for g in BB]).det()
+            LL = [S.diff(BB[(i+1)%3], x)*BB[(i+2)%3]
+                  - BB[(i+1)%3]*S.diff(BB[(i+2)%3], x) for i in range(3)]
+            assert S.expand(S.prod(LL)*Delta-S.prod(L)*DD) == 0
+    checked(True, "eight sample Richelot curves are nonsingular and their formulas descend under all factor permutations")
+
+    # O/2 = F2[rho]/(rho^2-1); values p+q*rho encoded by p+2*q.
+    def mul(u, v):
+        p, q, r, s = u & 1, u >> 1, v & 1, v >> 1
+        return ((p*r+q*s) % 2) + 2*((p*s+q*r) % 2)
+
+    def matmul(A, B):
+        return tuple(mul(A[2*i], B[j]) ^ mul(A[2*i+1], B[2+j])
+                     for i in range(2) for j in range(2))
+
+    SL = {A for A in product(range(4), repeat=4) if mul(A[0], A[3]) ^ mul(A[1], A[2]) == 1}
+    generators = [(1, t, 0, 1) for t in (1, 2)] + [(1, 0, t, 1) for t in (1, 2)]
+    generated, frontier = {(1, 0, 0, 1)}, [(1, 0, 0, 1)]
+    while frontier:
+        A = frontier.pop()
+        for B in generators:
+            C = matmul(A, B)
+            if C not in generated:
+                generated.add(C)
+                frontier.append(C)
+    checked(generated == SL and len(SL) == 48 and mul(2, 2) == 1,
+            "SL2(O/2) is generated by elementary matrices and rho is a unit mod 2")
+
+
+if __name__ == "__main__":
+    verify_d12_weierstrass_resolvent()

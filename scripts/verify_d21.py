@@ -1652,3 +1652,160 @@ def verify_d21_residue_geometry():
 
 
 verify_d21_residue_geometry()
+
+
+#!/usr/bin/env python3
+"""Exact certificates for the D=21 marked reconstruction (2026-11-30).
+
+This checks arithmetic and invariant theory used in the proof.  It does not
+purport to prove Torelli, Borel algebraicity, or Zariski's Main Theorem.
+Dependency: SymPy.  Run: python work/verify_continue8_d21.py
+"""
+from itertools import permutations
+from math import gcd
+from functools import reduce
+
+import sympy as sp
+from sympy.matrices.normalforms import smith_normal_form
+
+
+def check_reconstruction_certificates():
+    # Individual curve classes: e1,...,e8,f1,...,f8,H_Y,H_X.
+    G = sp.zeros(18)
+    for off in (0, 8):
+        for j in range(8):
+            G[off+j, off+j] = -2
+        for j in range(7):
+            G[off+j, off+j+1] = G[off+j+1, off+j] = 1
+    G[16, 16] = G[17, 17] = 6
+    G[16, 17] = G[17, 16] = 15
+    for j in (2, 10):
+        G[16, j] = G[j, 16] = 1
+    for j in (5, 13):
+        G[17, j] = G[j, 17] = 1
+    H = sp.zeros(18, 1)
+    H[16] = H[17] = 1
+    exceptional = (0, 1, 3, 4, 6, 7, 8, 9, 11, 12, 14, 15)
+    E = sp.zeros(18, 1)
+    for j in exceptional:
+        E[j] = 1
+    B = sp.Matrix([1, 2, 0, 1, 2, 0, 1, 2,
+                   2, 1, 0, 2, 1, 0, 2, 1, 0, 0])
+    sq = lambda v: (v.T*G*v)[0]
+    assert sq(H) == 42 and sq(E) == -12 and (H.T*G*E)[0] == 0
+    assert all((G*E)[j] == -1 and (G*H)[j] == 0 for j in exceptional)
+    A = 5*H-E
+    assert sq(A) == 1038 and all((G*A)[j] == 1 for j in exceptional)
+    assert all((G*A)[j] == 3 for j in (2, 5, 10, 13))
+    assert sq(B) == -36 and sq(B/3) == -4
+    assert all(c.q == 1 for c in G*(B/3))
+    # This positive value is the minimum for n >= 1 of
+    # (25-2/7)n^2-24, the strict Hodge-index ampleness bound.
+    assert 25-sp.Rational(2, 7)-24 == sp.Rational(5, 7) > 0
+
+    # Coefficient order: a1,...,a4,b1,...,b4.  Columns: X1/X3,
+    # X2/X3,Y1/Y3,Y2/Y3, scale(F),scale(G).
+    W = sp.Matrix([
+        [2, 0, 1, 0, 1, 0], [0, 2, 0, 1, 1, 0],
+        [1, 1, 0, 0, 1, 0], [0, 0, 0, 0, 1, 0],
+        [1, 0, 2, 0, 0, 1], [0, 1, 0, 2, 0, 1],
+        [0, 0, 1, 1, 0, 1], [0, 0, 0, 0, 0, 1],
+    ])
+    inv = sp.Matrix([[1, 1, -2, 0, 0, 0, -1, 1],
+                     [0, 0, -1, 1, 1, 1, -2, 0]])
+    assert inv*W == sp.zeros(2, 6) and W.rank() == 6
+    # A unimodular minor proves the displayed kernel is saturated over Z.
+    assert inv[:, [0, 3]].det() == 1
+    SN = smith_normal_form(W, domain=sp.ZZ)
+    assert [abs(SN[j, j]) for j in range(6)] == [1, 1, 1, 1, 1, 3]
+
+    r1, r2, s1, s2, u, v = sp.symbols("r1 r2 s1 s2 u v")
+    coordinates = (r1, r2, s1, s2, u, v)
+    equations = [sp.prod(t**power for t, power in zip(coordinates, row))-1
+                 for row in W.tolist()]
+    kernel = sp.groebner(equations, *coordinates, order="lex")
+    deck_equations = [r1**3-1, r2-r1**2, s1-r1, s2-r1**2, u-1, v-1]
+    deck = sp.groebner(deck_equations, *coordinates, order="lex")
+    assert all(kernel.reduce(p)[1] == 0 for p in deck_equations)
+    assert all(deck.reduce(p)[1] == 0 for p in equations)
+
+    # Even the entire finite coordinate-permutation group is killed by the
+    # six individual labels.  This includes the projective centralizer's C3.
+    labelled_points = tuple((i, j) for i in range(3) for j in range(3) if i != j)
+    compatible = [(p, q) for p in permutations(range(3))
+                  for q in permutations(range(3))
+                  if all((p[i], q[j]) == (i, j) for i, j in labelled_points)]
+    assert compatible == [((0, 1, 2), (0, 1, 2))]
+
+    a1, a2, a3, a4, b1, b2, b3, b4, x, y = sp.symbols(
+        "a1 a2 a3 a4 b1 b2 b3 b4 x y", nonzero=True)
+    values = {a1:1, a2:1, a3:-1, a4:y,
+              b1:1, b2:1, b3:-1, b4:x}
+    assert (-a1*a2*b4/(a3**2*b3)).subs(values) == x
+    assert (-a4*b1*b2/(a3*b3**2)).subs(values) == y
+    return G, A, W
+
+
+def check_full_orthogonal_quotient():
+    # Frobenius basis has already been certified integral in the main note.
+    GF = sp.Matrix([[0, 0, 0, -1], [0, 2, 5, 0],
+                    [0, 5, 2, 0], [-1, 0, 0, 0]])
+    delta = sp.Matrix([0, 1, -1, 0])
+    assert (delta.T*GF*delta)[0] == -6
+    assert reduce(gcd, map(abs, map(int, GF*delta))) == 3
+    reflection = sp.eye(4)+delta*(delta.T*GF)/3
+    exchange = sp.Matrix([[1, 0, 0, 0], [0, 0, 1, 0],
+                          [0, 1, 0, 0], [0, 0, 0, 1]])
+    assert reflection == exchange
+    tau = -reflection
+    assert tau.T*GF*tau == GF and tau**2 == sp.eye(4)
+    dual_generator = GF.inv()[:, 1]
+    assert (dual_generator.T*GF*dual_generator)[0] == -sp.Rational(2, 21)
+    assert all(q.q == 1 for q in tau*dual_generator-13*dual_generator)
+    assert all(q.q == 1 for q in reflection*dual_generator-8*dual_generator)
+    automorphisms = [a for a in range(21)
+                     if gcd(a, 21) == 1 and (a*a-1) % 21 == 0]
+    assert automorphisms == [1, 8, 13, 20]
+    assert {1, 20, 13, (20*13) % 21} == set(automorphisms)
+
+    M1 = sp.Matrix([[1, 0, 0, 0], [1, 1, 0, 0],
+                    [0, 0, 1, 0], [1, 2, 5, 1]])
+    M2 = sp.Matrix([[1, 0, 0, 0], [0, 1, 0, 0],
+                    [1, 0, 1, 0], [1, 5, 2, 1]])
+    vanishing = sp.Matrix([1, 0, 0, 1])
+    PL = sp.eye(4)+vanishing*(vanishing.T*GF)
+    assert M1.det() == M2.det() == 1 and PL.det() == -1
+    assert all(m.T*GF*m == GF for m in (M1, M2, PL))
+
+    x, y, s, p, t, z = sp.symbols("x y s p t z")
+    discriminant = (1-12*(x+y)+48*(x*x+y*y)-174*x*y
+                    -64*(x**3+y**3)+24*x*y*(x+y)-27*x*x*y*y)
+    symmetric_discriminant = (1-4*s)**3+54*(4*s-5)*p-27*p*p
+    assert sp.expand(symmetric_discriminant.subs({s:x+y, p:x*y})
+                     -discriminant) == 0
+    assert sp.discriminant(t*t-s*t+p, t) == s*s-4*p
+    assert sp.expand((s*s-4*p).subs({s:x+y, p:x*y})-(x-y)**2) == 0
+    assert sp.expand(discriminant.subs({x:z, y:z})-(1-27*z)*(z+1)**3) == 0
+    level7 = sp.symbols("level7")
+    den = 1+13*level7+49*level7**2
+    z7, v7 = level7/den, (1-49*level7**2)/den
+    assert sp.factor(v7*v7-(1+z7)*(1-27*z7)) == 0
+    assert sp.factor(z7.subs(level7, 1/(49*level7))-z7) == 0
+    assert sp.factor(v7.subs(level7, 1/(49*level7))+v7) == 0
+    return automorphisms
+
+
+def main():
+    G, A, W = check_reconstruction_certificates()
+    group = check_full_orthogonal_quotient()
+    print("D21 marked reconstruction: exact certificates passed")
+    print("ample A^2 = 1038; H^2 = 42; E^2 = -12; uniform gap >= 5/7")
+    print("weight rank = 6; Smith factors = (1,1,1,1,1,3); kernel = deck mu_3")
+    print("individual six-point labels leave only identity coordinate permutation")
+    print(f"O(q_T) = {group}; tau = -reflection(delta), delta^2 = -6, div(delta) = 3")
+    print("symmetric quotient and its discriminant/branch equations verified")
+    print("determinant character (x,y,Delta meridians) = (+,+,-); level-7 lift verified")
+
+
+if __name__ == "__main__":
+    main()

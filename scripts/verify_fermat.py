@@ -1194,6 +1194,217 @@ def verify_fermat_hexagon_geometry(gn, nu, theta, cm, rot, inv, pq):
     return {'geometric_frame_group_order':len(group),'frame_permutations':frame_perms}
 
 
+def verify_fermat_neighbor_pencils(gm, n, pq, nu):
+    from collections import Counter
+    from fractions import Fraction
+    from itertools import combinations, product
+    from math import isqrt
+    import sympy as sp
+
+    checks = []
+
+    def check(title, condition):
+        assert condition, title
+        checks.append(title)
+        print('PASS', title, flush=True)
+
+    def shell(gram, norm):
+        """Enumerate every integer vector of exact norm, with rational bounds."""
+        size = gram.rows
+        lower, diag = gram.LDLdecomposition(hermitian=False)
+        upper = [[Fraction(lower.T[i, j]) for j in range(size)]
+                 for i in range(size)]
+        diagonal = [Fraction(diag[i, i]) for i in range(size)]
+        assert all(x > 0 for x in diagonal)
+        coordinates = [0]*size
+        result = []
+
+        def visit(k, budget):
+            if k < 0:
+                if budget == 0:
+                    result.append(tuple(coordinates))
+                return
+            center = sum(upper[k][j]*coordinates[j]
+                         for j in range(k+1, size))
+            radius_squared = budget/diagonal[k]
+            bound = isqrt(radius_squared.numerator//radius_squared.denominator)+1
+            floor = (-center).numerator//(-center).denominator
+            for value in range(floor-bound, floor+bound+2):
+                cost = diagonal[k]*(value+center)**2
+                if cost <= budget:
+                    coordinates[k] = value
+                    visit(k-1, budget-cost)
+            coordinates[k] = 0
+
+        visit(size-1, Fraction(norm))
+        return result
+
+    gn = n.T*gm*n
+    check('neighbor pencil: full MW and primitive N input dimensions',
+          gm.shape == (16, 16) and n.shape == (16, 12)
+          and gm.det() == 1296 and gn.det() == 729
+          and nu.T*gn*nu == gn)
+    p0, q0 = n*pq[:, 0], n*pq[:, 2]
+    m = p0+q0
+    check('orthogonal rational shortest sections and norm-eight sum',
+          (p0.T*gm*p0)[0] == (q0.T*gm*q0)[0] == 4
+          and (p0.T*gm*q0)[0] == 0 and (m.T*gm*m)[0] == 8)
+    m_n = pq[:, 0]+pq[:, 2]
+    check('central divisor primitive and geometric divisibility one',
+          any(int(x) % 2 for x in m_n)
+          and any(int(x) % 2 for x in gn*m_n))
+
+    roots = shell(gm, 4)
+    root_set = set(roots)
+    check('complete rational LDL enumeration: 1848 old minimal sections',
+          len(roots) == len(root_set) == 1848)
+    paired_m = tuple(gm*m)
+    pairing = lambda r: sum(a*b for a, b in zip(paired_m, r))
+    distribution = Counter(map(pairing, roots))
+    check('minimal-section height pairing distribution with P0+Q0',
+          distribution == Counter({-4:22, -3:32, -2:256, -1:352,
+                                   0:524, 1:352, 2:256, 3:32, 4:22}))
+    complement = lambda r: tuple(a-b for a, b in zip(m, r))
+    pairs = sorted({tuple(sorted((r, complement(r)))) for r in roots
+                    if complement(r) in root_set})
+    n_projection = n*(n.T*n).inv()*n.T
+    in_n = lambda r: n_projection*sp.Matrix(r) == sp.Matrix(r)
+    check('eleven decompositions: five in N and six outside N',
+          len(pairs) == 11
+          and sum(in_n(a) and in_n(b) for a, b in pairs) == 5
+          and sum(not in_n(a) and not in_n(b) for a, b in pairs) == 6)
+    r0 = sp.Matrix([0,0,1,0,0,0,0,1,0,0,0,0,-1,-1,-1,0])
+    check('R=T3+T8-S1-S2-S3 is a new section defined over L',
+          tuple(r0) in root_set and in_n(r0) and pairing(r0) == 3
+          and sum(pairing(r) == 3 for r in roots) == 32)
+
+    explicit = [
+        [(1,0,0,0), (0,1,0,0), (1,0,1,1), (0,-1,1,-1)],
+        [(1,0,1,0), (1,0,0,1), (0,-1,1,0), (0,1,0,1)],
+        [(1,-1,1,0), (1,1,0,1), (0,0,1,0), (0,0,0,1)],
+    ]
+    pencil_sets = []
+    for row in explicit:
+        reps = [sp.Matrix(v+(0,)*8) for v in row]+[pq[:, 0], pq[:, 2]]
+        hexagons = [{tuple(sign*nu**j*v)
+                     for sign, j in product([1, -1], range(3))} for v in reps]
+        assert all(len(h) == 6 for h in hexagons)
+        assert all((a.T*gn*b)[0] == 0
+                   for a, b in combinations(reps, 2))
+        pencil_sets.append({tuple(x+y for x, y in zip(a, b))
+                           for h, k in combinations(hexagons, 2)
+                           for a, b in product(h, k)})
+    check('each distinguished frame gives 540 different fiber classes',
+          all(len(ps) == 540 for ps in pencil_sets))
+    common = set.intersection(*pencil_sets)
+    check('three pairwise overlaps equal the common 108-pencil subset',
+          len(common) == 108
+          and all(a & b == common for a, b in combinations(pencil_sets, 2)))
+    check('union of distinguished frame pencils has 1404 fiber classes',
+          len(set.union(*pencil_sets)) == 1404
+          and tuple(m_n) in common)
+
+    s, t, X = sp.symbols('s t X')
+    d = s**2+1
+    ell = s**4+s**2+1
+    h = s**8+s**6+s**4+s**2+1
+    k = sp.expand(ell**2+(s**4+1)*d**2)
+    line = (t*d**2+ell)*X+h-t*k
+    c = s**4+1-t**2*d**2-2*t*ell
+    q = t**2*k-2*t*h+s**4
+    A = t**4+4*t**3-6*t**2+4*t+1
+    B = 2*(t-1)*(t+1)**3
+    check('P0 Q0 line and addition x-coordinate',
+          sp.expand(d-ell*(-s**4)-h) == 0
+          and sp.expand(d*s**6-ell*(-1)-h) == 0
+          and k == 2*s**8+4*s**6+5*s**4+4*s**2+2)
+    check('exact elimination factorization giving the quartic',
+          sp.expand(d**2*(X**3+s**12+1)-line**2
+                    -(d**2*X-k)*(X**2+c*X+q)) == 0)
+    check('quadratic discriminant equals d^2 times the even quartic',
+          sp.expand(c**2-4*q-d**2*(A*(s**4+1)+B*s**2)) == 0)
+    check('Hodge form identity dX wedge ds/(2Y)=dt wedge ds/w',
+          sp.expand(sp.diff(c, t)*X+sp.diff(q, t)+2*line) == 0)
+    a, u, b = sp.symbols('a u b')
+    f = (u**2-a**2)*s**2-2*a*u-b
+    xx, yy = 2*a*u+b, 2*a*s*(u**2-a**2)
+    check('Jacobian map over a^2=A, including the exact twist',
+          sp.expand((u*s**2-a)**2-a**2*(s**4+1)-b*s**2-s**2*f) == 0
+          and sp.expand(yy**2-xx*((xx-b)**2-4*a**4)
+                        -4*a**2*(u**2-a**2)*f) == 0)
+    gp = t**3-3*t**2+3*t+1
+    gq = t**3+3*t**2-3*t+1
+    g = t*gp*gq
+    c4 = 16*(B**2+12*A**2)
+    delta = 256*A**2*(B**2-4*A**2)**2
+    check('factorization of the discriminant and twelve singular fibers',
+          sp.expand(B-2*A+4*gp) == 0
+          and sp.expand(B+2*A-4*t*gq) == 0
+          and sp.expand(delta-2**16*A**2*g**2) == 0
+          and sp.degree(A, t) == 4 and sp.degree(g, t) == 7)
+    check('all finite bad fibers have ord(Delta)=2 and unit c4',
+          sp.gcd(A, sp.diff(A, t)) == 1
+          and sp.gcd(g, sp.diff(g, t)) == 1
+          and sp.gcd(A, g) == 1 and sp.gcd(c4, A*g) == 1)
+    check('fiber at infinity has ord(Delta)=2 and unit c4',
+          sp.degree(delta, t) == 22 and sp.degree(c4, t) == 8
+          and sp.Poly(c4, t).LC() == 256)
+
+    ns_gram = sp.diag(sp.Matrix([[0, 1], [1, 0]]), -gm)
+    section = lambda r: sp.Matrix([1, 1]+list(r))
+    old_zero = sp.Matrix([1, -1]+[0]*16)
+    fiber = sp.Matrix([2, 2]+list(m))
+    new_zero = section(r0)
+    components = [old_zero]
+    for a, b in pairs:
+        selected = [v for v in [a, b] if (sp.Matrix(v).T*gm*r0)[0] == 2]
+        assert len(selected) == 1
+        components.append(section(selected[0]))
+    trivial = sp.Matrix.hstack(fiber, new_zero, *components)
+    trivial_gram = trivial.T*ns_gram*trivial
+    check('twelve nonidentity components and the exact trivial lattice',
+          trivial_gram == sp.diag(sp.Matrix([[0, 1], [1, -2]]), -2*sp.eye(12)))
+    projection = sp.eye(18)-trivial*trivial_gram.inv()*trivial.T*ns_gram
+    eight = [(0,-1,1,-1,-1,0,0,0), (0,0,0,0,-1,1,-1,1),
+             (1,-1,1,0,0,0,0,1), (1,0,1,0,0,1,0,1)]
+    new_generators = [sp.Matrix(v+(0,)*4+(-1,0,0,1)) for v in eight]
+    check('four explicit old shortest sections have new degree one',
+          all(tuple(v) in root_set and in_n(v) and pairing(v) == 3
+              for v in new_generators))
+    height_columns = sp.Matrix.hstack(*(projection*section(v) for v in new_generators))
+    height_gram = -height_columns.T*ns_gram*height_columns
+    check('full new MW height lattice is (3/2) I4, determinant 81/16',
+          height_gram == sp.Rational(3, 2)*sp.eye(4)
+          and height_gram.det() == sp.Rational(1296*4**2, 2**12))
+    invariant_basis = sp.Matrix.hstack(sp.eye(18)[:, :2],
+                                     sp.Matrix([0, 0]+list(p0)),
+                                     sp.Matrix([0, 0]+list(q0)))
+    rational_degrees = fiber.T*ns_gram*invariant_basis
+    check('Galois invariant NS has degree ideal 2 Z for the new pencil',
+          rational_degrees == sp.Matrix([[2, 2, -4, -4]]))
+    rational_vertical = sp.Matrix.hstack(fiber, section(p0), old_zero)
+    check('rational vertical classes exhaust invariant D-perp: Jacobian Q-rank zero',
+          rational_vertical.rank() == 3
+          and fiber.T*ns_gram*rational_vertical == sp.zeros(1, 3)
+          and invariant_basis.row_join(rational_vertical).rank() == 4)
+    check('five rational closed bad places: exact Eisenstein translates',
+          sp.expand(A.subs(t, t-1)) == t**4-12*t**2+24*t-12
+          and sp.expand(gp.subs(t, t+1)) == t**3+2
+          and sp.expand(gq.subs(t, t-1)) == t**3-6*t+6)
+    aa, bb, ww = sp.symbols('aa bb ww')
+    curve = ww**2-aa*(s**4+1)-bb*s**2
+    xmap, ymap = aa*(s**2+s**-2)+bb, aa*ww*(s**4-1)/s**3
+    map_residue = ymap**2-xmap*((xmap-bb)**2-4*aa**2)
+    check('degree-four map to Jacobian satisfies the exact equation',
+          sp.factor(map_residue-aa**2*(s**4-1)**2*curve/s**6) == 0)
+    check('degree-four map relative differential factor is exactly two',
+          sp.factor(sp.diff(xmap, s)*ww-2*ymap) == 0)
+    print(f'Fermat neighbor pencil: {len(checks)} certificate groups passed.', flush=True)
+    return len(checks)
+
+
+
+
 def verify_fermat_extension_groups():
     from collections import Counter
     from fractions import Fraction
@@ -1298,6 +1509,7 @@ def verify_fermat_extension_groups():
         acat[:, 5] = -e[5]+e[9]+e[10]+e[11]
         alpha = uct*acat*uct.inv()
         nu = (cm*rot**2)**2
+        verify_fermat_neighbor_pencils(gm, n, pq, nu)
         theta = ident+2*nu
         gens = [cm, rot, inv, alpha]
         check('four previously established isometries and norm-three duality',
