@@ -608,6 +608,13 @@ def verify_fermat_full_mw():
     check(all(on_surface(P, t) for P in frame), "A2(2)^4 frame sections")
     check(G0 == sp.kronecker_product(sp.eye(4), 2*A2),
           "orthogonal A2(2)^4 height matrix")
+    check(all((scale_var(P[0], -K2.one), scale_var(P[1], -K2.one)) == P
+              for P in frame), "delta=+1 on the eight elementary frame sections")
+    # Together with the Phi_12 eigenvalue on H^(2,0), these two nondegenerate
+    # opposite-delta blocks prove rank 16 without determinant/saturation input.
+    # Torsion-freeness then makes this full-rank subgroup suffice for descent.
+    check(G0.det()*G3.det() == 12**4*1296 != 0,
+          "sixteen independent witnesses for the constant-field upper bound")
     A = (-t**4-ll**2, hh*(ll*t**4+1))
     B = (-ll**2*t**4-1, hh*(t**6+ll*t**2))
     mu = ll*z2**2

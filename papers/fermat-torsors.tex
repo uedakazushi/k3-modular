@@ -1,4 +1,4 @@
-% Fermat型K3曲面の楕円構造と算術的torsor。2026-12-01 / v2.2
+% Fermat型K3曲面の楕円構造と算術的torsor。2026-12-01 / v2.3
 % LuaLaTeXはrepoの.latexmkrcで指定する。
 \RequirePackage{fix-cm}
 \documentclass[a4paper,11pt]{ltjsarticle}
@@ -7,7 +7,7 @@
 \title{Fermat型K3曲面の楕円構造と算術的torsor\\
 \large 整数Mordell--Weil格子、Nikulin商、最小定数体}
 \author{}
-\date{2026年12月1日\quad v2.2}
+\date{2026年12月1日\quad v2.3}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -130,7 +130,8 @@ $2$ 進を含む整数超越Galois表現でも等長を与える。
 \subsection{全切断格子から有限配置へ}
 
 証明を支えるのは、元の $s$-楕円構造に関する全MW格子 $M$ の明示的な整数模型である。
-Shiodaの理論から既知である階数16と行列式 $6^4$ を入力とし、
+階数16を明示切断と位数12の自己同型から確認し、整数格子の確定には
+Shiodaの理論から既知である行列式 $6^4$ を入力する。
 十六本の高さ4の切断、glue、Galois作用行列を与える。
 全切断が個々に定義される最小体は
 \[
@@ -138,6 +139,9 @@ Shiodaの理論から既知である階数16と行列式 $6^4$ を入力とし�
  \qquad \operatorname{Gal}(K_{\mathrm{MW}}/\mathbb Q)
  \simeq C_3\rtimes\operatorname{SD}_{16}.
 \]
+この48次という最小性は、全階数の部分群からのGalois降下と三切断の係数の回収によって示す。
+その証明に整数基底の飽和や超越格子の判別式は必要ない
+（補題\ref{lem:ft-full-rank-constant-descent}、系\ref{cor:c3f-field-of-definition}）。
 ここで $\operatorname{SD}_{16}$ は位数16の半二面体群である。
 正規な $C_3$ の固定格子 $N=M^{C_3}$ はCoxeter--Todd格子 $K_{12}$ と同型になる。
 $N$ の756最短元をEisenstein単数による126個の六角形にまとめると、
@@ -172,6 +176,8 @@ $\mathbb Q(t)$ 上で式\eqref{eq:ft-surface}と一致する。
 本稿は全十六基底が $K_{\mathrm{MW}}$ 上にあること、
 その高さ行列式が既知の全格子の行列式 $6^4$ に等しいこと、
 切断座標から体の生成元を回収できることを個別に証明する。
+48次という判定自体は、十六切断の全階数性と係数回収だけを用い、
+高さ行列式による整数飽和の確認から独立である。
 さらに補題\ref{lem:ft-shifted-splitting-field}で、
 同論文の補助有理楕円曲面の最小切断体も $K_{\mathrm{MW}}$ であり、
 $\sqrt2$ による底変数の平行移動後、基礎体 $\mathbb Q(\sqrt2)$ を含む最小体は
@@ -972,6 +978,28 @@ K3格子のunimodularityと既知の超越格子から、判別形式も
 
 \subsubsection{全切断の最小定義体}
 
+\begin{lemma}[全階数部分群による定数体の判定]
+\label{lem:ft-full-rank-constant-descent}
+$k$ を標数0の体、$E/k(t)$ を楕円曲線とし、
+$M=E(\bar k(t))$ が有限階数でtorsion-freeであると仮定する。
+切断 $P_1,\ldots,P_m$ が $M\otimes\mathbb Q$ を張るなら、
+任意の代数的定数体 $k\subset K\subset\bar k$ について
+\[
+ M=E(K(t))
+ \quad\Longleftrightarrow\quad
+ P_1,\ldots,P_m\in E(K(t)).
+\]
+特に全切断の最小定数体は、この有限個の切断の係数体の合成に等しい。
+\end{lemma}
+\begin{proof}
+右辺を仮定する。任意の $P\in M$ に対し、ある正整数 $n$ について
+$nP\in\sum_j\mathbb ZP_j$ となる。
+$\gamma\in\operatorname{Gal}(\bar k/K)$ に対し
+$n(\gamma P-P)=0$ であり、torsionの不在から $\gamma P=P$ となる。
+座標のGalois降下により $P\in E(K(t))$ である。逆は明らかである。
+有限個の有理関数の係数は有限代数拡大を生成するので、最小体についての結論も従う。
+\end{proof}
+
 \begin{corollary}\label{cor:c3f-field-of-definition}
 $\mathbb Q$ 上の模型 $Y^2=X^3+s^{12}+1$ を固定する。
 全ての幾何学的切断が個々に定義される最小の係数体は
@@ -982,11 +1010,33 @@ $\mathbb Q$ 上の模型 $Y^2=X^3+s^{12}+1$ を固定する。
 これは切断の集合が安定になる体ではなく、各切断の座標関数が定義される体の主張である。
 \end{corollary}
 \begin{proof}
+まず、ここで必要な階数と定数体を整数飽和の議論から独立に確認する。
+原始12乗根 $\zeta_{12}$ に対し、
+\[
+ \eta:(s,X,Y)\longmapsto(\zeta_{12}s,X,Y)
+\]
+は $\mathcal F$ の自己同型を定める。無限遠座標
+$(u,X_\infty,Y_\infty)=(s^{-1},s^{-4}X,s^{-6}Y)$ では
+$(u,X_\infty,Y_\infty)\mapsto
+(\zeta_{12}^{-1}u,\zeta_{12}^{-4}X_\infty,\zeta_{12}^{-6}Y_\infty)$ である。
+この自己同型は正則2形式 $ds\wedge dX/Y$ に
+$\zeta_{12}$ 倍で作用する。従って有理超越格子上の作用の特性多項式は
+$\Phi_{12}$ を因子に持ち、$\operatorname{rk}T(\mathcal F)\ge4$、
+$\rho(\mathcal F)\le18$ である。
+全fiberが既約なのでShioda--Tate公式より $\operatorname{rk}M\le16$ となる。
+一方、明示した八本 $\mathcal A$ と八本 $\mathcal T$ は、
+$\delta$ の固有値がそれぞれ $1,-1$ であるため直交し、各高さ行列は
+$A_2(2)^{\oplus4}$ と $D_4\otimes A_2$ で非退化である。
+従ってこれらの十六本は独立であり、$\operatorname{rk}M=16$ を得る。
+torsionがないことは、全fiberが既約で非零切断の高さが4以上であることから既に示した。
+
 $r=(\theta^4-3)/2$, $\zeta=(-1+ir)/2$ なので、
-基底\eqref{eq:c3f-full-basis}の全座標はこの体に属する。
-群法則は $\mathbb Q(s)$ 上で定義されているため、全切断がこの体上で定義される。
-逆に $A$ の $X$ 座標の定数項から $\lambda^2$、従って
-$\lambda=(\lambda^2)^2/2$ が回収できる。
+この十六本の全座標は $K_{\mathrm{MW}}$ に属する。
+補題\ref{lem:ft-full-rank-constant-descent}を適用すれば、
+全切断が $K_{\mathrm{MW}}$ 上で定義される。
+この上界には、十六本が整数基底であることを用いていない。
+逆に、三切断 $R_0^+,T_+,T_-$ から定数体を回収できる。
+$R_0^+=(\lambda s^2,s^6+1)$ の $X$ 座標の二次係数は $\lambda$ である。
 $T_+$ の係数から $\theta^2$ と $r\theta$ が分かり、
 $r=(\theta^4-3)/2$ を用いて $\theta$ が回収できる。
 $T_-$ と $T_+$ の $s^5$ 係数の比は $i$ である。
@@ -1182,8 +1232,10 @@ $\mathbb Q(i,\beta_0,\beta_1)$ を含むと記載され、
 この同定は、元の $\mathbb Q$ 模型の最小次数を96とする
 掲載Theorem 1.5の記述との不一致を解消するものではない。
 元模型では平行移動を戻した後の48次体が最小となる。
-上の比較は全十六基底による上界、切断係数からの下界、
+上の比較は十六独立切断とtorsionの不在による上界、三切断の係数からの下界、
 公開多項式の証明書と必要な座標恒等式に基づく。
+特に48次という最小性の判定は、全整数基底の飽和や
+Shiodaの超越格子の判別式スケーリングを必要としない。
 先行文献の全補助コードを再実行したという主張は含まない。
 \end{remark}
 

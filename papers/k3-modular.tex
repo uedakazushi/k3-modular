@@ -1,4 +1,4 @@
-% 判別式21のK3族の整数周期とHilbertモジュラー境界。2026-12-01 / v2.2
+% 判別式21のK3族の整数周期とHilbertモジュラー境界。2026-12-01 / v2.3
 % LuaLaTeXはrepoの.latexmkrcで指定する。
 \RequirePackage{fix-cm}
 \documentclass[a4paper,11pt]{ltjsarticle}
@@ -6,7 +6,7 @@
 \hypersetup{pdftitle={判別式21のK3族の整数周期とHilbertモジュラー境界},pdfauthor={}}
 \title{判別式21のK3族の整数周期とHilbertモジュラー境界}
 \author{}
-\date{2026年12月1日\quad v2.2}
+\date{2026年12月1日\quad v2.3}
 \begin{document}
 \maketitle
 
@@ -2995,6 +2995,70 @@ $A^2=25\cdot42-12>0$ と合わせ、Nakai--Moishezonの判定
 この議論はPicard数18を仮定していない。
 \end{proof}
 
+\begin{lemma}[Picard跳躍点での原始閉包とHodge等長写像]
+\label{lem:c8d21-special-fiber-gluing}
+一つの基点からの経路により全cohomologyを同じK3格子 $\Lambda$ へ標識し、
+$N=N_\infty$、$T=N^\perp\subset\Lambda$ とする。
+$s\in\mathcal S$ に対し
+\[
+ K_s=T\cap H^{1,1}(Y_s),\qquad
+ K_s^\sharp=T^\vee\cap(K_s\otimes\Q)
+\]
+と置く。このとき次が成り立つ。
+\begin{enumerate}
+ \item $\NS(Y_s)$ は $N\oplus K_s$ の $\Lambda$ 内での原始閉包であり、
+ \[
+  \NS(Y_s)/(N\oplus K_s)\simeq K_s^\sharp/K_s,
+  \qquad T(Y_s)=K_s^\perp\cap T.
+ \]
+ 特に $K_s=\Z v$、$v$ はprimitive、$v^2=-2m$、
+ $d=\operatorname{div}_T(v)$ の場合は
+ \[
+  [\NS(Y_s):N\oplus\Z v]=d,\qquad
+  |\det\NS(Y_s)|=\frac{42m}{d^2}.
+ \]
+ \item $\gamma\in\widetilde{\mathrm O}^{+}(T)$ が $s,t\in\mathcal S$ の周期直線を対応させるなら、
+ $\mathrm{id}_N\oplus\gamma$ は両fiberの全 $H^2$ の整数Hodge等長写像へ一意に延びる。
+ この主張に $\NS(Y_s)=N$ という仮定は不要である。
+ \item $\mathcal P(\mathcal S)$ の周期は、どの $r\in T$、$r^2=-2$ に対しても
+ $r^\perp\cap\mathcal D_T$ に属さない。
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+$N,T$ はunimodularな $\Lambda$ 内で互いのprimitive直交補なので、
+判別形式の反等長写像 $\alpha:A_T\to A_N$ を用いて
+\[
+ \Lambda=\{(n,t)\in N^\vee\oplus T^\vee:
+                  n\bmod N=\alpha(t\bmod T)\}
+\]
+と書ける。$n$ は常に型 $(1,1)$ であるから、$(n,t)$ が代数的となる必要十分条件は
+$t\in K_s\otimes\Q$ である。
+全ての $t\in K_s^\sharp$ に対し $\alpha(t\bmod T)$ を代表する $n\in N^\vee$ を選べるので、
+$T$ 側への射影 $\NS(Y_s)\to K_s^\sharp$ は全射であり、その核は $N$ である。
+さらに $K_s$ で商を取ると、主張した商群の同型を得る。
+有理部分空間との交わりとしての表示から原始閉包の主張が従い、直交補を取ると
+$T(Y_s)=K_s^\perp\cap T$ となる。
+階数1の場合には、pairingの最大公約数の定義から
+$K_s^\sharp=d^{-1}\Z v$ である。指数は $d$ であり、
+$|\det N|=21$ と直和の判別式を用いれば表示した公式を得る。
+
+$\gamma$ は $A_T$ 上で恒等的に作用するので、
+$\mathrm{id}_N\oplus\gamma$ は上のgluingのグラフを保ち、$\Lambda$ の整数等長写像となる。
+拡張は有理直交分解 $\Lambda_\Q=N_\Q\oplus T_\Q$ 上で既に決まっているので一意である。
+周期直線を対応させるという仮定からHodge等長写像であり、
+同時に追加代数格子 $K_s$ と $K_t$、およびその原始閉包も対応させる。
+
+最後に、もし $r\in T$、$r^2=-2$ が周期と直交すれば、$r$ は整数の型 $(1,1)$ の類である。
+K3曲面のRiemann--Rochにより $r$ または $-r$ は非零の有効因子類になる。
+しかし $r\perp N$ なので、これは補題\ref{lem:c8d21-ample}のample類 $A$ との交点が0であり、矛盾する。
+\end{proof}
+
+例えば対角の一般点では $v^2=-6$、$d=3$ なので、$N\oplus\Z v$ の指数3の飽和から
+判別式14を回収する。これに対して $(-2)$ の消滅方向は滑らかな族の内側では代数的にならず、
+判別曲線への退化で現れる。以上は判別群のgluingとample性の帰結であり、
+特殊fiberでも階数4の $T$ をそのfiberの超越格子と呼び替えてはいない。
+
 \begin{lemma}[標識付き商から完全交差への持上げ]\label{lem:c8d21-cover}
 $s,t\in\mathcal S$ とし、$\varphi:Y_s\to Y_t$ は $N_\infty$ の個別の標識を保つ同型とする。
 このとき $\varphi$ は $g$ と可換な同型 $\widehat\varphi:Z_s\to Z_t$ に持ち上がり、
@@ -3113,10 +3177,8 @@ $N_\infty$ の標識と定理\ref{thm:c7d21-absolute-periods}の整数周期に�
 
 二点 $s,t\in\mathcal S$ が同じ周期像を持つとする。
 経路によるmarkingを用いると、ある $\gamma\in\Gamma$ がそれらのHodge直線を対応させる。
-$N_\infty$ と $T$ はK3格子内で互いのprimitive直交補であり、
-$\gamma$ は $A_T$ 上で恒等的に作用する。
-従って $\mathrm{id}_{N_\infty}\oplus\gamma$ は、判別群の反isometryによるgluingを保ち、
-全 $H^2$ の整数Hodge isometryへ延びる。
+補題\ref{lem:c8d21-special-fiber-gluing}より、$\mathrm{id}_{N_\infty}\oplus\gamma$ は、
+Picard数の跳躍点を含めて全 $H^2$ の整数Hodge isometryへ一意に延びる。
 補題\ref{lem:c8d21-ample}の $A$ は標識内にあるので、このisometryはample類をample類へ送る。
 強いglobal Torelli theorem
 \cite[Chapter~7, Theorem~5.3]{Huybrechts2016}により、
@@ -3153,7 +3215,7 @@ $\mathcal D_T$ における $\mathcal P(\mathcal S)$ の逆像上で、$\Gamma$ 
 \end{corollary}
 
 \begin{proof}
-$\gamma\in\Gamma$ が $Y_s$ の周期直線を固定すれば、上の証明と同じgluingにより
+$\gamma\in\Gamma$ が $Y_s$ の周期直線を固定すれば、補題\ref{lem:c8d21-special-fiber-gluing}により
 $\mathrm{id}_{N_\infty}\oplus\gamma$ は $H^2(Y_s,\Z)$ の整数Hodge isometryになる。
 これはample類 $A$ を固定するので、強Torelliにより、このisometryを誘導する
 $N_\infty$ の標識付き自己同型が存在する。
