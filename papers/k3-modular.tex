@@ -1,4 +1,4 @@
-% K3曲面族と保型形式：統合研究ノート。2026-11-30 / v1.5
+% K3曲面族と保型形式：統合研究ノート。2026-11-30 / v1.6
 % LuaLaTeXはrepoの.latexmkrcで指定する。
 \RequirePackage{fix-cm}
 \documentclass[a4paper,11pt]{ltjsarticle}
@@ -52,7 +52,7 @@
 \setlength{\emergencystretch}{2em}
 \title{K3曲面族と保型形式\\\large 特異点・楕円構造・周期写像の統合研究ノート}
 \author{}
-\date{2026年11月30日\quad v1.5}
+\date{2026年11月30日\quad v1.6}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -69,22 +69,29 @@
 内在的なBrauer類 $x\mapsto x^2/4\bmod\Z$ が十五個の非零2-torsorから
 唯一のKummer曲面を選ぶ。very generalな係数では、元のKummerからJacobianへの
 dominantな有理写像の次数はちょうど $4n^2$ である。
+三つの主偏極商は六つの種数2曲線を与え、九本のRichelot isogenyが $K_{3,3}$ をなし、
+四つのKummer曲面間の全写像次数も決まる。
 判別式21では商前後の
 超越格子・分岐level3と階数4の局所周期系を求める。
 対角では $T=U\oplus\langle14\rangle$ と整数的に決定し、
 逆周期をlevel 7のeta式で記述して射影monodromyを $\Gamma_0(7)^+$ と同定する。
 さらにFricke反射、norm-Euclid除法と体積比較を用い、二変数族の全monodromyを
 $\PSL_2(\mathcal O_{\Q(\sqrt{21})})\rtimes C_2$ と決定する。
+monodromyの整数環から全不変格子を四分類し、偏極の判別式によって
+共通定数を除く整数Frobenius標識を得る。
 二次Hecke曲線の節点をCM判別式 $-15$ で説明し、
 Fermat点では十六本の切断から全MW格子とGalois作用を求め、
 有理数体上の全切断を二本で生成し、三次Galois部分群の固定格子にCoxeter--Todd格子を得る。
 楕円構造と零切断を保つ位数144の群を分類し、三次被覆作用が3-modularityを与えること、
-一つの明示involutionを加えると全格子対称群を生成することを示す。
+一つの明示involutionを加えると全Coxeter--Todd対称群を生成することを示す。
+そのinvolutionのNSへの延長障害をglueから証明し、全MW格子の直交群を位数995328と決定する。
 例外型では $E_7\to E_6\to D_5\to A_4$ の準引戻しを接続し、
 導手と法線係数の二乗・一次因子を比較する。$A_4$ 隣接では非正規なHodge錐と
 正規な粗空間を区別し、係数商stackに残る安定化群の差を記述する。
 次の $H_{26}$ 因子はSegre錐に正規化され、その導手上の二重被覆と
 $A_3$ 境界の異なる二つの格子増大を対応させる。
+Segre環を判別核の全保型形式環と同定し、導手の二重被覆を
+二つの $A_1$ の標識忘却として説明する。重さ2の有理型生成元は楕円底の平行移動を測る。
 既知の構成・外部定理と本書の直接計算を区別し、
 e14の現行原稿へ必要な仮定と固定版を付して接続する。
 本書は研究段階のノートであり、全内容の新規性の確認と人間による最終確認は未了である。
@@ -124,6 +131,9 @@ $A_2(2)^{\oplus2}$ の全体を与える。
 第\ref{sec:c5f-geometric-symmetry}節では、楕円構造と零切断を保つ位数144の群と
 算術作用を比較し、三次作用 $\nu$ が $1+2\nu$ による3-modularityを説明する。
 幾何・算術群による756最小切断の五軌道と、全格子対称群への一つの追加生成元も与える。
+第\ref{sec:c6f-primitive-glue}--\ref{sec:c6f-geometric-discriminant}節では
+全MW格子から固定格子を内在的に復元し、全等長群と判別核を決定する。
+追加生成元は同じ埋込みを保つNS等長へ延びず、楕円構造を変えるだけでは実現できない。
 二次Hecke曲線の節点はCM判別式 $-15$ の非主イデアル類による二本のisogenyであり、
 そこでの六次被覆はPicard数20・MW階数18となる。
 \item \textbf{二次対応と非主偏極。}
@@ -134,6 +144,8 @@ $T_X=U\oplus\langle2\rangle\oplus\langle-6\rangle$ を確定する。
 その偏極kernelの三つの位数2部分群で商を取ると、
 最大整環 $\Z[\sqrt3]$ を保ったまま主偏極の種数2 Jacobianへ移る。
 整数基底で追えるこの三つの対応が、既知の判別式12のHilbert模型へ橋を架ける。
+第\ref{sec:c6d12-richelot}節で二つずつの主偏極と九つのRichelot対応を決定し、
+六曲線の $K_{3,3}$ 配置と、四Kummer曲面間の全有理写像次数を得る。
 別に明示したNikulin被覆は、十二本の $I_2$ と全MW格子を持つがKummerではない。
 元のKummer曲面と判別群・行列式が一致しても、位数2の判別形式が両者を区別する。
 さらに35候補を分類して超越格子を決定し、元のK3の超越格子と全直交群が一致することを示す。
@@ -156,7 +168,9 @@ Kodaira--Spencer写像の階数2により、very generalな曲面の格子まで
 Frobenius比と上半平面座標を比較する。
 第\ref{sec:c5d21-full-monodromy}節でFricke変換を四次元へ戻し、
 全monodromyが全判別核と一致することを証明する。
-その論証は具体的な整数周期基底の同定を必要とせず、後者を未解決として区別する。
+その論証を入力に、第\ref{sec:c6d21-invariant-lattices}節で整数環と四つの不変格子を分類し、
+第\ref{sec:c6d21-integral-marking}節で共通定数を除く整数標識を決定する。
+周期列 $\Pi$ と整数超越cycleのperiod列 $G_F\Pi$ の双対規約は区別する。
 $(1,3)$ 偏極の四つの主偏極商は、Hilbert領域の符号を変える次数4の対応を与える。
 \item \textbf{特異点の隣接と保型形式の因子。}
 第\ref{sec:shiga-adjacent}節では $Q_{10}$ から $Z_{11}$ のHeegner因子への
@@ -175,10 +189,19 @@ $D_4/C_4/F_4$ の不変式環を次数2・3の有限被覆で結ぶ。
 第\ref{sec:c5e-segre}--\ref{sec:c5e-a3-normal}節では $H_{26}=0$ をSegre錐に正規化し、
 導手の二重被覆と $A_3$ 境界を調べる。交差式 $H_{26}|_{a=0}=-12r\kappa^2$ の
 二つの因子は $A_2$ と $2A_1$ への異なる増大を表し、法線係数は $r$ となる。
+第\ref{sec:c6e-segre-modular}節の全環同定と
+第\ref{sec:c6e-conductor-modular}節の導手の標識被覆により、
+非正規性、反射分岐、$I_3^*$ の整数格子が一つの構造として説明される。
+第\ref{sec:c6e-meromorphic-chart}節では一つの極因子を許した自由環を具体的な底平行移動で表す。
 \end{enumerate}
 
 これは既知理論を含む現在の到達点の案内であり、四項目全体の新規性を主張するものではない。
 各節には仮定、証明、外部定理の参照箇所、検算の範囲を置く。
+$1+\sqrt3$ による自己Richelot現象は\cite[Proposition~3.4]{BruinFlynnShnidman2023}に既出であり、
+本書は三商を共通格子に置いた六偏極の配置を記述する。
+またSegre側の全形式環の生成重さ・Hilbert級数と有理型自由環は
+\cite[Theorems~5.4, 6.8]{WangWilliams2024Poles}を入力とし、
+本書の比較はK3係数による関係式、正規化、導手と標識忘却を具体化するものである。
 三つの主偏極商の選択は $\PP^1(\mathbb F_2)$、
 四つのglueの有限二次形式は $\PP^1(\mathbb F_3)$ によって説明される。
 同じ曲面や有理周期の間でも、偏極kernel、整数判別標識、isogenyの核を保持すると
@@ -2069,9 +2092,134 @@ $D_{20}=0$ の一般点では二枝が合流する。
  {(1-t^4)(1-t^6)(1-t^7)(1-t^8)(1-t^9)(1-t^{10})^2(1-t^{12})}
 \end{equation}
 となる。これは三つの小行列式の重さ17,19,20とも整合する。
-この環を $2U\oplus A_2(-1)\oplus A_1(-1)$ の特定の算術群の
-全保型形式環と同一視する問題は、群・標識・境界での延長の比較を含めて残す。
-上で確定したのは係数環の正規化、導手、分岐、Hilbert級数である。
+\subsection{Segre環は判別核の全保型形式環である}
+\label{sec:c6e-segre-modular}
+
+\S\ref{sec:c5e-segre}の正規化を、Hodge重さを保って保型的に同定する。
+以下で用いる外部結果は、既に確定した $A_4$ 族の周期比較と
+Wang--Williamsの全保型形式環のHilbert級数である。
+後者の環の生成重さ・次元公式そのものは既知であり、ここで加えるのは
+その環を具体的なK3係数、導手、Segreの三関係で実現する比較である。
+
+\begin{lemma}[超平面安定群の正確な制限]
+\label{lem:c6e-stabilizer}
+$L=2U\oplus A_4(-1)$ とし、$A_4$ を
+$\{(z_1,\ldots,z_5)\in\Z^5:\sum z_i=0\}$ の負の標準内積で表す。
+\[
+ v=(2,2,2,-3,-3),\qquad
+ M=v^\perp_L=2U\oplus A_2(-1)\oplus A_1(-1)
+\]
+と置くと、制限によって
+\begin{equation}\label{eq:c6e-stabilizer}
+ \operatorname{Stab}_{\widetilde O^+(L)}(v^\perp)
+       \xrightarrow{\sim}\widetilde O^+(M)
+\end{equation}
+を得る。左辺の元は $v$ 自身を固定する。
+さらに $[O^+(M):\widetilde O^+(M)]=2$ であり、非自明な剰余類は
+中心元 $-I_M$ で代表される。
+\end{lemma}
+\begin{proof}
+$v^2=-30$、$\operatorname{div}_L(v)=5$ であり、
+$M\oplus\Z v\subset L$ の指数は6である。
+$\delta=e_3-e_4$ は
+\[
+ \delta=\frac v6+\gamma,\qquad
+ \gamma=(-1/3,-1/3,2/3,-1/2,1/2)\in M^*,\qquad
+ \gamma^2=-7/6
+\]
+と分解する。$[\gamma]$ は $A_M\cong\Z/6$ を生成し、
+$[(\gamma,v/6)]$ が指数6のglueを生成する。
+二成分の平方の和は $-7/6-5/6=-2$ なので、このglueは等方的である。
+
+超平面を保つ $g\in\widetilde O^+(L)$ は $gv=\pm v$ を満たす。
+しかし $[v/5]$ は $A_L\cong\Z/5$ の生成元なので、判別群を固定する $g$ に
+$gv=-v$ は許されない。$v$ を固定してglueを保つためには
+$g|_M$ が $[\gamma]$ を固定しなければならず、従って $g|_M$ は判別核に属する。
+逆に $h\in\widetilde O^+(M)$ は $h\oplus\mathrm{id}_{\Z v}$ としてglueを保ち、
+$L$ へ延長する。この延長は $[v/5]$ も固定するので $\widetilde O^+(L)$ に属する。
+正の二平面の向きは直交補への制限で保たれ、核もない。
+最後に $q_M([\gamma])=-7/6\bmod2\Z$ の直交群は $\{1,-1\}$ であり、
+$-I_M$ が非自明元を実現する。
+\end{proof}
+
+\begin{theorem}[K3係数による全環の表示]
+\label{thm:c6e-segre-full-ring}
+$\mathcal B_H$ は式\eqref{eq:c5e-segre-ring}の重み付き環とする。
+式\eqref{eq:c4e-a4-modular}の周期比較と、その $H_{26}$ 超平面への制限の下で
+\begin{equation}\label{eq:c6e-segre-full-ring}
+ M_*(\widetilde O^+(M))=\mathcal B_H.
+\end{equation}
+従って $\Proj\mathcal B_H$ は $\widetilde O^+(M)$ のBaily--Borelコンパクト化であり、
+有限写像 $\Proj\mathcal B_H\to\Proj\mathcal A_H$ は
+$A_4$ 保型商内の閉じたHeegner因子の正規化である。
+$H_{26}=0$ のvery generalな曲面について
+\begin{equation}\label{eq:c6e-H26-lattices}
+ \NS=U\oplus E_8(-1)\oplus A_5(-1),\qquad
+ T=M,\qquad \MW=0.
+\end{equation}
+元の $x$ 楕円構造のファイバーは $II^*+I_6+8I_1$ である。
+\end{theorem}
+\begin{proof}
+\S\ref{sec:c4e-a4-normal}で $H_{26}$ の零因子は $v^\perp$ のHeegner軌道と同定した。
+$A_4$ の全形式環は多項式環であり、その周期写像は一般点で次元を保つ。
+従って、一つの超平面への制限像はその既約な零因子に稠密である。
+制限の核は高さ1の素イデアルで、既約式 $H_{26}$ を含むから
+正確に $(H_{26})$ である。補題\ref{lem:c6e-stabilizer}により、これから
+\[
+ \mathcal A_H\hookrightarrow M_*(\widetilde O^+(M))
+\]
+を得る。これは生成重さだけから周期写像の単射性を推測したものではない。
+
+制限された係数の有理式
+\[
+ \lambda=\frac{Aa+B\kappa}{\kappa}
+\]
+は重さ10の、判別核に不変な有理型形式である。
+式 $H_{26}=0$ により $\lambda^2=B^2-AC$ を満たす。
+Hodge直線を局所的に自明化すると、右辺は正則函数である。
+正規な周期領域上の有理型函数がこのmonic方程式を満たす以上、極を持たず正則である。
+境界では $\dim\mathcal D_M=5$ に対するKoecher原理を用いる。
+従って三つの正規化関係は正則形式の恒等式となり、
+$\mathcal B_H\hookrightarrow M_*(\widetilde O^+(M))$ へ延びる。
+
+\cite[Theorem~6.8, Appendix~A.2(4)]{WangWilliams2024Poles}が与える全環の級数は
+\[
+ \frac{1+t^{10}-t^{17}-t^{19}}
+ {(1-t^4)(1-t^6)(1-t^7)(1-t^8)(1-t^9)(1-t^{10})(1-t^{12})}.
+\]
+これは式\eqref{eq:c5e-segre-hilbert}と同じ有理函数である。
+従って各重さで既に単射な包含の両辺の次元が等しく、全環の等式が従う。
+正規化とBaily--Borelの主張はこの等式と有限双有理性による。
+
+一般周期の超越格子は原始部分格子 $M$ であり、$\rho=22-7=15$ である。
+既存の $II^*$ と $I_6$ から自明格子 $U\oplus E_8(-1)\oplus A_5(-1)$ を得る。
+その階数は15、判別式の絶対値は6なので、同階数の整数拡大の指数は1である。
+従って自明格子が全 $\NS$ であり、Shioda--Tateの完全列から $\MW=0$ となる。
+残る八つが単純な $I_1$ であることは一般の判別式から従い、例えば
+$(a,\kappa,r,g_{10},g_{12},f_4,f_6)=(1,1,1,0,12,1,1)$ で
+残余次数8の多項式が平方因子を持たないことを有理数上で確認できる。
+\end{proof}
+
+全群と判別核の射影的な作用は同じであるが、Hodge重さを保った環は異なる。
+$a,\kappa$ だけが奇数重さを持つので
+\begin{equation}\label{eq:c6e-segre-even-ring}
+ M_*(O^+(M))=\mathcal B_H^{\mathrm{ev}}
+     =\C[f_4,f_6,A,B,C,\lambda,a^2,a\kappa,\kappa^2].
+\end{equation}
+右辺は $\mathcal B_H$ 内の部分環としての表示である。
+さらに $R=\C[f_4,f_6,A,B,C]$、$(U,V,W)=(a^2,a\kappa,\kappa^2)$ とすると
+\begin{equation}\label{eq:c6e-segre-even-defect}
+ \mathcal A_H^{\mathrm{ev}}
+  =R[U,V,W]/(UW-V^2,\ AU+2BV+CW),\qquad
+ \mathcal B_H^{\mathrm{ev}}/\mathcal A_H^{\mathrm{ev}}=R(-10).
+\end{equation}
+後者は式\eqref{eq:c5e-segre-conductor}で偶数部分を取った完全列である。
+従って導手は $(U,V,W)$ で、正規化との差は $\Proj$ に移っても消えない。
+\S\ref{sec:c4e-a4-coarse}の $A_4$ 隣接とは異なり、今回は粗空間自体が非正規である。
+一般の導手上では正規化前後の係数商stackにともに $\mu_2$ が残り、
+重さ10の $\lambda$ はこの $\mu_2$ に固定されるため、二枝は交換されない。
+以上から境界込みの粗空間の正規化は確定するが、K3のmoduli stackとの同一視を
+追加で主張するものではない。
 
 \subsection{\texorpdfstring{$A_3$}{A3} へ降りる二つの境界とtrialityの尖点}
 \label{sec:c5e-a3-boundary}
@@ -2141,7 +2289,7 @@ $(2,3,7),(3,4,8),(2,3,8),(3,5,9)$ となる直接計算による。
 \end{equation}
 従って導手の二重被覆が分岐する条件 $D_{20}=0$ は、
 $\kappa=0,r\ne0$ 上で $I_2^*\to I_3^*$ という追加の増大を表す。
-ここで主張しているのは一般点のfiber型であり、この追加層の全NS格子を別途確定したとは扱わない。
+この追加層の全NS格子と超越格子は、命題\ref{prop:c6e-conductor-ring}で導手の標識被覆から決定する。
 
 trialityの三次式との接続も明示できる。
 この $A_3$ 層では $t_{16}=-3r^2,t_{24}=-2r^3$ なので
@@ -2263,8 +2411,176 @@ $\kappa$ の超平面の整数反射は判別群に $-1$ として作用する�
 
 この比較は、係数環の正規化、内部のHeegner因子、法線係数、
 trialityの尖点を同じ式で追うものである。
-境界を含む周期orbifoldと係数商stackの同一視、
-および $\mathcal B_H$ の全保型形式環としての記述は引き続き別の課題である。
+$\mathcal B_H$ の全保型形式環としての記述は定理\ref{thm:c6e-segre-full-ring}で得た。
+次節では導手上の算術群と分岐を特定する。境界を含む周期orbifoldと係数商stackの比較は残る。
+
+\subsection{導手は二つの \texorpdfstring{$A_1$}{A1} の標識を忘れる二重被覆である}
+\label{sec:c6e-conductor-modular}
+
+\begin{proposition}[導手上の算術群と分岐格子]
+\label{prop:c6e-conductor-ring}
+$N=2U\oplus2A_1(-1)$ と置く。
+正規化の導手と元の導手の環はそれぞれ
+\begin{align}
+ M_*(\widetilde O^+(N))
+  &=\mathcal B_H/(a,\kappa)
+    =R[\lambda]/(\lambda^2-B^2+AC),\label{eq:c6e-conductor-stable}\\
+ M_*(O^+(N))&=R.\label{eq:c6e-conductor-full}
+\end{align}
+$O^+(N)/\widetilde O^+(N)$ は位数2であり、判別群の二つの平方 $-1/2$ の類を交換する。
+その非自明元は $\lambda\mapsto-\lambda$ と作用する。
+分岐因子 $D_{20}=0$ のvery generalな曲面は
+\begin{equation}\label{eq:c6e-I3star-lattices}
+ \NS=U\oplus E_8(-1)\oplus D_7(-1),\qquad
+ T=2U\oplus\langle-4\rangle,\qquad \MW=0
+\end{equation}
+を持ち、ファイバーは $II^*+I_3^*+5I_1$ である。
+\end{proposition}
+\begin{proof}
+補題\ref{lem:c6e-stabilizer}の $M$ の中で
+\[
+ h=(1,1,-2,0,0),\quad h^2=-6,\quad\operatorname{div}_M(h)=3,
+ \qquad\alpha=e_1-e_2,\quad\beta=e_4-e_5
+\]
+と取ると、$h^\perp_M=N=2U\oplus\Z\alpha\oplus\Z\beta$ である。
+$N\oplus\Z h\subset M$ の指数は2で、
+$e_2-e_3=(h-\alpha)/2$ がglueを与える。
+$[h/3]\in A_M$ は位数3なので、判別核内の超平面安定群は $h$ を固定する。
+glueの $N$ 成分 $[\alpha/2]$ を固定することは
+$A_N\cong(\Z/2)^2$ の作用が自明であることと同値である。
+逆に判別核の元はglueを保って延長するから、制限像は正確に
+$\widetilde O^+(N)$ となる。
+
+この超平面が導手に当たることも座標で確認できる。
+$A_4$ の $a$ の法線 $(1,1,-4,1,1)$ を $M$ へ射影すると $5h/3$ となる。
+また $-I_N$ を $h$ 上の恒等写像として延長した元は $\widetilde O^+(M)$ に属する。
+従って奇数重さの $a,\kappa$ はともに $\mathcal D_N$ 上で消える。
+$(a,\kappa)\subset\mathcal B_H$ は高さ1の素イデアルで、周期像も余次元1だから、
+制限の核は正確にこのイデアルである。
+商環のHilbert級数は
+\[
+ \frac{1+t^{10}}{(1-t^4)(1-t^6)(1-t^8)(1-t^{10})(1-t^{12})},
+\]
+これは \cite[Theorem~6.8, Appendix~A.2(1)]{WangWilliams2024Poles}と一致する。
+従って式\eqref{eq:c6e-conductor-stable}を得る。
+
+全群の方は $A_3$ 側からも確認できる。
+$A_3$ の法線 $(1,1,-1,-1)$ の直交補は二つの $A_1$ であり、
+二つの座標対を交換するWeyl群の元は法線を反転し、二つの $A_1$ を交換する。
+従って $\widetilde O^+(2U\oplus A_3(-1))$ の超平面安定群からの制限は
+$O^+(N)$ 全体を与える。
+式\eqref{eq:c5e-a3-ring}を $\kappa=0$ へ制限し、
+\cite[Theorem~5.9, Table~2, $B_2$ row]{WangWilliams2020}の自由環の重さ
+$(4,6,8,10,12)$ と比較すると、式\eqref{eq:c6e-conductor-full}となる。
+有限判別形式の直交群は、$[\alpha/2]$ と $[\beta/2]$ の交換だけを非自明元に持つ。
+二次拡大の非自明な自己同型は必ず $\lambda\mapsto-\lambda$ である。
+これが二つの $A_1$ の判別類の標識を忘れる被覆の意味である。
+
+交換 $\tau(\alpha)=\beta$ は $\alpha-\beta$ に関する反射である。
+その法線は平方 $-4$、divisibility 2を持ち、鏡の格子は
+\[
+ N\cap(\alpha-\beta)^\perp
+       =2U\oplus\Z(\alpha+\beta)=2U\oplus\langle-4\rangle.
+\]
+$\lambda$ は $\tau$ に反変なのでこの鏡で消える。
+$\lambda=0$ の商環 $R/(B^2-AC)$ は整域であり、零因子は既約だから、
+この鏡の像が分岐因子全体となる。従って一般周期は階数5の上記原始格子を持ち、
+$\rho=17$ である。
+式\eqref{eq:c5e-a3-endpoint}から $r\ne0$ 上の型は $I_3^*$ であり、
+自明格子は $U\oplus E_8(-1)\oplus D_7(-1)$ となる。
+$II^*$ の成分群は自明で、局所体 $\C((t))$ 上の還元の単位成分は
+加法群と標数0の形式群の拡大なのでtorsionを持たない。
+従ってこの楕円曲面に非零torsion切断はなく、階数の比較から $\MW=0$、
+自明格子が全 $\NS$ である。
+例えば $(r,g_{10},g_{12},f_4,f_6)=(1,0,0,1,1)$ では残余多項式が
+\[
+ 27x^5+54x^4+85x^3+54x^2-117x-108
+\]
+となり、平方因子を持たない。これで五つの残余 $I_1$ の非空な開集合も確認できる。
+\end{proof}
+
+\subsection{重さ2の有理型形式は楕円底の平行移動を測る}
+\label{sec:c6e-meromorphic-chart}
+
+この全正則形式環は自由でないが、一つのHeegner因子に極を許すと自由になる。
+$\mathcal D_0$ を $M$ の直和因子 $A_1(-1)$ の根に直交する超平面の軌道とする。
+係数の正規化では
+\[
+ \mathcal D_0:\quad a=C=\lambda-B=0
+\]
+であり、階数1表示の $q=0$ に対応する。
+その一般点の直交補は $2U\oplus A_2(-1)$ である。
+実際、$A_4$ の法線 $(1,1,1,1,-4)$ の $M$ への射影は $5\beta/2$ となる。
+
+\begin{corollary}[一つの極因子による自由化]
+\label{cor:c6e-meromorphic-free}
+$M_*^{\mathcal D_0}(\widetilde O^+(M))$ を $\mathcal D_0$ のみに極を許す有理型形式環とする。
+重さ2の $s=\kappa/a$ によって
+\begin{equation}\label{eq:c6e-meromorphic-free}
+ M_*^{\mathcal D_0}(\widetilde O^+(M))
+       =\C[s,f_4,f_6,a,r,g_{10}],\qquad
+ \operatorname{wt}=(2,4,6,7,8,10)
+\end{equation}
+となる。全群については偶数部分
+\begin{equation}\label{eq:c6e-meromorphic-even}
+ M_*^{\mathcal D_0}(O^+(M))
+       =\C[s,f_4,f_6,r,g_{10},a^2],\qquad
+ \operatorname{wt}=(2,4,6,8,10,14)
+\end{equation}
+である。対応するLooijengaコンパクト化の粗空間は同じ重み付き射影空間であるが、
+両式のHodge次数は同一の群に対するものではない。
+\end{corollary}
+\begin{proof}
+Segre表示で $a=-qv_3,\ \kappa=pv_3$ だから $s=-p/q$ である。
+$a=0$ の導手成分では分子分母の零が相殺され、極は $q=0$ のみにある。
+係数環上では単純な極であり、周期領域上では $A_1$ 反射の分岐により二重の極となる。
+正規化関係は
+\begin{equation}\label{eq:c6e-meromorphic-substitution}
+ \kappa=as,\quad
+ g_{12}=12rs^2-2g_{10}s,\quad
+ \lambda=12rs-g_{10}
+\end{equation}
+を与える。
+$a\ne0$ 上ではこれらの式が逆にも使えるので、
+$s,f_4,f_6,a,r,g_{10}$ は代数的に独立であり、右辺は左辺の部分環である。
+\cite[Theorem~5.4, Appendix~A.1, $L_0=A_1,L_1=A_2$]{WangWilliams2024Poles}における
+極配置は、$A_1^*$ の最小ベクトルのHeegner軌道である。
+$A_1\oplus A_2$ の判別類の最小ノルムの最大値は $1/2+2/3=7/6<2$ なので、
+同文献の追加配置 $\mathcal H_{L,1}$ は空であり、ここでの $\mathcal D_0$ と正確に一致する。
+同定理は全環が重さ $(2,4,6,7,8,10)$ の自由環であることを与える。
+再び各重さの次元を比較して式\eqref{eq:c6e-meromorphic-free}を得る。
+全群の主張は補題\ref{lem:c6e-stabilizer}と $a$ が唯一の奇数生成元であることによる。
+\end{proof}
+
+この有理型生成元は単なる環の追加変数ではない。
+式\eqref{eq:c4e-a4-family}へ式\eqref{eq:c6e-meromorphic-substitution}を代入し、
+$u=t+2s$ と平行移動すると
+\begin{equation}\label{eq:c6e-translated-family}
+\begin{split}
+ Z^2+atZ+x^3
+ &+\bigl(t^3+6st^2+(f_4+12s^2)t+f_6+2sf_4+8s^3\bigr)x^2\\
+ &-t(3rt+\lambda)x=0.
+\end{split}
+\end{equation}
+Hodge形式も
+\[
+ \frac{dx\wedge du}{2Z+au-2\kappa}
+       =\frac{dx\wedge dt}{2Z+at}
+\]
+と変わらない。
+従って重さ2の $s$ は、線形 $Z$ 係数の零点を原点へ移す楕円底の座標変換を測る。
+正則形式のSegre環と自由な有理型形式環の差は、この平行移動が
+$\mathcal D_0$ で極を持つこととして方程式上にも現れる。
+
+\begin{remark}[検証と残る比較]
+\label{rem:c6e-status}
+上の全環同定は、既存の $A_4$ 周期比較と一次文献の全重さの次元定理を用いた証明である。
+付属計算はglueの指数、有限判別群、Hilbert有理函数の恒等式、座標変換、
+および各fiber型の非空な開集合を与える有理数上の例を厳密に検算する。
+周期写像や外部定理を形式証明器で検証したという意味ではない。
+境界込みのK3 moduli stackとの比較、各コンパクト化の具体的な境界対応、
+およびこれらの係数表示そのものの文献上の新規性は別に調べる必要がある。
+\end{remark}
 
 \section{隣接正規形の座標変換とHodge形式}
 \label{sec:shiga-transitions}
@@ -4022,8 +4338,344 @@ $\langle\mathscr G,\alpha\rangle=\mathrm O(N)$ である。
 
 この最後の命題は、明示整数行列の有限計算と既知の全群位数を入力とする。
 756本の軌道分解も同じ検算コードで再現し、大きい置換一覧を保存する必要はない。
-全K3自己同型群、別の楕円構造を経由する $\alpha$ の解釈、
-および本節の具体的な部分群配置についての新規性は未確認である。
+次節では $\alpha$ のNS格子への延長障害を決定する。
+全K3自己同型群と本節の具体的な部分群配置についての新規性は未確認である。
+
+\subsection{全切断格子の内在的な分解と追加等長の障害}
+\label{sec:c6f-primitive-glue}
+
+前節の追加involution $\alpha$ は、抽象的な $K_{12}$ の対称性を大きくする。
+しかし、それをこの曲面の自己同型として実現しようとすると、
+原始埋込み $N\subset M$ の三進glueが障害になる。
+この障害は楕円構造を保つという条件だけに由来するものではない。
+同時に、$N$ は全切断格子の中で内在的に復元でき、
+$M$ の全直交群も決定できる。
+
+以下、$M$ は式\eqref{eq:c3f-full-basis}の全MW格子、
+$N=M^\tau\cong K_{12}$ とし、正定値の高さ形式を用いる。
+\[
+ C=N^\perp\cap M
+  =\langle R_0^+,R_1^+,R_0^-,R_1^-\rangle
+  \cong A_2(2)^{\oplus2}
+\]
+と置く。右辺の等号は式\eqref{eq:c3f-three-integral-parts}の
+$M_2$ の原始性と、$N_{\Q}=(M_3\oplus M_6)_{\Q}$ による。
+$N$ も有限位数作用の固定格子なので原始である。
+行列式から
+\begin{equation}\label{eq:c6f-index-nine}
+ [M:N\oplus C]^2=\frac{3^6\cdot144}{1296}=81,
+ \qquad [M:N\oplus C]=9
+\end{equation}
+を得る。
+
+\begin{proposition}[三進glueと内在的な直交補]
+\label{prop:c6f-characteristic}
+次の双対格子の元を用いる。
+\[
+ u=\frac{P_0+2P_1}{3},\quad v=\frac{Q_0+2Q_1}{3}\in N^\vee,
+ \qquad
+ d=\frac{R_0^++2R_1^+}{3},\quad
+ e=\frac{R_0^-+2R_1^-}{3}\in C^\vee.
+\]
+このとき
+\begin{equation}\label{eq:c6f-graph-glue}
+ M=N\oplus C+\Z(-u+d-e)+\Z(-v+d+e).
+\end{equation}
+また、$C$ は全切断格子だけから
+\begin{equation}\label{eq:c6f-characteristic-complement}
+ C=\left\langle x\in M:x^2=4,\ (x,M)\subset2\Z\right\rangle_{\Z}
+\end{equation}
+と復元できる。従って全ての $M$ の等長は $C$ と $N$ を保つ。
+\end{proposition}
+
+\begin{proof}
+式\eqref{eq:c3f-ternary-glue}の二切断 $A,B$ はそれぞれ
+$-u+d-e$、$-v+d+e$ である。
+$u,v$ が $N^\vee$ に属することは、八本の $T_i$ および
+式\eqref{eq:c3f-binary-relations}の四本の $S_j$ とのpairingから分かる。
+\[
+ u^2=v^2=d^2=e^2=\frac43,\qquad (u,v)=(d,e)=0.
+\]
+二つのglue類は独立な位数3の元なので、
+式\eqref{eq:c6f-index-nine}から式\eqref{eq:c6f-graph-glue}を得る。
+
+前節の $\Theta=1+2\nu$ による
+$\Theta N^\vee=N$、$(\Theta x)^2=3x^2$ と $\min N=4$ により
+\begin{equation}\label{eq:c6f-dual-minimum}
+ \min N^\vee=\frac43.
+\end{equation}
+$x\in M$ が $x^2=4$、$(x,M)\subset2\Z$ を満たすとする。
+その $N_{\Q}$ への直交射影 $x_N$ は $2N^\vee$ に属する。
+もし $x_N\ne0$ なら $x_N^2\ge16/3>4$ であり、正定値性に反する。
+従って $x\in C$ である。
+逆に、$(C,N\oplus C)\subset2\Z$ で指数9が奇数だから、
+$(C,M)\subset2\Z$ である。
+$C=A_2(2)^{\oplus2}$ の十二個の最小ベクトルは $C$ 全体を生成する。
+よって式\eqref{eq:c6f-characteristic-complement}が従う。
+$N=C^\perp\cap M$ も内在的なので、最後の主張を得る。
+\end{proof}
+
+算術的には三次Galois部分群の固定格子として現れた $N$ が、
+高さ形式だけからも復元できる点がこの命題の要点である。
+付属の有理数LDL分解による完全列挙では、$M$ の最小ベクトルは1848個、
+そのうち全pairingが偶数となるものは正確に上の十二個である。
+内在性の証明自体は、この列挙を必要としない。
+
+\subsection{glue平面の安定化群と全MW格子の対称群}
+\label{sec:c6f-extension-group}
+
+$A_N=N^\vee/N$ とし、その二次形式を
+\[
+ V=A_N\simeq\mathbb F_3^6,\qquad
+ Q_V(\bar x)=\frac32x^2\pmod3
+\]
+と書き直す。$x^2\in\frac23\Z$ なので、この表示はwell-definedである。
+\[
+ \mathcal U=\langle\bar u,\bar v\rangle\subset V
+\]
+は $Q_V=2(a^2+b^2)$ を持つanisotropicな二次元部分空間である。
+式\eqref{eq:c6f-graph-glue}は反等長
+\begin{equation}\label{eq:c6f-glue-anti-isometry}
+ \varphi:\mathcal U\longrightarrow A_{C,3},\qquad
+ \bar u\longmapsto-\bar d+\bar e,\quad
+ \bar v\longmapsto-\bar d-\bar e
+\end{equation}
+のgraphによるglueである。
+
+\begin{lemma}[三進判別表現の全射性]
+\label{lem:c6f-discriminant-surjection}
+$V$ はminus型の六次元直交空間であり、
+\begin{equation}\label{eq:c6f-ct-discriminant-sequence}
+ 1\longrightarrow\langle\nu\rangle
+ \longrightarrow\mathrm O(N)\xrightarrow{\ r_N\ }
+ \mathrm O^-_6(3)\longrightarrow1
+\end{equation}
+は完全である。特にkernelは位数3である。
+また、$\mathcal U^\perp$ はsplitな四次元空間であり、
+\begin{equation}\label{eq:c6f-plane-stabilizer}
+ \operatorname{Stab}_{\mathrm O(V)}(\mathcal U)
+  =\mathrm O(\mathcal U)\times\mathrm O(\mathcal U^\perp)
+  \cong\mathrm O^-_2(3)\times\mathrm O^+_4(3)
+\end{equation}
+の位数は $8\cdot1152=9216$ である。
+\end{lemma}
+
+\begin{proof}
+$N$ の基底を $(T_1,\ldots,T_8,S_1,\ldots,S_4)$ とする。
+その双対基底の第 $1,2,3,4,9,11$ 成分の判別類を選ぶと、
+$Q_V$ の極化のGram行列は $\mathbb F_3$ 上で
+\begin{equation}\label{eq:c6f-finite-gram}
+ B_V=\begin{pmatrix}
+ 1&1&2&0&1&2\\
+ 1&1&1&2&2&1\\
+ 2&1&1&1&2&1\\
+ 0&2&1&1&1&2\\
+ 1&2&2&1&1&0\\
+ 2&1&1&2&0&1
+ \end{pmatrix}
+\end{equation}
+となる。$\bar u,\bar v$ はこの基底の最後の二つである。
+基底変換により、最後の二つを先頭に置いたGram行列は
+\[
+ I_2\oplus\begin{pmatrix}0&1\\1&0\end{pmatrix}^{\oplus2}
+\]
+となる。基底変換の整数行列は検証コードに明示する。
+これは $V$ のminus型と $\mathcal U^\perp$ のplus型を示す。
+
+直交群の位数はこの小さい有限空間から数えられる。
+六次元minus空間の非零等方元は224個で、指定した一つとpairing 1を持つ
+等方元は81個である。一組の双曲基底を除いた四次元minus空間では
+同じ二数は20と9、最後のanisotropic平面の直交基底の選択は8通りである。
+従って
+\[
+ |\mathrm O^-_6(3)|=224\cdot81\cdot20\cdot9\cdot8=26\,127\,360.
+\]
+四次元plus空間では $32\cdot9\cdot4=1152$ となる。
+いずれも二次式の有限の値の計数であり、付属コードでも全点を数える。
+
+残る全射性には有限証明書を用いる。
+前節の四つの整数行列 $\mathsf C,\mathsf R,\iota,\alpha$ を
+$A_N$ の全729元に作用させると、生成する置換群の位数は
+Schreier--Sims法で厳密に $26\,127\,360$ となる。
+各行列は $B_V$ を保つので、位数比較により像は全 $\mathrm O(V)$ である。
+前節で確定した $|\mathrm O(N)|=78\,382\,080$ と比較してkernelの位数は3。
+一方、$\Theta N^\vee=N$ は判別群上で $1+2\nu=0$ を与え、
+$\nu=1$ となる。$\nu$ は位数3なのでkernelを生成する。
+$\mathcal U$ は非退化だから、その安定化群は直交分解の両因子の
+直交群の直積であり、式\eqref{eq:c6f-plane-stabilizer}も従う。
+\end{proof}
+
+\begin{theorem}[全MW格子の直交群と延長可能な部分群]
+\label{thm:c6f-full-mw-orthogonal}
+$\mathscr E=r_N^{-1}(\operatorname{Stab}(\mathcal U))$ と置く。
+$g\in\mathrm O(N)$ が $M$ の等長へ延びるための必要十分条件は
+\begin{equation}\label{eq:c6f-extension-criterion}
+ r_N(g)\mathcal U=\mathcal U
+\end{equation}
+である。制限写像について
+\begin{equation}\label{eq:c6f-full-orthogonal-sequence}
+ 1\longrightarrow W(A_2)\times W(A_2)
+ \longrightarrow\mathrm O(M)\longrightarrow\mathscr E\longrightarrow1
+\end{equation}
+が完全であり、
+\begin{equation}\label{eq:c6f-full-orders}
+ |\mathscr E|=27\,648,\qquad
+ [\mathrm O(N):\mathscr E]=2835,\qquad
+ |\mathrm O(M)|=995\,328
+\end{equation}
+となる。
+\end{theorem}
+
+\begin{proof}
+命題\ref{prop:c6f-characteristic}により、全ての $M$ の等長は
+直交分解 $N_{\Q}\oplus C_{\Q}$ を保つ。
+$(g,h)\in\mathrm O(N)\times\mathrm O(C)$ が $M$ を保つ条件は、
+式\eqref{eq:c6f-graph-glue}のgraphを保つこと、すなわち
+\begin{equation}\label{eq:c6f-fiber-product}
+ r_N(g)\mathcal U=\mathcal U,\qquad
+ \bar h\circ\varphi=\varphi\circ r_N(g)|_{\mathcal U}
+\end{equation}
+である。
+$C=A_2(2)^{\oplus2}$ の最小ベクトルは二つの六角形をなし、
+その直交群は二つの $\mathrm O(A_2)$ と因子交換からなる位数288の群である。
+各 $W(A_2)$ は三進判別群上で自明で、各因子の $-1$ と因子交換が
+$A_{C,3}$ 上の全 $\mathrm O^-_2(3)$ を与える。
+従って
+\[
+ \mathrm O(C)\twoheadrightarrow\mathrm O(A_{C,3}),\qquad
+ \ker=W(A_2)\times W(A_2),\quad |\ker|=36.
+\]
+これにより、式\eqref{eq:c6f-extension-criterion}を満たす $g$ には
+必ず整合する $h$ があり、延長は36通りある。
+補題\ref{lem:c6f-discriminant-surjection}から
+$|\mathscr E|=3\cdot9216$、従って
+$|\mathrm O(M)|=36\cdot27\,648=995\,328$ となる。
+指数2835は、$V$ のanisotropicな二次元部分空間の軌道の大きさでもある。
+\end{proof}
+
+\begin{corollary}[追加involutionはNSにも延びない]
+\label{cor:c6f-alpha-obstruction}
+前節の $\alpha$ は $M$ の等長へ延びない。
+さらに、Shioda埋込みで $N(-1)\subset\NS(\mathcal F)$ と見たとき、
+$\alpha$ をこの $N$ 上の作用として実現するNS格子の等長も、
+$\mathcal F$ の自己同型も存在しない。
+\end{corollary}
+
+\begin{proof}
+$h=3u$ を $N$ の切断基底で書くと
+\[
+ h=(-2,2,-1,1,-1,1,-2,2,-2,-4,0,0)^{\mathsf t},
+\]
+一方、前節の行列から
+\[
+ \alpha h=(-2,1,0,-1,-1,-1,0,-2,-1,-2,-1,-2)^{\mathsf t}
+\]
+である。$3N^\vee/3N$ 上で最初の二成分の和を取る線形汎関数は、
+$3u,3v$ の張る部分空間上で0だが、$\alpha h$ 上では $-1\ne0$ となる。
+従って $r_N(\alpha)\mathcal U\ne\mathcal U$ であり、延長条件を満たさない。
+
+全fiberが既約なので
+\[
+ \NS(\mathcal F)=U_{\mathrm{ell}}\oplus M(-1),\qquad
+ N(-1)^\perp=U_{\mathrm{ell}}\oplus C(-1).
+\]
+$U_{\mathrm{ell}}$ はunimodularだから、この原始埋込みのglueの
+$A_{N(-1)}$ への射影も同じ $\mathcal U$ である。
+従ってNS格子の等長への延長にも同じ必要条件が課される。
+これは楕円構造を保つか否かに依存しない。
+逆に $g\in\mathscr E$ は $M$ へ延びるので、
+$U_{\mathrm{ell}}$ 上で恒等としてNSへ延びる。
+従って、$N(-1)$ を保つNS等長群の $N$ 上の像も正確に $\mathscr E$ である。
+K3自己同型はNSの整数等長を誘導するので、$\alpha$ についての主張が従う。
+\end{proof}
+
+\subsection{判別核の十二元と幾何群の復元}
+\label{sec:c6f-geometric-discriminant}
+
+$M$ の全直交群は、前節の楕円構造と零切断を保つ幾何群
+$\mathscr G$ よりはるかに大きい。
+しかしその差も、全判別群上の作用として正確に記述できる。
+
+\begin{theorem}[全切断格子の判別核]
+\label{thm:c6f-mw-discriminant-kernel}
+判別表現 $r_M:\mathrm O(M)\to\mathrm O(q_M)$ は全射であり、
+\begin{equation}\label{eq:c6f-discriminant-kernel}
+ \mathrm O(q_M)\cong\mathrm O^+_4(2)\times\mathrm O^+_4(3),\qquad
+ |\mathrm O(q_M)|=72\cdot1152=82\,944,
+ \qquad\ker r_M=\mathscr G_{\mathrm{symp}}\cong D_{12}.
+\end{equation}
+ここで $D_{12}$ は位数12の二面体群である。
+底の十二次回転 $\mathsf R$ の判別作用は位数12を持ち、
+\begin{equation}\label{eq:c6f-geometric-preimage}
+ \mathscr G=r_M^{-1}(\langle r_M(\mathsf R)\rangle),
+ \qquad |\mathscr G|=144
+\end{equation}
+となる。
+\end{theorem}
+
+\begin{proof}
+三進glueを行っても二進判別群は変わらないので
+$A_{M,2}=A_{C,2}$ である。
+三進側ではgraphの二因子が相殺され、$A_{M,3}$ は
+$\mathcal U^\perp\subset A_N$ と等長になる。
+前節の $q_M(\bar a,\bar b,\bar c,\bar d)=(ab+cd)/3\pmod{2\Z}$ を
+二進・三進に分けると、どちらもsplitな四次元二次形式である。
+二進側の直交群の位数は、双曲基底を数えて $9\cdot4\cdot2=72$、
+三進側は既に求めた1152である。
+
+$\mathrm O(C)\to\mathrm O(A_{C,2})$ は全射で、kernelは
+二つの因子の独立な符号変更、すなわち位数4の群である。
+実際、各 $A_2$ のWeyl群が $\mathrm{GL}_2(\mathbb F_2)$ を与え、
+因子交換を加えると位数 $6^2\cdot2=72$ となる。
+任意の二進等長を $h\in\mathrm O(C)$ へ持ち上げ、その三進作用に
+整合する $\mathcal U$ 上の作用を選ぶ。
+$\mathcal U^\perp$ 上には任意の等長を独立に指定できる。
+補題\ref{lem:c6f-discriminant-surjection}の全射性とglue条件により、
+これらを実現する $g\in\mathrm O(N)$ が存在する。
+従って $r_M$ は全射である。
+また、二進側で恒等な $h$ は4通り、三進側で
+$\mathcal U^\perp$ を恒等とし、指定された $\mathcal U$ 上の作用を持つ
+$g$ は $\langle\nu\rangle$ による3通りなので、$|\ker r_M|=12$ である。
+
+この十二元を実際の幾何で同定する。
+$R_2=\left(\begin{smallmatrix}0&-1\\1&-1\end{smallmatrix}\right)$ とすると、
+$C$ の四切断への作用は
+\[
+ \mathsf C|_C=\operatorname{diag}(-R_2,-R_2),\qquad
+ \mathsf R|_C=\begin{pmatrix}0&-R_2\\-R_2&0\end{pmatrix},\qquad
+ \iota|_C=\operatorname{diag}(I_2,-I_2)
+\]
+である。これは $R_i^\pm$ の座標への代入から直接従う。
+$N$ 上の既知の整数行列と合わせ、式\eqref{eq:c6f-graph-glue}で
+全MW基底へ戻すと、整数等長となる。
+その判別作用を計算すると
+\begin{equation}\label{eq:c6f-geometric-discriminant-relations}
+ r_M(\mathsf C)=r_M(\mathsf R)^{-2},\qquad
+ r_M(\iota)=r_M(\mathsf R)^6,\qquad
+ \operatorname{ord}r_M(\mathsf R)=12
+\end{equation}
+を得る。計算は各行列 $g$ に対する
+$(g-I)G_M^{-1}$ の整数性で行い、有限精度を使わない。
+従って前節のsymplectic群の生成元
+$\gamma=\mathsf C\mathsf R^2$ と $\mathsf R^6\iota$ は判別核に入る。
+これらは位数12の二面体群を生成するので、kernel全体に等しい。
+最後に $\mathscr G$ の判別像は位数12の上の巡回群で、
+その全逆像の位数も $12\cdot12=144$ だから
+式\eqref{eq:c6f-geometric-preimage}が従う。
+\end{proof}
+
+この結果は、抽象的な $K_{12}$、その原始埋込みを含む全切断格子、
+指定した楕円構造を保つ幾何群の三段階を、glue平面と判別作用で区別する。
+追加involution $\alpha$ の幾何化には、同じ $N$ を保つK3自己同型という方法は使えない。
+異なる $K_{12}$ 埋込みの間の対応や、次数1を超える代数対応は別の問題として残る。
+本節は、楕円構造を変える全K3自己同型群そのものを分類してはいない。
+
+\paragraph{証明と有限確認の範囲.}
+原始埋込み、特性部分格子の復元、glueによる延長条件、NSへの非延長は上の数学的証明である。
+有限証明書はGramとSmith形、glueの二生成元、三進二次形式、729元上の厳密な群位数、
+glue平面の2835元の軌道、補格子の288等長、幾何的十二元の判別作用を検証する。
+Coxeter--Todd全群の位数は前節の既知の入力を引き継ぐ。
+今回の具体的な組合せの新規性は、網羅的な先行研究比較を終えたものとして主張しない。
 
 \subsection{二次isogenyの曲線と交換分岐の接触}
 
@@ -5196,7 +5848,7 @@ $\lambda_a$ はアーベル多様体の同型であり、
 この作用による実乗法の整環は最大整環
 $\mathcal O=\mathbb Z[\sqrt3]$ である。すなわち
 $\operatorname{End}(A)\cap\mathbb Q[\rho]=\mathbb Z[\rho]$ であり、
-全自己準同型環がこれに等しいという主張はここでは含めない。
+全自己準同型環については、補題\ref{lem:c6d12-end}でvery generalな場合を決定する。
 $\mathfrak p=(1+\sqrt3)$ と置くと
 \begin{equation}\label{eq:c2d12-kernel}
  \lambda_h=\lambda_a(1+\rho),\qquad
@@ -5518,6 +6170,217 @@ Humbert平面は検算スクリプトで有理数上の厳密計算として再�
 新規性の網羅的調査は未実施である。
 残る課題は $q$ 係数から種数2曲線またはPrym模型を直接取り出すこと、
 およびこのlevelデータを元の周期写像のmonodromyと照合することである。
+
+\subsection{六つの主偏極とRichelotの完全二部配置}
+\label{sec:c6d12-richelot}
+
+三つの商 $B_i$ は、偏極を変えると六つの種数2曲線を与える。
+以下の分類はvery generalな $q$ に対するものであり、
+追加自己準同型のある特殊点では同型類が合流し得る。
+$\mathcal O=\mathbb Z[\sqrt3]$、$\pi=1+\rho$、
+$\varepsilon=2+\rho$、$\mathfrak p=(1+\sqrt3)$ と置く。
+
+\begin{lemma}[一般点での全自己準同型環]\label{lem:c6d12-end}
+very generalな $q$ において
+\[
+ \operatorname{End}(A)=\operatorname{End}(B_i)=\mathcal O.
+\]
+\end{lemma}
+\begin{proof}
+命題\ref{prop:c5d12-degrees}の証明とisogeny・Kummerの有理Hodge対応から、
+very generalには
+\[
+ \operatorname{End}_{\mathrm{Hdg}}(T(A)_{\mathbb Q})=\mathbb Q
+\]
+である。この既に得た性質を用いる。
+$\operatorname{NS}(A)\cong\langle-2\rangle\oplus\langle6\rangle$ は
+有理数上平方0の非零元を持たない。
+楕円部分群があればその因子類の平方は0となるため、$A$ は単純である。
+従って任意の非零 $f\in\operatorname{End}(A)$ はisogenyである。
+
+$V=H^1(A,\mathbb R)=V_+\oplus V_-$ を $\rho^*$ の
+$\sqrt3,-\sqrt3$ 固有空間への分解とし、各次元は2である。
+既存の二つのNS生成元に対して $\rho^*$ は3倍として作用するので、
+\[
+ \operatorname{NS}(A)_{\mathbb R}
+       =\bigwedge^2V_+\oplus\bigwedge^2V_-,\qquad
+ T(A)_{\mathbb R}=V_+\wedge V_-\cong V_+\otimes V_-
+\]
+となる。NSの二つの等方直線は、表示した二つの外積直線そのものである。
+$f^*$ は交点形式を $\deg f$ 倍し、NSを保つので、この二直線を保つか交換する。
+外積直線からその因子の二平面が復元できる
+（2形式としてはそのkernelのannihilatorを取ればよい）ので、
+$f^*|_V$ も $V_+,V_-$ をそれぞれ保つか交換する。
+
+それぞれ保つ場合、その二つのブロックを $a,d$ とすると、
+$T(A)_{\mathbb R}$ 上の作用は $a\otimes d$ である。
+上のHodge自己準同型環の等式からこれは非零のスカラーなので、
+$a,d$ はそれぞれ実スカラー行列に限られる。
+従って $f^*\in\mathbb R I+\mathbb R\rho^*$ であり、
+$f^*$ と $\rho^*$ が有理行列であることから
+$f^*\in\mathbb Q[\rho^*]$ となる。
+
+交換する場合、可逆な二つのブロックを $b:V_-\to V_+$、
+$c:V_+\to V_-$ とすると、混合部分の作用は
+\[
+ u\otimes v\longmapsto-bv\otimes cu
+\]
+である。非零の $u$ を固定して $v$ を独立に動かすと第一因子が二次元を動くため、
+これは恒等写像の非零スカラー倍にはなれない。よって交換の場合は起こらない。
+これで $\operatorname{End}^0(A)=\mathbb Q[\rho]$ を得る。
+$B_i$ は $A$ とisogenousなので有理自己準同型環は同じである。
+いずれも既に最大整環 $\mathcal O$ の整数作用を持つため、
+その全自己準同型環も $\mathcal O$ に等しい。
+\end{proof}
+
+\begin{theorem}[六つの主偏極と九つのRichelot対応]
+\label{thm:c6d12-six}
+very generalな $q$ について次が成り立つ。
+\begin{enumerate}
+\item 各 $B_i$ は自己同型による引戻しを除いてちょうど二つの主偏極を持つ。
+代表は
+\begin{equation}\label{eq:c6d12-two-polarizations}
+ \theta_i,\qquad \theta_i'=2\theta_i-\beta_i,
+ \qquad \lambda_{\theta_i'}=\lambda_{\theta_i}\varepsilon^{-1}.
+\end{equation}
+これらは六つの互いに非同型な滑らかな種数2曲線のJacobianである。
+\item 共通の有理 $H_1$ 空間で準同型を $x+y\rho$ と同定すると
+\begin{equation}\label{eq:c6d12-hom-ideals}
+ \operatorname{Hom}(B_i,B_j)=
+ \begin{cases}\mathcal O&i=j,\\ \mathfrak p&i\ne j.\end{cases}
+\end{equation}
+特に三つの $B_i$ は偏極を忘れても互いに非同型である。
+\item $h_i:B_i\to A$ を $h_i f_i=\pi_A$ で定めると $\deg h_i=2$ であり、
+\begin{equation}\label{eq:c6d12-nine}
+ q_{ij}=f_jh_i:(B_i,\theta_i)\longrightarrow(B_j,\theta_j'),
+ \qquad q_{ij}^*\theta_j'=2\theta_i \quad(1\le i,j\le3)
+\end{equation}
+はRichelot isogenyである。逆向きの偏極双対は $\rho-1$ で与えられる。
+六つの主偏極同型類の間にあるRichelot isogenyのグラフは、
+辺を同型と符号で割ると完全二部グラフ $K_{3,3}$ になる。
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+$(\theta_i,\beta_i)$ 基底で主偏極は $x\theta_i+y\beta_i$ と書け、
+その自己交点が2である条件は $x^2-3y^2=1$ である。
+ample条件は $x\pm y\sqrt3>0$ である。
+$\mathcal O$ の全正unitは $\varepsilon^n$、$n\in\mathbb Z$ であり、
+全unitは $\pm\varepsilon^n$ である。
+後者ではnorm $-1$ の可能性が $x^2\equiv-1\pmod3$ によって排除される。
+また $1<u<2+\sqrt3$ の全正unitは存在しないので、
+基本unitを使った通常の区間への還元でこれらの記述が従う。
+unitによる引戻しは $\varepsilon^n$ をunitの平方倍にする。
+従って偏極の同型類は指数 $n$ の偶奇でちょうど二つに分かれ、
+式\eqref{eq:c6d12-two-polarizations}が代表となる。
+各 $B_i$ は単純なので二つとも滑らかな種数2曲線のJacobianである。
+
+式\eqref{eq:c2d12-period-bases}の $P_i$ を用いると、準同型の整数条件は
+\[
+ P_j^{-1}(xI_4+yJ)P_i\in M_4(\mathbb Z).
+\]
+この16個の線型条件を整理すると、$i=j$ では $x,y\in\mathbb Z$、
+$i\ne j$ では $x,y\in\mathbb Z$ かつ $x\equiv y\pmod2$ となる。
+後者が $\mathfrak p$ である。
+この同値性は単なる候補の代入ではなく、
+条件行列に $(1,\rho)$ または $(1+\rho,3+\rho)$ の基底変換を施した後の
+Smith不変因子が $(1,1)$ となることでも検証できる。
+同じ共体積の二格子間では $\deg(x+y\rho)=(x^2-3y^2)^2$ であり、
+$\mathfrak p$ の非零元のnormは偶数なので、$i\ne j$ の同型はない。
+種数2のTorelli定理から六つの曲線も互いに非同型である。
+
+$H_i\subset\ker\pi_A$ なので $h_i$ が存在し、
+$\deg\pi_A=4$、$\deg f_i=2$ より $\deg h_i=2$ である。
+共通の有理空間で $q_{ij}$ の行列は
+\begin{equation}\label{eq:c6d12-richelot-matrices}
+ Q_{ij}=P_j^{-1}(I_4+J)P_i,
+ \qquad D_{ji}=P_i^{-1}(J-I_4)P_j,
+ \qquad D_{ji}Q_{ij}=2I_4.
+\end{equation}
+両行列は整数で、$Q_{ij}$ のSmith不変因子は $(1,1,2,2)$ である。
+共通空間で三つの $\theta_i$ は同じ形式 $E_h$ を持つ。
+$\pi^2=2\varepsilon$ とRosati自己共役性より
+$q_{ij}^*\theta_j'=2\theta_i$ が従う。
+従ってkernelは主偏極Weil pairingに関して極大等方な $(\mathbb Z/2)^2$ である。
+
+同じ側の二頂点間のRichelot isogenyなら、その共通空間でのスカラー
+$\alpha\in\mathbb Q(\sqrt3)$ は $\alpha^2=2$ を満たす必要があるが、これは不可能である。
+非prime側からprime側への向きでは $\alpha^2=2\varepsilon$ だから
+$\alpha=\pm(1+\rho)$ に限られる。
+代表偏極を変えても両端のunit自己同型を合成するだけである。
+従って各組にちょうど一辺があり、$K_{3,3}$ を得る。
+\end{proof}
+
+対角の三辺 $q_{ii}$ は、同じ非偏極アーベル面の二つの主偏極を交換する。
+$1+\sqrt3$ によるこの自己Richelot現象は既知であり、
+Bruin--Flynn--Shnidmanは明示的な種数2族において示している
+\cite[Proposition~3.4]{BruinFlynnShnidman2023}。
+本節では三つの $(1,2)$ 偏極商を同じ整数 $H_1$ 空間に置き、
+九つの対応と六つの主偏極の配置を一緒に記述した。
+この配置そのものの先行性は未確認である。
+各頂点の全Richelot隣接を六頂点だけで尽くすとは主張しない。
+六つの曲線の係数を $(q_1,q_2)$ から直接書くことも未解決である。
+
+\subsection{四つのKummer曲面の間の全写像次数}
+\label{sec:c6d12-kummer-degrees}
+
+$K_i=\operatorname{Km}(B_i)$ と置く。
+六つの主偏極曲線をKummer曲面として見ると、偏極を忘れた三つの $K_i$ になる。
+一方で $Y_q=\operatorname{Km}(A)$ は別の曲面であり、
+四曲面の間の最小次数は整数超越格子だけで区別できる。
+
+\begin{theorem}[四曲面間の次数集合]\label{thm:c6d12-degree-table}
+very generalな $q$ に対して、次の表の $(S,T)$ 成分を $m_{ST}$ とすれば
+\[
+ \{\deg g:g:S\dashrightarrow T\text{ dominant rational}\}
+   =\{m_{ST}n^2:n\in\mathbb Z_{>0}\}.
+\]
+\begin{center}
+\begin{tabular}{c|rrrr}
+ $S\backslash T$ & $Y_q$ & $K_1$ & $K_2$ & $K_3$\\\hline
+ $Y_q$ &1&2&2&2\\
+ $K_1$ &2&1&4&4\\
+ $K_2$ &2&4&1&4\\
+ $K_3$ &2&4&4&1
+\end{tabular}
+\end{center}
+特に四つのK3曲面は互いに非同型である。
+\end{theorem}
+\begin{proof}
+$T=T(A)$ のGram行列を $G_A$ とする。
+共通の有理Hodge空間で
+\[
+ T(Y_q)=(T,2G_A),\qquad T(K_i)=(L_i,G_A)
+\]
+と書ける。後者は $f_i^*$ が $T(B_i)$ の形式を2倍し、
+Kummer操作も形式を2倍することによる。
+命題\ref{prop:c5d12-degrees}のHodge自己準同型の議論はこの共通有理空間にも適用でき、
+very generalには全有理Hodge自己準同型がスカラーに限られる。
+従って任意の有理写像のpullbackは $c\operatorname{id}$、$c\in\mathbb Q$ である。
+式\eqref{eq:c2d12-tcongruences}から
+\[
+ \{c:cL_i\subset T\}=\mathbb Z,\quad
+ \{c:cT\subset L_i\}=2\mathbb Z,\quad
+ \{c:cL_j\subset L_i\}=2\mathbb Z\quad(i\ne j)
+\]
+を得る。最後の式では、$L_j$ に座標の最大公約数が1の元があるので
+$c$ は整数であり、奇数倍はmodulo 2で異なる二つの平面を移せない。
+同一格子間では $c\in\mathbb Z$ である。
+pullbackの相似比を計算すれば、それぞれ $2n^2,2n^2,4n^2,n^2$ を得る。
+
+最小次数は $f_i,h_i,q_{ij}$ が誘導するKummer写像で実現する。
+これらの写像の次数は元のアーベル面のisogenyと同じである。
+$Y_q$ は既存の零切断付き楕円fibrationを持つ。
+各 $K_i$ も、種数2のKummer面の六直線二重平面模型から、
+交点を通る直線束を使った零切断付き楕円fibrationを持つ
+\cite[Section~4.2.1, equations~(4.12)--(4.19)]{ClingherMalmendier2017}。
+従って始域のfiber上の乗法 $[n]$ を合成すればすべての $m_{ST}n^2$ が実現する。
+\end{proof}
+
+この表はfibrationを保存する写像だけに制限したものではない。
+下界は全有理写像に適用され、存在の証明に楕円fibrationを使っている。
+一方、第\ref{sec:c2d12-lattices}節の $q$ 係数からの周期逆写像や、
+三商を選ぶ被覆の実際のmonodromyは、この次数分類からは決まらない。
 
 \subsection{二つの二次曲線の模型と別のNikulin被覆}
 \label{sec:c3d12-cover}
@@ -8341,7 +9204,8 @@ Frobenius二次式に標準実構造を入れた $\mathbb H_+^2$ sectorにおけ
 複素局所周期写像の座標である。
 定理\ref{thm:c5d21-full-monodromy}では、この標準実構造と整数局所系の実構造を
 共通の定数位相と正の相似倍率を除いて比較し、全monodromyを決定する。
-具体的な整数基底の比較と、大域的な逆周期写像の一価性・次数はなお未解決である。
+定理\ref{thm:c6d21-integral-marking}で共通定数を除く整数標識も決定するが、
+その正規化定数と、大域的な逆周期写像の一価性・次数はなお未解決である。
 従って、この局所逆級数の大域的なHilbert保型関数表示を得たとは扱わない。
 
 局所逆写像も収束する。実際、$Q_1=x+O((x,y)^2)$、
@@ -9042,7 +9906,7 @@ $-I_4$ はどちらの判別核にも属さないので、
 
 この決定により、実構造の比較は一つの定数位相と正の全体倍率へ還元され、
 全monodromy群が定まった。
-一方、$P(\Z^4)=\mathbb T_s$ を満たす具体的な整数標識、
+次節ではこの結果を使い、共通定数を除く整数標識を決定する。
 二変数係数 $(x,y)$ とHilbert保型関数との大域的な対応、周期写像の次数は残る。
 全monodromyが分かっても、局所逆周期級数が大域的に一価な保型関数となることや、
 周期写像が算術商への同型であることは直ちには従わない。
@@ -9054,6 +9918,265 @@ $-I_4$ はどちらの判別核にも属さないので、
 整数・有理数・$\Q(\sqrt{21})$ の厳密演算で検証する。
 Fricke解析接続、全族の曲線ラベル、実構造の比較と体積論法の根拠は上の証明であり、
 有限精度の数値計算や形式証明器による証明とは区別する。
+
+\subsection{monodromyが生成する整数環と四つの不変格子}
+\label{sec:c6d21-invariant-lattices}
+
+全monodromyの決定から、整数標識の比較も一段進められる。
+要点は、群の行列だけでなく、その整数線形結合が作る環を見ることである。
+以下では
+\[
+ L=(\Z^4,G_F),\qquad
+ H=\langle M_1,M_2,R\rangle,\qquad
+ \mathcal A=\Z[H]\subset\mathrm M_4(\Z)
+\]
+とする。$G_F$ は式\eqref{eq:c5d21-frobenius-gram}、
+行列は式\eqref{eq:c3d21-boundary-monodromy}と
+\eqref{eq:c5d21-fricke-reflection}で与えたものである。
+$\Z[H]$ は $H$ の元の有限整数線形結合からなる環を意味する。
+
+\begin{proposition}[monodromyの整数環]\label{prop:c6d21-monodromy-order}
+有理二次空間 $L\otimes\Q$ の中で
+\begin{equation}\label{eq:c6d21-monodromy-order}
+ \mathcal A=\Z I_4+\mathrm M_4(\Z)G_F
+ =\operatorname{End}_{\Z}(L)\cap\operatorname{End}_{\Z}(L^\vee)
+\end{equation}
+が成り立つ。特に $[\mathrm M_4(\Z):\mathcal A]=21^3$ であり、
+これは有限項のmonodromyの実験ではなく環全体についての等式である。
+\end{proposition}
+
+\begin{proof}
+添字を $0,1,2,3$ とし、行列単位を $E_{ij}$、$N_i=M_i-I_4$ と書く。
+全ての $h\in H$ は判別群に自明に作用するので
+$(h-I_4)G_F^{-1}$ は整数行列である。
+$\Z I_4+\mathrm M_4(\Z)G_F$ は環であるから、
+$\mathcal A$ はこの環に含まれる。
+
+逆の包含には、次の短い行列恒等式を使う。
+\begin{equation}\label{eq:c6d21-matrix-units}
+ \begin{gathered}
+ N_1N_2=5E_{30},\qquad N_2^2=2E_{30},\qquad
+ F:=N_1N_2-2N_2^2=E_{30},\\
+ K:=RFR=E_{03},\qquad KF=E_{00},\qquad FK=E_{33},\\
+ N_1E_{00}-F=E_{10},\qquad N_2E_{00}-F=E_{20}.
+ \end{gathered}
+\end{equation}
+従って全ての $E_{i0}$ と $E_{i3}=E_{i0}K$ が $\mathcal A$ に属する。
+さらに
+\[
+ D_1=E_{33}N_1-F=2E_{31}+5E_{32},\qquad
+ D_2=E_{33}N_2-F=5E_{31}+2E_{32}
+\]
+なので、$E_{i3}D_1$、$E_{i3}D_2$ と既に得た二列から
+全ての $E_{ij}G_F$ が得られる。
+これで最初の等式が証明された。
+
+第二の等式と指数は、判別元を第一座標にすることで見通せる。
+\begin{equation}\label{eq:c6d21-adapted-basis}
+ \begin{gathered}
+ w=(0,-2,5,0)^{\mathsf t},\qquad
+ u=(0,-1,2,0)^{\mathsf t},\qquad
+ Q=(w,e_0,u,e_3)\in\mathrm{GL}_4(\Z),\quad\det Q=-1,\\
+ \widehat G=Q^{\mathsf t}G_FQ
+ =\begin{pmatrix}
+ -42&0&-21&0\\0&0&0&-1\\-21&0&-10&0\\0&-1&0&0
+ \end{pmatrix},\qquad
+ \widehat G^{-1}
+ =\begin{pmatrix}
+ 10/21&0&-1&0\\0&0&0&-1\\-1&0&2&0\\0&-1&0&0
+ \end{pmatrix}.
+ \end{gathered}
+\end{equation}
+この基底では $L^\vee=\frac1{21}\Z e_0\oplus\Z^3$ であり、
+\begin{equation}\label{eq:c6d21-block-order}
+ Q^{-1}\mathcal A Q
+ =\left\{
+ \begin{pmatrix}a&b\\21c&D\end{pmatrix}:
+ a\in\Z,\ b\in\Z^{1\times3},\ c\in\Z^{3\times1},\
+ D\in\mathrm M_3(\Z)\right\}.
+\end{equation}
+実際、$X\in\mathrm M_4(\Z)$ に対し
+$(X-aI_4)\widehat G^{-1}$ が整数となる条件は、
+$a\equiv X_{00}\pmod{21}$ および第一列の残る三成分が21の倍数となることである。
+これは $X$ が $L^\vee$ も保つ条件と一致し、独立な三つの合同条件が指数 $21^3$ を与える。
+\end{proof}
+
+\begin{theorem}[不変格子の完全な分類]\label{thm:c6d21-invariant-lattices}
+$\Lambda\subset\R^4$ を階数4の離散格子とし、$H$ が $\Lambda$ を保つとする。
+このとき一意な $d\in\{1,3,7,21\}$ とある $c>0$ により
+\begin{equation}\label{eq:c6d21-four-lattices}
+ \Lambda=cL_d,\qquad L_d=L+\Z\frac{w}{d}
+\end{equation}
+と書ける。従って実数倍を除く不変格子は正確に四つである。
+特に、あらかじめ $\Lambda$ と $L$ が有限指数の共通部分を持つと仮定する必要はない。
+\end{theorem}
+
+\begin{proof}
+$\Lambda$ は $\mathcal A$ にも安定である。
+基底\eqref{eq:c6d21-adapted-basis}に移ると、
+環\eqref{eq:c6d21-block-order}は全ての対角射影を含むので
+\[
+ Q^{-1}\Lambda=a_0\Z e_0\oplus a_1\Z e_1
+                  \oplus a_2\Z e_2\oplus a_3\Z e_3,
+ \qquad a_i>0
+\]
+と分解する。各座標との交わりは離散な非零部分群なので、この表示が成り立つ。
+下三座標間の全ての行列単位に対する安定性から $a_1=a_2=a_3=b$ である。
+$E_{0j}$ と $21E_{j0}$ ($j>0$) に対する安定性はそれぞれ
+\[
+ d:=b/a_0\in\Z_{>0},\qquad 21/d\in\Z
+\]
+を与える。よって $d\mid21$、
+$Q^{-1}\Lambda=b(\frac1d\Z e_0\oplus\Z^3)$ となる。
+逆にこれら四格子は環\eqref{eq:c6d21-block-order}に安定である。
+比 $b/a_0$ は共通の実数倍で変わらないので、四つは互いに異なる。
+\end{proof}
+
+この分類は、整数行列が見つかったことだけから格子を一つに決めてはいけない理由も示す。
+四つの格子には、次のより強い一致がある。
+双対は、ここでは倍率を付けない共通の二次形式 $G_F$ に関して取る。
+\begin{proposition}[部分双対と全直交群]\label{prop:c6d21-partial-duals}
+\begin{equation}\label{eq:c6d21-partial-duals}
+ L_d^\vee=L_{21/d},\qquad
+ L_d\cap L_{21/d}=L,\qquad
+ \mathrm O(L_d)=\mathrm O(L)
+\end{equation}
+が成り立つ。
+$L_d$ 上の形式を最小の正数倍で偶整数形式にする倍率は $d$ であり、
+その格子 $L_d(d)$ のGram行列とSmith不変因子は
+\begin{equation}\label{eq:c6d21-scaled-lattices}
+ G_d=\begin{pmatrix}
+ -42/d&0&-21&0\\0&0&0&-d\\-21&0&-10d&0\\0&-d&0&0
+ \end{pmatrix},\qquad
+ \det G_d=21d^2,\qquad (1,d,d,21)
+\end{equation}
+である。全直交群が一致しても、この四つの偶整数格子の判別核は同じとは限らない。
+\end{proposition}
+
+\begin{proof}
+$L^\vee=L+\Z(w/21)$、$G_Fw=21e_1$、$w^2=-42$ より、
+$x=\ell+kw/21\in L^\vee$ が $w/d$ と整数で対をなす条件は $d\mid2k$、
+従って $d\mid k$ である。これが双対の式を与える。
+$d$ と $21/d$ は互いに素なので、その二格子の交わりは $L$ である。
+$\mathrm O(L_d)$ はその双対と交わりも保つため $\mathrm O(L)$ に含まれる。
+逆に $A_L$ は巡回群なので、その位数 $d$ の部分群は一意であり、
+$\mathrm O(L)$ は $L_d$ を保つ。
+
+基底 $(w/d,e_0,u,e_3)$ で形式を $d$ 倍すれば、表示した $G_d$ を得る。
+任意の正の倍率 $t$ で整数形式になるなら、$e_0,e_3$ のpairingから $t\in\Z$、
+$(w/d)^2=-2(21/d)/d$ から $d\mid t$ が必要である。
+$t=d$ なら全対角成分は偶数なので、これが最小倍率である。
+行列式とSmith不変因子はこの表示から直接求まる。
+最後の区別は例えば $d=3$ で既に現れる。
+表示した基底における $M_1$ の行列を $M_{1,3}$ とすると、
+$(M_{1,3}-I_4)G_3^{-1}$ の第 $(3,4)$ 成分は $5/3$ なので、
+$M_1$ は $L_3(3)$ の判別群には非自明に作用する。
+\end{proof}
+
+\subsection{偏極の判別式が選ぶ整数Frobenius標識}
+\label{sec:c6d21-integral-marking}
+
+前節の四択は、K3曲面の交点形式を同時に使うと一つに決まる。
+以下の整数標識は周期ベクトルをcohomologyに置く規約で記す。
+
+\begin{theorem}[共通定数を除く整数比較]\label{thm:c6d21-integral-marking}
+$\mathbb T=N_\infty^\perp$ を二変数族の階数4の整数局所系とする。
+Frobenius周期ベクトルと幾何学的周期ベクトルの一定の比較行列を
+\[
+ P:\C^4\longrightarrow\mathbb T_s\otimes\C
+\]
+と取る。このとき、ある一つの $\lambda\in\C^*$ によって
+\begin{equation}\label{eq:c6d21-integral-comparison}
+ J:=\lambda P:L\xrightarrow{\ \sim\ }\mathbb T_s
+\end{equation}
+は整数等長写像となる。
+従ってFrobeniusの射影周期ベクトルは、幾何学的な整数標識の周期ベクトルである。
+四成分間に別々の分母や倍率を残す必要はない。
+\end{theorem}
+
+\begin{proof}
+定理\ref{thm:c5d21-full-monodromy}の実構造の比較により、
+共通の定数位相を掛けた後で $P$ は実であり、
+幾何学的形式の引戻しは $aG_F$、$a>0$ であるとしてよい。
+$\Lambda=P^{-1}\mathbb T_s$ は $H$-不変な実格子なので、
+定理\ref{thm:c6d21-invariant-lattices}により $\Lambda=cL_d$、$c>0$、$d\mid21$ となる。
+形式を $L_d$ 上へ戻す倍率を $t=ac^2$ と書く。
+$e_0,e_3\in L_d$ のpairingが $-1$ であることと幾何学的交点形式の整数性から、
+$t$ は正の整数である。
+一方、$\mathbb T_s$ の判別式は21なので
+\begin{equation}\label{eq:c6d21-determinant-rigidity}
+ 21=\det(\mathbb T_s)
+    =t^4\det(L_d,G_F)
+    =t^4\frac{21}{d^2},
+ \qquad\text{従って}\qquad t^2=d.
+\end{equation}
+$d$ は平方freeな21の約数だから、$d=t=1$ に限る。
+よって $cP$ は $L$ を $\mathbb T_s$ へ写す等長写像であり、
+最初の位相を戻して $\lambda$ に含めれば主張を得る。
+\end{proof}
+
+\paragraph{periodとcycleの双対規約。}
+$v(\Omega)=P\Pi=\lambda^{-1}J\Pi$ を幾何学的な正則2形式の周期ベクトルとし、
+$\gamma_i=Je_i$ を $\mathbb T_s$ の整数基底とする。
+この基底に対するperiodの列は
+\begin{equation}\label{eq:c6d21-cycle-periods}
+ \bigl((\Omega,\gamma_i)\bigr)_{i=0}^{3}
+      =\lambda^{-1}G_F\Pi
+\end{equation}
+である。
+一方、$\lambda^{-1}\Pi_i$ は双対基底 $\gamma_i^\vee\in\mathbb T_s^\vee$ に対するperiodである。
+$\mathbb T_s$ はunimodularなK3格子のprimitive部分格子なので、
+写像 $H^2(Y_s,\Z)\to\mathbb T_s^\vee$ は全射である。
+従って双対基底をK3の整数cycleへ持ち上げれば、
+四つの $\lambda^{-1}\Pi_i$ 自身も整数cycleのperiodとして取れる。
+この場合の整数基底は、代数格子を法とした $H^2(Y_s,\Z)/N_\infty$ の基底である。
+この双対の区別は、$\det\mathbb T_s=21$ のため省略できない。
+
+\begin{corollary}[二つの特別なcycleの整数座標]
+\label{cor:c6d21-distinguished-cycles}
+上の整数標識の下で、正実の $A_1$ meridianの消滅cycleと、
+対角上で新たに代数的になるprimitive方向は、それぞれ符号を除いて
+\begin{equation}\label{eq:c6d21-distinguished-cycles}
+ v=(1,0,0,1)^{\mathsf t},\qquad
+ \delta=(0,1,-1,0)^{\mathsf t}
+\end{equation}
+である。その整数不変量は
+\[
+ v^2=-2,\quad\operatorname{div}(v)=1,\qquad
+ \delta^2=-6,\quad\operatorname{div}(\delta)=3,\qquad
+ (v,\delta)=0.
+\]
+対応するperiod超平面は
+\[
+ \Pi_0+\Pi_3=0,\qquad \Pi_1-\Pi_2=0
+\]
+で与えられる。
+\end{corollary}
+
+\begin{proof}
+$R=I_4+v v^{\mathsf t}G_F$ と $v^2=-2$ により、
+整数等長写像 $J$ の下で $Jv$ は実際のPicard--Lefschetz消滅cycleに符号を除いて一致する。
+対角上では $\Pi_1=\Pi_2$ なので $J\delta$ はHodge型 $(1,1)$ である。
+その原始性と各平方・divisibilityは $G_F$ から直ちに分かる。
+対角のvery generalな点でPicard数は19であるから、
+$N_\infty^\perp$ 内の追加代数方向はこの直線に限られる。
+最後に $(v,\Pi)=-(\Pi_0+\Pi_3)$、
+$(\delta,\Pi)=3(\Pi_2-\Pi_1)$ を用いれば、二つの超平面の式を得る。
+\end{proof}
+
+ここで解決したのは、射影周期写像の整数標識と、四成分間に潜む指数の問題である。
+特定のresidue積分に対する共通定数 $\lambda$ の数値、および上の整数cycleの
+具体的な位相的代表はまだ求めていない。
+また、全monodromyと整数標識が決まっても、大域周期写像の次数1は従わない。
+二変数係数の大域的な逆周期表示と、他の標識を忘れたmoduli商との次数の比較が次の問題となる。
+
+\paragraph{証明と有限検証。}
+整数環の等式には式\eqref{eq:c6d21-matrix-units}から得る明示的な生成を使い、
+格子の完全分類には対角射影と行列単位の安定性を使った。
+付属コードはこれらの行列恒等式、四つのGram行列と双対、Smith不変因子、
+判別核の相違、特別なcycleの平方とdivisibilityを厳密演算で検証する。
+分類の完全性と幾何学的な整数比較の根拠は上の証明であり、有限範囲の格子探索ではない。
+この具体的な整数環とFrobenius標識の決定について、先行研究に対する新規性は未確認である。
 
 \subsection{Elkies--Kumar模型との符号の相違と四枝の対応}
 \label{sec:c3d21-sign-components}
@@ -9184,8 +10307,8 @@ Elkies--Kumarの $Y_-(21)$ へdominantな有理写像は存在しない。
 
 今回の局所逆周期級数、幾何学的な反射、符号変更の四枝対応は、
 大域的な保型関数表示のための異なる入力である。
-残る中心課題は、Frobenius基底を整数標識と比較し、
-係数族のmonodromyと上のどの算術商・標識忘却が対応するかを確定することである。
+残る中心課題は、共通のresidue正規化定数と実cycle代表を決め、
+係数族と上の算術商・標識忘却との大域的な写像次数を確定することである。
 
 
 \section{検証範囲と残る問題}
@@ -9208,20 +10331,23 @@ $D_5$ 正規化の導手条件、判別式の境界次数12・4と制限定数 $
 $I_5$ の例、$D_5$ への射影の多重度4・6、triality被覆と枝の判別式、
 $A_4$ への射影の多重度5・10、導手・判別式の制限と法線因子、
 偶数Veronese環と係数安定化群、$H_{26}$ のSegre正規化・導手・Hilbert級数、
-$A_3$ の判別式と二つの境界、根の射影多重度16・10と法線係数。
+$A_3$ の判別式と二つの境界、根の射影多重度16・10と法線係数、
+Segre制限群のglue、導手の交換作用、全環のHilbert恒等式、有理型chart、$I_6/I_3^*$ の例。
 \item \texttt{verify\_fermat.py}：$F^{(6)}$ とInose商、逆周期写像、二次Hecke曲線、
 交換分岐、CM $-15$ の二核・類体座標・Hodge格子、
 四本の切断の作用と交点、整 $\Phi_6$ 部分の飽和に使う判別形式、
 全16切断の数体上の交点、tetracodeと四つの二進glue、全Gram行列・Smith標準形、
 次数48のGalois作用と中間体の固定格子、Coxeter--Todd格子への整数基底変換と最小切断756本、
-幾何群144・幾何算術群1152の全列挙、3-modularity、五軌道、全直交群の正確な位数。
+幾何群144・幾何算術群1152の全列挙、3-modularity、五軌道、全直交群の正確な位数、
+全MWの指数9のglue・三進平面・NS延長障害、729元の判別作用、位数995328の全群と判別核。
 \item \texttt{verify\_d12.py}：切断・倍点・2-isogeny、ファイバーの局所データ、
 高さの分母、torsion glue、判別形式、三つの主偏極商の整数 $H_1,H^1$ 基底、
 実乗法、NSのparity条件、$T$ の指数4とHumbert平面、
 二次曲線模型と別のNikulin被覆、明示半切断と2-descentの飽和、
 NSのSmith標準形と位数2の非Kummer証明書、全35候補の整数超越格子と全直交群の復元、
 補助quarticの不変量、Tate変換・逆変換・微分・involution、Jacobianのtwistとfiberの入力、
-Jacobianの整数格子、七個の指数2偶拡大、十五個のBrauer kernelと整数pullback/pushforward。
+Jacobianの整数格子、七個の指数2偶拡大、十五個のBrauer kernelと整数pullback/pushforward、
+九個のHomイデアル、六偏極・九Richelot核、四Kummerのスカラー包含と次数条件。
 \item \texttt{verify\_d21.py}：有限二次形式の全2187元、四つの最大等方部分群、
 局所商の六つのchart、三つの可除因子類、基底集合の49strata、
 係数の指標とKoszul cohomologyの入力、Hermitian模型、
@@ -9230,7 +10356,8 @@ $\SL_2(\mathcal O/(3))$ の全648元の持ち上げとlevel指数、
 二階周期系の全係数恒等式と平坦接続、対数解・逆周期の有限係数、
 判別曲線・$A_1/A_2$ のHessian、境界monodromy、符号変更の偏極行列、
 対角の整数交換・3+1分解・対称平方・Wronskian、level 7の有限 $q$ 係数と $j$ 対、
-四次元Fricke反射・Hermitian表示・不変形式と、256閉矩形を覆うnorm-Euclid証明書。
+四次元Fricke反射・Hermitian表示・不変形式、256閉矩形を覆うnorm-Euclid証明書、
+整数環の明示的な行列単位、四不変格子の双対・Gram・判別核、整数cycleの平方と可除性。
 \end{itemize}
 いずれも \texttt{scripts/} に置く。実行環境と統合版の実行・組版確認状況はREADMEに記す。
 
@@ -9251,11 +10378,15 @@ D21の定理\ref{thm:c3d21-pf-rank}では、収束Frobenius解と
 定理\ref{thm:c5d21-full-monodromy}では、全族での曲線標識、Fricke解析接続、
 Euclid生成と等体積の包含を用いて、二変数全体の全monodromyも決定した。
 有限計算が確認する行列とnorm被覆から、解析接続・実構造・体積の証明を区別する。
-整数Frobenius基底の具体的な同定と大域的な逆周期写像はなお残る。
+第\ref{sec:c6d21-invariant-lattices}節の完全分類と
+定理\ref{thm:c6d21-integral-marking}では、有限探索を越える整数環の生成と
+判別式の剛性から共通定数を除く整数標識を決定した。
+residue正規化定数、実cycle代表と大域的な逆周期写像はなお残る。
 
 外部から入力する結果には、Clingher--Doran系の周期座標、Shiodaの $F^{(n)}$ の格子定理、
 Morrison・Nikulinの格子とKummer判定、局所Torelli、
-Wang--Williamsの自由な保型形式環、Gritsenko--Hulek--Sankaranの準引戻し定理がある。
+Wang--Williamsの正則形式環のHilbert級数・有理型自由環、
+Gritsenko--Hulek--Sankaranの準引戻し定理がある。
 実二次体の整数群にはHauffe--Waschb\"usch--Kriegの定理、
 位数3のsymplectic不変格子にはGarbagnati--Prietoの記述、
 CMの特異値と類体にはBruinier--Ono--Sutherlandにまとめられた理論を用いる。
@@ -9274,24 +10405,26 @@ $Z_{11}/Q_{10}$ の係数と保型形式の対応には、2026年のプレプリ
 \begin{enumerate}
 \item \textbf{$(1,2)$ 偏極アーベル面を方程式にする。}
 第\ref{sec:c2d12-isogenies}、\ref{sec:c2d12-lattices}節の三つの主偏極商、
-整数実乗法とHumbert平面を入力に、三つの種数2曲線を取り出す。
+整数実乗法とHumbert平面、および第\ref{sec:c6d12-richelot}節の六偏極と九Richelot核を入力に、
+六つの種数2曲線の係数を取り出す。
 直接の二次底変換と新Jacobianはともに非Kummerであり、
 第\ref{sec:c5d12-jacobian}節の内在的Brauer類は元のKummer torsorを選ぶ。
 この区別を使い、別のfibration、二次曲線配置のinvolution、Prym表示から
 係数 $(q_1,q_2)$ とElkies--KumarのD12模型を結ぶ対応を探す。
-JacobianのNS/Tと全次数集合を再び未解決扱いにしない。
+JacobianのNS/T、全次数集合、六偏極の分類を再び未解決扱いにしない。
 \item \textbf{格子の追加対称性を曲面で実現する。}
 第\ref{sec:c5f-geometric-symmetry}節で、指定した楕円構造の幾何群、Galois群、
 全 $O(K_{12})$ の包含と差が明示された。
-追加involution $\alpha$ が別のfibration、K3自己同型、あるいは曲面間の対応から
-現れるかを調べる。全K3自己同型群を分類したとは扱わない。
+第\ref{sec:c6f-extension-group}節により、追加involution $\alpha$ は同じ $N$ を保つNS等長へ延びない。
+異なる $K_{12}$ 埋込みを結ぶ対応、2835個のglue平面の幾何、高次数の代数対応へ進む。
+全K3自己同型群を分類したとは扱わない。
 他の係数specializationで同じEisenstein構造・固定格子が現れるかも比較する。
 高次Hecke衝突は補題\ref{lem:c2f-collision-cm}のtraceからCM orderを絞り、
 導手とイデアル類で枝を分類する。
 \item \textbf{判別式21の全群から大域的な周期写像へ。}
 定理\ref{thm:c5d21-full-monodromy}の全判別核、明示的な三生成元、
 対角のlevel 7の逆周期を出発点に、二変数周期写像の次数と大域的な係数表示を求める。
-Frobenius基底と整数格子との比較は未解決だが、全monodromyの決定とは区別する。
+整数環によって相対的な整数標識は決定した。残る共通定数と実cycle代表をresidue積分から求める。
 式\eqref{eq:c3d21-inverse-series}の局所級数を用いて候補保型関数を絞り、
 境界・分岐・曲線標識から写像の次数を調べる。
 Elkies--KumarのK3模型への直接のdominant有理写像は存在しないので、
@@ -9299,8 +10432,9 @@ Elkies--KumarのK3模型への直接のdominant有理写像は存在しないの
 \item \textbf{Segre正規化と保型境界を結ぶ。}
 第\ref{sec:c5e-segre}--\ref{sec:c5e-a3-normal}節で、$H_{26}$ の正規化、導手の
 二重被覆、$A_3$ 境界、$A_2$ と $2A_1$ への異なる増大、法線係数 $r$ を求めた。
-次はSegre正規化を $2U\perp A_2(-1)\perp A_1(-1)$ 側の全保型形式環と比較する。
-環の正規性だけではこの同定は従わない。
+Segre正規化と判別核の全形式環、導手と二つの $A_1$ の交換は
+第\ref{sec:c6e-segre-modular}--\ref{sec:c6e-conductor-modular}節で同定した。
+次は重さ2の有理型生成元の極と、Looijenga境界の具体的な対応を調べる。
 導手の分岐 $D_{20}=0$ とtrialityの三重衝突でHodge線束・中心の慣性を追い、
 粗空間、係数商stack、保型stackのどこまで一致するかを区別してe14へ接続する。
 \end{enumerate}

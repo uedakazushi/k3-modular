@@ -979,3 +979,272 @@ def verify_fermat_symmetries():
 
 
 verify_fermat_symmetries()
+
+
+def verify_fermat_extension_groups():
+    from collections import Counter
+    from fractions import Fraction
+    from functools import reduce
+    from itertools import product
+    from math import gcd, isqrt
+    import sympy as s
+    from sympy.combinatorics import Permutation, PermutationGroup
+    from sympy.matrices.normalforms import smith_normal_form
+
+
+    def main():
+        checks = []
+        def check(title, condition):
+            assert condition, title
+            checks.append(title)
+            print('PASS', title, flush=True)
+        def integral(a):
+            return all(x.q == 1 for x in a)
+        def residue(a, p=3):
+            return tuple(int(x) % p for x in a)
+        def primitive(a):
+            d = smith_normal_form(a, domain=s.ZZ)
+            return all(abs(d[j, j]) == 1 for j in range(a.cols))
+
+        # Existing full MW basis B=(T_1,...,T_8,A,R_1^+,W,R_1^-,S_1,...,S_4).
+        a2 = s.Matrix([[2, -1], [-1, 2]])
+        d4 = s.Matrix([[2, 0, -1, -1], [0, 2, 1, -1],
+                       [-1, 1, 2, 0], [-1, -1, 0, 2]])
+        g3 = s.kronecker_product(a2, d4)
+        frame_gram = s.diag(2*a2, 2*a2, 2*a2, 2*a2)
+        i8 = s.eye(8)
+        ca = s.Matrix([-1, -2, 0, 0, 1, 2, -1, -2])/3
+        cb = s.Matrix([0, 0, -1, -2, 1, 2, 1, 2])/3
+        ec = s.Matrix.hstack(i8[:, :4], ca, i8[:, 5],
+                             cb-ca-i8[:, 6]-i8[:, 7], i8[:, 7])
+        ge = ec.T*frame_gram*ec
+        q = s.Matrix([[0, -1, 1, -1], [0, 1, -1, 1], [1, -1, 1, 0],
+                      [-1, 1, -1, 0], [-1, 0, 1, 0], [1, 0, -1, 0],
+                      [0, -1, 0, 1], [0, 1, 0, -1]])
+        p = s.zeros(16)
+        p[:8, :8] = i8
+        p[12:16, 8:12] = s.eye(4)
+        p[:8, 12:16] = q/2
+        p[8:12, 12:16] = -s.eye(4)/2
+        gm = p.T*s.diag(g3, ge)*p
+        n = s.eye(16)[:, list(range(8))+list(range(12, 16))]
+        gn = n.T*gm*n
+        c = p.inv()*s.diag(i8, ec.inv())[:, 12:16]
+        gc = s.diag(2*a2, 2*a2)
+        split = n.row_join(c)
+        split_inv = split.inv()
+        check('primitive N and C=A2(2)^2, orthogonality and index nine',
+              integral(gm) and gm.det() == 1296 and gn.det() == 729
+              and integral(c) and primitive(n) and primitive(c)
+              and n.T*gm*c == s.zeros(12, 4) and c.T*gm*c == gc
+              and abs(split.det()) == 9)
+        check('full MW discriminant group (Z/6)^4',
+              sorted(abs(x) for x in smith_normal_form(gm, domain=s.ZZ).diagonal())
+              == [1]*12+[6]*4)
+
+        # The two graph generators are -u+d-e and -v+d+e.
+        pq = s.Matrix.vstack(q, -2*s.eye(4))
+        h_u, h_v = pq[:, 0]+2*pq[:, 1], pq[:, 2]+2*pq[:, 3]
+        h_d, h_e = s.Matrix([1, 2, 0, 0]), s.Matrix([0, 0, 1, 2])
+        glue_a = s.Matrix.vstack(-h_u/3, (h_d-h_e)/3)
+        glue_b = s.Matrix.vstack(-h_v/3, (h_d+h_e)/3)
+        a_in_m = s.eye(16)[:, 8]
+        b_in_m = s.eye(16)[:, 10]+a_in_m+c[:, 2]+c[:, 3]
+        check('two explicit ternary graph generators recover A and B',
+              split*glue_a == a_in_m and split*glue_b == b_in_m
+              and integral(b_in_m)
+              and (s.Matrix.hstack(h_u, h_v).T*gn*s.Matrix.hstack(h_u, h_v))/9
+              == s.Rational(4, 3)*s.eye(2))
+        plane = {residue(a*h_u+b*h_v) for a, b in product(range(3), repeat=2)}
+        phi = s.Matrix([[-1, -1], [1, -1]])
+        check('anisotropic ternary glue plane and anti-isometry',
+              len(plane) == 9 and residue(phi.T*phi) == residue(-s.eye(2))
+              and all(((4*(a*a+b*b)) % 6) != 0
+                      for a, b in product(range(3), repeat=2) if a or b))
+
+        # Existing geometric generators in the twelve-element section basis of N.
+        ident = s.eye(12)
+        e = list(ident.columnspace())
+        cm = s.zeros(12)
+        for j, k in [(0, 2), (1, 3), (4, 6), (5, 7), (8, 9), (10, 11)]:
+            cm[:, j], cm[:, k] = -e[k], e[j]+e[k]
+        rot = s.Matrix.hstack(-e[3]-e[7], e[2]+e[6], e[1]+e[3]+e[5]+e[7],
+            -e[0]-e[2]-e[4]-e[6], e[3], -e[2], -e[1]-e[3], e[0]+e[2],
+            e[1]+e[5]+e[7]-e[8]-e[9], e[3]-e[5]+e[8],
+            e[0]+e[2]+e[4]-e[10], -e[0]+e[6]-e[11])
+        inv = ident.copy()
+        for j in range(4):
+            inv[:, j+4] = -e[j]-e[j+4]
+        for j, k in [(8, 10), (9, 11), (10, 8), (11, 9)]:
+            inv[:, j] = e[k]
+        uct = s.Matrix.hstack(e[0], -e[1], -e[3]-e[8]-e[10], e[4], -e[5],
+            -e[7]+e[8]+e[9]-e[11], -e[2], -e[5]-e[10],
+            e[1]+e[5]-e[8], -e[6], e[1]+e[5]-e[11], -e[1]+e[8]+e[9])
+        acat = ident.copy()
+        acat[:, 2] = -e[2]+e[6]+e[7]+e[8]
+        acat[:, 5] = -e[5]+e[9]+e[10]+e[11]
+        alpha = uct*acat*uct.inv()
+        nu = (cm*rot**2)**2
+        theta = ident+2*nu
+        gens = [cm, rot, inv, alpha]
+        check('four previously established isometries and norm-three duality',
+              all(integral(g) and g.T*gn*g == gn for g in gens)
+              and nu**2+nu+ident == s.zeros(12)
+              and theta.T*gn*theta == 3*gn
+              and integral(theta*gn.inv()) and abs((theta*gn.inv()).det()) == 1)
+        alpha_hu = s.Matrix([-2, 1, 0, -1, -1, -1, 0, -2, -1, -2, -1, -2])
+        check('explicit obstruction: alpha does not preserve the glue plane',
+              alpha*h_u == alpha_hu and h_u[0]+h_u[1] == h_v[0]+h_v[1] == 0
+              and (alpha_hu[0]+alpha_hu[1]) % 3 != 0
+              and residue(alpha*h_u) not in plane)
+
+        # A_N=F_3^6, using the dual basis entries 1,2,3,4,9,11.
+        cols = [0, 1, 2, 3, 8, 10]
+        dual3 = 3*gn.inv()[:, cols]
+        vectors = {residue(dual3*s.Matrix(z)): z for z in product(range(3), repeat=6)}
+        finite_b = s.Matrix([[1, 1, 2, 0, 1, 2], [1, 1, 1, 2, 2, 1],
+            [2, 1, 1, 1, 2, 1], [0, 2, 1, 1, 1, 2],
+            [1, 2, 2, 1, 1, 0], [2, 1, 1, 2, 0, 1]])
+        witt = s.Matrix([[0, 0, 2, 1, 0, 1], [0, 0, 0, 1, 1, 2],
+            [0, 0, 2, 1, 0, 0], [0, 0, 0, 0, 1, 2],
+            [1, 0, 0, 1, 0, 2], [0, 1, 0, 2, 0, 1]])
+        hyp = s.Matrix([[0, 1], [1, 0]])
+        witt_gram = s.diag(s.eye(2), hyp, hyp)
+        check('ternary discriminant form I2 plus H plus H and the marked plane',
+              len(vectors) == 729 and integral(dual3)
+              and residue(dual3.T*gn*dual3/3) == residue(finite_b)
+              and residue(witt.T*finite_b*witt) == residue(witt_gram)
+              and int(witt.det()) % 3 != 0
+              and residue(h_u) == residue(dual3[:, 4])
+              and residue(h_v) == residue(dual3[:, 5])
+              and all(int(x) % 3 == 0 for x in (nu-ident)*dual3))
+
+        roots = sorted(vectors)
+        index = {v: j for j, v in enumerate(roots)}
+        perms = [Permutation([index[residue(g*s.Matrix(v))] for v in roots]) for g in gens]
+        finite_group = PermutationGroup(perms)
+        check('exact discriminant image has order 26127360', finite_group.order() == 26127360)
+        check('known full O(K12) order leaves exactly the cubic kernel',
+              78382080 // finite_group.order() == 3 and nu**3 == ident and nu != ident)
+        plane_indices = tuple(sorted(index[v] for v in plane))
+        orbit = {plane_indices}
+        todo = [plane_indices]
+        while todo:
+            item = todo.pop()
+            for g in perms:
+                nxt = tuple(sorted(g(j) for j in item))
+                if nxt not in orbit:
+                    orbit.add(nxt)
+                    todo.append(nxt)
+        check('2835 glue planes, stabilizer 9216 and inverse image 27648',
+              len(orbit) == 2835 and finite_group.order()//len(orbit) == 9216
+              and 78382080//len(orbit) == 27648)
+
+        # Counts of orthogonal bases, independently determining finite O-group orders.
+        def iso_counts(mat, first_hyperbolic_index, prime=3):
+            pool = list(product(range(prime), repeat=mat.rows))
+            def bil(x, y):
+                return int((s.Matrix(x).T*mat*s.Matrix(y))[0]) % prime
+            inv2 = pow(2, -1, prime)
+            qf = lambda x: inv2*bil(x, x) % prime
+            isotropic = [x for x in pool if any(x) and qf(x) == 0]
+            first = tuple(int(j == first_hyperbolic_index) for j in range(mat.rows))
+            partners = [x for x in pool if qf(x) == 0 and bil(first, x) == 1]
+            return len(isotropic), len(partners)
+        check('orthogonal-basis counts in minus six, minus four and plus four',
+              iso_counts(witt_gram, 2) == (224, 81)
+              and iso_counts(s.diag(s.eye(2), hyp), 2) == (20, 9)
+              and iso_counts(s.diag(hyp, hyp), 0) == (32, 9)
+              and 224*81*20*9*8 == 26127360 and 32*9*4 == 1152)
+        binary = list(product(range(2), repeat=4))
+        q2 = lambda x: (x[0]*x[1]+x[2]*x[3]) % 2
+        check('binary split four-space has orthogonal group of order 72',
+              sum(any(x) and q2(x) == 0 for x in binary) == 9
+              and sum(q2(x) == 0 and x[1] == 1 for x in binary) == 4
+              and 9*4*2 == 72)
+
+        # All O(C), with the kernels on its two primary discriminant parts.
+        r2 = s.Matrix([[0, -1], [1, -1]])
+        reflection = s.Matrix([[-1, 1], [0, 1]])
+        swap = s.BlockMatrix([[s.zeros(2), s.eye(2)], [s.eye(2), s.zeros(2)]]).as_explicit()
+        cgens = [s.diag(r2, s.eye(2)), s.diag(reflection, s.eye(2)),
+                 s.diag(-s.eye(2), s.eye(2)), swap]
+        orth_c = {tuple(s.eye(4)): s.eye(4)}
+        todo = [s.eye(4)]
+        while todo:
+            item = todo.pop()
+            for g in cgens:
+                nxt = g*item
+                if tuple(nxt) not in orth_c:
+                    orth_c[tuple(nxt)] = nxt
+                    todo.append(nxt)
+        cdisc3 = s.Matrix.hstack(h_d, h_e)
+        kernel2 = [g for g in orth_c.values() if not any(residue(g-s.eye(4), 2))]
+        kernel3 = [g for g in orth_c.values() if not any(residue((g-s.eye(4))*cdisc3))]
+        check('complement O(C) order 288; ternary kernel 36, binary kernel 4',
+              len(orth_c) == 288 and all(g.T*gc*g == gc for g in orth_c.values())
+              and len(kernel2) == 4 and len(kernel3) == 36)
+        check('gluing counts: full O(M), full discriminant image, kernel twelve',
+              27648*36 == 995328 and 72*1152 == 82944
+              and 995328//82944 == 3*len(kernel2) == 12)
+
+        # Geometric lifts on C are read directly from R_i^+ and R_i^-.
+        cc = s.diag(-r2, -r2)
+        rc = s.BlockMatrix([[s.zeros(2), -r2], [-r2, s.zeros(2)]]).as_explicit()
+        ic = s.diag(s.eye(2), -s.eye(2))
+        mgens = [split*s.diag(g, h)*split_inv for g, h in zip(gens[:3], [cc, rc, ic])]
+        cm_m, rot_m, inv_m = mgens
+        check('three geometric lifts preserve the full integral MW lattice',
+              all(integral(g) and g.T*gm*g == gm for g in mgens)
+              and cm_m**6 == rot_m**12 == inv_m**2 == s.eye(16))
+        gm_inv = gm.inv()
+        stable = lambda g: integral((g-s.eye(16))*gm_inv)
+        gamma_m, j_m = cm_m*rot_m**2, rot_m**6*inv_m
+        symplectic = {tuple(gamma_m**a*j_m**b) for a, b in product(range(6), range(2))}
+        check('geometric symplectic D12 is the entire discriminant kernel',
+              len(symplectic) == 12 and gamma_m**6 == j_m**2 == s.eye(16)
+              and j_m*gamma_m*j_m == gamma_m.inv()
+              and stable(gamma_m) and stable(j_m))
+        check('geometric group is inverse image of the cyclic order-twelve discriminant subgroup',
+              next(k for k in range(1, 13) if stable(rot_m**k)) == 12
+              and stable(cm_m*rot_m**2) and stable(inv_m*rot_m**-6)
+              and 12*12 == 144)
+
+        # Complete exact norm <=4 enumeration, supplementary to the written argument
+        # using min(N^dual)=4/3. No list of short vectors is retained on disk.
+        lower, diag = gm.LDLdecomposition(hermitian=False)
+        upper = [[Fraction(lower.T[j, k]) for k in range(16)] for j in range(16)]
+        diagonal = [Fraction(diag[j, j]) for j in range(16)]
+        coordinate = [0]*16
+        short = []
+        def enumerate_short(k, budget):
+            if k < 0:
+                if any(coordinate):
+                    short.append((tuple(coordinate), 4-budget))
+                return
+            center = sum(upper[k][j]*coordinate[j] for j in range(k+1, 16))
+            radius2 = budget/diagonal[k]
+            bound = isqrt(radius2.numerator//radius2.denominator)+1
+            floor = (-center).numerator//(-center).denominator
+            for value in range(floor-bound, floor+bound+2):
+                cost = diagonal[k]*(value+center)**2
+                if cost <= budget:
+                    coordinate[k] = value
+                    enumerate_short(k-1, budget-cost)
+            coordinate[k] = 0
+        enumerate_short(15, Fraction(4))
+        special = [v for v, norm in short
+                   if reduce(gcd, [abs(int(x)) for x in gm*s.Matrix(v)]) % 2 == 0]
+        check('all 1848 minimal vectors; twelve with even pairing span C',
+              Counter(norm for v, norm in short) == {Fraction(4): 1848}
+              and len(special) == 12
+              and all(n.T*gm*s.Matrix(v) == s.zeros(12, 1) for v in special)
+              and all(tuple(c[:, j]) in special for j in range(4)))
+        print('All', len(checks), 'Fermat extension/discriminant certificate groups passed.')
+        print('Group completeness and the NS nonextension are proved in the TeX.')
+
+
+    main()
+
+
+verify_fermat_extension_groups()

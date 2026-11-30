@@ -1389,3 +1389,147 @@ def verify_d21_full_monodromy():
 
 
 verify_d21_full_monodromy()
+
+
+def verify_d21_invariant_lattices():
+    import sympy as s
+    from sympy.matrices.normalforms import smith_normal_form, hermite_normal_form
+
+
+    def equal(a, b):
+        if isinstance(a, s.MatrixBase):
+            assert a.shape == b.shape
+            assert all(s.simplify(t) == 0 for t in a - b), a - b
+        else:
+            assert s.simplify(a - b) == 0, a - b
+
+
+    def integral(a):
+        return all(t.q == 1 for t in a)
+
+
+    G = s.Matrix([[0, 0, 0, -1], [0, 2, 5, 0],
+                  [0, 5, 2, 0], [-1, 0, 0, 0]])
+    M1 = s.Matrix([[1, 0, 0, 0], [1, 1, 0, 0],
+                   [0, 0, 1, 0], [1, 2, 5, 1]])
+    M2 = s.Matrix([[1, 0, 0, 0], [0, 1, 0, 0],
+                   [1, 0, 1, 0], [1, 5, 2, 1]])
+    R = s.Matrix([[0, 0, 0, -1], [0, 1, 0, 0],
+                  [0, 0, 1, 0], [-1, 0, 0, 0]])
+    Id = s.eye(4)
+    gens = [M1, M2, R]
+
+
+    def E(i, j):
+        a = s.zeros(4)
+        a[i, j] = 1
+        return a
+
+
+    for m in gens:
+        equal(m.T * G * m, G)
+        assert integral((m - Id) * G.inv())
+    N1, N2 = M1 - Id, M2 - Id
+    F = N1*N2 - 2*N2*N2
+    K = R*F*R
+    P0, P3 = K*F, F*K
+    equal(N1*N2, 5*E(3, 0))
+    equal(N2*N2, 2*E(3, 0))
+    equal(F, E(3, 0))
+    equal(K, E(0, 3))
+    equal(P0, E(0, 0))
+    equal(P3, E(3, 3))
+    col0 = [P0, N1*P0 - F, N2*P0 - F, F]
+    col3 = [a*K for a in col0]
+    D1, D2 = P3*N1 - F, P3*N2 - F
+    for i in range(4):
+        equal(col0[i], E(i, 0))
+        equal(col3[i], E(i, 3))
+        generated = [-col3[i], col3[i]*D1, col3[i]*D2, -col0[i]]
+        for j in range(4):
+            equal(generated[j], E(i, j)*G)
+    print("PASS: explicit matrix words generate every E_ij G; Z[H] = Z I + M4(Z) G")
+
+    # Unimodular coordinates placing the discriminant generator in the first axis.
+    w = s.Matrix([0, -2, 5, 0])
+    u = s.Matrix([0, -1, 2, 0])
+    Q = s.Matrix.hstack(w, Id[:, 0], u, Id[:, 3])
+    assert Q.det() == -1
+    Ghat = Q.T*G*Q
+    equal(Ghat, s.Matrix([[-42, 0, -21, 0], [0, 0, 0, -1],
+                         [-21, 0, -10, 0], [0, -1, 0, 0]]))
+    equal(Ghat.inv(), s.Matrix([[s.Rational(10, 21), 0, -1, 0],
+                               [0, 0, 0, -1], [-1, 0, 2, 0],
+                               [0, -1, 0, 0]]))
+    equal(G*w, 21*Id[:, 1])
+    equal((w.T*G*w)[0], -42)
+    order_columns = [Id.reshape(16, 1)] + [(E(i, j)*Ghat).reshape(16, 1)
+                                           for i in range(4) for j in range(4)]
+    order_hnf = hermite_normal_form(s.Matrix.hstack(*order_columns))
+    block_order = s.diag(*[21 if j == 0 and i != 0 else 1
+                          for i in range(4) for j in range(4)])
+    equal(order_hnf, block_order)
+    assert order_hnf.det() == 21**3
+    assert list(smith_normal_form(order_hnf, domain=s.ZZ).diagonal()) == [1]*13 + [21]*3
+    print("PASS: the full order is the block order with 21-divisible lower first column")
+
+    # Four invariant lattice classes L_d = L + Z(w/d), d | 21.
+    expected_smith = {}
+    for d in (1, 3, 7, 21):
+        Bd = Q*s.diag(s.Rational(1, d), 1, 1, 1)
+        Bcomp = Q*s.diag(s.Rational(1, 21//d), 1, 1, 1)
+        gram = Bd.T*G*Bd
+        Gd = d*gram
+        equal(Gd, s.Matrix([[-s.Rational(42, d), 0, -21, 0],
+                           [0, 0, 0, -d], [-21, 0, -10*d, 0],
+                           [0, -d, 0, 0]]))
+        assert integral(Gd)
+        assert all(t % 2 == 0 for t in Gd.diagonal())
+        assert Gd.det() == 21*d*d
+        sd = sorted(abs(int(t)) for t in smith_normal_form(Gd, domain=s.ZZ).diagonal())
+        assert sd == [1, d, d, 21]
+        expected_smith[d] = sd
+        for m in gens:
+            assert integral(Bd.inv()*m*Bd)
+        # The dual of Bd Z^4 with respect to G is G^-1 Bd^-T Z^4.
+        dual = G.inv()*Bd.T.inv()
+        comp_to_dual = dual.inv()*Bcomp
+        assert integral(comp_to_dual) and abs(comp_to_dual.det()) == 1
+        # L_d and L_{21/d} intersect in L since their first denominators are coprime.
+        assert s.gcd(d, 21//d) == 1
+    print("PASS: all four L_d, complementary duality, even Grams and Smith factors (1,d,d,21)")
+
+    # Full O is the same for the four rational quadratic lattices, but their stable
+    # kernels need not be. M1 already detects this for the minimally scaled L_3.
+    B3 = Q*s.diag(s.Rational(1, 3), 1, 1, 1)
+    G3 = 3*B3.T*G*B3
+    M13 = B3.inv()*M1*B3
+    assert not integral((M13 - Id)*G3.inv())
+    print("PASS: equality of full orthogonal groups must not be confused with equality of stable kernels")
+
+    # The determinant/integrality selection in the proof is exact and finite here.
+    # t>0 is an integer because e0,e3 remain in every L_d and pair to -1.
+    admissible = [(d, t) for d in (1, 3, 7, 21)
+                  for t in range(1, 22) if t**4 == d*d]
+    assert admissible == [(1, 1)]
+    print("PASS: integral polarized determinant 21 selects exactly L_1 and multiplier 1")
+
+    # Integral representatives of the two geometric distinguished lines.
+    vanishing = s.Matrix([1, 0, 0, 1])
+    diagonal = s.Matrix([0, 1, -1, 0])
+    equal((vanishing.T*G*vanishing)[0], -2)
+    equal((diagonal.T*G*diagonal)[0], -6)
+    assert s.gcd_list(list(G*vanishing)) == 1
+    assert abs(s.gcd_list(list(G*diagonal))) == 3
+    equal((vanishing.T*G*diagonal)[0], 0)
+    equal(R, Id + vanishing*vanishing.T*G)
+    swap = s.Matrix([[1, 0, 0, 0], [0, 0, 1, 0],
+                     [0, 1, 0, 0], [0, 0, 0, 1]])
+    equal(swap, Id + diagonal*diagonal.T*G/3)
+    equal(vanishing.T*G, s.Matrix([[-1, 0, 0, -1]]))
+    equal(diagonal.T*G, s.Matrix([[0, -3, 3, 0]]))
+    print("PASS: primitive vanishing root and diagonal class, divisibilities and period hyperplanes")
+    print("All D=21 invariant-lattice exact certificates passed.")
+
+
+verify_d21_invariant_lattices()

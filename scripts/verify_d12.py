@@ -1229,3 +1229,90 @@ def verify_d12_jacobian():
 
 
 verify_d12_jacobian()
+
+
+def verify_d12_six_polarizations():
+    from itertools import product
+    import sympy as s
+    from sympy.matrices.normalforms import smith_normal_form
+    from sympy.polys.domains import ZZ
+
+    def integral(m):
+        return all(t.q == 1 for t in m)
+
+    def check(label, statement):
+        assert statement, label
+        print("PASS:", label)
+
+    I = s.eye(4)
+    J = s.Matrix([[0, 3, 0, 0], [1, 0, 0, 0],
+                  [0, 0, 0, 1], [0, 0, 3, 0]])
+    Ea = s.Matrix([[0, 0, 1, 0], [0, 0, 0, 1],
+                   [-1, 0, 0, 0], [0, -1, 0, 0]])
+    Eh = Ea*(I+J)
+    Ps = [I.copy(), I.copy(), I.copy()]
+    Ps[0][:, 0] = s.Matrix([1, 1, 0, 0])/2
+    Ps[1][:, 2] = s.Matrix([0, 0, 1, 1])/2
+    Ps[2][:, 0] = s.Matrix([1, 1, 1, 1])/2
+    Es = [P.T*Eh*P for P in Ps]
+    Js = [P.inv()*J*P for P in Ps]
+    Eprimes = [E*(2*I-Ji) for E, Ji in zip(Es, Js)]
+    check("two unimodular alternating polarizations on every B_i",
+          all(integral(E) and E.T == -E and E.det() == 1
+              for E in Es+Eprimes))
+    check("ramified prime, positive unit, and dual identity",
+          J*J == 3*I and (I+J)**2 == 2*(2*I+J)
+          and (J-I)*(I+J) == 2*I
+          and (2*I-J)*(2*I+J) == I)
+
+    x, y = s.symbols("x y")
+    p_basis = s.Matrix([[1, 3], [1, 1]])
+    for i, Pi in enumerate(Ps):
+        kernels = []
+        check(f"B_{i+1} to A: integral degree-two factor",
+              integral((I+J)*Pi) and ((I+J)*Pi).det() == 2)
+        for j, Pj in enumerate(Ps):
+            symbolic = Pj.inv()*(x*I+y*J)*Pi
+            condition = s.Matrix([[v.coeff(x), v.coeff(y)] for v in symbolic])
+            basis = s.eye(2) if i == j else p_basis
+            normalized = condition*basis
+            check(f"Hom(B_{i+1},B_{j+1}) exact ideal certificate",
+                  integral(normalized)
+                  and [abs(t) for t in smith_normal_form(normalized, domain=ZZ).diagonal()]
+                  == [1, 1])
+            Q = symbolic.subs({x: 1, y: 1})
+            D = Pi.inv()*(J-I)*Pj
+            check(f"Richelot {i+1}->{j+1}: integer kernel and polarization",
+                  integral(Q) and integral(D) and D*Q == 2*I
+                  and [abs(t) for t in smith_normal_form(Q, domain=ZZ).diagonal()]
+                  == [1, 1, 2, 2]
+                  and Q.T*Eprimes[j]*Q == 2*Es[i]
+                  and D.T*Es[i]*D == 2*Eprimes[j])
+            ker = frozenset(v for v in product(range(2), repeat=4)
+                            if all(t % 2 == 0 for t in Q*s.Matrix(v)))
+            check(f"Richelot {i+1}->{j+1}: maximal isotropic kernel",
+                  len(ker) == 4 and all((s.Matrix(v).T*Es[i]*s.Matrix(w))[0] % 2 == 0
+                                       for v in ker for w in ker))
+            kernels.append(ker)
+        check(f"three distinct internal Richelot kernels at B_{i+1}",
+              len(set(kernels)) == 3)
+
+    Vs = [s.Matrix([[2, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 3], [0, 0, 1, 1]]),
+          s.Matrix([[1, 0, 0, 0], [0, 2, 0, 0], [0, 0, 1, 3], [0, 0, 1, 1]]),
+          s.Matrix([[2, -1, -2, 6], [0, 1, 0, 0], [0, 1, 1, -3], [0, 0, 1, -1]])]
+    U = s.Matrix([[0, 1], [1, 0]])
+    G = s.diag(U, 2, -6)
+    for i, Vi in enumerate(Vs):
+        check(f"Kummer {i+1}: primitive content, exponent-two quotient, scaled Gram",
+              abs(Vi.det()) == 4 and s.gcd_list(list(Vi)) == 1
+              and [abs(t) for t in smith_normal_form(Vi, domain=ZZ).diagonal()] == [1, 1, 2, 2]
+              and integral(2*Vi.inv()) and not integral(Vi.inv())
+              and Vi.T*G*Vi == 2*s.diag(U, -2, 6))
+        for j, Vj in enumerate(Vs):
+            check(f"Kummer {j+1} to {i+1}: exact scalar inclusion parity",
+                  integral(2*Vi.inv()*Vj)
+                  and integral(Vi.inv()*Vj) == (i == j))
+    print("All D12 six-polarization and Kummer degree certificates passed.")
+
+
+verify_d12_six_polarizations()

@@ -601,3 +601,207 @@ def verify_exceptional_boundary():
 
 
 verify_exceptional_boundary()
+
+
+def verify_exceptional_segre_modular():
+    from itertools import product
+    from math import gcd
+    from functools import reduce
+    import sympy as s
+
+
+    COUNT = 0
+
+
+    def check(label, condition):
+        nonlocal COUNT
+        assert bool(condition), label
+        COUNT += 1
+        print(f"PASS {COUNT:02d}: {label}")
+
+
+    def zero(expression):
+        return s.cancel(s.expand(expression)) == 0
+
+
+    def order(poly, variable):
+        return min(monomial[0] for monomial, coefficient
+                   in s.Poly(poly, variable).terms() if coefficient)
+
+
+    def cartan_a(n):
+        return s.Matrix(n, n, lambda i, j: 2 if i == j else
+                        (-1 if abs(i-j) == 1 else 0))
+
+
+    def cartan_d(n):
+        matrix = 2*s.eye(n)
+        for i, j in [(i, i+1) for i in range(n-3)] + [(n-3, n-2), (n-3, n-1)]:
+            matrix[i, j] = matrix[j, i] = -1
+        return matrix
+
+
+    # Negative-definite root coordinates in Z^5.
+    ee = [s.eye(5)[:, j] for j in range(5)]
+    roots = [ee[j]-ee[j+1] for j in range(4)]
+    root_basis = s.Matrix.hstack(*roots)
+    v = s.Matrix([2, 2, 2, -3, -3])
+    vcoords = s.Matrix([2, 4, 6, 3])
+    mbasis = s.Matrix.hstack(roots[0], roots[1], roots[3])
+    gm = -(mbasis.T*mbasis)
+    check("A4 Gram and primitive normal", -(root_basis.T*root_basis) == -cartan_a(4)
+          and root_basis*vcoords == v and reduce(gcd, list(vcoords)) == 1)
+    check("normal square -30 and divisibility 5", (v.T*v)[0] == 30
+          and reduce(gcd, [abs(int((v.T*b)[0])) for b in roots]) == 5)
+    check("orthogonal complement is A2(-1)+A1(-1)", mbasis.T*v == s.zeros(3, 1)
+          and gm == s.diag(-cartan_a(2), s.Matrix([[-2]])))
+    glue_basis = s.Matrix.hstack(s.eye(4)[:, 0], s.eye(4)[:, 1],
+                                 s.eye(4)[:, 3], vcoords)
+    check("index six in A4", abs(glue_basis.det()) == 6
+          and 6**2*5 == abs(gm.det())*30)
+    gamma = roots[2]-v/6
+    gamma_coords = s.Matrix([-s.Rational(1, 3), -s.Rational(2, 3), -s.Rational(1, 2)])
+    check("explicit glue and its order six", mbasis*gamma_coords == gamma
+          and s.ilcm(*[x.q for x in gamma_coords]) == 6)
+    check("glue is isotropic and generates A_M", -(gamma.T*gamma)[0] == -s.Rational(7, 6)
+          and -(v.T*v)[0]/36 == -s.Rational(5, 6)
+          and roots[2].dot(roots[2]) == 2)
+    check("ambient discriminant generator has order five", s.ilcm(*[x.q for x in v/5]) == 5
+          and -(v.T*v)[0]/25 == -s.Rational(6, 5)
+          and any(x.q != 1 for x in 2*v/5))
+    disc_m_units = [u for u in range(6) if gcd(u, 6) == 1
+                    and ((u*u-1)*s.Rational(-7, 6)/2).q == 1]
+    check("O(A_M) has two elements, represented by plus/minus one", disc_m_units == [1, 5])
+
+    # The two components of a=0 are projections of A4 normal vectors.
+    beta = roots[3]
+    h = s.Matrix([1, 1, -2, 0, 0])
+    w5 = s.Matrix([1, 1, 1, 1, -4])
+    w3 = s.Matrix([1, 1, -4, 1, 1])
+    project = lambda w: w-v*(v.dot(w)/v.dot(v))
+    check("A4 normal projects to A1 root on one component", project(w5) == 5*beta/2)
+    check("A4 normal projects to the norm-six A2 vector on conductor", project(w3) == 5*h/3)
+    check("conductor normal square -6 and divisibility 3", h.dot(h) == 6
+          and reduce(gcd, [abs(int(h.dot(mbasis[:, j]))) for j in range(3)]) == 3)
+    alpha = roots[0]
+    nbasis = s.Matrix.hstack(alpha, beta)
+    check("conductor complement is 2A1(-1)", nbasis.T*h == s.zeros(2, 1)
+          and -(nbasis.T*nbasis) == -2*s.eye(2))
+    nhcoords = s.Matrix([[1, 0, 1], [0, 0, 2], [0, 1, 0]])
+    check("index-two conductor glue", abs(nhcoords.det()) == 2
+          and roots[1] == (h-alpha)/2 and 4*6 == 2**2*6)
+    minus_n = s.Matrix([[-1, 1, 0], [0, 1, 0], [0, 0, -1]])
+    check("minus identity on N extends fixing h", minus_n.T*gm*minus_n == gm
+          and mbasis*minus_n == s.Matrix.hstack(-alpha, roots[0]+roots[1], -beta)
+          and minus_n*s.Matrix([1, 2, 0]) == s.Matrix([1, 2, 0]))
+
+    # Finite discriminant group of N, q(e_i)=-1/2 mod 2Z.
+    disc_n = list(product(range(2), repeat=2))
+    qn = lambda z: -s.Rational(z[0]+z[1], 2)
+    disc_n_isometries = []
+    for entries in product(range(2), repeat=4):
+        matrix = s.Matrix(2, 2, entries)
+        if int(matrix.det()) % 2 == 0:
+            continue
+        if all(((qn(tuple(int(z) % 2 for z in matrix*s.Matrix(u)))-qn(u))/2).q == 1
+               for u in disc_n):
+            disc_n_isometries.append(matrix)
+    swap = s.Matrix([[0, 1], [1, 0]])
+    check("O(A_N) is exactly identity and exchange", disc_n_isometries == [swap, s.eye(2)]
+          or disc_n_isometries == [s.eye(2), swap])
+    check("fixing conductor glue class forces discriminant kernel",
+          [g for g in disc_n_isometries if g*s.Matrix([1, 0]) == s.Matrix([1, 0])] == [s.eye(2)])
+    difference, diagonal = alpha-beta, alpha+beta
+    check("exchange is reflection in norm -4 divisibility-2 vector",
+          difference.dot(difference) == 4
+          and difference.dot(alpha) == 2 and difference.dot(beta) == -2
+          and alpha-2*alpha.dot(difference)/difference.dot(difference)*difference == beta)
+    check("branch complement has primitive norm -4 generator",
+          diagonal.dot(diagonal) == 4 and diagonal.dot(difference) == 0
+          and s.Matrix.hstack(s.Matrix([1, -1]), s.Matrix([1, 1])).det() == 2)
+
+    # Hilbert series: exact rational identities, not a finite truncation.
+    t = s.symbols('t')
+    den = lambda weights: s.prod(1-t**w for w in weights)
+    hs_segre = (1-t**17-t**19-t**20+t**27+t**29)/den([4, 6, 7, 8, 9, 10, 10, 12])
+    hs_ww = (1+t**10-t**17-t**19)/den([4, 6, 7, 8, 9, 10, 12])
+    hs_original = (1-t**26)/den([4, 6, 7, 8, 9, 10, 12])
+    hs_base = 1/den([4, 6, 8, 10, 12])
+    check("Segre Hilbert series equals WW Appendix A.2(4)", zero(hs_segre-hs_ww))
+    check("normalization quotient has Hilbert series t^10 R", zero(hs_segre-hs_original-t**10*hs_base))
+    check("conductor ring equals WW Appendix A.2(1)",
+          zero((1-t**20)/den([4, 6, 8, 10, 10, 12])-(1+t**10)*hs_base))
+    check("normalization defect survives even grading", zero(
+        (hs_segre+hs_segre.subs(t, -t)-hs_original-hs_original.subs(t, -t))/2-t**10*hs_base))
+    hs_meromorphic = 1/den([2, 4, 6, 7, 8, 10])
+    check("full-group meromorphic ring is the even part", zero(
+        (hs_meromorphic+hs_meromorphic.subs(t, -t))/2-1/den([2, 4, 6, 8, 10, 14])))
+
+    # Algebraic coordinates and the explicit K3 family.
+    A, B, C, a, k, lam, f4, f6, r, z, u, x, v3 = s.symbols('A B C a k lam f4 f6 r z u x v3')
+    p, q, v1, v2, ss = s.symbols('p q v1 v2 ss')
+    H = A*a*a+2*B*a*k+C*k*k
+    rels = [lam*lam-B*B+A*C, k*lam-A*a-B*k, a*lam+B*a+C*k]
+    segre_sub = {A:p*v1, B:(p*v2+q*v1)/2, C:q*v2,
+                 lam:(p*v2-q*v1)/2, k:p*v3, a:-q*v3}
+    check("rank-one parameterization satisfies every normalization relation",
+          all(zero(e.subs(segre_sub, simultaneous=True)) for e in rels+[H]))
+    mer_sub = {k:a*ss, A:-2*B*ss-C*ss*ss, lam:-B-C*ss}
+    check("meromorphic parameter eliminates all relations", all(
+        zero(e.subs(mer_sub, simultaneous=True)) for e in rels+[H]))
+    check("parameter is minus p/q", zero((k/a).subs(segre_sub, simultaneous=True)+p/q))
+    check("two components of div(a) and cancellation along conductor",
+          s.factor(segre_sub[a]) == -q*v3 and s.factor(segre_sub[k]) == p*v3
+          and zero((k/a).subs(segre_sub, simultaneous=True)+p/q))
+    U, V, W = s.symbols('U V W')
+    check("even original-ring relations", zero((U*W-V*V).subs({U:a*a, V:a*k, W:k*k}))
+          and zero((A*U+2*B*V+C*W).subs({U:a*a, V:a*k, W:k*k})-H))
+    wt = {f4:4, f6:6, A:12, B:10, C:8, a:7, k:9, lam:10, r:8, ss:2, u:2, x:6, z:9}
+    def homogeneous(expr, target):
+        gens = sorted(expr.free_symbols, key=str)
+        return all(sum(e*wt[g] for e, g in zip(mon, gens)) == target
+                   for mon, coefficient in s.Poly(expr, *gens).terms())
+    check("normalization and meromorphic relations preserve Hodge weights",
+          homogeneous(H, 26) and all(homogeneous(e, w) for e,w in zip(rels,[20,19,17]))
+          and all(homogeneous(e, wt[g]) for g,e in mer_sub.items()))
+    family = z*z+(a*u-2*k)*z+x**3+(u**3+f4*u+f6)*x*x+(-3*r*u*u+B*u+A)*x
+    tt = s.symbols('tt')
+    new_family = z*z+a*tt*z+x**3+(tt**3+6*ss*tt*tt+(f4+12*ss*ss)*tt
+                   +f6+2*ss*f4+8*ss**3)*x*x-tt*(3*r*tt+12*r*ss-B)*x
+    specialized = family.subs({k:a*ss, A:12*r*ss*ss-2*B*ss, u:tt+2*ss}, simultaneous=True)
+    check("explicit translated K3 equation", zero(specialized-new_family))
+    check("residual Hodge denominator and base Jacobian", zero(
+        (2*z+a*u-2*k).subs({u:tt+2*ss, k:a*ss}, simultaneous=True)-(2*z+a*tt))
+        and s.diff(tt+2*ss, tt) == 1)
+
+    # Exact specializations prove the nonempty open strata of fiber types.
+    Bx = f4*x*x+B*x-3*r*r+a*k
+    Cx = x**4+f6*x**3+(A+r*f4)*x*x+(r*B-k*k)*x-2*r**3+a*r*k
+    Ax = x*x*Bx-a*a*r*x/2-a**4/48
+    Gx = x**3*Cx-a*a*r*r*x*x/4+a*a*x*x*Bx/12-a**4*r*x/24-a**6/864
+    delta = s.expand(4*Ax**3+27*Gx**2)
+    for tag, values, expected in [
+        ('I6', {a:1, k:1, r:1, B:0, A:12, f4:1, f6:1}, (0,0,6,8)),
+        ('I2star', {a:0, k:0, r:1, B:1, A:1, f4:1, f6:1}, (2,3,8,6)),
+        ('I3star', {a:0, k:0, r:1, B:0, A:0, f4:1, f6:1}, (2,3,9,5)),
+    ]:
+        aa, gg, dd = [s.expand(e.subs(values)) for e in (Ax,Gx,delta)]
+        n = order(dd,x)
+        residual = s.cancel(dd/x**n)
+        check(tag+" exact valuations and number of remaining simple fibers",
+              (order(aa,x), order(gg,x), n, s.degree(residual,x)) == expected
+              and s.degree(s.gcd(residual,s.diff(residual,x)),x) == 0
+              and s.degree(s.gcd(aa,gg),x) == (0 if tag == 'I6' else 2))
+        check(tag+" infinity has valuations (4,5,10) and hence IIstar",
+              (8-s.degree(aa,x),12-s.degree(gg,x),24-s.degree(dd,x)) == (4,5,10))
+    branch_delta = s.factor(delta.subs({a:0,k:0,A:-B*B/(12*r)}))
+    check("generic I3star branch starts in discriminant order nine",
+          order(branch_delta,x) == 9 and branch_delta.coeff(x,0) == 0)
+    check("generic root-lattice determinants", cartan_a(5).det() == 6
+          and cartan_d(6).det() == 4 and cartan_d(7).det() == 4
+          and abs(gm.det()) == 6 and abs((-2*s.eye(2)).det()) == 4)
+
+    print(f"All {COUNT} exact check groups passed.")
+
+
+verify_exceptional_segre_modular()
