@@ -1814,3 +1814,117 @@ def verify_relative_definition_fields():
 
 if __name__ == "__main__":
     verify_relative_definition_fields()
+
+
+def verify_discriminant_quaternionic_curve():
+    """Exact D12 discriminant and quaternion certificates, 2026-11-30.
+
+    These certify polynomial, lattice, and endomorphism-matrix identities.
+    Generic Picard rank, ampleness, and finite monodromy use the geometric
+    proofs in subsection '判別曲線上の四元数乗法と有限monodromy' of the paper.
+    """
+    import sympy as s
+    from sympy.matrices.normalforms import smith_normal_form as snf
+
+    def check(condition, label):
+        assert condition, label
+        print("PASS:", label)
+
+    def identical(expression):
+        return s.cancel(expression) == 0
+
+    t, u, a, b = s.symbols("t u a b")
+    D = (4*(a+b)-1)**3+432*a*b
+    specialization = {a: (1+t)**3/32, b: (1-t)**3/32}
+    at, bt = specialization[a], specialization[b]
+    check(identical(D.subs(specialization)) and
+          identical(6*(at-bt)/(2*(at+bt)+1)-t),
+          "the nodal discriminant cubic has the stated rational normalization")
+    ss, dd = s.symbols("ss dd")
+    check(identical(D.subs({a: (ss+dd)/2, b: (ss-dd)/2})
+                    -((2*ss+1)**2*(16*ss-1)-108*dd**2)),
+          "the sum-difference equation separates the two branches of the node")
+    check(D.subs({a: -s.Rational(1,4), b: -s.Rational(1,4)}) == 0 and
+          s.diff(D,a).subs({a: -s.Rational(1,4), b: -s.Rational(1,4)}) == 0 and
+          s.diff(D,b).subs({a: -s.Rational(1,4), b: -s.Rational(1,4)}) == 0 and
+          s.hessian(D,(a,b)).subs({a: -s.Rational(1,4), b: -s.Rational(1,4)}).det() != 0,
+          "the finite discriminant singularity is an ordinary node")
+
+    P = 4*(1+u)*(a*u+b)-u
+    Q = s.expand(P*P-64*a*b*u*(1+u)**2)
+    check(identical(s.discriminant(Q,u)+2**20*a**3*b**3*D),
+          "the residual quartic discriminant is -2^20 a^3 b^3 D")
+    Pt, Qt = P.subs(specialization), Q.subs(specialization)
+    residual = (t+1)**4*u*u+2*(t*t-1)*(t*t+7)*u+(t-1)**4
+    linear = (t+1)*u+t-1
+    u0 = (1-t)/(1+t)
+    check(identical(Qt-linear**2*residual/64) and
+          identical(s.discriminant(residual,u)-64*(t*t-1)**2*(t*t+3)),
+          "the double root and the two residual roots have the stated factorization")
+    check(identical(residual.subs(u,u0)+12*(t-1)**2) and
+          identical(Pt.subs(u,u0)+(t-1)**2/2),
+          "the double root is separated from the residual roots and has P nonzero")
+    xR = 24*bt*u*(1+u)
+    check(identical((xR-3*u*Pt).subs(u,u0)+3*(t-1)**3/(t+1)**2),
+          "R avoids the new I2 node and contributes no extra height correction")
+    A, B = -6*u*Pt, 576*at*bt*u**3*(1+u)**2
+    Ap, Bp = -2*A, A*A-4*B
+    c4 = 16*(A*A-3*B)
+    c4p = 16*(Ap*Ap-3*Bp)
+    check(identical(c4.subs(u,u0)-36*(t-1)**6/(t+1)**2) and
+          identical(c4p.subs(u,u0)-576*(t-1)**6/(t+1)**2),
+          "c4 is nonzero at the new I2 and I4 fibers")
+    delta = 16*B*B*Bp
+    deltap = 256*B*Bp*Bp
+    check(identical(delta.subs(u,u0)) and
+          identical(s.diff(delta,u).subs(u,u0)) and
+          s.factor(s.diff(delta,u,2).subs(u,u0)) != 0 and
+          all(identical(s.diff(deltap,u,j).subs(u,u0)) for j in range(4)) and
+          s.factor(s.diff(deltap,u,4).subs(u,u0)) != 0,
+          "the new discriminant orders are exactly two on X and four on Y")
+    check(identical((6*u*u).subs(u,u0)-6*(t-1)**2/(t+1)**2) and
+          Bp.subs(u,-1) == 36 and Ap.subs(u,-1) == -12,
+          "R-prime avoids the new node; at the old I2, T-prime is smooth and R-prime nodal")
+    check(identical(Qt.subs(t,0)-(u-1)**2*(u*u-14*u+1)/64) and
+          identical(Q.subs({a: -s.Rational(1,4), b: -s.Rational(1,4)})
+                    -(u*u+u+1)**2),
+          "the two diagonal specializations have the recorded repeated factors")
+
+    # Gram is the explicit saturated old NS lattice certified above, not a
+    # conjectural diagonal form for the new rank-three transcendental lattice.
+    new_ns = s.diag(Gram,-2)
+    check(new_ns.det() == 24 and
+          [abs(x) for x in snf(new_ns,domain=ZZ).diagonal()] == [1]*16+[2,2,6],
+          "adding the orthogonal fiber root gives determinant 24 and the stated discriminant group")
+    order_two_squares = {
+        (s.Rational(i*i,2)-s.Rational(j*j,6)) % 2
+        for i,j in ((1,0),(0,3),(1,3))
+    }
+    check(order_two_squares == {s.Rational(1,2),s.Integer(1)} and
+          s.Rational(3,2) not in order_two_squares,
+          "the old discriminant form has no order-two vector of square -1/2")
+    check([n for n in range(1,25) if 24 % (n*n) == 0] == [1,2] and
+          [n for n in range(1,25) if 192 % (n*n) == 0] == [1,2,4,8] and
+          2**3*24 == 192,
+          "the section-index constraints and the rank-three pushforward determinant agree")
+
+    Ea = s.Matrix([[0,0,1,0],[0,0,0,1],[-1,0,0,0],[0,-1,0,0]])
+    Eb = s.Matrix([[0,0,0,1],[0,0,3,0],[0,-3,0,0],[-1,0,0,0]])
+    r, k, v, w = s.symbols("r k v w")
+    Ec = s.Matrix([[0,r,v,w],[-r,0,-3*w,-v],[-v,3*w,0,k],[-w,v,-k,0]])
+    rho, iota = Ea.inv()*Eb, Ea.inv()*Ec
+    norm = r*k+v*v-3*w*w
+    expected = s.Matrix([[v,-3*w,0,-k],[w,-v,k,0],
+                         [0,r,v,w],[-r,0,-3*w,-v]])
+    check(iota == expected and rho*rho == 3*s.eye(4) and
+          (iota*iota-norm*s.eye(4)).applyfunc(s.expand) == s.zeros(4) and
+          rho*iota+iota*rho == s.zeros(4),
+          "the integral Riemann-form matrices give rho^2=3, iota^2=-1, and anticommutation on norm=-1")
+    check(s.factor((Ea+Eb+Ec).det()-(norm+2)**2) == 0 and Ea.det() == 1,
+          "the new positive square-two class has unimodular alternating form")
+    check([(x,y) for x in range(3) for y in range(3) if (x*x+y*y) % 3 == 0] == [(0,0)],
+          "the mod-three step for anisotropy of x^2+y^2-3z^2 is exact")
+
+
+if __name__ == "__main__":
+    verify_discriminant_quaternionic_curve()

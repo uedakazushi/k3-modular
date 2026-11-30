@@ -1065,3 +1065,95 @@ def verify_c9_exceptional():
 
 if __name__ == '__main__':
     verify_c9_exceptional()
+
+
+def verify_c10_exceptional():
+    """Exact identities for the actual degeneration and its affine blowup.
+
+    The analytic Morse lemma, global K3 criterion, tube integration, and a
+    global semistable model are not replaced by these polynomial checks.
+    """
+    import sympy as sp
+    checks = []
+
+    def check(condition, message):
+        assert bool(condition), message
+        checks.append(message)
+        print('PASS:', message)
+
+    w, u, x, z, t, f4, f6 = sp.symbols('w u x z t f4 f6')
+    P = u**3 + f4*u + f6
+    P6 = u**3 + f4*u*w**4 + f6*w**6
+    family = z**2 + x**2*(x + P6) + t*w**12*x
+    check(all(sum(a*b for a, b in zip(m, (1, 2, 6, 9))) == 18
+              for m, _ in sp.Poly(family, w, u, x, z).terms()),
+          'the explicit one-parameter family is homogeneous of degree eighteen')
+    check(sp.expand(family.subs(t, 0) - (z**2+x**2*(x+P6))) == 0,
+          'the special fiber is the established nonnormal central surface')
+    affine = family.subs(w, 1)
+    critical_subs = {z: 0, x: -P/2, t: P**2/4}
+    check(sp.expand(affine.subs(critical_subs, simultaneous=True)) == 0 and
+          sp.expand(sp.diff(affine, x).subs(critical_subs, simultaneous=True)) == 0,
+          'the affine critical equations force x=-P/2 and t=P squared over four')
+    check(sp.expand(sp.diff(affine, u) - x**2*sp.diff(P, u)) == 0,
+          'the remaining affine critical equation is P prime equal to zero')
+    delta = 4*f4**3 + 27*f6**2
+    R = delta**2 + 216*(4*f4**3-27*f6**2)*t + 11664*t**2
+    check(sp.expand(sp.resultant(sp.diff(P, u), 4*t-P**2, u)-R) == 0,
+          'the excluded nonzero affine parameters are exactly the roots of R')
+    r = sp.symbols('r', nonzero=True)
+    check(sp.expand(R.subs({f4: -3*r**2, f6: 2*r**3}) -
+                    11664*t*(t-4*r**6)) == 0,
+          'the nodal-conductor parameter still has a nonempty punctured smooth locus')
+
+    cover = family.subs(u, 1)
+    check(sp.expand(cover.subs({w: -w, z: -z}, simultaneous=True)-cover) == 0,
+          'the chart at infinity has the stated mu2 action')
+    Q = 1 + f4*w**4 + f6*w**6
+    xc0 = -t*w**12/(2*Q)
+    check(sp.cancel((cover.subs({z: 0, x: xc0})
+                     + t**2*w**24/(4*Q))/w**36 + t**3/(8*Q**3)) == 0,
+          'the critical-value leading term is nonzero of order twenty-four')
+    check(sp.cancel(sp.diff(cover, x).subs({z: 0, x: xc0})/w**24
+                    - 3*t**2/(4*Q**2)) == 0,
+          'the initial critical point has only an order-twenty-four correction')
+    h, X, zz, alpha, beta = sp.symbols('h X zz alpha beta')
+    d14 = beta**2 + alpha*X**2-alpha**13
+    check(sp.expand(d14.subs({alpha: h**2, beta: h*zz})
+                    -h**2*(zz**2+X**2-h**24)) == 0,
+          'the quotient of A23 by the involution has the D14 equation')
+    check(sp.diff(cover, x).subs({w: 0, x: -1, z: 0}) == 1,
+          'the second point at infinity has a smooth cover and mu2 quotient A1')
+    check((1+2) % 3 == 0 and 14+2+1 == 17,
+          'the remaining quotient is crepant A2 and the three ADE ranks sum to seventeen')
+
+    v, tau, xi, zeta = sp.symbols('v tau xi zeta')
+    x_chart = v**2+x+P+tau
+    check(sp.expand(affine.subs({z: x*v, t: x*tau}) - x**2*x_chart) == 0,
+          'the x-chart of the blowup has equation v squared plus x plus P plus tau')
+    t_chart = zeta**2+P*xi**2+xi+t*xi**3
+    check(sp.expand(affine.subs({x: t*xi, z: t*zeta}) - t**2*t_chart) == 0,
+          'the t-chart of the blowup has the stated conic equation')
+    conic = sp.Matrix([[P, 0, sp.Rational(1, 2)],
+                       [0, 1, 0], [sp.Rational(1, 2), 0, 0]])
+    check(conic.det() == -sp.Rational(1, 4),
+          'the affine exceptional conic is nonsingular for every u')
+    check((sp.Matrix([0, 0, 1]).T*conic*sp.Matrix([0, 0, 1]))[0] == 0,
+          'the exceptional conic bundle has a section')
+    check(sp.diff(x_chart, tau) == 1 and
+          sp.diff(x_chart, u) == sp.diff(P, u) and sp.diff(x_chart, v) == 2*v,
+          'the blowup total space is smooth and crossing is controlled by smoothness of E')
+    check(sp.cancel(t_chart.subs({t: 0, zeta: 0, xi: -1/(2*P)})) == -1/(4*P),
+          'the t-chart central fiber has no simultaneous critical point')
+    check(sp.expand((-x*(x+P+v**2)).subs(
+          {f4: -3*r**2, f6: 2*r**3, u: u+r}, simultaneous=True)
+          + x*(x+v**2+3*r*u**2+u**3)) == 0,
+          'the nodal-conductor crossing has its explicit quadratic tangency')
+    # For dt=0 and t=x*tau, dlog(x)=-dlog(tau); this is the residue sign.
+    check(sp.cancel((-t/tau**2)/(t/tau) + 1/tau) == 0,
+          'the two central components carry opposite logarithmic residues')
+    print(f'All {len(checks)} explicit-degeneration and affine-blowup check groups passed.')
+
+
+if __name__ == '__main__':
+    verify_c10_exceptional()

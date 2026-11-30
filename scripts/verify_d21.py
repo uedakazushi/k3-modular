@@ -2046,3 +2046,119 @@ if __name__ == "__main__":
     for function in checks:
         group(function.__name__, function)
     print(f"ALL {len(passed)} EXACT CERTIFICATE GROUPS PASSED")
+
+
+def verify_hilbert_cusp_and_axis_periods():
+    """Exact certificates for the full axis periods and the two cusp curves.
+
+    The proof of convergence and the global toroidal interpretation are in
+    Section sec:c10d21-cusp of the manuscript; this checks the algebra used
+    there, including the all-coefficient differential recurrences.
+    """
+    import sympy as sp
+    from sympy.matrices.normalforms import smith_normal_form
+
+    count = 0
+
+    def check(condition, name):
+        nonlocal count
+        assert condition, name
+        count += 1
+        print("PASS cusp:", name)
+
+    a, q, n, aa, bb = sp.symbols("a q n aa bb")
+    yy = (1-a*a)/4
+    # y*d/dy = -(1-a^2)/(2a)*d/da.
+    def theta(expr):
+        return -(1-a*a)*sp.diff(expr, a)/(2*a)
+
+    def L(expr):
+        return sp.simplify(a*a*theta(expr)-2*yy*expr)
+
+    I0 = 1/a
+    F0 = 2/a*sp.log((1+a)/(2*a))
+    G0 = 1/a*sp.log(2/(1+a))
+    check(L(I0) == 0 and sp.simplify(L(F0)-(I0-1)) == 0
+          and sp.simplify(L(G0)-(1-a)/2) == 0,
+          "closed harmonic sums solve the exact differential equations")
+    check(sp.limit(F0, a, 1) == 0 and sp.limit(G0, a, 1) == 0,
+          "zero initial values fix the full analytic harmonic sums")
+
+    jj = sp.symbols("j", positive=True, integer=True)
+    # c_j/c_(j-1)=2(2j-1)/j; differences of H_j and H_2j-H_j.
+    ratio = 2*(2*jj-1)/jj
+    dh = 1/(2*jj-1)+1/(2*jj)-1/jj
+    check(sp.simplify(jj*ratio-2*(2*jj-1)) == 0
+          and sp.simplify(jj*ratio*dh-1/jj) == 0,
+          "symbolic coefficient recurrences hold for every j")
+    check(sp.simplify(4*yy/(1+a)**2-(1-a)/(1+a)) == 0,
+          "exact tangential mirror coordinate")
+    aq = (1-q)/(1+q)
+    factor = ((1+a)/2)**5/a**6
+    check(sp.factor(factor.subs(a, aq)-(1+q)/(1-q)**6) == 0,
+          "exact normal mirror coefficient")
+    yq, wq, normal = q/(1+q)**2, aq**3, (1-q)**6/(1+q)
+    check(sp.factor(wq*wq-(1-4*yq)**3) == 0
+          and sp.factor((1-aq)/(1+aq)-q) == 0,
+          "boundary normalization and its rational inverse")
+    check(sp.factor(q**5*normal.subs(q, 1/q)-normal) == 0,
+          "normal transition n_infinity=n*q^5")
+
+    # Multiplication by epsilon on the lattice with basis 1,epsilon.
+    U = sp.Matrix([[0, -1], [1, 5]])
+    check(U.det() == 1 and U.trace() == 5
+          and U*U-5*U+sp.eye(2) == sp.zeros(2),
+          "unit and adjacent primitive fan bases")
+    v0 = sp.Matrix([1, 0])
+    rays = [U**j*v0 for j in range(-3, 4)]
+    check(all(sp.Matrix.hstack(v, U*v).det() == 1 for v in rays)
+          and all(U**(-1)*v+U*v == 5*v for v in rays),
+          "regular fan and self-intersection -5")
+    cycle = sp.Matrix([[-5, 2], [2, -5]])
+    check(cycle.det() == 21 and cycle.eigenvals() == {-7: 1, -3: 1},
+          "negative cusp cycle and determinant 21")
+
+    # Conjugation in Q(sqrt(21)) sends epsilon to 5-epsilon.
+    sig = sp.Matrix([[1, 5], [0, -1]])
+    check(sig*sig == sp.eye(2) and sig*U*sig == U**(-1)
+          and U*U*sig == sp.Matrix([[-1, 0], [5, 1]]),
+          "factor exchange on both cusp components")
+    action = sp.Matrix([n*q**5, 1/q])
+    Jac = action.jacobian([n, q])
+    check(Jac.subs({n: 0, q: 1}) == sp.diag(1, -1)
+          and Jac.subs({n: 0, q: -1}) == sp.diag(-1, -1),
+          "fixed curve versus isolated A1 at q=+1 and -1")
+    chain = sp.diag(-2, -3, -3, -2)
+    for j in range(3):
+        chain[j, j+1] = chain[j+1, j] = 1
+    snf = smith_normal_form(chain, domain=sp.ZZ)
+    check(chain.det() == 21
+          and [abs(snf[j,j]) for j in range(4)] == [1, 1, 1, 21]
+          and all((-1)**j*chain[:j,:j].det() > 0 for j in range(1, 5))
+          and -sp.Rational(5,2)-sp.Rational(1,2) == -3,
+          "quotient resolution chain (-2,-3,-3,-2)")
+
+    M1 = sp.Matrix([[1,0,0,0],[1,1,0,0],[0,0,1,0],[1,2,5,1]])
+    M2 = sp.Matrix([[1,0,0,0],[0,1,0,0],[1,0,1,0],[1,5,2,1]])
+    def log_unipotent(M):
+        D = M-sp.eye(4)
+        return D-D*D/2
+    N = aa*log_unipotent(M1)+bb*log_unipotent(M2)
+    E = sp.zeros(4)
+    E[3,0] = 1
+    norm = aa*aa+5*aa*bb+bb*bb
+    expected = sp.Matrix([[0,0,0,0],[aa,0,0,0],[bb,0,0,0],
+                          [0,2*aa+5*bb,5*aa+2*bb,0]])
+    check(M1*M2 == M2*M1 and N == expected
+          and (N*N-2*norm*E).applyfunc(sp.expand) == sp.zeros(4)
+          and N**3 == sp.zeros(4),
+          "all integral nilpotent directions and norm coefficient")
+    gram = sp.Matrix([[0,0,0,-1],[0,2,5,0],[0,5,2,0],[-1,0,0,0]])
+    check(N.T*gram+gram*N == sp.zeros(4)
+          and sp.Matrix.hstack(*E.columnspace()) == sp.eye(4)[:,3],
+          "skew adjoint nilpotent and primitive common weight-zero ray")
+    print(f"ALL {count} EXACT HILBERT-CUSP CERTIFICATE GROUPS PASSED")
+
+
+if __name__ == "__main__":
+    verify_hilbert_cusp_and_axis_periods()

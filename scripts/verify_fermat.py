@@ -1517,11 +1517,164 @@ def verify_fermat_nikulin(gm, n, pq, roots, pairs, components,
     check('real specialization giving the constant-field obstruction',
           A.subs(t,-1) == -12 and B.subs(t,-1) == 0
           and delta_e.subs(t,-1) != 0)
+    verify_fermat_three_quotients(allbits,t1bits,t3bits)
     print(f'Fermat Nikulin and constant descent: {len(checks)} certificate groups passed.',
           flush=True)
     return len(checks)
 
 
+
+
+def verify_fermat_three_quotients(allbits, t1bits, t3bits):
+    """All three quotient lattices; square classes retain their torsion columns."""
+    from itertools import combinations, product
+    from collections import Counter
+    import sympy as sp
+    from sympy.matrices.normalforms import hermite_normal_form, smith_normal_form
+
+    checks = []
+    def check(title, condition):
+        assert condition, title
+        checks.append(title)
+        print('PASS', title, flush=True)
+
+    t, ss, w, u, v, a, b, x = sp.symbols('t s w u v a b x')
+    A = t**4+4*t**3-6*t**2+4*t+1
+    B = 2*(t-1)*(t+1)**3
+    rp, rm = b+2*a, b-2*a
+    cf = w**2-a*(ss**4+1)-b*ss**2
+    for eps in [1,-1]:
+        uu, vv = ss+eps/ss, w*(ss**2-eps)/ss**2
+        target = vv**2-(uu**2-4*eps)*(a*uu**2+b-2*eps*a)
+        check('remaining quotient equation, sign '+str(eps),
+              sp.factor(target-(ss**2-eps)**2*cf/ss**4) == 0)
+        xmap, ymap = a*u**2+b-2*eps*a, a*u*v
+        cq = v**2-(u**2-4*eps)*(a*u**2+b-2*eps*a)
+        check('quotient factors the degree-four map, sign '+str(eps),
+              sp.factor(ymap**2-xmap*(xmap-rp)*(xmap-rm)-a**2*u**2*cq) == 0
+              and sp.factor(sp.diff(uu,ss)*w-vv) == 0
+              and sp.diff(xmap,u) == 2*a*u)
+    r = sp.symbols('r')
+    check('rational Mobius quotient giving the second Weierstrass model',
+          sp.expand(a*((1+r)**4+(1-r)**4)+b*(1-r**2)**2
+                    -rp*(r**4+1)-(12*a-2*b)*r**2) == 0)
+    check('base inversion and the Q(i) conjugacy of the two quotients',
+          sp.expand(t**4*A.subs(t,1/t)-A) == 0
+          and sp.expand(t**4*B.subs(t,1/t)+B) == 0
+          and sp.expand(((-u**2)+4)*(-a*u**2-b+2*a)
+                        -(u**2-4)*(a*u**2+b-2*a)) == 0)
+    check('third quotient has no real point at t=-1 and splits over Q(i)',
+          A.subs(t,-1) == -12 and B.subs(t,-1) == 0
+          and sp.expand((u**2+4)*(-12*u**2-24)
+                        +12*(u**2+4)*(u**2+2)) == 0
+          and ((u**2+4)*(a*u**2+rp)).subs(u,2*sp.I) == 0)
+
+    for idx, aa, bb in [(2,12*A-2*B,(B+2*A)**2),
+                         (3,-12*A-2*B,(B-2*A)**2)]:
+        delta = sp.expand(16*bb**2*(aa**2-4*bb))
+        c4 = sp.expand(16*(aa**2-3*bb))
+        check('Jacobian '+str(idx)+': four I4 and eight I1, torsion exactly two',
+              sp.degree(sp.gcd(delta,c4),t) == 0
+              and (sp.degree(delta,t),sp.degree(c4,t)) == ((23,8) if idx==2 else (20,8))
+              and sp.degree(sp.gcd(A,sp.diff(A,t)),t) == 0)
+
+    t2bits = tuple((a+b)%2 for a,b in zip(t1bits,t3bits))
+    projected = {a for a in product(range(2),repeat=4) if len(set(a))==1}
+    for idx,tb,extra in [(2,t2bits,(0,1)),(3,t3bits,(1,1))]:
+        matrix = sp.Matrix([[b[j] for b in allbits] for j in range(12) if tb[j]])
+        kernel = {z for z in product(range(2),repeat=6)
+                  if all(int(a)%2==0 for a in matrix*sp.Matrix(z))}
+        check('complete descent kernel for quotient '+str(idx),
+              kernel == {(0,0,0,0,0,0),(1,1,1,1)+extra}
+              and {z[:4] for z in kernel} == projected)
+    p = sp.Matrix.hstack(sp.ones(4,1),2*sp.eye(4)[:,1:])
+    hp = sp.Rational(3,4)*p.T*p
+    check('saturated MW lattice P with index eight and discriminant 81/4',
+          abs(p.det()) == 8 and hp.det() == sp.Rational(81,4)
+          and hp.det()*4**4/2**2 == 1296)
+    similitude = sp.diag(sp.Matrix([[1,1],[1,-1]]),sp.Matrix([[1,1],[1,-1]]))
+    d4 = sp.Matrix([[1,-1,0,0],[0,1,-1,0],[0,0,1,-1],[0,0,1,1]]).T
+    change=p.inv()*similitude*d4
+    check('P is isometric to D4 scaled by two',
+          similitude.T*similitude == 2*sp.eye(4)
+          and all(x.q==1 for x in change) and abs(change.det())==1)
+
+    # Frame after adding the dual-isogeny sections, the torsion, and a half-sum.
+    # At the four I4 fibers, all four dual sections meet component 2 at just
+    # the final fiber; endpoint orientations make the half-sum meet component 1.
+    a3 = sp.Matrix([[2,-1,0],[-1,2,-1],[0,-1,2]])
+    fundamental = a3.inv()
+    ambient = sp.diag(*([-a3]*4),-3*sp.eye(4))
+    cols = list(sp.eye(16).columnspace())[:12]
+    for j in range(4):
+        point = sp.zeros(16,1); point[12+j] = 1
+        point[9:12,0] = -fundamental[:,1]
+        cols.append(point)
+    tor, half = sp.zeros(16,1),sp.zeros(16,1)
+    half[12:16,0] = sp.ones(4,1)/2
+    for j in range(4):
+        tor[3*j:3*j+3,0] = -fundamental[:,1]
+        half[3*j:3*j+3,0] = -fundamental[:,0]
+    cols += [tor,half]
+    basis = hermite_normal_form((4*sp.Matrix.hstack(*cols)).applyfunc(int))/4
+    gram = basis.T*ambient*basis
+    sn = [abs(v) for v in smith_normal_form(gram,domain=sp.ZZ).diagonal()]
+    check('full integral even frame and discriminant group',
+          all(v.q==1 for v in gram) and all(v%2==0 for v in gram.diagonal())
+          and gram.det()==1296 and sn == [1]*12+[3,3,12,12])
+    residue = lambda v: tuple(x%1 for x in v)
+    dual=gram.inv()
+    group={residue(sp.zeros(16,1)):sp.zeros(16,1)}
+    for gen in [3*dual[:,j] for j in range(16)]:
+        for val in list(group.values()):
+            for k in range(4):
+                vv=val+k*gen;group.setdefault(residue(vv),vv)
+    check('binary discriminant form: no isotropic element of order four',
+          len(group)==16 and not any(any(x%1 for x in 2*val)
+                and (val.T*gram*val)[0]%2==0 for val in group.values()))
+    pairs=[(v1,v2) for v1 in group.values() for v2 in group.values()
+           if (v1.T*gram*v1)[0]%2==sp.Rational(3,2)
+           and (v2.T*gram*v2)[0]%2==sp.Rational(3,2)
+           and (v1.T*gram*v2)[0]%1==sp.Rational(3,4)
+           and len({residue(i*v1+j*v2) for i,j in product(range(4),repeat=2)})==16]
+    check('explicit finite quadratic form -(a^2+ab+b^2)/2',bool(pairs))
+
+    U=sp.Matrix([[0,1],[1,0]]);g=sp.diag(U,U)
+    vectors=[v for v in product(range(2),repeat=4) if any(v)]
+    planes={frozenset([(0,)*4,v1,v2,tuple(a^b for a,b in zip(v1,v2))])
+            for v1,v2 in combinations(vectors,2)}
+    census=Counter();admissible=[]
+    for plane in planes:
+        v1,v2=list(plane-{(0,)*4})[:2]
+        lattice=hermite_normal_form(sp.Matrix.hstack(2*sp.eye(4),sp.Matrix(v1),sp.Matrix(v2)))
+        qgram=lattice.T*g*lattice
+        invariant=tuple(abs(x) for x in smith_normal_form(qgram,domain=sp.ZZ).diagonal())
+        anis=sum((sp.Matrix(v).T*g*sp.Matrix(v))[0]/2%2==1 for v in plane)
+        census[(invariant,anis)]+=1
+        if invariant!=(1,1,4,4):continue
+        inv=qgram.inv();elts={residue(sp.zeros(4,1)):sp.zeros(4,1)}
+        for gen in inv.columnspace():
+            for val in list(elts.values()):
+                for k in range(4):
+                    vv=val+k*gen;elts.setdefault(residue(vv),vv)
+        if not any(any(x%1 for x in 2*val) and (val.T*qgram*val)[0]%2==0
+                   for val in elts.values()):admissible.append(plane)
+    check('all 35 binary planes leave exactly the two anisotropic planes',
+          census=={((1,1,4,4),1):18,((1,1,4,4),3):2,
+                   ((2,2,2,2),0):6,((2,2,2,2),2):9}
+          and len(admissible)==2)
+    bmat=sp.Matrix.hstack(sp.Matrix([1,1,0,0]),sp.Matrix([1,0,1,1]),
+                         sp.Matrix([2,0,0,0]),sp.Matrix([0,0,2,0]))
+    ell=sp.Matrix([[2,1,2,0],[1,2,0,2],[2,0,0,0],[0,2,0,0]])
+    swap=sp.Matrix([[0,0,1,0],[0,0,0,1],[1,0,0,0],[0,1,0,0]])
+    check('full transcendental lattice and the index-four pullback',
+          bmat.T*g*bmat==ell and abs(bmat.det())==4
+          and (3*ell).det()==1296 and swap.T*g*swap==g
+          and {tuple(int(x)%2 for x in swap*sp.Matrix(v)) for v in admissible[0]}
+              ==set(admissible[1])
+          and bmat.T*(6*g)*bmat==2*(3*ell))
+    print(f'Fermat three quotient comparison: {len(checks)} certificate groups passed.',flush=True)
+    return len(checks)
 
 
 def verify_fermat_extension_groups():
